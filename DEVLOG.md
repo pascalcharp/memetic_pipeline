@@ -1184,3 +1184,19 @@ Viennent ensuite les tâches en attente (10e et 10f sur leur branche ; la série
 - les commentaires du code et des tests qui citaient `TODO.md`.
 
 Suite complète verte en local.
+
+## 2026-11-28 — Étape 10h : expérimentations bench_4 (Mély)
+
+- Calibration des configurations économique et candidate.
+- Génération de 124 configurations complémentaires.
+- Implémentation de run_series.py : parallélisme configurable,
+  quatre processus par défaut, reprise et journalisation séquentielle.
+- Implémentation de generate_series.py : génération des configurations
+  par instance, réglage et graine, sans écrasement.
+- Réutilisation des fonctions du driver run_experiment.py.
+- Ajout de 30 tests unitaires pour les deux nouveaux drivers.
+- Code et tests rédigés avec l'assistance de ChatGPT.
+- Validation de la suite complète : 710 tests, OK.
+
+Les expérimentations complètes et les comparaisons avec les
+témoins CP-SAT restent à réaliser.

@@ -18224,3 +18224,44 @@ Calibration candidate sur bench_4 : population 18, 26 generations, NR=3, NM=12, 
 - **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
 - **Effort cumulé du solveur** : 486 appels ; failures 1093123 ; propagations 6426403490 ; nodes non rapporté ; temps déterministe 2846.44 ; temps de résolution 2305.7 s (non déterministe)
 - Durée de l'exécution : 2454.2 s ; commit `544e132f83adcec04f3efba9462ed0599007cbee`
+
+## 2026-11-28 — Étape 10h : protocole expérimental bench_4
+
+Le protocole est réduit aux facteurs dépendants de l'instance,
+conformément à TASKS.md et à la synthèse de bench_2 et bench_3.
+
+### Calibration, graine 0
+
+| Configuration | Coût | Temps réel (s) | SolveTime (s) | Propagations |
+|---|---:|---:|---:|---:|
+| Économique | 55 | 318.0 | 173.84 | 481611442 |
+| Candidate | 31 | 2454.2 | 2305.75 | 6426403490 |
+
+### Séries retenues
+
+- Économique : NR/NM 3/12, voisinage 1, budget 5.
+- Budget : NR/NM 3/12, voisinage 1, budget 10.
+- Voisinage : NR/NM 3/12, voisinage 2, budget 5.
+- Candidate : NR/NM 3/12, voisinage 2, budget 10.
+- Qualité : NR/NM 6/6, voisinage 2, budget 10.
+- Sans LS initiale : configuration économique sans recherche locale initiale.
+
+Les autres paramètres sont conservés conformément au protocole.
+
+### Nombre de graines et ressources
+
+21 graines (0 à 20) sont retenues par configuration afin de
+conserver la comparabilité avec bench_2 et bench_3.
+
+Total : 126 expériences, dont deux calibrations déjà réalisées.
+Il reste donc 124 expériences à exécuter.
+
+Le coût restant est estimé provisoirement entre 40 et 52 heures
+de calcul séquentiel, soit environ 10 à 13 heures avec quatre
+processus parallèles dans des conditions idéales.
+
+Le parallélisme est limité à quatre processus conformément
+au protocole, afin de limiter les perturbations de solveTime.
+
+Les comparaisons à effort égal avec CP-SAT seul seront
+réalisées en coordination avec l'étape 10j.
