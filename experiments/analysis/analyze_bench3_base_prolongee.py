@@ -51,8 +51,14 @@ class ProlongedConstants:
     PROLONGED_GENERATIONS: int = 80
     # Générations où l'on relève le coût et l'effort médians.
     CHECKPOINTS: tuple[int, ...] = (0, 5, 10, 15, 20, 26, 35, 45, 55, 65, 80)
-    # Tranches de générations pour le rendement de l'effort (bornes : fin de la génération de début, exclue).
-    WINDOWS: tuple[tuple[int, int], ...] = ((0, 26), (26, 53), (53, 80))
+    # Tranches de générations pour le rendement de l'effort (bornes : fin de la génération de début, exclue). La
+    # première part de la génération 10, où la population médiane est déjà faisable : avant, la baisse du coût mesure
+    # la réparation des violations de couverture, pas l'optimisation.
+    WINDOWS: tuple[tuple[int, int], ...] = ((10, 26), (26, 53), (53, 80))
+    # Un coût à partir de ce seuil signale une violation de la couverture « au moins 1 » (pénalité du modèle
+    # assoupli, PenaltyWeights) : on l'affiche comme « infaisable ».
+    INFEASIBLE_THRESHOLD: int = 1_000_000
+    INFEASIBLE_TEXT: str = "infaisable"
     # Coûts cibles pour l'effort à atteindre.
     TARGETS: tuple[int, ...] = (60, 40, 30, 25, 20)
     RESULTS_GLOB_TEMPLATE: str = "**/{series}_s*.json"
@@ -249,6 +255,13 @@ def millions(value: float) -> float:
     return value / ProlongedConstants.MILLION
 
 
+def cost_text(cost: float) -> str:
+    """Un coût pour le rapport : « infaisable » à partir de ``ProlongedConstants.INFEASIBLE_THRESHOLD``."""
+    if cost >= ProlongedConstants.INFEASIBLE_THRESHOLD:
+        return ProlongedConstants.INFEASIBLE_TEXT
+    return f"{cost:g}"
+
+
 def print_reproducibility(matches: Sequence[tuple[int, int, int]]) -> None:
     equal = sum(1 for _, base_cost, prolonged_cost in matches if base_cost == prolonged_cost)
     print("## Le préfixe de 26 générations reproduit-il la série de base ?\n")
@@ -320,7 +333,7 @@ def print_curve(trajectories: Sequence[Sequence[GenerationPoint]]) -> None:
         def median_effort(field: str) -> float:
             return statistics.median(point.effort[field] for point in points)
 
-        print(f"| {generation} | {middle:g} ({first:g}–{third:g}) | "
+        print(f"| {generation} | {cost_text(middle)} ({cost_text(first)}–{cost_text(third)}) | "
               f"{millions(median_effort(SolverEffortFields.PROPAGATIONS)):.0f} | "
               f"{median_effort(SolverEffortFields.DETERMINISTIC_TIME):.0f} | "
               f"{median_effort(SolverEffortFields.SOLVE_TIME_SECONDS):.0f} | "

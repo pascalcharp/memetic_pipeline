@@ -11,6 +11,7 @@ from pathlib import Path
 from experiments.analysis.analyze_bench3_base_prolongee import (
     ProlongedAnalysisError,
     base_matches,
+    cost_text,
     effort_to_reach,
     last_improvement,
     load_series,
@@ -140,6 +141,21 @@ class TestSummaries(unittest.TestCase):
     def test_base_matches_skips_seeds_absent_from_base(self) -> None:
         prolonged = [run_document(0, [90, 50]), run_document(5, [90, 50])]
         self.assertEqual(base_matches(prolonged, [run_document(0, [90, 50])], base_generation=1), [(0, 50, 50)])
+
+
+class TestCostText(unittest.TestCase):
+    """Les coûts pénalisés (violation de couverture) s'affichent « infaisable »."""
+
+    def test_feasible_cost_is_printed(self) -> None:
+        self.assertEqual(cost_text(38), "38")
+        self.assertEqual(cost_text(30.5), "30.5")
+
+    def test_cost_at_threshold_is_infeasible(self) -> None:
+        self.assertEqual(cost_text(1_000_000), "infaisable")
+        self.assertEqual(cost_text(20_000_078), "infaisable")
+
+    def test_cost_just_below_threshold_is_printed(self) -> None:
+        self.assertEqual(cost_text(999_999), "999999")
 
 
 class TestLoadSeries(unittest.TestCase):

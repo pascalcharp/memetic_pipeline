@@ -1184,3 +1184,18 @@ Viennent ensuite les tâches en attente (10e et 10f sur leur branche ; la série
 - les commentaires du code et des tests qui citaient `TODO.md`.
 
 Suite complète verte en local.
+
+## 2026-11-28 — Étape 10k : base prolongée (Pascal et Claude)
+
+**Expérience.** La configuration économique de Mély sur bench_3 (`bench3_validation`), prolongée de 26 à 80 générations, 21 graines : série `bench3_base_prolongee`. L'effort par génération était déjà enregistré depuis 10d (`solver_effort_by_generation`) ; rien à coder de ce côté. Métriques de comparaison, décision de Pascal : les **propagations** et le **temps déterministe** cumulés ; le `solveTime` n'est qu'indicatif.
+
+**Exécution.** Commit `7b80fb8`, copie de travail propre. Graines 0 à 16 sur le Mac (4 processus, sous `caffeinate`) ; graines 17 à 20 sur le serveur de Xavier (x86_64, Docker, image construite depuis notre `Dockerfile` avec git en plus, clone séparé dans `~/pascal` pour ne pas toucher à celui de Mély). Environ 14 min par exécution sur le Mac, 16 min sur le serveur. Chaque exécution a écrit dans un journal séparé, regroupé ensuite dans `EXPLOG.md` par graine, avec la machine : pas d'écritures concurrentes.
+
+**Résultats** (rapport `experiments/analysis/bench3_base_prolongee.md`, script `analyze_bench3_base_prolongee.py`, tests écrits par Claude) :
+- la troncature est réelle : 16 graines sur 21 s'améliorent après la génération 26, Wilcoxon apparié p = 3,1 × 10⁻⁵ ; coût médian de 38 à 30 ; dernière amélioration en médiane à la génération 65 ; jamais l'optimum 16 (meilleur : 22) ;
+- le prix : 3,3 fois plus d'effort (temps déterministe médian de 102 à 327), et un rendement environ 10 fois plus faible après la génération 26 ;
+- les restarts (aucun avant la génération 26, 4 en médiane ensuite) prennent 38 % de l'effort après la génération 26, pour 19 % des améliorations ;
+- avec le voisinage 1, un appel normal consomme environ 0,1 unité de temps déterministe sur un budget de 5 : la recherche locale est limitée par son voisinage, pas par son budget ;
+- le mémétique bat toujours CP-SAT 1 thread (10g) à propagations égales ; à effort CPU comparable, le portefeuille (mesure provisoire de 10j) trouve 16 et le mémétique finit à 30.
+
+**Reproductibilité d'une architecture à l'autre.** Les graines 0 à 3 refaites sur le serveur ont exactement la même trajectoire de coût, mais des compteurs d'effort qui diffèrent de 0 à 1,4 % (propagations et temps déterministe, dès la génération 0). Le temps déterministe de CP-SAT n'est donc reproductible qu'à environ 1 % près entre arm64 et x86_64. Ces écarts changent parfois la trajectoire elle-même : la graine 12 diverge dès la génération 3 sur le Mac (37 à la génération 26), alors que sur le serveur elle reproduit exactement `bench3_validation` (29), pourtant d'un autre commit. Règle pour 10k : une base et ses leviers tournent sur la même architecture. Contre-épreuves hors de la série (gardées dans le scratchpad, non versionnées).
