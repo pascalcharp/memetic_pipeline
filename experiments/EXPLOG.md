@@ -18212,3 +18212,15 @@ Calibration sur bench_4 : configuration economique, population 18, 26 generation
 - **Coût obtenu : 55** (faisable) ; 26 générations, 0 restart(s)
 - **Effort cumulé du solveur** : 486 appels ; failures 114579 ; propagations 481611442 ; nodes non rapporté ; temps déterministe 179.647 ; temps de résolution 173.8 s (non déterministe)
 - Durée de l'exécution : 318.0 s ; commit `93be4edfa802c1ac3904fe751e377e1ff93d71d6`
+
+## 2026-11-28 21:05 — bench4_candidate_s00
+
+Calibration candidate sur bench_4 : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget deterministe 10, graine 0.
+
+- Configuration : `experiments/config/bench4_calibration/bench4_candidate_s00.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s00_210541.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1093123 ; propagations 6426403490 ; nodes non rapporté ; temps déterministe 2846.44 ; temps de résolution 2305.7 s (non déterministe)
+- Durée de l'exécution : 2454.2 s ; commit `544e132f83adcec04f3efba9462ed0599007cbee`
