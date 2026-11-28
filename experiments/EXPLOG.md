@@ -18200,3 +18200,15 @@ Série de tests de Xavier avec la generation d isolée: Generation: 100;
 - **Coût obtenu : 94** (faisable) ; 100 générations, 49 restart(s)
 - **Effort cumulé du solveur** : 7951 appels ; failures 46477 ; propagations 73669007 ; nodes non rapporté ; temps de résolution 67.5 s (non déterministe)
 - Durée de l'exécution : 1741.7 s ; commit `bdb0135f6e695e949945c53233d63a715a8e8e1d` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+
+## 2026-11-28 20:57 — bench4_calibration_s00
+
+Calibration sur bench_4 : configuration economique, population 18, 26 generations, NR=3, NM=12, voisinage 1, budget deterministe 5, graine 0.
+
+- Configuration : `experiments/config/bench4_calibration/bench4_calibration_s00.json`
+- Résultats : `experiments/results/2026-11-28/bench4_calibration_s00_205757.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 55** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 114579 ; propagations 481611442 ; nodes non rapporté ; temps déterministe 179.647 ; temps de résolution 173.8 s (non déterministe)
+- Durée de l'exécution : 318.0 s ; commit `93be4edfa802c1ac3904fe751e377e1ff93d71d6`
