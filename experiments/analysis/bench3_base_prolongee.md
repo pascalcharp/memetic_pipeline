@@ -98,22 +98,34 @@ Le rendement chute après la génération 26. Entre les générations 10 et 26, 
 
 **Les sous-problèmes du `LocalSolver`.** Avec le voisinage 1, un appel normal consomme en moyenne environ 0,1 unité de temps déterministe, loin du budget de 5 par appel : le sous-problème (un employé libéré) est presque toujours résolu à l'optimum bien avant la limite. **Le budget de 5 n'est pas ce qui limite la recherche locale ; c'est la taille du voisinage.** Ça rejoint les séries de Mély : le passage au voisinage 2 est le facteur le plus fort, et les voisinages 3 et 4 s'effondrent parce que CP-SAT ne les résout plus dans le budget.
 
-## 7. Par rapport aux témoins
+## 7. Diversité de la population
+
+| Génération | 1 | 10 | 20 | 26 | 30 | 35 | 80 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Coûts distincts (sur 18), médiane | 18 | 15 | 8 | 6 | 6 | 16 | 17 |
+
+- Le nombre de coûts distincts dans la population **s'effondre** de 18 à 6 vers la génération 26 : les individus se regroupent autour de quelques solutions voisines. Un restart le remonte à 18 (médiane de 8 juste avant un restart, de 18 juste après).
+- C'est compatible avec l'interprétation de Pascal : **le ralentissement après la génération 26 vient d'une perte de diversité**, que nos stratégies de croisement, de mutation et de voisinage ne compensent pas.
+- **Réserve :** les diversités génotypique et phénotypique de `DiversityCollector` valent 1,0 à chaque génération. `PlusSurvivorSelector` élimine les doublons exacts, donc ces mesures sont saturées et ne voient pas les quasi-doublons. Pour attribuer la perte de diversité à l'un des opérateurs, il faut une **distance moyenne** entre individus (la « mesure d'abord » de 10i, et 10b).
+
+## 8. Par rapport aux témoins
 
 **CP-SAT seul, 1 thread (10g), à propagations égales.** Avec 278 M de propagations (médiane du mémétique à 26 générations), comme avec 915 M (à 80 générations), CP-SAT seul n'a encore trouvé aucun horaire qui respecte la couverture, sur les deux modèles et les trois graines. Le mémétique bat nettement ce témoin, et l'écart grandit avec l'effort. La comparaison ne peut se faire qu'en propagations : le témoin 10g n'enregistre pas le temps déterministe solution par solution.
 
 **CP-SAT avec son portefeuille (10j, mesure provisoire).** Le témoin fort n'est pas encore mesuré formellement (Priorité 1b). L'essai du 2026-11-27 donne l'optimum 16 vers 31 s de temps réel, pour 318 s de CPU en tout sur 8 threads. Le mémétique prolongé dépense environ 331 s de `solveTime` (monothread, donc à peu près du CPU) et finit à 30 en médiane. **À effort CPU comparable, le portefeuille trouve l'optimum, et le mémétique en reste loin.** Prolonger la base ne comble pas l'écart : il faut renforcer la recherche locale elle-même, ce qui est l'objet des leviers suivants.
 
-## 8. Conclusions
+## 9. Conclusions
 
 1. **La troncature est réelle :** 16 graines sur 21 s'améliorent après la génération 26 (p = 3 × 10⁻⁵), la dernière amélioration arrive en médiane à la génération 65, et le coût médian passe de 38 à 30.
 2. **Le prix est élevé :** il faut 3,3 fois plus d'effort pour ce gain, et le rendement après la génération 26 est environ 10 fois plus faible qu'entre les générations 10 et 26.
 3. **Les restarts pèsent lourd :** 38 % de l'effort après la génération 26, pour une part moindre des améliorations.
 4. **La recherche locale est limitée par son voisinage, pas par son budget :** les sous-problèmes du voisinage 1 sont résolus bien avant la limite de 5 unités.
-5. **Le portefeuille de CP-SAT reste hors d'atteinte** à effort comparable (mesure 10j provisoire).
+5. **La diversité des coûts s'effondre** vers la génération 26 (18 coûts distincts, puis 6) : le ralentissement vient probablement d'une perte de diversité que les opérateurs et le voisinage ne compensent pas. Nos mesures génotypique et phénotypique, saturées, ne permettent pas encore de le confirmer.
+6. **Le portefeuille de CP-SAT reste hors d'atteinte** à effort comparable (mesure 10j provisoire).
 
-## 9. Suites pour 10k
+## 10. Suites pour 10k
 
+- **Mesurer la diversité par une distance** entre individus, insensible à la permutation des employés, pour attribuer la perte de diversité au croisement, à la mutation ou au voisinage (10i, « mesure d'abord »).
 - **Arrêt à l'effort** (levier suivant, code écrit : `EffortBudget`, `"termination": {"name": "effort_budget", ...}`). Les prochaines séries se comparent à **budget de temps déterministe égal**, celui des témoins. La courbe de la section 5 donne les budgets utiles : environ 100 unités (base de 26 générations) et 330 unités (80 générations).
 - **Voisinages plus gros ou structurés :** le budget par appel est presque inutilisé avec le voisinage 1. Il y a de la marge pour des sous-problèmes plus gros (voisinage 2, fenêtre temporelle, guidé par la couverture), à budget total égal.
 - **Restarts moins coûteux** (nouvelle piste, hors de la liste de 10k) : garder plus d'élites, ou ne pas faire passer tous les nouveaux individus par la recherche locale. À mesurer contre la diversité perdue.
