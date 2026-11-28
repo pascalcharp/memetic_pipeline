@@ -92,7 +92,7 @@ memetic_pipeline/
 │   │   ├── local_search.py     # Neighborhood et LocalSolver : recherche locale et réparation par MiniZinc
 │   │   ├── seeds.py            # Graines dérivées par tâche (D7)
 │   │   ├── solver.py           # SolverAdapter : modèle résolu (ModelVariant), options, limites d'effort, issue et statistiques
-│   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit
+│   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit, EffortBudget
 │   ├── observability/          # Observabilité (D8) : événements, collecteurs, destinations, journal, répertoire d'exécution
 │   ├── utils/                  # Environnement, lecture de fichiers et parsing
 │   │   ├── __init__.py

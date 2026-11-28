@@ -9,7 +9,7 @@ Le catalogue tient un registre (``OperatorRegistry``, étape 7a) par **rôle** d
 viennent pas du fichier de configuration) et les paramètres du choix. Les noms sont stables : ils figurent dans les
 configurations et dans les fichiers de résultats ; ils ne dépendent pas du nom des classes.
 
-Rôles couverts : le croisement et la mutation. Les autres rôles (sélecteurs, survivants, restart, voisinage) suivront
+Rôles couverts : le croisement, la mutation et le critère d'arrêt (étape 10k). Les autres rôles (sélecteurs, survivants, restart, voisinage) suivront
 le même patron : un nom dans ``StrategyRoles``, un registre dans ``StrategyCatalog``, un champ dans
 ``StrategyChoices``.
 """
@@ -30,6 +30,8 @@ from src.ga.operators import (
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
+from src.memetic.termination import EffortBudget, EffortMetrics, GenerationLimit, TerminationCriterion
+from src.observability.hub import ObservationHub
 from src.utils.io import ProblemInstance
 
 
@@ -38,7 +40,8 @@ class StrategyRoles:
 
     CROSSOVER: str = "crossover"
     MUTATION: str = "mutation"
-    ALL: tuple[str, ...] = (CROSSOVER, MUTATION)
+    TERMINATION: str = "termination"
+    ALL: tuple[str, ...] = (CROSSOVER, MUTATION, TERMINATION)
 
 
 class StrategyNames:
@@ -52,6 +55,9 @@ class StrategyNames:
     SHIFT_START: str = "shift_start"
     BLOCK_BOUNDARY: str = "block_boundary"
     ACTIVITY: str = "activity"
+    # Critères d'arrêt (étape 10k)
+    GENERATION_LIMIT: str = "generation_limit"
+    EFFORT_BUDGET: str = "effort_budget"
 
 
 class StrategyKeys:
@@ -67,11 +73,13 @@ class CatalogDefaults:
 
     CROSSOVER: str = StrategyNames.UNIFORM_GENE
     MUTATION: str = StrategyNames.SHIFT_START
+    TERMINATION: str = StrategyNames.GENERATION_LIMIT
     # Nom réservé : chaque fabrique reçoit le contexte de construction sous ce nom, en plus des paramètres du choix.
     CONTEXT_PARAMETER: str = "context"
     REGISTRY_NAMES: dict[str, str] = {
         StrategyRoles.CROSSOVER: "croisements",
         StrategyRoles.MUTATION: "mutations",
+        StrategyRoles.TERMINATION: "critères d'arrêt",
     }
 
 
@@ -82,6 +90,9 @@ class CatalogMessages:
     RESERVED_PARAMETER: str = (
         "Le paramètre « {parameter} » de la stratégie « {name} » ({role}) est réservé : le catalogue y passe le "
         "contexte de construction."
+    )
+    MISSING_CONTEXT: str = (
+        "La stratégie « {name} » a besoin de « {field} » dans le contexte de construction, qui ne le fournit pas."
     )
 
 
@@ -97,12 +108,24 @@ class ReservedStrategyParameterError(StrategyError):
     """Un choix donne un paramètre au nom réservé au contexte de construction."""
 
 
+class MissingBuildContextError(StrategyError):
+    """Une fabrique a besoin d'un champ du contexte de construction qui n'a pas été fourni."""
+
+
 @dataclass(frozen=True)
 class BuildContext:
-    """Ce dont les fabriques ont besoin et qui ne vient pas du fichier de configuration."""
+    """Ce dont les fabriques ont besoin et qui ne vient pas du fichier de configuration.
+
+    ``dispatcher`` et ``generations`` servent aux critères d'arrêt (étape 10k) : le hub auquel abonner un critère
+    qui écoute les événements, et le nombre de générations de l'assemblage (``AssemblySettings.generations``), limite
+    de ``generation_limit`` et plafond de sécurité de ``effort_budget``. Les fabriques qui en ont besoin lèvent
+    ``MissingBuildContextError`` s'ils manquent.
+    """
 
     instance: ProblemInstance
     encoding: Encoding
+    dispatcher: ObservationHub | None = None
+    generations: int | None = None
 
 
 @dataclass(frozen=True)
@@ -122,10 +145,15 @@ class StrategyChoices:
 
     crossover: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.CROSSOVER))
     mutation: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.MUTATION))
+    termination: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.TERMINATION))
 
     def by_role(self) -> dict[str, StrategyChoice]:
         """Le choix de chaque rôle, dans l'ordre de ``StrategyRoles.ALL``."""
-        return {StrategyRoles.CROSSOVER: self.crossover, StrategyRoles.MUTATION: self.mutation}
+        return {
+            StrategyRoles.CROSSOVER: self.crossover,
+            StrategyRoles.MUTATION: self.mutation,
+            StrategyRoles.TERMINATION: self.termination,
+        }
 
     def to_json(self) -> dict[str, dict[str, Any]]:
         return {role: choice.to_json() for role, choice in self.by_role().items()}
@@ -159,6 +187,42 @@ def random_genome_mutation(context: BuildContext) -> RandomGenomeMutation:
     return RandomGenomeMutation(context.instance)
 
 
+def required_generations(context: BuildContext, name: str) -> int:
+    """``context.generations``.
+
+    Raises:
+        MissingBuildContextError: s'il manque.
+    """
+    if context.generations is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(name=name, field="generations"))
+    return context.generations
+
+
+def generation_limit_termination(context: BuildContext) -> GenerationLimit:
+    """``GenerationLimit`` avec le nombre de générations de l'assemblage : le critère de référence."""
+    return GenerationLimit(required_generations(context, StrategyNames.GENERATION_LIMIT))
+
+
+def effort_budget_termination(context: BuildContext, budget: float,
+                              metric: str = EffortMetrics.DEFAULT) -> EffortBudget:
+    """``EffortBudget(budget, metric)``, plafonné au nombre de générations de l'assemblage, et abonné au hub du
+    contexte pour recevoir les événements du moteur.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de hub ou pas de nombre de générations.
+        InvalidTerminationParameterError: si ``budget`` ou ``metric`` est invalide.
+    """
+    if context.dispatcher is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
+            name=StrategyNames.EFFORT_BUDGET, field="dispatcher"
+        ))
+    criterion: EffortBudget = EffortBudget(
+        budget, metric, maximum_generations=required_generations(context, StrategyNames.EFFORT_BUDGET)
+    )
+    context.dispatcher.subscribe(criterion)
+    return criterion
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
@@ -168,6 +232,10 @@ MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {
     StrategyNames.BLOCK_BOUNDARY: block_boundary_mutation,
     StrategyNames.ACTIVITY: activity_mutation,
     StrategyNames.RANDOM_GENOME: random_genome_mutation,
+}
+TERMINATION_FACTORIES: dict[str, Callable[..., TerminationCriterion]] = {
+    StrategyNames.GENERATION_LIMIT: generation_limit_termination,
+    StrategyNames.EFFORT_BUDGET: effort_budget_termination,
 }
 
 
@@ -181,6 +249,7 @@ class StrategyCatalog:
         factories_by_role = {
             StrategyRoles.CROSSOVER: CROSSOVER_FACTORIES,
             StrategyRoles.MUTATION: MUTATION_FACTORIES,
+            StrategyRoles.TERMINATION: TERMINATION_FACTORIES,
         }
         self._registries: dict[str, OperatorRegistry] = {}
         for role, factories in factories_by_role.items():

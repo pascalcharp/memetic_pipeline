@@ -399,5 +399,41 @@ class TestRunExperimentEndToEnd(unittest.TestCase):
         self.assertIn(self.results_path.resolve().as_posix(), self.log_text)
 
 
+class TestEffortBudgetEndToEnd(unittest.TestCase):
+    """Étape 10k : arrêt à l'effort choisi dans la configuration, exécution réelle sur bench_1.
+
+    Sur bench_1, une génération coûte quelques millièmes d'unité de temps déterministe : le budget est franchi bien
+    avant le plafond de générations. On vérifie la sémantique (fin de la génération où le budget est franchi) sans
+    dépendre des valeurs exactes du solveur.
+    """
+
+    BUDGET: float = 0.02
+    CAP: int = 200
+
+    def test_givenEffortBudget_whenRun_thenStopsAtTheEndOfTheGenerationThatCrossesTheBudget(self) -> None:
+        settings = SHORT_SETTINGS | {"generations": self.CAP}
+        strategies = {StrategyRoles.TERMINATION: {
+            StrategyKeys.NAME: StrategyNames.EFFORT_BUDGET,
+            StrategyKeys.PARAMETERS: {"budget": self.BUDGET, "metric": "deterministic_time"},
+        }}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config_path = write_config(root, valid_content(**settings) | {ConfigKeys.STRATEGIES: strategies})
+            with mock.patch("builtins.print"):
+                results_path = main([str(config_path), "--results-dir", str(root), "--log", str(root / "EXPLOG.md")],
+                                    clock=lambda: FIXED_TIME)
+            document = json.loads(results_path.read_text(encoding="utf-8"))
+            log_text = (root / "EXPLOG.md").read_text(encoding="utf-8")
+        by_generation = [r[SolverEffortFields.DETERMINISTIC_TIME] or 0.0
+                         for r in document[ResultKeys.SOLVER_EFFORT_BY_GENERATION]]
+        total = document[ResultKeys.SOLVER_EFFORT][SolverEffortFields.DETERMINISTIC_TIME]
+        self.assertLess(document[ResultKeys.GENERATIONS], self.CAP)
+        self.assertGreaterEqual(total, self.BUDGET)
+        self.assertLess(total - by_generation[-1], self.BUDGET)
+        self.assertEqual(document[ResultKeys.STRATEGIES][StrategyRoles.TERMINATION][StrategyKeys.NAME],
+                         StrategyNames.EFFORT_BUDGET)
+        self.assertIn(StrategyNames.EFFORT_BUDGET, log_text)
+
+
 if __name__ == "__main__":
     unittest.main()
