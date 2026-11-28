@@ -41,24 +41,24 @@ Décision de Pascal (2026-11-26) : Mély prend une pause, on termine son protoco
 Référence : `experiments/analysis/synthese_bench2_bench3.md` (sections 15 et 17).
 
 Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de temps réel (médiane), et le protocole complet de Mély compte environ 460 exécutions par instance. bench_4 (8 × 4 × 44) et bench_5 (8 × 5 × 48) sont plus gros : le protocole complet coûterait plusieurs centaines d'heures de calcul. On le **réduit** aux facteurs qui ont changé d'une instance à l'autre. On ne refait les autres que si les résultats contredisent bench_2 et bench_3.
-- [ ] **Lanceur de séries** (`experiments/drivers/`) :
+- [~] **Lanceur de séries** (`experiments/drivers/`) :
   - exécuter un répertoire de configurations en parallèle, avec le nombre de processus en paramètre. Par défaut 4, un par cœur performant, pour ne pas fausser `solveTime` ;
   - une entrée d'EXPLOG.md par exécution, sans écritures concurrentes ;
   - reprise possible : sauter les configurations qui ont déjà un résultat ;
   - générateur des configurations d'une série (instance × réglage × graines) ;
   - tests.
-- [ ] **Calibration :**
+- [~] **Calibration :**
   - la configuration économique, graine 0, sur bench_4 et bench_5 : temps réel, `solveTime`, propagations, coût ;
   - les témoins CP-SAT seul sur les deux instances : 1 thread (10g : deux modèles, 3 graines) et portefeuille (10j) ;
   - estimer le coût de chaque série et fixer le nombre de graines : 21 si c'est abordable, sinon 11, noté dans EXPLOG.md.
-- [ ] **Configurations recommandées**, sur les deux instances :
+- [~] **Configurations recommandées**, sur les deux instances :
   - économique : population 18, 26 générations, NR/NM 3/12, voisinage 1, budget 5, stagnation 10, `shift_start`, recherche locale initiale ;
   - qualité : NR/NM 6/6, voisinage 2, budget 10 ;
   - la candidate jamais testée : NR/NM 3/12, voisinage 2, budget 10 (section 17).
-- [ ] **Facteurs dépendants de l'instance** (section 15) :
+- [~] **Facteurs dépendants de l'instance** (section 15) :
   - voisinage {1, 2} × budget {5, 10} ;
   - recherche locale initiale {vraie, fausse}, avec la configuration économique.
-- [ ] **Facteurs stables sur bench_2 et bench_3** (ratio NR/NM, stagnation, mutation, population) : non refaits, sauf contradiction ci-dessus.
+- [x] **Facteurs stables sur bench_2 et bench_3** (ratio NR/NM, stagnation, mutation, population) : non refaits, sauf contradiction ci-dessus.
 - [ ] **Comparaison avec CP-SAT seul à effort égal :** elle utilise le script d'analyse généralisé en 10j, et compare aux deux témoins (1 thread et portefeuille).
 - [ ] **Rapports :** `experiments/analysis/bench4_*.md` et `bench5_*.md`, et la synthèse mise à jour (bench_2 à bench_5). EXPLOG.md, DEVLOG.
 
