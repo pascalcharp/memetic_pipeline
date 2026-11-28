@@ -34,7 +34,8 @@ memetic_pipeline/
 │   │   ├── analyze_random_restarts.py, bench2_temoin_redemarrages.md # 10d : mémétique contre redémarrages aléatoires (population 6)
 │   │   ├── analyze_random_witness.py, bench2_temoin_aleatoire.md     # 10d : mémétique contre individus aléatoires + LocalSolver (population 18)
 │   │   ├── analyze_bench3_cpsat_alone.py, bench3_cpsat_alone.md      # 10g : mémétique contre CP-SAT seul à effort égal sur bench_3
-│   │   └── analyze_bench3_base_prolongee.py, bench3_base_prolongee.md # 10k : configuration économique de 26 à 80 générations, courbe coût / effort
+│   │   ├── analyze_bench3_base_prolongee.py, bench3_base_prolongee.md # 10k : configuration économique de 26 à 80 générations, courbe coût / effort
+│   │   └── bench3_arret_effort.md                                     # 10k : validation de l'arrêt à l'effort (EffortBudget) contre la base prolongée
 │   ├── config/                 # Configurations JSON des expériences (description, instance, paramètres, stratégies), une série par répertoire
 │   │   ├── <série>/            # Un répertoire par série (bench2_*, bench3_*, dont bench3_cpsat_alone/ pour run_cpsat_alone)
 │   │   ├── xavier_bench_p<population>_<instance>.json # Série de Xavier : population de 1 à 100 × bench_1 à bench_5 (seul bench_1 exécuté)
