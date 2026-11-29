@@ -41,6 +41,8 @@ class AssemblyDefaults:
     DETERMINISTIC_TIME_UNITS: float = SolverDefaults.DETERMINISTIC_TIME_UNITS
     # Les individus de l'initialisation (et du restart) passent aussi par le LocalSolver (option de l'étape 6).
     INITIAL_LOCAL_SEARCH: bool = True
+    # Étape 10k : les individus faisables sont ré-optimisés avec le modèle de référence (couverture dure).
+    HARD_MODEL_WHEN_FEASIBLE: bool = False
 
 
 @dataclass(frozen=True)
@@ -64,6 +66,7 @@ class AssemblySettings:
     neighborhood_size: int = AssemblyDefaults.NEIGHBORHOOD_SIZE
     deterministic_time_units: float = AssemblyDefaults.DETERMINISTIC_TIME_UNITS
     initial_local_search: bool = AssemblyDefaults.INITIAL_LOCAL_SEARCH
+    hard_model_when_feasible: bool = AssemblyDefaults.HARD_MODEL_WHEN_FEASIBLE
 
 
 def build_block_memetic_config(
@@ -79,7 +82,9 @@ def build_block_memetic_config(
         - ``LocalSolver`` : ``MiniZincLocalSolver(instance, adapter, neighborhood, evaluator)``, avec
           ``CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)),
           model=ModelVariants.RELAXED)`` (monothread et graine par défaut de ``SolverOptions``) et
-          ``RandomEmployeesNeighborhood(instance, size=settings.neighborhood_size)`` ;
+          ``RandomEmployeesNeighborhood(instance, size=settings.neighborhood_size)`` ; si
+          ``settings.hard_model_when_feasible`` (étape 10k), un second ``CpSatAdapter`` avec
+          ``model=ModelVariants.REFERENCE`` et la même limite, comme ``feasible_adapter`` ;
         - évaluateur : ``CostEvaluator(instance)``, le même objet pour le ``LocalSolver``, le moteur et le restart ;
         - initialiseur : ``RandomBlockInitializer(instance, encoding)``, avec ``local_solver`` si
           ``settings.initial_local_search`` est vrai ; le même objet pour le moteur et le restart ;
@@ -104,9 +109,14 @@ def build_block_memetic_config(
     encoding = BlockEncoding()
 
     solver_adaptor = CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)), model=ModelVariants.RELAXED)
+    feasible_adapter = None
+    if settings.hard_model_when_feasible:
+        feasible_adapter = CpSatAdapter(
+            SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)), model=ModelVariants.REFERENCE
+        )
     neighborhood = RandomEmployeesNeighborhood(instance, size=settings.neighborhood_size)
     evaluator = CostEvaluator(instance)
-    local_solver = MiniZincLocalSolver(instance, solver_adaptor, neighborhood, evaluator)
+    local_solver = MiniZincLocalSolver(instance, solver_adaptor, neighborhood, evaluator, feasible_adapter)
     initializer = RandomBlockInitializer(instance, encoding, local_solver if settings.initial_local_search else None)
     if dispatcher is None:
         dispatcher = ObservationHub()

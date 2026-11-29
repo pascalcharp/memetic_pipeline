@@ -125,9 +125,11 @@ Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `
 
 | Classe | Paramètres | Réf. |
 |---|---|---|
-| `MiniZincLocalSolver` | `instance`, `adapter: SolverAdapter`, `neighborhood: Neighborhood`, `evaluator: CostEvaluator` | ✅ |
+| `MiniZincLocalSolver` | `instance`, `adapter: SolverAdapter`, `neighborhood: Neighborhood`, `evaluator: CostEvaluator`, `feasible_adapter: SolverAdapter \| None = None` (étape 10k) | ✅ ; `feasible_adapter` sur le modèle de référence si `AssemblySettings.hard_model_when_feasible` |
 
 **`MiniZincLocalSolver`** (décision D11). Fixe les cinq jalons et les quatre activités de chaque employé **non libéré** par le voisinage, puis demande au solveur de ré-optimiser les autres. Quand l'horaire d'entrée est une solution du sous-problème, ajoute la borne « coût ≤ coût actuel », et le résultat n'est jamais pire : avec le modèle `RELAXED`, dès qu'il n'a aucune violation structurelle ; avec le modèle `REFERENCE`, seulement s'il est faisable. Sans solution, rend l'horaire d'entrée avec l'issue du solveur.
+
+**Modèle dur sur les individus faisables** (étape 10k). Avec un `feasible_adapter`, une entrée faisable (ni violation structurelle, ni violation de couverture) est ré-optimisée par lui, avec sa borne ; les entrées infaisables restent à `adapter`. On y met le modèle `REFERENCE` : le sous-problème reste satisfiable, puisque l'entrée en est une solution. Les solutions sont les mêmes qu'avec le modèle assoupli borné (une violation coûte plus que la borne) ; seule la propagation change. Mesuré sur bench_3 : environ 12 % d'effort en moins par appel, coût identique.
 
 Le **voisinage** choisit les employés libérés ; interface `Neighborhood`, même fichier :
 

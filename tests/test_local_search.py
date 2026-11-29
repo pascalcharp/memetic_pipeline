@@ -409,6 +409,61 @@ class TestImproveWithScriptedAdapter(unittest.TestCase):
         self.assertEqual(self.neighborhood.received_rngs, [rng])
 
 
+class TestHardModelWhenFeasible(unittest.TestCase):
+    """Étape 10k : avec un ``feasible_adapter``, une entrée faisable est ré-optimisée par lui (modèle de référence,
+    borne sur ``cout_total``) ; une entrée infaisable reste au modèle assoupli. Tests écrits par Claude ; sans
+    MiniZinc."""
+
+    FREED: frozenset[int] = frozenset({2})
+
+    def setUp(self) -> None:
+        self.instance = bench("bench_1")
+        self.optimum = bench_1_optimum()
+        run = SolverRun(SolveOutcome.NO_SOLUTION, None, None, SOME_STATISTICS)
+        self.relaxed = ScriptedAdapter(run, ModelVariants.RELAXED)
+        self.reference = ScriptedAdapter(run, ModelVariants.REFERENCE)
+        self.solver = MiniZincLocalSolver(self.instance, self.relaxed, FixedNeighborhood(self.FREED),
+                                          CostEvaluator(self.instance), feasible_adapter=self.reference)
+
+    def test_feasible_input_goes_to_the_feasible_adapter_with_the_coverage_bound(self) -> None:
+        self.solver.improve(self.optimum, random.Random(SEED))
+        self.assertEqual(self.relaxed.received_constraints, [])
+        self.assertEqual(len(self.reference.received_constraints), 1)
+        bound = LocalSearchConstraints.COST_BOUND.format(objective=ModelObjective.TOTAL_COST, bound=BENCH_1_OPTIMUM)
+        expected = self.solver.fixing_constraints(self.optimum, self.FREED) + [bound]
+        self.assertEqual(sorted(self.reference.received_constraints[0]), sorted(expected))
+
+    def test_coverage_violation_goes_to_the_relaxed_adapter_with_the_penalized_bound(self) -> None:
+        identical = identical_shifts(self.optimum)
+        total = CostEvaluator(self.instance).evaluate(identical).total
+        self.solver.improve(identical, random.Random(SEED))
+        self.assertEqual(self.reference.received_constraints, [])
+        bound = LocalSearchConstraints.COST_BOUND.format(objective=ModelObjective.PENALIZED_COST, bound=total)
+        self.assertIn(bound, self.relaxed.received_constraints[0])
+
+    def test_structurally_infeasible_input_goes_to_the_relaxed_adapter_without_bound(self) -> None:
+        broken = with_employee(self.optimum, 1, DEGENERATE_SHIFT)
+        self.solver.improve(broken, random.Random(SEED))
+        self.assertEqual(self.reference.received_constraints, [])
+        self.assertEqual(len(self.relaxed.received_constraints), 1)
+        self.assertFalse(any("<=" in constraint for constraint in self.relaxed.received_constraints[0]))
+
+    def test_adapter_for(self) -> None:
+        self.assertIs(self.solver.adapter_for(self.optimum), self.reference)
+        self.assertIs(self.solver.adapter_for(identical_shifts(self.optimum)), self.relaxed)
+
+    def test_without_feasible_adapter_feasible_input_stays_relaxed(self) -> None:
+        solver = MiniZincLocalSolver(self.instance, self.relaxed, FixedNeighborhood(self.FREED),
+                                     CostEvaluator(self.instance))
+        solver.improve(self.optimum, random.Random(SEED))
+        self.assertEqual(len(self.relaxed.received_constraints), 1)
+        self.assertIs(solver.adapter_for(self.optimum), self.relaxed)
+
+    def test_cost_bound_without_adapter_uses_the_main_adapter(self) -> None:
+        bound = LocalSearchConstraints.COST_BOUND.format(objective=ModelObjective.PENALIZED_COST, bound=BENCH_1_OPTIMUM)
+        self.assertEqual(self.solver.cost_bound_constraints(self.optimum), [bound])
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Résolutions réelles avec CP-SAT
 # ---------------------------------------------------------------------------------------------------------------------
@@ -468,6 +523,20 @@ class TestImproveWithCpSat(unittest.TestCase):
         self.assertEqual(result.outcome, SolveOutcome.UNSATISFIABLE)
         self.assertEqual(result.freed_employees, frozenset())
         self.assertIs(result.horaire, identical)
+
+    def test_hard_model_on_feasible_input_is_never_worse_and_repairs_infeasible_ones(self) -> None:
+        # Étape 10k : modèle dur sur les faisables (test écrit par Claude). Les deux appels réels.
+        relaxed = cp_sat_solver(self.instance, size=1)
+        reference = cp_sat_solver(self.instance, size=1, model=ModelVariants.REFERENCE)
+        solver = MiniZincLocalSolver(self.instance, relaxed.adapter, relaxed.neighborhood, self.evaluator,
+                                     feasible_adapter=reference.adapter)
+        result = solver.improve(self.optimum, random.Random(SEED))
+        self.assertTrue(result.outcome.has_solution)
+        self.assertTrue(self.evaluator.evaluate(result.horaire).is_feasible)
+        self.assertLessEqual(self.evaluator.evaluate(result.horaire).total, BENCH_1_OPTIMUM)
+        broken = with_employee(self.optimum, 1, DEGENERATE_SHIFT)
+        repaired = solver.improve(broken, random.Random(SEED))
+        self.assertEqual(self.checker.violations(repaired.horaire), [])
 
     def test_relaxed_model_accepts_a_coverage_violation_when_nobody_is_freed(self) -> None:
         # Même entrée qu'au test précédent : avec le modèle assoupli, elle est une solution (plus d'UNSAT).
