@@ -19071,3 +19071,1593 @@ Série de tests de Xavier avec la generation d isolée: Generation: 100;
 - **Effort cumulé du solveur** : 1472 appels ; failures 210849 ; propagations 929434895 ; nodes non rapporté ; temps déterministe 336.641 ; temps de résolution 369.6 s (non déterministe)
 - Durée de l'exécution : 790.7 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
 - Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 20:57 — bench4_calibration_s00
+
+Calibration sur bench_4 : configuration economique, population 18, 26 generations, NR=3, NM=12, voisinage 1, budget deterministe 5, graine 0.
+
+- Configuration : `experiments/config/bench4_calibration/bench4_calibration_s00.json`
+- Résultats : `experiments/results/2026-11-28/bench4_calibration_s00_205757.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 55** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 114579 ; propagations 481611442 ; nodes non rapporté ; temps déterministe 179.647 ; temps de résolution 173.8 s (non déterministe)
+- Durée de l'exécution : 318.0 s ; commit `93be4edfa802c1ac3904fe751e377e1ff93d71d6`
+
+## 2026-11-28 21:05 — bench4_candidate_s00
+
+Calibration candidate sur bench_4 : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget deterministe 10, graine 0.
+
+- Configuration : `experiments/config/bench4_calibration/bench4_candidate_s00.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s00_210541.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1093123 ; propagations 6426403490 ; nodes non rapporté ; temps déterministe 2846.44 ; temps de résolution 2305.7 s (non déterministe)
+- Durée de l'exécution : 2454.2 s ; commit `544e132f83adcec04f3efba9462ed0599007cbee`
+
+## 2026-11-28 — Étape 10h : protocole expérimental bench_4
+
+Le protocole est réduit aux facteurs dépendants de l'instance,
+conformément à TASKS.md et à la synthèse de bench_2 et bench_3.
+
+### Calibration, graine 0
+
+| Configuration | Coût | Temps réel (s) | SolveTime (s) | Propagations |
+|---|---:|---:|---:|---:|
+| Économique | 55 | 318.0 | 173.84 | 481611442 |
+| Candidate | 31 | 2454.2 | 2305.75 | 6426403490 |
+
+### Séries retenues
+
+- Économique : NR/NM 3/12, voisinage 1, budget 5.
+- Budget : NR/NM 3/12, voisinage 1, budget 10.
+- Voisinage : NR/NM 3/12, voisinage 2, budget 5.
+- Candidate : NR/NM 3/12, voisinage 2, budget 10.
+- Qualité : NR/NM 6/6, voisinage 2, budget 10.
+- Sans LS initiale : configuration économique sans recherche locale initiale.
+
+Les autres paramètres sont conservés conformément au protocole.
+
+### Nombre de graines et ressources
+
+21 graines (0 à 20) sont retenues par configuration afin de
+conserver la comparabilité avec bench_2 et bench_3.
+
+Total : 126 expériences, dont deux calibrations déjà réalisées.
+Il reste donc 124 expériences à exécuter.
+
+Le coût restant est estimé provisoirement entre 40 et 52 heures
+de calcul séquentiel, soit environ 10 à 13 heures avec quatre
+processus parallèles dans des conditions idéales.
+
+Le parallélisme est limité à quatre processus conformément
+au protocole, afin de limiter les perturbations de solveTime.
+
+Les comparaisons à effort égal avec CP-SAT seul seront
+réalisées en coordination avec l'étape 10j.
+
+## 2026-11-28 22:05 — bench4_budget_s01
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 1.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s01.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s01_220503.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 82641 ; propagations 353750982 ; nodes non rapporté ; temps déterministe 126.283 ; temps de résolution 130.8 s (non déterministe)
+- Durée de l'exécution : 282.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:05 — bench4_budget_s03
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 3.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s03.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s03_220503.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 48** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 94491 ; propagations 394621611 ; nodes non rapporté ; temps déterministe 144.623 ; temps de résolution 147.6 s (non déterministe)
+- Durée de l'exécution : 299.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:05 — bench4_budget_s02
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 2.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s02.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s02_220503.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 43** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 95402 ; propagations 406315966 ; nodes non rapporté ; temps déterministe 147.29 ; temps de résolution 150.5 s (non déterministe)
+- Durée de l'exécution : 302.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:05 — bench4_budget_s00
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 0.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s00.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s00_220503.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 123207 ; propagations 534116559 ; nodes non rapporté ; temps déterministe 193.563 ; temps de résolution 199.2 s (non déterministe)
+- Durée de l'exécution : 349.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:10 — bench4_budget_s05
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 5.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s05.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s05_221003.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 85323 ; propagations 378608391 ; nodes non rapporté ; temps déterministe 137.22 ; temps de résolution 143.7 s (non déterministe)
+- Durée de l'exécution : 295.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:10 — bench4_budget_s06
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 6.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s06.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s06_221005.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 58** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 104469 ; propagations 425348674 ; nodes non rapporté ; temps déterministe 151.45 ; temps de résolution 155.5 s (non déterministe)
+- Durée de l'exécution : 307.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:09 — bench4_budget_s04
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 4.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s04.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s04_220945.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 42** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 118467 ; propagations 507304914 ; nodes non rapporté ; temps déterministe 179.84 ; temps de résolution 185.7 s (non déterministe)
+- Durée de l'exécution : 337.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:10 — bench4_budget_s07
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 7.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s07.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s07_221053.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 37** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 96284 ; propagations 432183431 ; nodes non rapporté ; temps déterministe 158.499 ; temps de résolution 162.7 s (non déterministe)
+- Durée de l'exécution : 314.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:14 — bench4_budget_s08
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 8.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s08.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s08_221458.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 52** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 86574 ; propagations 399262374 ; nodes non rapporté ; temps déterministe 144.247 ; temps de résolution 146.6 s (non déterministe)
+- Durée de l'exécution : 298.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:15 — bench4_budget_s09
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 9.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s09.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s09_221512.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 2000052** (infaisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 76423 ; propagations 414606551 ; nodes non rapporté ; temps déterministe 152.284 ; temps de résolution 149.9 s (non déterministe)
+- Durée de l'exécution : 301.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:15 — bench4_budget_s10
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 10.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s10.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s10_221523.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 36** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 98182 ; propagations 412614766 ; nodes non rapporté ; temps déterministe 147.509 ; temps de résolution 154.7 s (non déterministe)
+- Durée de l'exécution : 306.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:16 — bench4_budget_s11
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 11.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s11.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s11_221607.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 114548 ; propagations 515714287 ; nodes non rapporté ; temps déterministe 185.466 ; temps de résolution 190.9 s (non déterministe)
+- Durée de l'exécution : 341.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:19 — bench4_budget_s12
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 12.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s12.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s12_221956.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 51** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 86345 ; propagations 380225860 ; nodes non rapporté ; temps déterministe 137.232 ; temps de résolution 140.8 s (non déterministe)
+- Durée de l'exécution : 292.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:20 — bench4_budget_s13
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 13.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s13.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s13_222014.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 111814 ; propagations 449692510 ; nodes non rapporté ; temps déterministe 158.227 ; temps de résolution 164.0 s (non déterministe)
+- Durée de l'exécution : 316.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:20 — bench4_budget_s14
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 14.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s14.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s14_222029.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 94926 ; propagations 413167428 ; nodes non rapporté ; temps déterministe 147.655 ; temps de résolution 155.6 s (non déterministe)
+- Durée de l'exécution : 307.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:21 — bench4_budget_s15
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 15.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s15.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s15_222149.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 98407 ; propagations 379167520 ; nodes non rapporté ; temps déterministe 133.855 ; temps de résolution 141.0 s (non déterministe)
+- Durée de l'exécution : 292.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:24 — bench4_budget_s16
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 16.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s16.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s16_222448.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 47** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 82604 ; propagations 386589533 ; nodes non rapporté ; temps déterministe 137.489 ; temps de résolution 139.5 s (non déterministe)
+- Durée de l'exécution : 291.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:25 — bench4_budget_s17
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 17.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s17.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s17_222530.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 76721 ; propagations 298914544 ; nodes non rapporté ; temps déterministe 104.928 ; temps de résolution 107.6 s (non déterministe)
+- Durée de l'exécution : 259.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:25 — bench4_budget_s18
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 18.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s18.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s18_222536.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 43** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 111292 ; propagations 430457741 ; nodes non rapporté ; temps déterministe 156.117 ; temps de résolution 158.3 s (non déterministe)
+- Durée de l'exécution : 309.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:26 — bench4_budget_s19
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 19.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s19.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s19_222642.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 105540 ; propagations 426090319 ; nodes non rapporté ; temps déterministe 154.777 ; temps de résolution 158.7 s (non déterministe)
+- Durée de l'exécution : 309.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:29 — bench4_budget_s20
+
+Bench_4 - budget : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 10.0, LS initiale True, graine 20.
+
+- Configuration : `experiments/config/bench4_series/bench4_budget_s20.json`
+- Résultats : `experiments/results/2026-11-28/bench4_budget_s20_222940.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 101419 ; propagations 448672844 ; nodes non rapporté ; temps déterministe 162.463 ; temps de résolution 160.2 s (non déterministe)
+- Durée de l'exécution : 308.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:29 — bench4_candidate_s01
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 1.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s01.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s01_222949.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1200657 ; propagations 6765451298 ; nodes non rapporté ; temps déterministe 2994.061 ; temps de résolution 2748.9 s (non déterministe)
+- Durée de l'exécution : 2912.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:30 — bench4_candidate_s02
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 2.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s02.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s02_223046.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 36** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1131442 ; propagations 6689360573 ; nodes non rapporté ; temps déterministe 3008.613 ; temps de résolution 2730.0 s (non déterministe)
+- Durée de l'exécution : 2894.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:31 — bench4_candidate_s03
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 3.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s03.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s03_223151.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 27** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1279221 ; propagations 6763614385 ; nodes non rapporté ; temps déterministe 3039.017 ; temps de résolution 2802.5 s (non déterministe)
+- Durée de l'exécution : 2965.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 22:34 — bench4_candidate_s04
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 4.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s04.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s04_223448.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 27** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1271408 ; propagations 7426394665 ; nodes non rapporté ; temps déterministe 3298.254 ; temps de résolution 3029.0 s (non déterministe)
+- Durée de l'exécution : 3189.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 23:19 — bench4_candidate_s06
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 6.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s06.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s06_231901.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 26** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1112906 ; propagations 6613498906 ; nodes non rapporté ; temps déterministe 2959.403 ; temps de résolution 2598.3 s (non déterministe)
+- Durée de l'exécution : 2753.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 23:18 — bench4_candidate_s05
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 5.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s05.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s05_231822.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 25** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1258475 ; propagations 7469016615 ; nodes non rapporté ; temps déterministe 3293.963 ; temps de résolution 2903.6 s (non déterministe)
+- Durée de l'exécution : 3058.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 23:21 — bench4_candidate_s07
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 7.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s07.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s07_232116.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 33** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1492601 ; propagations 7765632083 ; nodes non rapporté ; temps déterministe 3486.453 ; temps de résolution 3169.7 s (non déterministe)
+- Durée de l'exécution : 3323.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-28 23:27 — bench4_candidate_s08
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 8.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s08.json`
+- Résultats : `experiments/results/2026-11-28/bench4_candidate_s08_232758.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 36** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1328294 ; propagations 7373803831 ; nodes non rapporté ; temps déterministe 3305.465 ; temps de résolution 2909.6 s (non déterministe)
+- Durée de l'exécution : 3063.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 00:04 — bench4_candidate_s09
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 9.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s09_000454.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 22** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1150829 ; propagations 6631292353 ; nodes non rapporté ; temps déterministe 2957.709 ; temps de résolution 2749.4 s (non déterministe)
+- Durée de l'exécution : 2924.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 00:09 — bench4_candidate_s10
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 10.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s10_000920.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 32** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1426742 ; propagations 7534522607 ; nodes non rapporté ; temps déterministe 3353.579 ; temps de résolution 3334.1 s (non déterministe)
+- Durée de l'exécution : 3514.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 00:16 — bench4_candidate_s11
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 11.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s11_001640.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 32** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1442134 ; propagations 7127193214 ; nodes non rapporté ; temps déterministe 3210.258 ; temps de résolution 3266.8 s (non déterministe)
+- Durée de l'exécution : 3449.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 00:19 — bench4_candidate_s12
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 12.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s12_001902.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 27** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1370124 ; propagations 6633705811 ; nodes non rapporté ; temps déterministe 2968.324 ; temps de résolution 3148.7 s (non déterministe)
+- Durée de l'exécution : 3333.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 00:53 — bench4_candidate_s13
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 13.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s13_005339.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 26** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1195078 ; propagations 7120592589 ; nodes non rapporté ; temps déterministe 3184.415 ; temps de résolution 3160.5 s (non déterministe)
+- Durée de l'exécution : 3340.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 01:14 — bench4_candidate_s16
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 16.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s16_011436.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1262833 ; propagations 7037389293 ; nodes non rapporté ; temps déterministe 3127.23 ; temps de résolution 2971.1 s (non déterministe)
+- Durée de l'exécution : 3136.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 01:07 — bench4_candidate_s14
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 14.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s14_010754.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1353543 ; propagations 8018461950 ; nodes non rapporté ; temps déterministe 3579.574 ; temps de résolution 3380.4 s (non déterministe)
+- Durée de l'exécution : 3548.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 01:14 — bench4_candidate_s15
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 15.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s15_011410.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 28** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1269208 ; propagations 7313337844 ; nodes non rapporté ; temps déterministe 3267.121 ; temps de résolution 3087.4 s (non déterministe)
+- Durée de l'exécution : 3252.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 01:49 — bench4_candidate_s17
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 17.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s17_014920.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 28** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1283997 ; propagations 6771843483 ; nodes non rapporté ; temps déterministe 3006.728 ; temps de résolution 2610.1 s (non déterministe)
+- Durée de l'exécution : 2763.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:35 — bench4_economique_s01
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 1.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s01_023523.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 82641 ; propagations 353750982 ; nodes non rapporté ; temps déterministe 126.283 ; temps de résolution 127.4 s (non déterministe)
+- Durée de l'exécution : 273.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:39 — bench4_economique_s02
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 2.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s02_023957.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 26** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 96194 ; propagations 414220002 ; nodes non rapporté ; temps déterministe 147.094 ; temps de résolution 145.5 s (non déterministe)
+- Durée de l'exécution : 292.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:44 — bench4_economique_s03
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 3.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s03_024449.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 48** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 94491 ; propagations 394621611 ; nodes non rapporté ; temps déterministe 144.623 ; temps de résolution 143.7 s (non déterministe)
+- Durée de l'exécution : 290.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:06 — bench4_candidate_s18
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 18.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s18_020652.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1198797 ; propagations 6710584687 ; nodes non rapporté ; temps déterministe 2970.612 ; temps de résolution 2662.6 s (non déterministe)
+- Durée de l'exécution : 2815.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:49 — bench4_economique_s04
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 4.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s04_024939.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 42** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 118467 ; propagations 507304914 ; nodes non rapporté ; temps déterministe 179.84 ; temps de résolution 180.5 s (non déterministe)
+- Durée de l'exécution : 327.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:07 — bench4_candidate_s19
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 19.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s19_020703.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 25** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1240190 ; propagations 7144531914 ; nodes non rapporté ; temps déterministe 3179.957 ; temps de résolution 2841.1 s (non déterministe)
+- Durée de l'exécution : 2994.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:53 — bench4_economique_s05
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 5.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s05_025348.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 85323 ; propagations 378608391 ; nodes non rapporté ; temps déterministe 137.22 ; temps de résolution 141.6 s (non déterministe)
+- Durée de l'exécution : 295.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:08 — bench4_candidate_s20
+
+Bench_4 - candidate : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 10.0, LS initiale True, graine 20.
+
+- Configuration : `experiments/config/bench4_series/bench4_candidate_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench4_candidate_s20_020822.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 24** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1218069 ; propagations 7419965799 ; nodes non rapporté ; temps déterministe 3285.187 ; temps de résolution 2893.3 s (non déterministe)
+- Durée de l'exécution : 3048.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:55 — bench4_economique_s06
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 6.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s06_025506.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 41** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 118024 ; propagations 489217015 ; nodes non rapporté ; temps déterministe 172.004 ; temps de résolution 178.4 s (non déterministe)
+- Durée de l'exécution : 332.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:56 — bench4_economique_s07
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 7.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s07_025657.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 37** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 96284 ; propagations 432183431 ; nodes non rapporté ; temps déterministe 158.499 ; temps de résolution 165.5 s (non déterministe)
+- Durée de l'exécution : 319.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:58 — bench4_economique_s08
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 8.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s08_025844.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 52** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 86364 ; propagations 398472986 ; nodes non rapporté ; temps déterministe 143.883 ; temps de résolution 147.9 s (non déterministe)
+- Durée de l'exécution : 299.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 02:59 — bench4_economique_s09
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 9.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s09_025910.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 2000052** (infaisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 75470 ; propagations 411537041 ; nodes non rapporté ; temps déterministe 150.847 ; temps de résolution 149.9 s (non déterministe)
+- Durée de l'exécution : 301.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:00 — bench4_economique_s10
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 10.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s10_030039.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 36** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 98182 ; propagations 412614766 ; nodes non rapporté ; temps déterministe 147.509 ; temps de résolution 155.1 s (non déterministe)
+- Durée de l'exécution : 306.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:02 — bench4_economique_s11
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 11.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s11_030217.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 114624 ; propagations 515075460 ; nodes non rapporté ; temps déterministe 185.218 ; temps de résolution 191.7 s (non déterministe)
+- Durée de l'exécution : 343.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:03 — bench4_economique_s12
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 12.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s12_030343.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 51** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 86345 ; propagations 380225860 ; nodes non rapporté ; temps déterministe 137.232 ; temps de résolution 141.1 s (non déterministe)
+- Durée de l'exécution : 292.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:04 — bench4_economique_s13
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 13.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s13_030412.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 111814 ; propagations 449692510 ; nodes non rapporté ; temps déterministe 158.227 ; temps de résolution 164.5 s (non déterministe)
+- Durée de l'exécution : 316.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:05 — bench4_economique_s14
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 14.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s14_030545.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 94926 ; propagations 413167428 ; nodes non rapporté ; temps déterministe 147.655 ; temps de résolution 156.4 s (non déterministe)
+- Durée de l'exécution : 307.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:08 — bench4_economique_s15
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 15.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s15_030800.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 98407 ; propagations 379167520 ; nodes non rapporté ; temps déterministe 133.855 ; temps de résolution 141.2 s (non déterministe)
+- Durée de l'exécution : 293.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:08 — bench4_economique_s16
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 16.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s16_030836.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 47** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 82604 ; propagations 386589533 ; nodes non rapporté ; temps déterministe 137.489 ; temps de résolution 139.3 s (non déterministe)
+- Durée de l'exécution : 291.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:09 — bench4_economique_s17
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 17.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s17_030928.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 76721 ; propagations 298914544 ; nodes non rapporté ; temps déterministe 104.928 ; temps de résolution 107.8 s (non déterministe)
+- Durée de l'exécution : 259.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:10 — bench4_economique_s18
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 18.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s18_031053.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 50** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 104603 ; propagations 429657627 ; nodes non rapporté ; temps déterministe 151.705 ; temps de résolution 154.3 s (non déterministe)
+- Durée de l'exécution : 305.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:12 — bench4_economique_s19
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 19.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s19_031254.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 105338 ; propagations 424413771 ; nodes non rapporté ; temps déterministe 153.96 ; temps de résolution 156.8 s (non déterministe)
+- Durée de l'exécution : 306.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:13 — bench4_economique_s20
+
+Bench_4 - economique : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale True, graine 20.
+
+- Configuration : `experiments/config/bench4_series/bench4_economique_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_s20_031328.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 101419 ; propagations 448672844 ; nodes non rapporté ; temps déterministe 162.463 ; temps de résolution 161.2 s (non déterministe)
+- Durée de l'exécution : 310.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:13 — bench4_qualite_s00
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 0.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s00.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s00_031348.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 28** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1500779 ; propagations 8196224350 ; nodes non rapporté ; temps déterministe 3649.047 ; temps de résolution 3230.0 s (non déterministe)
+- Durée de l'exécution : 3383.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:18 — bench4_qualite_s02
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 2.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s02_031800.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 24** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1375633 ; propagations 8100563906 ; nodes non rapporté ; temps déterministe 3600.414 ; temps de résolution 3142.1 s (non déterministe)
+- Durée de l'exécution : 3294.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:15 — bench4_qualite_s01
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 1.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s01_031558.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 34** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1425997 ; propagations 8445519504 ; nodes non rapporté ; temps déterministe 3799.832 ; temps de résolution 3285.2 s (non déterministe)
+- Durée de l'exécution : 3438.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 03:18 — bench4_qualite_s03
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 3.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s03_031838.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1640696 ; propagations 8543213218 ; nodes non rapporté ; temps déterministe 3865.763 ; temps de résolution 3420.8 s (non déterministe)
+- Durée de l'exécution : 3573.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 04:12 — bench4_qualite_s05
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 5.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s05_041255.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 26** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1314154 ; propagations 7614130975 ; nodes non rapporté ; temps déterministe 3412.118 ; temps de résolution 2934.9 s (non déterministe)
+- Durée de l'exécution : 3087.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 04:10 — bench4_qualite_s04
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 4.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s04_041011.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 27** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1365511 ; propagations 8321200906 ; nodes non rapporté ; temps déterministe 3698.027 ; temps de résolution 3187.0 s (non déterministe)
+- Durée de l'exécution : 3339.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 04:13 — bench4_qualite_s06
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 6.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s06_041317.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 41** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1385214 ; propagations 8349489835 ; nodes non rapporté ; temps déterministe 3743.012 ; temps de résolution 3215.5 s (non déterministe)
+- Durée de l'exécution : 3368.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 04:18 — bench4_qualite_s07
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 7.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s07_041812.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1367913 ; propagations 8719715727 ; nodes non rapporté ; temps déterministe 3866.455 ; temps de résolution 3348.5 s (non déterministe)
+- Durée de l'exécution : 3501.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 05:05 — bench4_qualite_s09
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 9.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s09_050550.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1189273 ; propagations 7754473886 ; nodes non rapporté ; temps déterministe 3413.351 ; temps de résolution 2921.7 s (non déterministe)
+- Durée de l'exécution : 3074.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 05:04 — bench4_qualite_s08
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 8.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s08_050422.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 34** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1229019 ; propagations 7919974219 ; nodes non rapporté ; temps déterministe 3503.934 ; temps de résolution 3020.9 s (non déterministe)
+- Durée de l'exécution : 3173.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 05:09 — bench4_qualite_s10
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 10.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s10_050925.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1379648 ; propagations 8412300437 ; nodes non rapporté ; temps déterministe 3746.232 ; temps de résolution 3222.3 s (non déterministe)
+- Durée de l'exécution : 3375.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 05:16 — bench4_qualite_s11
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 11.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s11_051633.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 32** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1289331 ; propagations 8003345588 ; nodes non rapporté ; temps déterministe 3576.848 ; temps de résolution 3076.4 s (non déterministe)
+- Durée de l'exécution : 3230.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 05:57 — bench4_qualite_s12
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 12.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s12_055705.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 24** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1236509 ; propagations 7214566451 ; nodes non rapporté ; temps déterministe 3185.002 ; temps de résolution 2764.3 s (non déterministe)
+- Durée de l'exécution : 2917.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 05:57 — bench4_qualite_s13
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 13.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s13_055716.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 37** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1289373 ; propagations 8221458732 ; nodes non rapporté ; temps déterministe 3603.178 ; temps de résolution 3123.8 s (non déterministe)
+- Durée de l'exécution : 3276.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 06:10 — bench4_qualite_s15
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 15.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s15_061023.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 34** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1067874 ; propagations 6788801818 ; nodes non rapporté ; temps déterministe 2978.887 ; temps de résolution 2538.0 s (non déterministe)
+- Durée de l'exécution : 2690.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 06:05 — bench4_qualite_s14
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 14.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s14_060540.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1548762 ; propagations 9092346181 ; nodes non rapporté ; temps déterministe 4044.478 ; temps de résolution 3570.1 s (non déterministe)
+- Durée de l'exécution : 3723.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 06:45 — bench4_qualite_s16
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 16.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s16_064542.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 40** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1541662 ; propagations 8185680086 ; nodes non rapporté ; temps déterministe 3695.13 ; temps de résolution 3304.7 s (non déterministe)
+- Durée de l'exécution : 3457.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 06:51 — bench4_qualite_s17
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 17.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s17_065152.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1238102 ; propagations 7837334833 ; nodes non rapporté ; temps déterministe 3446.803 ; temps de résolution 2946.2 s (non déterministe)
+- Durée de l'exécution : 3098.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:43 — bench4_sans_ls_s00
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 0.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s00.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s00_074331.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 2000058** (infaisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 82314 ; propagations 384620130 ; nodes non rapporté ; temps déterministe 137.273 ; temps de résolution 134.0 s (non déterministe)
+- Durée de l'exécution : 275.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 06:55 — bench4_qualite_s18
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 18.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s18_065514.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 27** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1285182 ; propagations 8564513005 ; nodes non rapporté ; temps déterministe 3760.706 ; temps de résolution 3226.3 s (non déterministe)
+- Durée de l'exécution : 3379.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:48 — bench4_sans_ls_s01
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 1.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s01_074806.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 71** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 107771 ; propagations 441025073 ; nodes non rapporté ; temps déterministe 158.348 ; temps de résolution 163.0 s (non déterministe)
+- Durée de l'exécution : 304.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:51 — bench4_sans_ls_s02
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 2.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s02_075133.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 61** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 102480 ; propagations 431620233 ; nodes non rapporté ; temps déterministe 159.662 ; temps de résolution 158.4 s (non déterministe)
+- Durée de l'exécution : 301.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:53 — bench4_sans_ls_s03
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 3.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s03_075310.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 102** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 95041 ; propagations 417756184 ; nodes non rapporté ; temps déterministe 149.675 ; temps de résolution 152.2 s (non déterministe)
+- Durée de l'exécution : 294.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:56 — bench4_sans_ls_s04
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 4.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s04_075634.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 53** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 76505 ; propagations 358248814 ; nodes non rapporté ; temps déterministe 126.377 ; temps de résolution 128.0 s (non déterministe)
+- Durée de l'exécution : 270.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:58 — bench4_sans_ls_s05
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 5.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s05_075805.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 47** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 80560 ; propagations 386416561 ; nodes non rapporté ; temps déterministe 138.433 ; temps de résolution 139.4 s (non déterministe)
+- Durée de l'exécution : 282.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:01 — bench4_sans_ls_s06
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 6.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s06_080105.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 35** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 95635 ; propagations 387388251 ; nodes non rapporté ; temps déterministe 135.82 ; temps de résolution 140.0 s (non déterministe)
+- Durée de l'exécution : 288.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:07 — bench4_qualite_s19
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 19.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s19_070743.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 43** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1463090 ; propagations 8792516970 ; nodes non rapporté ; temps déterministe 3902.931 ; temps de résolution 3440.6 s (non déterministe)
+- Durée de l'exécution : 3595.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:02 — bench4_sans_ls_s07
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 7.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s07_080247.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 45** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 106087 ; propagations 471778085 ; nodes non rapporté ; temps déterministe 170.537 ; temps de résolution 174.2 s (non déterministe)
+- Durée de l'exécution : 318.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:05 — bench4_sans_ls_s08
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 8.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s08_080553.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 61** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 101987 ; propagations 461089353 ; nodes non rapporté ; temps déterministe 169.097 ; temps de résolution 166.6 s (non déterministe)
+- Durée de l'exécution : 310.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:07 — bench4_sans_ls_s09
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 9.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s09_080738.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 46** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 93467 ; propagations 337865530 ; nodes non rapporté ; temps déterministe 117.913 ; temps de résolution 123.3 s (non déterministe)
+- Durée de l'exécution : 268.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:08 — bench4_sans_ls_s10
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 10.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s10_080806.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 68** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 63357 ; propagations 311759813 ; nodes non rapporté ; temps déterministe 112.826 ; temps de résolution 113.1 s (non déterministe)
+- Durée de l'exécution : 257.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:11 — bench4_sans_ls_s11
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 11.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s11_081104.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 74** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 102263 ; propagations 455600383 ; nodes non rapporté ; temps déterministe 166.209 ; temps de résolution 168.8 s (non déterministe)
+- Durée de l'exécution : 313.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:12 — bench4_sans_ls_s12
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 12.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s12_081206.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 49** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 105247 ; propagations 445400271 ; nodes non rapporté ; temps déterministe 159.439 ; temps de résolution 166.0 s (non déterministe)
+- Durée de l'exécution : 310.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:12 — bench4_sans_ls_s13
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 13.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s13_081224.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 61** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 104680 ; propagations 484139625 ; nodes non rapporté ; temps déterministe 174.558 ; temps de résolution 177.5 s (non déterministe)
+- Durée de l'exécution : 322.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:16 — bench4_sans_ls_s14
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 14.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s14_081618.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 60** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 76475 ; propagations 368053014 ; nodes non rapporté ; temps déterministe 132.407 ; temps de résolution 132.6 s (non déterministe)
+- Durée de l'exécution : 276.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:17 — bench4_sans_ls_s15
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 15.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s15_081717.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 52** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 92671 ; propagations 403936413 ; nodes non rapporté ; temps déterministe 145.927 ; temps de résolution 151.1 s (non déterministe)
+- Durée de l'exécution : 295.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:17 — bench4_sans_ls_s16
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 16.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s16_081746.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 49** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 90220 ; propagations 407969135 ; nodes non rapporté ; temps déterministe 145.926 ; temps de résolution 144.8 s (non déterministe)
+- Durée de l'exécution : 289.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:20 — bench4_sans_ls_s17
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 17.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s17_082054.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 45** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 106388 ; propagations 492630157 ; nodes non rapporté ; temps déterministe 179.694 ; temps de résolution 183.4 s (non déterministe)
+- Durée de l'exécution : 327.2 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:22 — bench4_sans_ls_s18
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 18.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s18_082212.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 59** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 98621 ; propagations 443791770 ; nodes non rapporté ; temps déterministe 154.961 ; temps de résolution 161.1 s (non déterministe)
+- Durée de l'exécution : 305.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:22 — bench4_sans_ls_s19
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 19.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s19_082235.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 60** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 119285 ; propagations 532884486 ; nodes non rapporté ; temps déterministe 187.354 ; temps de résolution 192.7 s (non déterministe)
+- Durée de l'exécution : 336.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:26 — bench4_sans_ls_s20
+
+Bench_4 - sans_ls : population 18, 26 generations, NR=3, NM=12, voisinage 1, budget 5.0, LS initiale False, graine 20.
+
+- Configuration : `experiments/config/bench4_series/bench4_sans_ls_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench4_sans_ls_s20_082622.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 48** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 468 appels ; failures 71899 ; propagations 360978818 ; nodes non rapporté ; temps déterministe 130.454 ; temps de résolution 131.1 s (non déterministe)
+- Durée de l'exécution : 272.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 07:43 — bench4_qualite_s20
+
+Bench_4 - qualite : population 18, 26 generations, NR=6, NM=6, voisinage 2, budget 10.0, LS initiale True, graine 20.
+
+- Configuration : `experiments/config/bench4_series/bench4_qualite_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench4_qualite_s20_074319.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 6, NM = 6, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 34** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1279822 ; propagations 8109552279 ; nodes non rapporté ; temps déterministe 3575.859 ; temps de résolution 3187.9 s (non déterministe)
+- Durée de l'exécution : 3344.1 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:28 — bench4_voisinage_s01
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 1.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s01_082811.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 982667 ; propagations 4521055139 ; nodes non rapporté ; temps déterministe 1911.276 ; temps de résolution 1851.8 s (non déterministe)
+- Durée de l'exécution : 2004.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:27 — bench4_voisinage_s00
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 0.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s00.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s00_082718.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 33** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1066907 ; propagations 4675590761 ; nodes non rapporté ; temps déterministe 1995.153 ; temps de résolution 1945.3 s (non déterministe)
+- Durée de l'exécution : 2098.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:30 — bench4_voisinage_s02
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 2.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s02_083054.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 23** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 931530 ; propagations 4629928555 ; nodes non rapporté ; temps déterministe 1962.612 ; temps de résolution 1842.1 s (non déterministe)
+- Durée de l'exécution : 1995.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 08:39 — bench4_voisinage_s03
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 3.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s03_083903.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 32** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1007501 ; propagations 4580865114 ; nodes non rapporté ; temps déterministe 1963.365 ; temps de résolution 1904.0 s (non déterministe)
+- Durée de l'exécution : 2057.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:02 — bench4_voisinage_s05
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 5.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s05_090216.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 45** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 895590 ; propagations 4681810952 ; nodes non rapporté ; temps déterministe 1980.284 ; temps de résolution 1880.4 s (non déterministe)
+- Durée de l'exécution : 2033.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:04 — bench4_voisinage_s06
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 6.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s06_090410.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 26** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 834854 ; propagations 4431943762 ; nodes non rapporté ; temps déterministe 1862.526 ; temps de résolution 1767.8 s (non déterministe)
+- Durée de l'exécution : 1920.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:01 — bench4_voisinage_s04
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 4.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s04_090136.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 44** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 955627 ; propagations 4775987561 ; nodes non rapporté ; temps déterministe 2041.178 ; temps de résolution 1954.6 s (non déterministe)
+- Durée de l'exécution : 2107.8 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:13 — bench4_voisinage_s07
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 7.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s07_091321.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 36** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 938461 ; propagations 4959317907 ; nodes non rapporté ; temps déterministe 2124.723 ; temps de résolution 1993.7 s (non déterministe)
+- Durée de l'exécution : 2146.5 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:36 — bench4_voisinage_s09
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 9.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s09_093611.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 37** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 772664 ; propagations 4203741256 ; nodes non rapporté ; temps déterministe 1766.463 ; temps de résolution 1645.8 s (non déterministe)
+- Durée de l'exécution : 1799.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:36 — bench4_voisinage_s10
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 10.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s10_093644.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 894430 ; propagations 4760107307 ; nodes non rapporté ; temps déterministe 2006.656 ; temps de résolution 1877.8 s (non déterministe)
+- Durée de l'exécution : 2031.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:36 — bench4_voisinage_s08
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 8.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s08_093609.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1048167 ; propagations 4742546768 ; nodes non rapporté ; temps déterministe 2040.013 ; temps de résolution 1955.4 s (non déterministe)
+- Durée de l'exécution : 2108.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 09:49 — bench4_voisinage_s11
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 11.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s11_094907.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 31** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 894218 ; propagations 4563269294 ; nodes non rapporté ; temps déterministe 1987.515 ; temps de résolution 1836.9 s (non déterministe)
+- Durée de l'exécution : 1990.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:10 — bench4_voisinage_s13
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 13.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s13_101035.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 22** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 891322 ; propagations 4425596522 ; nodes non rapporté ; temps déterministe 1868.016 ; temps de résolution 1739.1 s (non déterministe)
+- Durée de l'exécution : 1891.9 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:06 — bench4_voisinage_s12
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 12.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s12_100611.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 1046476 ; propagations 4835038296 ; nodes non rapporté ; temps déterministe 2085.098 ; temps de résolution 2030.1 s (non déterministe)
+- Durée de l'exécution : 2182.7 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:11 — bench4_voisinage_s14
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 14.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s14_101118.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 33** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 966870 ; propagations 4645403007 ; nodes non rapporté ; temps déterministe 2011.389 ; temps de résolution 1900.9 s (non déterministe)
+- Durée de l'exécution : 2053.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:22 — bench4_voisinage_s15
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 15.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s15_102218.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 33** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 926804 ; propagations 4668138361 ; nodes non rapporté ; temps déterministe 1975.999 ; temps de résolution 1887.1 s (non déterministe)
+- Durée de l'exécution : 2039.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:42 — bench4_voisinage_s17
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 17.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s17_104233.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 24** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 872806 ; propagations 4393980330 ; nodes non rapporté ; temps déterministe 1852.026 ; temps de résolution 1730.3 s (non déterministe)
+- Durée de l'exécution : 1884.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:42 — bench4_voisinage_s16
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 16.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s16_104207.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 923579 ; propagations 4761327580 ; nodes non rapporté ; temps déterministe 2001.507 ; temps de résolution 1896.7 s (non déterministe)
+- Durée de l'exécution : 2050.3 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:45 — bench4_voisinage_s18
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 18.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s18_104532.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 37** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 910027 ; propagations 4767202824 ; nodes non rapporté ; temps déterministe 2006.984 ; temps de résolution 1863.5 s (non déterministe)
+- Durée de l'exécution : 2016.6 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 10:56 — bench4_voisinage_s19
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 19.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s19_105618.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 59** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 997529 ; propagations 5043075825 ; nodes non rapporté ; temps déterministe 2146.21 ; temps de résolution 1972.2 s (non déterministe)
+- Durée de l'exécution : 2123.4 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 11:13 — bench4_voisinage_s20
+
+Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, budget 5.0, LS initiale True, graine 20.
+
+- Configuration : `experiments/config/bench4_series/bench4_voisinage_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench4_voisinage_s20_111358.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 26 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 41** (faisable) ; 26 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 486 appels ; failures 871956 ; propagations 4605835684 ; nodes non rapporté ; temps déterministe 1969.008 ; temps de résolution 1768.7 s (non déterministe)
+- Durée de l'exécution : 1917.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 — Bilan des experimentations bench_4 (10h)
+
+- 126 executions : six configurations, 21 graines chacune.
+- Deux calibrations reutilisees et 124 executions complementaires.
+- Lanceur parallele configure avec quatre workers.
+- Toutes les executions ont termine les 26 generations.
+- Tous les resultats indiquent git_dirty = false.
+- 123 solutions propres sur 126.
+- Meilleur cout observe : 22, optimalite non etablie.
+- Configuration economique : cout moyen propre 42.00.
+- Configuration intermediaire : cout moyen 34.67.
+- Configuration candidate : cout moyen 28.81.
+- Six comparaisons de Wilcoxon appariees, dont quatre
+  significatives apres correction de Holm.
+- Comparaisons a effort egal en temps deterministe
+  et en propagations, sans extrapolation.
+- Analyse de la convergence, de la diversite et de
+  la faisabilite avant et apres recherche locale.
+
+Scripts :
+
+- experiments/analysis/analyze_bench4.py
+- experiments/analysis/analyze_bench4_effort.py
+
+Rapports :
+
+- experiments/analysis/bench4_validation.md
+- experiments/analysis/bench4_neighborhood_budget.md
+- experiments/analysis/bench4_ratio.md
+- experiments/analysis/bench4_initial_ls.md
+- experiments/analysis/bench4_convergence.md
+- experiments/analysis/synthese_bench2_bench3_bench4.md
+
+Les temoins CP-SAT seul et portefeuille restent
+a integrer. La campagne memetique de bench_4
+est terminee.
