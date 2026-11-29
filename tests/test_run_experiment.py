@@ -163,6 +163,16 @@ class TestLoadExperimentConfig(unittest.TestCase):
             crossover=StrategyChoice(StrategyNames.UNIFORM_GENE), mutation=StrategyChoice(StrategyNames.BLOCK_BOUNDARY)
         ))
 
+    def test_givenNeighborhoodByName_whenLoaded_thenChosenAndOtherRolesKeepTheirDefault(self) -> None:
+        content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: StrategyNames.RANDOM_EMPLOYEES})
+        config = load_experiment_config(write_config(self.root, content))
+        self.assertEqual(config.strategies.neighborhood, StrategyChoice(StrategyNames.RANDOM_EMPLOYEES))
+        self.assertEqual(config.strategies.mutation, StrategyChoice(CatalogDefaults.MUTATION))
+
+    def test_givenUnknownNeighborhood_whenLoaded_thenRaisesWithTheNameAndTheKnownNames(self) -> None:
+        content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: "voisinage_inexistant"})
+        self.assert_invalid(content, StrategyRoles.NEIGHBORHOOD, "voisinage_inexistant", StrategyNames.RANDOM_EMPLOYEES)
+
     def test_givenUnknownRole_whenLoaded_thenRaisesWithTheRoleAndTheKnownRoles(self) -> None:
         self.assert_invalid(self.with_strategies({"selection": "tournoi"}), "selection", StrategyRoles.MUTATION)
 
