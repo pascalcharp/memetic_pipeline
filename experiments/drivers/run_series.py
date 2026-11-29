@@ -4,6 +4,7 @@ import argparse
 import dataclasses
 import json
 import sys
+import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
@@ -14,7 +15,6 @@ from experiments.drivers.run_experiment import (
     ExperimentDefaults,
     ResultKeys,
     append_explog_entry,
-    default_results_dir,
     display_path,
     explog_entry,
     load_experiment_config,
@@ -28,6 +28,17 @@ class SeriesDefaults:
     """Paramètres par défaut du lanceur."""
 
     WORKERS: int = 4
+
+
+class SeriesMessages:
+    """Messages d'erreur du lanceur."""
+
+    DUPLICATE_RESULTS = "Plusieurs résultats valides pour {name}."
+    INVALID_WORKERS = "Le nombre de processus doit être positif."
+    MISSING_DIRECTORY = "Répertoire introuvable : {path}"
+    EMPTY_DIRECTORY = "Aucune configuration dans {path}."
+    EXPERIMENT_FAILED = "Erreur : {name} : {error}"
+    FAILED_EXPERIMENTS = "Expériences en échec : {names}"
 
 
 class SeriesError(Exception):
@@ -54,9 +65,8 @@ def existing_result(
                 == dataclasses.asdict(config.settings)
                 and document[ResultKeys.STRATEGIES]
                 == config.strategies.to_json()
-                and document[ResultKeys.GENERATIONS]
-                == config.settings.generations
             ):
+                # Valide les champs nécessaires à la journalisation.
                 explog_entry(
                     config,
                     document,
@@ -72,7 +82,7 @@ def existing_result(
 
     if len(matches) > 1:
         raise SeriesError(
-            f"Plusieurs résultats valides pour {config.name}."
+            SeriesMessages.DUPLICATE_RESULTS.format(name=config.name)
         )
 
     return matches[0] if matches else None
@@ -139,19 +149,19 @@ def run_series(
     """Exécute les configurations restantes et journalise les résultats."""
     if workers < 1:
         raise SeriesError(
-            "Le nombre de processus doit être positif."
+            SeriesMessages.INVALID_WORKERS
         )
 
     if not config_dir.is_dir():
         raise SeriesError(
-            f"Répertoire introuvable : {config_dir}"
+            SeriesMessages.MISSING_DIRECTORY.format(path=config_dir)
         )
 
     paths = sorted(config_dir.glob("*.json"))
 
     if not paths:
         raise SeriesError(
-            f"Aucune configuration dans {config_dir}."
+            SeriesMessages.EMPTY_DIRECTORY.format(path=config_dir)
         )
 
     configs = [
@@ -208,16 +218,21 @@ def run_series(
 
             except Exception as error:
                 failures.append(config.name)
+                traceback.print_exc()
 
                 print(
-                    f"Erreur : {config.name} : {error}",
+                    SeriesMessages.EXPERIMENT_FAILED.format(
+                        name=config.name, error=error
+                    ),
                     file=sys.stderr,
                     flush=True,
                 )
 
     if failures:
         raise SeriesError(
-            "Expériences en échec : " + ", ".join(failures)
+            SeriesMessages.FAILED_EXPERIMENTS.format(
+                names=", ".join(failures)
+            )
         )
 
     return tuple(completed)

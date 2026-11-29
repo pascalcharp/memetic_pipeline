@@ -36,12 +36,12 @@ aucune violation quasi dure.
 
 ## Resultats finaux
 
-| Configuration | Propres | Minimum | Mediane globale | Moyenne propre | SolveTime moyen (s) |
+| Configuration | Propres | Minimum | Mediane globale | Moyenne propre | Temps deterministe moyen |
 |---|---:|---:|---:|---:|---:|
-| Economique | 20/21 | 26 | 44 | 42.00 | 153.51 |
-| Budget | 20/21 | 30 | 43 | 42.60 | 154.45 |
-| Voisinage | 21/21 | 22 | 33 | 34.67 | 1868.76 |
-| Candidate | 21/21 | 22 | 28 | 28.81 | 2919.19 |
+| Economique | 20/21 | 26 | 44 | 42.00 | 150.48 |
+| Budget | 20/21 | 30 | 43 | 42.60 | 150.52 |
+| Voisinage | 21/21 | 22 | 33 | 34.67 | 1978.95 |
+| Candidate | 21/21 | 22 | 28 | 28.81 | 3158.21 |
 
 Les moyennes propres excluent les solutions non propres.
 Les mesures d'effort incluent toutes les executions.
@@ -71,10 +71,14 @@ ne procure aucun avantage statistiquement demontre.
 
 Dix-sept graines sur 21 produisent exactement le meme cout
 final. L'effort moyen reste pratiquement identique.
+Avec un voisinage de taille 1, un appel consomme
+environ 0.3 unite de temps deterministe. La limite
+de 5 est donc rarement atteinte. La serie budget
+apporte peu d'information supplementaire.
 
 Pour un voisinage de taille 2, augmenter le budget de 5 a 10
 reduit le cout moyen de 34.67 a 28.81, soit environ 16.9 %,
-mais augmente le SolveTime moyen de 56.2 %.
+mais augmente le temps deterministe moyen d'environ 60 %.
 
 La difference reste significative apres correction de Holm.
 
@@ -108,11 +112,11 @@ Aucune extrapolation n'est effectuee.
 
 ### Temps deterministe cumule
 
-| Budget | Configuration A | Mediane A | Configuration B | Mediane B | p brute |
-|---|---|---:|---|---:|---:|
-| 100 | Economique | 3000068 | Voisinage | 45000152 | 0.000000954 |
-| 1000 | Voisinage | 9000106 | Candidate | 13000123 | 0.021571 |
-| 1500 | Voisinage | 98 | Candidate | 4000070 | 0.000134 |
+| Budget | Configuration A | Mediane A | Faisables A | Configuration B | Mediane B | Faisables B | p brute |
+|---|---|---:|---:|---|---:|---:|---:|
+| 100 | Economique | 3000068 | 7/21 | Voisinage | 45000152 | 0/21 | 0.000000954 |
+| 1000 | Voisinage | 9000106 | 2/21 | Candidate | 13000123 | 1/21 | 0.021571 |
+| 1500 | Voisinage | 98 | 12/21 | Candidate | 4000070 | 6/21 | 0.000134 |
 
 A un budget de 100, la configuration economique atteint
 une generation mediane de 8, contre 0 pour le voisinage.
@@ -122,10 +126,10 @@ mediane de 16, contre 7 pour la candidate.
 
 ### Propagations cumulees
 
-| Budget | Configuration A | Mediane A | Configuration B | Mediane B | p brute |
-|---|---|---:|---|---:|---:|
-| 250000000 | Economique | 3000130 | Voisinage | 45000152 | 0.000000954 |
-| 4000000000 | Voisinage | 53 | Candidate | 90 | 0.000154 |
+| Budget | Configuration A | Mediane A | Faisables A | Configuration B | Mediane B | Faisables B | p brute |
+|---|---|---:|---:|---|---:|---:|---:|
+| 250000000 | Economique | 3000130 | 5/21 | Voisinage | 45000152 | 0/21 | 0.000000954 |
+| 4000000000 | Voisinage | 53 | 21/21 | Candidate | 90 | 14/21 | 0.000154 |
 
 Les comparaisons a effort egal montrent que les
 configurations les plus couteuses ne sont pas
@@ -139,27 +143,34 @@ La granularite par generation limite la precision des
 comparaisons. Les efforts effectivement consommes peuvent
 differer sous un meme plafond.
 
-## Recommandations
+## Conclusions
 
-Trois configurations sont retenues selon les ressources
-disponibles :
+A faible effort, la configuration economique est
+preferable au voisinage de taille 2 dans les
+comparaisons disponibles.
 
-- Economique : voisinage 1, budget 5.
-- Intermediaire : voisinage 2, budget 5.
-- Qualite : voisinage 2, budget 10.
+A 1500 unites de temps deterministe, le voisinage
+de taille 2 avec un budget de 5 obtient de meilleurs
+resultats que la candidate.
 
-Le voisinage 1 est preferable lorsque l'effort disponible
-est faible.
+La candidate obtient les meilleurs couts finaux
+parmi les quatre configurations apres 26 generations,
+mais consomme environ 21 fois plus de temps
+deterministe median que la configuration economique.
 
-Le voisinage 2 avec un budget de 5 constitue un compromis
-intermediaire.
+La campagne economique s'arrete vers 148 unites
+de temps deterministe median. Sa trajectoire ne
+permet donc pas une comparaison aux budgets eleves.
 
-Le voisinage 2 avec un budget de 10 obtient les meilleurs
-resultats moyens apres 26 generations parmi les quatre
-configurations comparees.
+Aucun meilleur compromis global a effort egal
+ne peut etre etabli avec les donnees actuelles.
 
-Ces recommandations sont propres au protocole et a
-l'instance bench_4.
+Une serie economique prolongee jusqu'a environ
+3000 unites de temps deterministe est proposee.
+
+Les proportions de graines faisables indiquent
+les executions ayant atteint au moins une solution
+faisable avant le budget considere.
 
 ## Reproductibilite
 

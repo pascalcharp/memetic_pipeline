@@ -98,19 +98,19 @@ generations suivantes.
 
 ### Temps deterministe cumule
 
-| Budget | Mediane Sans LS | Mediane Avec LS | p brute |
-|---|---:|---:|---:|
-| 50 | 21000158 | 23000176 | 0.202917 |
-| 75 | 7000139 | 10000125 | 0.137283 |
-| 100 | 2000069 | 3000068 | 0.726955 |
+| Budget | Mediane Sans LS | Faisables Sans LS | Mediane Avec LS | Faisables Avec LS | p brute |
+|---|---:|---:|---:|---:|---:|
+| 50 | 21000158 | 0/21 | 23000176 | 0/21 | 0.202917 |
+| 75 | 7000139 | 3/21 | 10000125 | 2/21 | 0.137283 |
+| 100 | 2000069 | 12/21 | 3000068 | 7/21 | 0.726955 |
 
 ### Propagations cumulees
 
-| Budget | Mediane Sans LS | Mediane Avec LS | p brute |
-|---|---:|---:|---:|
-| 100000000 | 31000126 | 37000211 | 0.075980 |
-| 200000000 | 7000192 | 11000084 | 0.038438 |
-| 250000000 | 3000112 | 3000130 | 0.373725 |
+| Budget | Mediane Sans LS | Faisables Sans LS | Mediane Avec LS | Faisables Avec LS | p brute |
+|---|---:|---:|---:|---:|---:|
+| 100000000 | 31000126 | 0/21 | 37000211 | 0/21 | 0.075980 |
+| 200000000 | 7000192 | 2/21 | 11000084 | 2/21 | 0.038438 |
+| 250000000 | 3000112 | 9/21 | 3000130 | 5/21 | 0.373725 |
 
 Les comparaisons a faible effort ne montrent pas
 d'avantage systematique de la recherche locale

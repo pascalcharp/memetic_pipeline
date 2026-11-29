@@ -4,18 +4,22 @@ import math
 from statistics import median
 from typing import Any
 
-from experiments.analysis.analyze_bench4 import load_results
+from experiments.analysis.analyze_bench4 import (
+    ECONOMIQUE, BUDGET, VOISINAGE, CANDIDATE,
+    QUALITE, SANS_LS, GENERATION_CHECKPOINTS,
+    load_results,
+)
 from experiments.analysis.analyze_random_witness import wilcoxon_signed_rank
 
 METRICS = ("deterministic_time", "propagations")
 
 COMPARISONS = (
-    ("economique", "budget"),
-    ("sans_ls", "economique"),
-    ("economique", "voisinage"),
-    ("budget", "candidate"),
-    ("voisinage", "candidate"),
-    ("qualite", "candidate"),
+    (ECONOMIQUE, BUDGET),
+    (SANS_LS, ECONOMIQUE),
+    (ECONOMIQUE, VOISINAGE),
+    (BUDGET, CANDIDATE),
+    (VOISINAGE, CANDIDATE),
+    (QUALITE, CANDIDATE),
 )
 
 BUDGETS = {
@@ -36,6 +40,16 @@ BUDGETS = {
 }
 
 
+class EffortMessages:
+    """Messages d'erreur des trajectoires."""
+
+    INCOMPLETE = "Trajectoire incomplete"
+    DUPLICATE_EFFORT = "Efforts dupliques"
+    DUPLICATE_COST = "Couts dupliques"
+    INVALID_EFFORT = "Effort invalide : {metric}"
+    INCONSISTENT_TOTAL = "Effort cumule incoherent : {metric}"
+
+
 def trajectory(
     run: dict[str, Any],
     metric: str,
@@ -54,13 +68,13 @@ def trajectory(
     expected = set(range(run["generations"] + 1))
 
     if set(efforts) != expected or set(costs) != expected:
-        raise ValueError("Trajectoire incomplete")
+        raise ValueError(EffortMessages.INCOMPLETE)
 
     if len(efforts) != len(run["solver_effort_by_generation"]):
-        raise ValueError("Efforts dupliques")
+        raise ValueError(EffortMessages.DUPLICATE_EFFORT)
 
     if len(costs) != len(run["cost_statistics"]):
-        raise ValueError("Couts dupliques")
+        raise ValueError(EffortMessages.DUPLICATE_COST)
 
     cumulative = 0.0
     best = float("inf")
@@ -73,7 +87,7 @@ def trajectory(
             value = 0
 
         if value is None or not math.isfinite(value) or value < 0:
-            raise ValueError(f"Effort invalide : {metric}")
+            raise ValueError(EffortMessages.INVALID_EFFORT.format(metric=metric))
 
         cumulative += value
         best = min(best, costs[generation]["total_min"])
@@ -86,7 +100,7 @@ def trajectory(
         rel_tol=1e-8,
         abs_tol=1e-6,
     ):
-        raise ValueError(f"Effort cumule incoherent : {metric}")
+        raise ValueError(EffortMessages.INCONSISTENT_TOTAL.format(metric=metric))
 
     return points
 
@@ -103,6 +117,18 @@ def best_at(
     ]
 
     return eligible[-1] if eligible else None
+
+
+def feasible_at(
+    run: dict[str, Any],
+    generation: int,
+) -> bool:
+    """Indique si une solution faisable a ete trouvee avant cette generation."""
+    return any(
+        event["generation"] <= generation
+        and event["feasible_count"] > 0
+        for event in run["cost_statistics"]
+    )
 
 
 def main() -> None:
@@ -134,6 +160,8 @@ def main() -> None:
                     continue
 
                 pairs = []
+                feasible_a = 0
+                feasible_b = 0
 
                 for seed in sorted(groups[a]):
                     first = best_at(trajectories[a][seed], budget)
@@ -141,11 +169,31 @@ def main() -> None:
 
                     if first is not None and second is not None:
                         pairs.append((first, second))
+                        feasible_a += feasible_at(
+                            groups[a][seed], first[0]
+                        )
+                        feasible_b += feasible_at(
+                            groups[b][seed], second[0]
+                        )
 
                 print(f"\nBudget : {budget}")
-                print(f"Paires observables : {len(pairs)}/21")
+                seed_count = len(groups[a])
 
-                if len(pairs) != 21:
+                print(f"Paires observables : {len(pairs)}/{seed_count}")
+
+                if pairs:
+                    print(
+                        f"Graines faisables {a} : "
+                        f"{feasible_a}/{len(pairs)} "
+                        f"({100 * feasible_a / len(pairs):.2f} %)"
+                    )
+                    print(
+                        f"Graines faisables {b} : "
+                        f"{feasible_b}/{len(pairs)} "
+                        f"({100 * feasible_b / len(pairs):.2f} %)"
+                    )
+
+                if len(pairs) != seed_count:
                     print("Comparaison complete indisponible.")
                     continue
 
@@ -182,7 +230,7 @@ def main() -> None:
     for group, runs in groups.items():
         print(f"\n--- {group} ---")
 
-        for generation in (0, 5, 10, 15, 20, 26):
+        for generation in GENERATION_CHECKPOINTS:
             values = [
                 event["distinct_costs"]
                 for run in runs.values()

@@ -332,5 +332,32 @@ class TestBench4Statistics(unittest.TestCase):
         self.assertIn("p=0.9, p_holm=0.9", result)
 
 
+
+
+class TestFeasibleAt(unittest.TestCase):
+    """Tests de la faisabilite aux budgets communs."""
+
+    def setUp(self) -> None:
+        self.run = {
+            "cost_statistics": [
+                {"generation": 0, "feasible_count": 0},
+                {"generation": 1, "feasible_count": 1},
+                {"generation": 2, "feasible_count": 0},
+            ]
+        }
+
+    def test_before_first_feasible_solution(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import feasible_at
+        self.assertFalse(feasible_at(self.run, 0))
+
+    def test_first_feasible_solution(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import feasible_at
+        self.assertTrue(feasible_at(self.run, 1))
+
+    def test_feasibility_preserved_in_history(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import feasible_at
+        self.assertTrue(feasible_at(self.run, 2))
+
+
 if __name__ == "__main__":
     unittest.main()

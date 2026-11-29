@@ -206,6 +206,76 @@ class TestRunSeries(unittest.TestCase):
         executor.assert_not_called()
         self.assertEqual(results, (path,))
 
+    def test_real_effort_budget_resume(self) -> None:
+        """Une serie arretee a l'effort ne doit pas etre relancee."""
+        document = json.loads(
+            self.config_path.read_text(encoding="utf-8")
+        )
+
+        document["settings"].update({
+            "generations": 80,
+            "initial_local_search": True,
+            "deterministic_time_units": 1.0,
+        })
+
+        document["strategies"] = {
+            "termination": {
+                "name": "effort_budget",
+                "parameters": {
+                    "budget": 0.001,
+                    "metric": "deterministic_time",
+                },
+            },
+        }
+
+        self.config_path.write_text(
+            json.dumps(document), encoding="utf-8"
+        )
+
+        first = run_series(
+            self.config_dir,
+            workers=1,
+            results_root=self.results_root,
+            log_path=self.log_path,
+        )
+
+        self.assertEqual(len(first), 1)
+
+        result = json.loads(
+            first[0].read_text(encoding="utf-8")
+        )
+
+        self.assertLess(
+            result["generations"],
+            document["settings"]["generations"],
+        )
+
+        self.assertGreaterEqual(
+            result["solver_effort"]["deterministic_time"],
+            0.001,
+        )
+
+        original_log = self.log_path.read_bytes()
+        original_result = first[0].read_bytes()
+
+        second = run_series(
+            self.config_dir,
+            workers=1,
+            results_root=self.results_root,
+            log_path=self.log_path,
+        )
+
+        self.assertEqual(first, second)
+        self.assertEqual(
+            len(list(self.results_root.rglob("*.json"))), 1
+        )
+        self.assertEqual(
+            self.log_path.read_bytes(), original_log
+        )
+        self.assertEqual(
+            second[0].read_bytes(), original_result
+        )
+
     def test_resume_recovers_missing_log_entry(self) -> None:
         self.write_result()
 

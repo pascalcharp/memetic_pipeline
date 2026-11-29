@@ -88,9 +88,12 @@ Le meilleur cout observe est 22, atteint par
 la configuration voisinage avec la graine 13
 et la configuration candidate avec la graine 9.
 
-L'optimalite de ce cout n'est pas etablie.
+L'optimum de bench_4 est prouve a 10
+(voir docs/PROBLEME.md). Le meilleur cout observe
+presente donc un ecart absolu de 12 et un ecart
+relatif de 120 % par rapport a l'optimum.
 
-## Effort moyen
+## Effort moyen du solveur
 
 | Configuration | Appels | Propagations (millions) | Temps deterministe | SolveTime (s) | Duree murale (s) |
 |---|---:|---:|---:|---:|---:|
@@ -103,6 +106,15 @@ L'optimalite de ce cout n'est pas etablie.
 
 Toutes les executions sont incluses dans les
 statistiques d'effort.
+
+SolveTime et la duree murale sont fournis a titre
+indicatif uniquement. Les comparaisons d'effort
+reposent sur le temps deterministe et les propagations.
+
+Les temps deterministes medians sont d'environ
+148 pour l'economique, le budget et sans_ls,
+1988 pour le voisinage, 3180 pour la candidate
+et 3649 pour la qualite.
 
 Un nombre identique d'appels au solveur ne
 correspond pas necessairement a un effort identique.
@@ -166,7 +178,23 @@ Aucun budget commun permettant une comparaison
 complete entre budget et candidate n'a ete
 observe dans les seuils testes.
 
-## Configurations retenues
+## Faisabilite aux budgets communs
+
+| Budget deterministe | Configuration A | Faisables A | Configuration B | Faisables B |
+|---:|---|---:|---|---:|
+| 100 | Economique | 7/21 | Voisinage | 0/21 |
+| 1000 | Voisinage | 2/21 | Candidate | 1/21 |
+| 1500 | Voisinage | 12/21 | Candidate | 6/21 |
+| 2000 | Qualite | 11/21 | Candidate | 20/21 |
+| 2500 | Qualite | 20/21 | Candidate | 21/21 |
+| 2800 | Qualite | 21/21 | Candidate | 21/21 |
+
+Les proportions correspondent aux graines ayant
+atteint au moins une solution faisable avant le
+budget considere. Les couts de l'ordre du million
+incluent des penalites d'infaisabilite.
+
+## Configurations de reference a 26 generations
 
 | Parametre | Economique | Intermediaire | Haute qualite |
 |---|---:|---:|---:|
@@ -184,15 +212,23 @@ observe dans les seuils testes.
 La configuration haute qualite correspond a
 la serie candidate.
 
-Ces recommandations sont conditionnelles aux
-ressources disponibles et au protocole etudie.
+Ces configurations de reference decrivent les
+resultats a nombre de generations egal.
+
+La candidate consomme environ 21 fois plus
+d'effort deterministe median que l'economique.
+Elle ne constitue donc pas un meilleur compromis
+demontre a effort egal.
+
+La troncature des trajectoires economiques empeche
+une comparaison complete aux budgets eleves.
 
 ## Limites
 
 - Une seule instance est etudiee dans ce rapport.
 - Les parametres maintenus constants ne sont
   pas revalides individuellement sur bench_4.
-- L'optimalite du meilleur cout observe est inconnue.
+- Aucune execution de cette campagne n'atteint l'optimum prouve de 10.
 - Les moyennes propres peuvent porter sur
   des sous-ensembles de graines differents.
 - Les graines communes permettent un appariement,

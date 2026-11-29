@@ -34,7 +34,7 @@ sur 21 graines, de 0 a 20.
 |---|---:|---:|
 | bench_2 | 38 | 38 |
 | bench_3 | 16 | 17 |
-| bench_4 | Inconnu | 22 |
+| bench_4 | 10 | 22 |
 
 L'algorithme atteint regulierement l'optimum
 sur bench_2.
@@ -43,7 +43,8 @@ Sur bench_3, aucune configuration etudiee dans
 les campagnes initiales n'atteint l'optimum.
 
 Sur bench_4, le meilleur cout observe est 22.
-Son optimalite n'est pas etablie.
+L'optimum prouve est 10 (docs/PROBLEME.md).
+L'ecart relatif du meilleur cout observe est de 120 %.
 
 Les valeurs absolues des couts ne sont pas
 directement comparables entre instances.
@@ -87,12 +88,12 @@ avec les budgets etudies.
 
 ### Bench_4
 
-| Configuration | Voisinage | Budget | Moyenne propre | SolveTime moyen (s) |
+| Configuration | Voisinage | Budget | Moyenne propre | Temps deterministe moyen |
 |---|---:|---:|---:|---:|
-| Economique | 1 | 5 | 42.00 | 153.51 |
-| Budget | 1 | 10 | 42.60 | 154.45 |
-| Voisinage | 2 | 5 | 34.67 | 1868.76 |
-| Candidate | 2 | 10 | 28.81 | 2919.19 |
+| Economique | 1 | 5 | 42.00 | 150.48 |
+| Budget | 1 | 10 | 42.60 | 150.52 |
+| Voisinage | 2 | 5 | 34.67 | 1978.95 |
+| Candidate | 2 | 10 | 28.81 | 3158.21 |
 
 Pour un voisinage de taille 1, augmenter le
 budget de 5 a 10 n'apporte aucun avantage
@@ -125,7 +126,7 @@ avec un voisinage de taille 2 et un budget de 10.
 | Solutions propres | 21/21 | 21/21 |
 | Cout moyen | 28.81 | 32.05 |
 | Ecart-type | 3.74 | 5.63 |
-| SolveTime moyen (s) | 2919.19 | 3147.96 |
+| Temps deterministe moyen | 3158.21 | 3622.29 |
 | Propagations moyennes (millions) | 7083.65 | 8151.76 |
 
 Le ratio NR3/NM12 obtient un meilleur compromis
@@ -161,8 +162,14 @@ n'est pas necessaire pour atteindre l'optimum.
 Sur bench_3, elle favorise la robustesse
 des solutions finales.
 
-Sur bench_4, son activation ameliore 18 des
-21 couts finaux apparies par graine.
+Sur bench_4, l'activation de la recherche locale
+initiale dans la configuration economique
+(voisinage 1, budget 5, NR3/NM12) ameliore
+18 des 21 couts finaux apparies par graine.
+
+Cet effet est mesure a 26 generations.
+La recherche locale initiale n'a pas ete
+evaluee separement avec la configuration candidate.
 
 La difference demeure significative apres
 correction de Holm (p = 0.005183).
@@ -189,10 +196,10 @@ sans extrapolation des trajectoires.
 
 A 100 unites de temps deterministe :
 
-| Configuration | Generation mediane | Cout median |
-|---|---:|---:|
-| Economique | 8 | 3000068 |
-| Voisinage | 0 | 45000152 |
+| Configuration | Generation mediane | Cout median | Faisables |
+|---|---:|---:|---:|
+| Economique | 8 | 3000068 | 7/21 |
+| Voisinage | 0 | 45000152 | 0/21 |
 
 Le voisinage de taille 1 progresse davantage
 sous un faible budget.
@@ -201,10 +208,10 @@ sous un faible budget.
 
 A 1500 unites de temps deterministe :
 
-| Configuration | Generation mediane | Cout median |
-|---|---:|---:|
-| Voisinage | 16 | 98 |
-| Candidate | 7 | 4000070 |
+| Configuration | Generation mediane | Cout median | Faisables |
+|---|---:|---:|---:|
+| Voisinage | 16 | 98 | 12/21 |
+| Candidate | 7 | 4000070 | 6/21 |
 
 Un budget de recherche locale de 5 peut etre
 preferable a un budget de 10 lorsque l'effort
@@ -214,10 +221,10 @@ total est limite.
 
 A 2800 unites de temps deterministe :
 
-| Configuration | Cout median |
-|---|---:|
-| Candidate | 32 |
-| Qualite | 39 |
+| Configuration | Cout median | Faisables |
+|---|---:|---:|
+| Candidate | 32 | 21/21 |
+| Qualite | 39 | 21/21 |
 
 Le ratio NR3/NM12 presente un compromis
 favorable dans cette comparaison.
@@ -275,7 +282,7 @@ Les campagnes initiales de bench_2 et bench_3
 reposent principalement sur des analyses
 descriptives.
 
-## 11. Configurations recommandees
+## 11. Configurations de reference
 
 ### Parametres communs
 
@@ -320,17 +327,30 @@ pas revalides individuellement sur bench_4.
 La configuration de qualite de bench_3 est
 celle validee dans la campagne initiale.
 
-Sur bench_4, une configuration intermediaire
-est egalement retenue : NR3/NM12, voisinage 2,
-budget 5 et recherche locale initiale activee.
+Sur bench_4, la configuration candidate obtient
+les meilleurs couts finaux moyens a 26 generations.
+
+Cependant, elle consomme environ 21 fois plus
+de temps deterministe median que l'economique.
+
+Le voisinage 2 avec un budget de 5 est preferable
+a la candidate au seuil de 1500 unites.
+
+Les trajectoires economiques s'arretent vers
+148 unites de temps deterministe median.
+Il est impossible de conclure a un meilleur
+compromis global a effort egal.
+
+Une serie economique arretee par effort_budget
+vers 3000 unites est proposee pour completer
+cette comparaison.
 
 ## 12. Limites
 
 - Trois instances seulement sont considerees.
 - Les campagnes ne couvrent pas toutes les
   combinaisons possibles de parametres.
-- L'optimalite du meilleur cout de bench_4
-  n'est pas etablie.
+- L'optimum prouve de bench_4 n'est pas atteint.
 - Les couts propres sont conditionnels a
   l'obtention d'une solution propre.
 - Les comparaisons a effort egal utilisent

@@ -9,23 +9,51 @@ from typing import Any
 from experiments.analysis.analyze_random_witness import wilcoxon_signed_rank
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
-SEEDS = tuple(range(21))
+SEED_COUNT = 21
+GENERATION_COUNT = 26
+LATE_GENERATION = 24
+GENERATION_CHECKPOINTS = (0, 5, 10, 15, 20, GENERATION_COUNT)
+INSTANCE_NAME = "bench_4"
+EXPERIMENT_PREFIX = "bench4_"
+MASTER_SEED = "master_seed"
+SIGNIFICANCE_LEVEL = 0.05
+
+ECONOMIQUE = "economique"
+BUDGET = "budget"
+VOISINAGE = "voisinage"
+CANDIDATE = "candidate"
+QUALITE = "qualite"
+SANS_LS = "sans_ls"
+CALIBRATION = "calibration"
+
+SEEDS = tuple(range(SEED_COUNT))
+
+
+class AnalysisMessages:
+    """Messages d'erreur des analyses."""
+
+    DUPLICATE = "Doublon : {group}, graine {seed}"
+    INVALID_INSTANCE = "Instance invalide : {path}"
+    INVALID_GENERATIONS = "Generations invalides : {path}"
+    DIRTY_CODE = "Code non propre : {path}"
+    INVALID_SEEDS = "Graines invalides : {group}"
+
 GROUPS = (
-    "economique",
-    "budget",
-    "voisinage",
-    "candidate",
-    "qualite",
-    "sans_ls",
+    ECONOMIQUE,
+    BUDGET,
+    VOISINAGE,
+    CANDIDATE,
+    QUALITE,
+    SANS_LS,
 )
 
 COMPARISONS = (
-    ("economique", "budget"),
-    ("voisinage", "candidate"),
-    ("economique", "voisinage"),
-    ("budget", "candidate"),
-    ("qualite", "candidate"),
-    ("sans_ls", "economique"),
+    (ECONOMIQUE, BUDGET),
+    (VOISINAGE, CANDIDATE),
+    (ECONOMIQUE, VOISINAGE),
+    (BUDGET, CANDIDATE),
+    (QUALITE, CANDIDATE),
+    (SANS_LS, ECONOMIQUE),
 )
 
 EFFORT_FIELDS = (
@@ -43,40 +71,40 @@ def load_results() -> dict[str, dict[int, Run]]:
     """Charge et valide les resultats des six series."""
     groups = {group: {} for group in GROUPS}
 
-    for path in sorted(RESULTS.rglob("bench4_*.json")):
+    for path in sorted(RESULTS.rglob(EXPERIMENT_PREFIX + "*.json")):
         run = json.loads(path.read_text(encoding="utf-8"))
 
         group = (
             run["experiment"]
-            .removeprefix("bench4_")
+            .removeprefix(EXPERIMENT_PREFIX)
             .rsplit("_s", 1)[0]
         )
 
-        if group == "calibration":
-            group = "economique"
+        if group == CALIBRATION:
+            group = ECONOMIQUE
 
         if group not in groups:
             continue
 
-        seed = run["settings"]["master_seed"]
+        seed = run["settings"][MASTER_SEED]
 
         if seed in groups[group]:
-            raise ValueError(f"Doublon : {group}, graine {seed}")
+            raise ValueError(AnalysisMessages.DUPLICATE.format(group=group, seed=seed))
 
-        if run["instance"] != "bench_4":
-            raise ValueError(f"Instance invalide : {path}")
+        if run["instance"] != INSTANCE_NAME:
+            raise ValueError(AnalysisMessages.INVALID_INSTANCE.format(path=path))
 
-        if run["generations"] != 26:
-            raise ValueError(f"Generations invalides : {path}")
+        if run["generations"] != GENERATION_COUNT:
+            raise ValueError(AnalysisMessages.INVALID_GENERATIONS.format(path=path))
 
         if run["git_dirty"]:
-            raise ValueError(f"Code non propre : {path}")
+            raise ValueError(AnalysisMessages.DIRTY_CODE.format(path=path))
 
         groups[group][seed] = run
 
     for group, runs in groups.items():
         if sorted(runs) != list(SEEDS):
-            raise ValueError(f"Graines invalides : {group}")
+            raise ValueError(AnalysisMessages.INVALID_SEEDS.format(group=group))
 
     return groups
 
@@ -237,13 +265,13 @@ def analyze_convergence(runs: dict[int, Run]) -> None:
     print("\n--- Derniere amelioration observee ---")
     describe(last_improvement)
 
-    print("Derniere amelioration a partir de G24 :", sum(
-        generation >= 24 for generation in last_improvement
+    print(f"Derniere amelioration a partir de G{LATE_GENERATION} :", sum(
+        generation >= LATE_GENERATION for generation in last_improvement
     ))
 
     print("\n--- Evolution du cout minimal de la population ---")
 
-    for generation in (0, 5, 10, 15, 20, 26):
+    for generation in GENERATION_CHECKPOINTS:
         values = [
             history[generation]
             for history in histories.values()
@@ -350,7 +378,7 @@ def analyze_pairs(
             f"{a} -> {b} : "
             f"p={p_value:.8g}, "
             f"p_holm={adjusted:.8g}, "
-            f"significatif={adjusted < 0.05}"
+            f"significatif={adjusted < SIGNIFICANCE_LEVEL}"
         )
 
 

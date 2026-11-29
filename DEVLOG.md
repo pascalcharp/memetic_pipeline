@@ -1294,3 +1294,20 @@ des derniers changements de main.
 
 **Travail restant.** Comparaison avec les témoins CP-SAT
 et campagne bench_5. La tâche 10h globale reste ouverte.
+
+## 2026-11-29 — Étape 10h : corrections de la PR #25 (Mély)
+
+- Correction de la reprise des séries arrêtées par effort_budget.
+- Ajout d'un test réel sur bench_1 vérifiant l'absence de duplication
+  des résultats et du journal lors de la reprise.
+- Ajout des proportions de graines faisables aux budgets communs
+  et de trois tests associés.
+- Révision des conclusions de bench_4 à effort égal.
+- Correction de l'optimum prouvé de bench_4 (10).
+- Clarification des mesures d'effort et de la recherche locale initiale.
+- Réorganisation des constantes et des messages d'erreur.
+- Préparation de 21 configurations économiques prolongées jusqu'à
+  3000 unités de temps déterministe, avec un plafond de 1000 générations.
+- Validation complète : 815 tests, aucun échec, 6 ignorés.
+- Assistance IA pour les modifications, les tests et la rédaction.
+

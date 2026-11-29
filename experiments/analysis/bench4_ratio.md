@@ -44,7 +44,7 @@ Le tournoi est de taille 2 et une elite est conservee.
 | Appels moyens | 486 | 486 |
 
 La candidate reduit le cout moyen d'environ 10.1 %,
-le SolveTime moyen de 7.3 % et les propagations
+le temps deterministe moyen de 12.8 % et les propagations
 moyennes de 13.1 %.
 
 Elle presente egalement une dispersion plus faible
@@ -79,11 +79,11 @@ observables.
 
 ### Temps deterministe cumule
 
-| Budget | Mediane Qualite | Mediane Candidate | p brute |
-|---|---:|---:|---:|
-| 2000 | 1000072 | 52 | 0.006281 |
-| 2500 | 46 | 36 | 0.039313 |
-| 2800 | 39 | 32 | 0.004746 |
+| Budget | Mediane Qualite | Faisables Qualite | Mediane Candidate | Faisables Candidate | p brute |
+|---|---:|---:|---:|---:|---:|
+| 2000 | 1000072 | 11/21 | 52 | 20/21 | 0.006281 |
+| 2500 | 46 | 20/21 | 36 | 21/21 | 0.039313 |
+| 2800 | 39 | 21/21 | 32 | 21/21 | 0.004746 |
 
 A un budget de 2800, la candidate ameliore 17 graines
 sur 21. Elle atteint une generation mediane de 21,
@@ -91,10 +91,10 @@ contre 17 pour la configuration qualite.
 
 ### Propagations cumulees
 
-| Budget | Mediane Qualite | Mediane Candidate | p brute |
-|---|---:|---:|---:|
-| 4000000000 | 2000066 | 90 | 0.017547 |
-| 6000000000 | 43 | 35 | 0.006087 |
+| Budget | Mediane Qualite | Faisables Qualite | Mediane Candidate | Faisables Candidate | p brute |
+|---|---:|---:|---:|---:|---:|
+| 4000000000 | 2000066 | 9/21 | 90 | 14/21 | 0.017547 |
+| 6000000000 | 43 | 21/21 | 35 | 21/21 | 0.006087 |
 
 Ces resultats renforcent l'interet du ratio NR3/NM12
 lorsque l'effort total est limite.
@@ -105,7 +105,8 @@ comparaisons multiples.
 
 ## Conclusion
 
-Le ratio NR3/NM12 est retenu pour bench_4 en raison
+Parmi les deux ratios compares avec un voisinage de taille 2,
+NR3/NM12 est retenu en raison
 de son compromis entre qualite, dispersion des
 resultats et effort du solveur.
 
