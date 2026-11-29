@@ -6,7 +6,7 @@ Pour **brancher** une stratégie, ou en **écrire** une nouvelle, voir [`HOWTO.m
 
 Légende de la colonne « Réf. » : ✅ utilisée par l'assemblage de référence ; ➖ disponible, à brancher soi-même.
 
-La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation et le critère d'arrêt (étape 10k) sont au catalogue.
+La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation, le critère d'arrêt et le voisinage de la recherche locale (étape 10k) sont au catalogue.
 
 1. [Encodage](#1-encodage)
 2. [Initialisation](#2-initialisation)
@@ -131,11 +131,11 @@ Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `
 
 **Modèle dur sur les individus faisables** (étape 10k). Avec un `feasible_adapter`, une entrée faisable (ni violation structurelle, ni violation de couverture) est ré-optimisée par lui, avec sa borne ; les entrées infaisables restent à `adapter`. On y met le modèle `REFERENCE` : le sous-problème reste satisfiable, puisque l'entrée en est une solution. Les solutions sont les mêmes qu'avec le modèle assoupli borné (une violation coûte plus que la borne) ; seule la propagation change. Mesuré sur bench_3 : environ 12 % d'effort en moins par appel, coût identique.
 
-Le **voisinage** choisit les employés libérés ; interface `Neighborhood`, même fichier :
+Le **voisinage** choisit les employés libérés ; rôle `neighborhood` au catalogue (étape 10k), interface `Neighborhood`, même fichier :
 
-| Classe | Paramètres | Réf. |
-|---|---|---|
-| `RandomEmployeesNeighborhood` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) | ✅ `AssemblySettings.neighborhood_size` |
+| Classe | Nom | Paramètres | Réf. |
+|---|---|---|---|
+| `RandomEmployeesNeighborhood` | `random_employees` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) ; le catalogue passe `AssemblySettings.neighborhood_size`, pas un paramètre du choix | ✅ |
 
 **`RandomEmployeesNeighborhood`**. Libère `size` employés tirés au hasard, **plus** tous les employés structurellement infaisables (ils doivent être réparés). `size = 0` ne libère que les infaisables ; `size ≥` nombre d'employés libère tout l'horaire (résolution complète). Plus `size` est grand, plus le sous-problème est gros et la charge du solveur élevée.
 
