@@ -13,6 +13,13 @@ qui sont des contraintes dures dans le modèle, deviennent ici des pénalités (
     - les violations structurelles d'un quart, telles que les rapporte ``FeasibilityChecker``.
 
 Le résultat est une décomposition (``CostBreakdown``, décision D8), pas seulement un scalaire.
+
+Le coût se décompose aussi dans l'espace (étape 10k) : ``CostEvaluator.cell_costs`` donne, pour chaque cellule
+(période, activité), les deux termes de ``cout_total`` et la pénalité de non-couverture, et
+``CostEvaluator.period_costs`` leur somme par période. Les pénalités structurelles portent sur un employé, pas sur
+une cellule : elles n'y figurent pas. Ils servent à guider
+la recherche locale vers les moments de la journée les plus coûteux. Le coût ne se répartit pas par employé : il ne
+dépend que du nombre d'employés présents dans chaque cellule, et les employés sont interchangeables.
 """
 
 from dataclasses import dataclass
@@ -21,7 +28,7 @@ import numpy as np
 
 from src.model.feasibility import FeasibilityChecker
 from src.model.horaire import Horaire
-from src.model.shift_rules import ShiftStructure
+from src.model.shift_rules import ModelIndexing, ShiftStructure
 from src.utils.io import ProblemInstance
 
 
@@ -79,6 +86,36 @@ class CostBreakdown:
         return self.coverage_violations == 0 and self.structural_violations == 0
 
 
+@dataclass(frozen=True, eq=False)
+class CellCosts:
+    """Coût de chaque cellule (période, activité) d'un horaire (étape 10k).
+
+    ``under[p - 1, a - 1]`` est le coût des employés manquants dans la cellule (p, a), ``over[p - 1, a - 1]`` celui des
+    employés de trop : les deux termes de ``cout_total``. ``coverage_penalty[p - 1, a - 1]`` vaut le poids de la
+    pénalité de couverture si la cellule viole « au moins 1 employé si demande > 0 », 0 sinon. Le sous-coût d'une
+    cellule non couverte peut être faible (1 ou 2 sur bench_3, 0 sur bench_1) : sans la pénalité, une violation
+    serait presque invisible.
+
+    Les trois tableaux ont la forme (period_count, activity_count) de ``instance.demand`` ; les périodes hors de la
+    plage utile valent 0. Ils sont en lecture seule.
+    """
+
+    under: np.ndarray
+    over: np.ndarray
+    coverage_penalty: np.ndarray
+
+    @property
+    def coverage_cost(self) -> np.ndarray:
+        """Coût de couverture de chaque cellule : ``under + over``. Sa somme vaut ``CostBreakdown.coverage_cost``."""
+        return self.under + self.over
+
+    @property
+    def total(self) -> np.ndarray:
+        """Coût de couverture plus pénalité de couverture, par cellule. Sa somme vaut ``CostBreakdown.coverage_cost``
+        plus les pénalités de couverture (sans les pénalités structurelles)."""
+        return self.coverage_cost + self.coverage_penalty
+
+
 class CostEvaluator:
     """Évalue des horaires pour une instance donnée. Ne modifie jamais l'horaire qu'on lui passe."""
 
@@ -118,6 +155,47 @@ class CostEvaluator:
 
         return total
 
+    def useful_period_mask(self) -> np.ndarray:
+        """Masque booléen de forme (period_count, 1) : vrai pour les périodes de la plage utile."""
+        periods = np.arange(self.instance.period_count) + ModelIndexing.FIRST_INDEX
+        in_useful_range = (periods >= self.instance.first_useful_period) & (periods <= self.instance.last_useful_period)
+        return in_useful_range[:, np.newaxis]
+
+    def coverage_violation_cells(self, coverage: np.ndarray) -> np.ndarray:
+        """Masque booléen de la forme de la demande : vrai pour les cellules de la plage utile où ``demande > 0`` et
+        où personne ne travaille (``coverage`` est le résultat de ``coverage_totals``)."""
+        return self.useful_period_mask() & (self.instance.demand > 0) & (coverage == 0)
+
+    def cell_costs_from(self, coverage: np.ndarray) -> CellCosts:
+        """``CellCosts`` pour le tableau ``coverage`` (le résultat de ``coverage_totals``)."""
+        useful = self.useful_period_mask()
+        difference = self.instance.demand - coverage
+        shortage = np.where(useful, np.maximum(0, difference), 0)
+        surplus = np.where(useful, np.maximum(0, -difference), 0)
+
+        under = shortage * self.instance.under_cost
+        over = surplus * self.instance.over_cost
+        coverage_penalty = self.coverage_violation_cells(coverage) * self.weights.coverage_violation
+        for array in (under, over, coverage_penalty):
+            array.setflags(write=False)
+        return CellCosts(under=under, over=over, coverage_penalty=coverage_penalty)
+
+    def cell_costs(self, horaire: Horaire) -> CellCosts:
+        """Coût de sous-couverture, de surcouverture et pénalité de couverture de chaque cellule (période, activité)
+        de ``horaire``.
+
+        Défini pour tout horaire, faisable ou non, comme ``coverage_totals``. Les sommes de ``under`` et de ``over``
+        valent ``under_coverage_cost`` et ``over_coverage_cost`` de ``evaluate`` ; celle de ``coverage_penalty``,
+        ``coverage_violations`` fois le poids de la pénalité de couverture.
+        """
+        return self.cell_costs_from(self.coverage_totals(horaire))
+
+    def period_costs(self, horaire: Horaire) -> np.ndarray:
+        """Coût de chaque période de ``horaire``, pénalités de couverture comprises (``CellCosts.total`` sommé sur
+        les activités) : tableau de forme (period_count,), la période p à l'indice ``p - 1``. Sa somme vaut
+        ``coverage_cost`` plus les pénalités de couverture ; les périodes hors de la plage utile valent 0."""
+        return self.cell_costs(horaire).total.sum(axis=1)
+
     def evaluate(self, horaire: Horaire) -> CostBreakdown:
         """Décomposition du coût de ``horaire``, faisable ou non.
 
@@ -129,24 +207,18 @@ class CostEvaluator:
         # En premier, car si l'exception est levée, les autres calculs seront inutiles
         total_structural_violations = len(self.feasibility_checker.violations(horaire))
 
-        useful_range = slice(self.instance.first_useful_period - 1, self.instance.last_useful_period)
         coverage = self.coverage_totals(horaire)
-        useful_coverage = coverage[useful_range]
-        useful_demand = self.instance.demand[useful_range]
-        useful_under_cost = self.instance.under_cost[useful_range]
+        cell_costs = self.cell_costs_from(coverage)
+        total_under_cost = int(np.sum(cell_costs.under))
+        total_over_cost = int(np.sum(cell_costs.over))
 
-        diff = useful_demand - useful_coverage
-        shortage = np.maximum(0, diff)
-        surplus = np.maximum(0, -diff)
+        total_coverage_violations = int(np.count_nonzero(self.coverage_violation_cells(coverage)))
 
-        under_cost_matrix = shortage * useful_under_cost
-        total_under_cost = int(np.sum(under_cost_matrix))
-        total_over_cost = int(np.sum(surplus * self.instance.over_cost[useful_range]))
-
-        zero_coverage_cases = (useful_demand > 0) & (useful_coverage == 0)
-        total_coverage_violations = int(np.count_nonzero(zero_coverage_cases))
-
-        quasi_hard_cases = (shortage > 0) & (useful_under_cost >= EvaluationDefaults.QUASI_HARD_UNDER_COST)
+        quasi_hard_cases = (
+                self.useful_period_mask()
+                & (self.instance.demand > coverage)
+                & (self.instance.under_cost >= EvaluationDefaults.QUASI_HARD_UNDER_COST)
+        )
         total_quasi_hard_cells = int(np.count_nonzero(quasi_hard_cases))
 
         penalty_cost = (

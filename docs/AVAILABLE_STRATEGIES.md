@@ -191,6 +191,13 @@ Rôle `evaluator` (`src/model/evaluation.py`). Il n'y a pas d'interface : une se
 
 **`CostEvaluator`**. `evaluate(horaire)` rend un `CostBreakdown` : coût de sous-couverture, de sur-couverture, cellules quasi dures, violations de la couverture « au moins un », violations structurelles, pénalités, et `total`, le coût à minimiser. `is_feasible` est vrai s'il n'y a ni violation structurelle ni violation de la couverture « au moins un employé par activité » : depuis D12, cette couverture est une pénalité dans le coût, mais elle compte toujours pour la faisabilité.
 
+**Coût par cellule et par période** (étape 10k). `cell_costs(horaire)` rend un `CellCosts` : trois tableaux en lecture seule, de forme (périodes × activités), à 0 hors de la plage utile.
+- `under` (employés manquants × sous-coût) et `over` (employés de trop × surcoût) : les deux termes de `cout_total`, additionnés dans `coverage_cost` ;
+- `coverage_penalty` : le poids de la pénalité sur chaque cellule non couverte (demande > 0, personne) ;
+- `total` = `coverage_cost + coverage_penalty`.
+
+`period_costs(horaire)` somme `total` par période (tableau de longueur `period_count`, la période p à l'indice p − 1). Les sommes concordent exactement avec `evaluate` : coût de couverture plus pénalités de couverture. Les pénalités structurelles portent sur un employé, pas sur une cellule : elles n'y figurent pas. La pénalité est nécessaire, parce que le sous-coût d'une cellule non couverte peut être faible (1 ou 2 sur bench_3, 0 sur bench_1). Ils servent à guider la recherche locale vers les moments coûteux de la journée. Il n'y a pas de coût par employé : le coût d'une cellule ne dépend que du nombre d'employés présents, et les employés sont interchangeables.
+
 **Poids** (`PenaltyWeights`) : `coverage_violation = 1 000 000` et `structural_violation = 1 000 000` par violation (`EvaluationDefaults`). Le poids de couverture est aussi transmis au modèle `RELAXED`.
 
 ---

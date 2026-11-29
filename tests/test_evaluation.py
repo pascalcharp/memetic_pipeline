@@ -1,14 +1,17 @@
 """Tests de l'évaluation (src/model/evaluation.py) : décomposition du coût, totaux de couverture, pénalités."""
 
 import dataclasses
+import random
 import unittest
 
 import numpy as np
 
 from src.config import ProjectPaths
-from src.model.evaluation import CostBreakdown, CostEvaluator, EvaluationDefaults, PenaltyWeights
+from src.ga.chromosome import BlockEncoding
+from src.ga.initialization import RandomBlockInitializer
+from src.model.evaluation import CellCosts, CostBreakdown, CostEvaluator, EvaluationDefaults, PenaltyWeights
 from src.model.feasibility import EmployeeCountMismatchError, FeasibilityChecker
-from src.model.horaire import Horaire
+from src.model.horaire import Horaire, HoraireEmploye
 from src.model.shift_rules import ModelIndexing, ModelVariableNames
 from src.utils.io import InstanceFields, ProblemInstance, load_instance, parse_instance
 from tests.minizinc_probe import MiniZincModelProbe
@@ -52,6 +55,37 @@ PERIOD_AFTER_REFERENCE_SHIFT: int = 40
 PERIOD_IN_REFERENCE_BLOCK1: int = 12
 
 QUASI_HARD: int = EvaluationDefaults.QUASI_HARD_UNDER_COST
+
+# Horaires aléatoires des propriétés de cell_costs et period_costs : faisables (génomes de l'initialiseur) et bruts
+# (jalons et activités tirés sans règle, souvent infaisables), sur les cinq instances.
+RANDOM_SCHEDULE_SEED: int = 2026
+RANDOM_SCHEDULES_PER_KIND: int = 20
+BENCHMARK_NAMES: tuple[str, ...] = ("bench_1", "bench_2", "bench_3", "bench_4", "bench_5")
+RAW_MILESTONE_MARGIN: int = 3
+MILESTONES_PER_SHIFT: int = 5
+ACTIVITIES_PER_SHIFT: int = 4
+
+
+def raw_schedule(instance: ProblemInstance, rng: random.Random) -> Horaire:
+    """Horaire tiré sans règle : jalons quelconques, parfois hors de la journée, activités parfois hors domaine."""
+    employees = []
+    for _ in range(instance.employee_count):
+        milestones = [
+            rng.randint(-RAW_MILESTONE_MARGIN, instance.period_count + RAW_MILESTONE_MARGIN)
+            for _ in range(MILESTONES_PER_SHIFT)
+        ]
+        activities = tuple(rng.randint(ModelIndexing.NO_ACTIVITY, instance.activity_count + 1)
+                           for _ in range(ACTIVITIES_PER_SHIFT))
+        employees.append(HoraireEmploye(*milestones, activities=activities))
+    return Horaire(employees=tuple(employees))
+
+
+def random_schedules(instance: ProblemInstance, rng: random.Random) -> list[Horaire]:
+    encoding = BlockEncoding()
+    initializer = RandomBlockInitializer(instance, encoding)
+    valid = [encoding.decode(initializer.random_genome(rng)) for _ in range(RANDOM_SCHEDULES_PER_KIND)]
+    raw = [raw_schedule(instance, rng) for _ in range(RANDOM_SCHEDULES_PER_KIND)]
+    return valid + raw
 
 
 def instance_with(
@@ -204,6 +238,177 @@ class TestCoverageTotals(unittest.TestCase):
         )
         self.assertEqual(cells_of(totals), expected)
         self.assertTrue(FeasibilityChecker(instance_with()).violations(single(overlapping_shift)))
+
+
+class TestCellCosts(unittest.TestCase):
+    """``cell_costs`` et ``period_costs`` (étape 10k) : valeurs calculées à la main, quart de référence."""
+
+    def test_shape_matches_demand(self) -> None:
+        instance = instance_with()
+        costs = CostEvaluator(instance).cell_costs(single(REFERENCE_SHIFT))
+        self.assertIsInstance(costs, CellCosts)
+        self.assertEqual(costs.under.shape, instance.demand.shape)
+        self.assertEqual(costs.over.shape, instance.demand.shape)
+        self.assertEqual(CostEvaluator(instance).period_costs(single(REFERENCE_SHIFT)).shape,
+                         (instance.period_count,))
+
+    def test_arrays_are_read_only(self) -> None:
+        costs = CostEvaluator(instance_with()).cell_costs(single(REFERENCE_SHIFT))
+        for array in (costs.under, costs.over, costs.coverage_penalty):
+            with self.assertRaises(ValueError):
+                array[0, 0] = 1
+
+    def test_perfect_coverage_costs_nothing_anywhere(self) -> None:
+        evaluator = CostEvaluator(instance_with(demand_cells=dict.fromkeys(REFERENCE_WORK_CELLS, 1)))
+        costs = evaluator.cell_costs(single(REFERENCE_SHIFT))
+        self.assertEqual(cells_of(costs.total), {})
+        self.assertEqual(int(np.count_nonzero(evaluator.period_costs(single(REFERENCE_SHIFT)))), 0)
+
+    def test_over_coverage_is_on_each_worked_cell(self) -> None:
+        costs = CostEvaluator(instance_with()).cell_costs(single(REFERENCE_SHIFT))
+        self.assertEqual(cells_of(costs.over), dict.fromkeys(REFERENCE_WORK_CELLS, OVER_COST))
+        self.assertEqual(cells_of(costs.under), {})
+
+    def test_under_coverage_is_on_the_short_cell_only(self) -> None:
+        # Deux employés, demande de 2 à une cellule où un seul travaille : un employé manquant.
+        cell = (PERIOD_IN_REFERENCE_BLOCK1, 1)
+        other_shift = shift(10, 14, 19, 28, 37, activities=(2, 2, 2, 2))
+        instance = instance_with(demand_cells={cell: 2}, over_cost=0, employee_count=2)
+        costs = CostEvaluator(instance).cell_costs(Horaire(employees=(REFERENCE_SHIFT, other_shift)))
+        self.assertEqual(cells_of(costs.under), {cell: UNDER_COST})
+        self.assertEqual(cells_of(costs.over), {})
+
+    def test_missing_employees_multiply_the_under_cost(self) -> None:
+        # Trois employés au quart de référence, demande de 3 à une cellule après leur quart : trois manquants.
+        missing = 3
+        cell = (PERIOD_AFTER_REFERENCE_SHIFT, 2)
+        instance = instance_with(demand_cells={cell: missing}, over_cost=0, employee_count=missing)
+        costs = CostEvaluator(instance).cell_costs(Horaire(employees=(REFERENCE_SHIFT,) * missing))
+        self.assertEqual(cells_of(costs.under), {cell: missing * UNDER_COST})
+
+    def test_uncovered_cell_counts_its_under_cost_and_the_penalty(self) -> None:
+        cell = (PERIOD_AFTER_REFERENCE_SHIFT, 1)
+        evaluator = CostEvaluator(instance_with(demand_cells=dict.fromkeys(REFERENCE_WORK_CELLS, 1) | {cell: 1}))
+        horaire = single(REFERENCE_SHIFT)
+        costs = evaluator.cell_costs(horaire)
+        penalty = EvaluationDefaults.COVERAGE_VIOLATION_PENALTY
+        self.assertEqual(cells_of(costs.coverage_cost), {cell: UNDER_COST})
+        self.assertEqual(cells_of(costs.coverage_penalty), {cell: penalty})
+        self.assertEqual(cells_of(costs.total), {cell: UNDER_COST + penalty})
+        self.assertFalse(evaluator.evaluate(horaire).is_feasible)
+
+    def test_uncovered_cell_with_low_under_cost_still_weighs_the_penalty(self) -> None:
+        # Comme les cellules à sous-coût 1 ou 2 de bench_3, ou 0 de bench_1 : sans la pénalité, la violation serait
+        # presque invisible dans le coût par période.
+        for low_under_cost in (0, 1):
+            with self.subTest(under_cost=low_under_cost):
+                cell = (PERIOD_AFTER_REFERENCE_SHIFT, 1)
+                instance = instance_with(
+                    demand_cells=dict.fromkeys(REFERENCE_WORK_CELLS, 1) | {cell: 1},
+                    under_cost_cells={cell: low_under_cost},
+                )
+                periods = CostEvaluator(instance).period_costs(single(REFERENCE_SHIFT))
+                index = PERIOD_AFTER_REFERENCE_SHIFT - ModelIndexing.FIRST_INDEX
+                self.assertEqual(periods[index], low_under_cost + EvaluationDefaults.COVERAGE_VIOLATION_PENALTY)
+
+    def test_covered_cell_has_no_penalty_even_if_short(self) -> None:
+        # Un employé sur une demande de 2 : un manquant, mais « au moins 1 » est respecté.
+        cell = (PERIOD_IN_REFERENCE_BLOCK1, 1)
+        other_shift = shift(10, 14, 19, 28, 37, activities=(2, 2, 2, 2))
+        instance = instance_with(demand_cells={cell: 2}, over_cost=0, employee_count=2)
+        costs = CostEvaluator(instance).cell_costs(Horaire(employees=(REFERENCE_SHIFT, other_shift)))
+        self.assertEqual(cells_of(costs.coverage_penalty), {})
+
+    def test_custom_coverage_weight_is_used(self) -> None:
+        weight = 7
+        cell = (PERIOD_AFTER_REFERENCE_SHIFT, 2)
+        instance = instance_with(demand_cells=dict.fromkeys(REFERENCE_WORK_CELLS, 1) | {cell: 1})
+        evaluator = CostEvaluator(instance, PenaltyWeights(coverage_violation=weight))
+        self.assertEqual(cells_of(evaluator.cell_costs(single(REFERENCE_SHIFT)).coverage_penalty), {cell: weight})
+
+    def test_structural_violations_are_not_in_cell_costs(self) -> None:
+        # Pause 1 placée après le dîner : quart structurellement infaisable, mais aucune cellule n'en porte la pénalité.
+        overlapping_shift = shift(10, 25, 19, 28, 37, activities=(1, 1, 1, 2))
+        evaluator = CostEvaluator(instance_with())
+        costs = evaluator.cell_costs(single(overlapping_shift))
+        self.assertGreater(evaluator.evaluate(single(overlapping_shift)).structural_violations, 0)
+        self.assertEqual(cells_of(costs.coverage_penalty), {})
+        self.assertEqual(int(costs.total.sum()), evaluator.evaluate(single(overlapping_shift)).coverage_cost)
+
+    def test_all_terms_on_the_same_period_add_up(self) -> None:
+        # Activités permutées : à chaque période travaillée, l'activité demandée n'a personne (sous-couverture et
+        # violation) et l'autre a un employé de trop.
+        swapped_shift = shift(10, 14, 19, 28, 37, activities=(2, 1, 2, 1))
+        evaluator = CostEvaluator(instance_with(demand_cells=dict.fromkeys(REFERENCE_WORK_CELLS, 1)))
+        periods = evaluator.period_costs(single(swapped_shift))
+        worked_periods = {period for period, _ in REFERENCE_WORK_CELLS}
+        per_period = UNDER_COST + OVER_COST + EvaluationDefaults.COVERAGE_VIOLATION_PENALTY
+        expected = {(period, ModelIndexing.FIRST_INDEX): per_period for period in worked_periods}
+        self.assertEqual(cells_of(periods[:, np.newaxis]), expected)
+
+    def test_periods_outside_useful_range_cost_nothing(self) -> None:
+        # Le quart commence à 2 : les périodes 2 et 3 sont hors de la plage utile (4..43).
+        evaluator = CostEvaluator(instance_with())
+        overflowing = single(shift(2, 6, 11, 20, 29, (1, 1, 1, 1)))
+        periods = evaluator.period_costs(overflowing)
+        outside = [period for period in range(ModelIndexing.FIRST_INDEX, evaluator.instance.period_count + 1)
+                   if not FIRST_USEFUL_PERIOD <= period <= LAST_USEFUL_PERIOD]
+        for period in outside:
+            self.assertEqual(periods[period - ModelIndexing.FIRST_INDEX], 0)
+        self.assertEqual(periods[FIRST_USEFUL_PERIOD - ModelIndexing.FIRST_INDEX], OVER_COST)
+
+    def test_schedule_is_not_modified(self) -> None:
+        horaire = single(REFERENCE_SHIFT)
+        copy = dataclasses.replace(horaire)
+        evaluator = CostEvaluator(instance_with())
+        evaluator.cell_costs(horaire)
+        evaluator.period_costs(horaire)
+        self.assertEqual(horaire, copy)
+
+    def test_bench_1_optimum_by_period_sums_to_its_cost(self) -> None:
+        instance = load_instance(ProjectPaths.DATA_DIR / f"bench_1{INSTANCE_EXTENSION}")
+        periods = CostEvaluator(instance).period_costs(Horaire.from_model_variables(BENCH_1_OPTIMUM_VARIABLES))
+        self.assertEqual(int(periods.sum()), TestBench1Optimum.OPTIMUM_COST)
+
+
+class TestCellCostsAgreeWithEvaluate(unittest.TestCase):
+    """Propriétés sur des horaires aléatoires des cinq instances, faisables ou non : les sommes de ``cell_costs`` et
+    de ``period_costs`` sont les termes de ``evaluate`` (pénalités de couverture comprises, pénalités structurelles
+    exclues)."""
+
+    def test_sums_match_the_breakdown(self) -> None:
+        rng = random.Random(RANDOM_SCHEDULE_SEED)
+        for name in BENCHMARK_NAMES:
+            instance = load_instance(ProjectPaths.DATA_DIR / f"{name}{INSTANCE_EXTENSION}")
+            evaluator = CostEvaluator(instance)
+            for index, horaire in enumerate(random_schedules(instance, rng)):
+                with self.subTest(instance=name, schedule=index):
+                    breakdown_ = evaluator.evaluate(horaire)
+                    costs = evaluator.cell_costs(horaire)
+                    self.assertEqual(int(costs.under.sum()), breakdown_.under_coverage_cost)
+                    self.assertEqual(int(costs.over.sum()), breakdown_.over_coverage_cost)
+                    coverage_penalties = breakdown_.coverage_violations * evaluator.weights.coverage_violation
+                    self.assertEqual(int(costs.coverage_cost.sum()), breakdown_.coverage_cost)
+                    self.assertEqual(int(costs.coverage_penalty.sum()), coverage_penalties)
+                    self.assertEqual(int(evaluator.period_costs(horaire).sum()),
+                                     breakdown_.coverage_cost + coverage_penalties)
+
+    def test_costs_are_never_negative(self) -> None:
+        rng = random.Random(RANDOM_SCHEDULE_SEED)
+        instance = load_instance(ProjectPaths.DATA_DIR / f"bench_3{INSTANCE_EXTENSION}")
+        evaluator = CostEvaluator(instance)
+        for horaire in random_schedules(instance, rng):
+            costs = evaluator.cell_costs(horaire)
+            self.assertTrue((costs.under >= 0).all() and (costs.over >= 0).all())
+            self.assertTrue((costs.coverage_penalty >= 0).all())
+
+    def test_random_schedules_include_infeasible_ones(self) -> None:
+        # Garde-fou du jeu de test : sans horaires infaisables, les propriétés ne couvriraient pas ce cas.
+        rng = random.Random(RANDOM_SCHEDULE_SEED)
+        instance = load_instance(ProjectPaths.DATA_DIR / f"bench_3{INSTANCE_EXTENSION}")
+        evaluator = CostEvaluator(instance)
+        verdicts = {evaluator.evaluate(horaire).structural_violations > 0 for horaire in random_schedules(instance, rng)}
+        self.assertEqual(verdicts, {True, False})
 
 
 class TestEvaluateHandComputed(unittest.TestCase):
