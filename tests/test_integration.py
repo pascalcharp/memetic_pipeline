@@ -16,6 +16,7 @@ Deux parties :
 
 import json
 import tempfile
+import dataclasses
 import unittest
 import warnings
 from pathlib import Path
@@ -171,6 +172,16 @@ class TestAssembly(unittest.TestCase):
             self.instance, AssemblySettings(initial_local_search=False)
         )
         self.assertIsNone(without.initializer.local_solver)
+
+    def test_givenHardModelWhenFeasible_whenBuilding_thenSecondAdapterOnTheReferenceModelWithTheSameLimit(self) -> None:
+        # Étape 10k (test écrit par Claude).
+        self.assertIsNone(self.config.local_solver.feasible_adapter)
+        settings = dataclasses.replace(CUSTOM_SETTINGS, hard_model_when_feasible=True)
+        local_solver = build_block_memetic_config(self.instance, settings).local_solver
+        self.assertEqual(local_solver.adapter.model, ModelVariants.RELAXED)
+        self.assertIsInstance(local_solver.feasible_adapter, CpSatAdapter)
+        self.assertEqual(local_solver.feasible_adapter.model, ModelVariants.REFERENCE)
+        self.assertEqual(local_solver.feasible_adapter.options, local_solver.adapter.options)
 
     def test_givenChosenMutation_whenBuilding_thenTheCatalogCreatesItAndTheConfigIsValid(self) -> None:
         strategies = StrategyChoices(mutation=StrategyChoice(StrategyNames.ACTIVITY))
