@@ -62,6 +62,35 @@ Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de tem
 - [ ] **Comparaison avec CP-SAT seul à effort égal :** elle utilise le script d'analyse généralisé en 10j, et compare aux deux témoins (1 thread et portefeuille).
 - [ ] **Rapports :** `experiments/analysis/bench4_*.md` et `bench5_*.md`, et la synthèse mise à jour (bench_2 à bench_5). EXPLOG.md, DEVLOG.
 
+### Avancement bench_4 — Mély (2026-11-29)
+
+- [x] Générateur de configurations et lanceur parallèle.
+- [x] Tests unitaires des deux drivers (30 tests).
+- [x] Calibration économique et candidate.
+- [x] Campagne de 126 exécutions, six séries de 21 graines.
+- [x] Validation de l'intégrité des résultats.
+- [x] Comparaison des configurations recommandées.
+- [x] Étude du voisinage et du budget déterministe.
+- [x] Étude de la recherche locale initiale.
+- [x] Comparaison des ratios NR/NM 3/12 et 6/6.
+- [x] Analyses statistiques et correction de Holm.
+- [x] Comparaisons entre configurations à effort égal.
+- [x] Analyse de la convergence et de la diversité.
+- [x] Tests unitaires des analyses (27 tests).
+- [x] Cinq rapports bench4 et synthèse bench_2 à bench_4.
+- [ ] Comparaison aux témoins CP-SAT monothread et portefeuille.
+
+La campagne mémétique de bench_4 est terminée.
+Le meilleur coût observé est 22, sans preuve d'optimalité.
+
+Rapport principal :
+[`bench4_validation.md`](experiments/analysis/bench4_validation.md).
+
+Synthèse :
+[`synthese_bench2_bench3_bench4.md`](experiments/analysis/synthese_bench2_bench3_bench4.md).
+
+La tâche 10h globale reste ouverte pour bench_5 et les témoins.
+
 ## Priorité 1b — 10j : témoin fort, CP-SAT avec son portefeuille **(C)** — Pascal et Claude
 Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible, parce qu'il est privé du portefeuille, dont la recherche à grand voisinage. Il faut mesurer la vraie barre avant de juger une amélioration.
 - [ ] **Driver `run_cpsat_alone.py` :**

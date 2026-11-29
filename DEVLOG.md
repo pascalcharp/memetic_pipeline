@@ -1200,3 +1200,52 @@ Suite complète verte en local.
 
 Les expérimentations complètes et les comparaisons avec les
 témoins CP-SAT restent à réaliser.
+
+## 2026-11-29 — Étape 10h : résultats et analyses de bench_4 (Mély)
+
+**Expérimentations.** Campagne de 126 exécutions, réparties
+en six configurations de 21 graines. Réutilisation des
+deux calibrations et exécution des 124 configurations
+complémentaires avec quatre workers.
+
+**Validation.** Vérification de l'intégrité des résultats,
+des graines, des paramètres, du nombre de générations
+et de la provenance Git.
+
+**Analyses.**
+
+- Statistiques descriptives des coûts et de l'effort.
+- Distinction entre solutions faisables et propres.
+- Comparaisons appariées par graine.
+- Réutilisation du test de Wilcoxon exact de Pascal.
+- Correction de Holm sur les six comparaisons principales.
+- Comparaisons à effort égal par génération.
+- Analyse de la convergence, de la diversité et de
+  la faisabilité avant et après recherche locale.
+
+**Résultats.** La configuration candidate NR3/NM12,
+voisinage 2 et budget 10 obtient un coût moyen de 28.81,
+contre 32.05 pour la configuration qualité NR6/NM6.
+La différence finale n'est pas statistiquement significative
+après correction de Holm. La candidate présente néanmoins
+un compromis descriptif favorable entre qualité et effort.
+
+**Correction.** Les mesures d'effort absentes à la génération
+0 sans recherche locale initiale sont interprétées comme
+nulles uniquement lorsqu'aucun appel au solveur n'a eu lieu.
+
+**Documentation.** Cinq rapports bench4 et une synthèse
+comparative des instances bench_2, bench_3 et bench_4.
+
+**Tests.** Ajout de 27 tests unitaires pour les scripts
+d'analyse, tous réussis. Au total, 57 nouveaux tests
+ont été ajoutés dans le cadre de ce travail, en incluant
+les tests du générateur et du lanceur.
+
+Code, tests et rapports rédigés avec l'assistance de ChatGPT.
+
+La suite complète devra être revalidée après intégration
+des derniers changements de main.
+
+**Travail restant.** Comparaison avec les témoins CP-SAT
+et campagne bench_5. La tâche 10h globale reste ouverte.

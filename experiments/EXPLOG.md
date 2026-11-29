@@ -19753,3 +19753,40 @@ Bench_4 - voisinage : population 18, 26 generations, NR=3, NM=12, voisinage 2, b
 - **Coût obtenu : 41** (faisable) ; 26 générations, 0 restart(s)
 - **Effort cumulé du solveur** : 486 appels ; failures 871956 ; propagations 4605835684 ; nodes non rapporté ; temps déterministe 1969.008 ; temps de résolution 1768.7 s (non déterministe)
 - Durée de l'exécution : 1917.0 s ; commit `b48bb2bf9d28384076411f613e8eb6fbfa88f6d8`
+
+## 2026-11-29 — Bilan des experimentations bench_4 (10h)
+
+- 126 executions : six configurations, 21 graines chacune.
+- Deux calibrations reutilisees et 124 executions complementaires.
+- Lanceur parallele configure avec quatre workers.
+- Toutes les executions ont termine les 26 generations.
+- Tous les resultats indiquent git_dirty = false.
+- 123 solutions propres sur 126.
+- Meilleur cout observe : 22, optimalite non etablie.
+- Configuration economique : cout moyen propre 42.00.
+- Configuration intermediaire : cout moyen 34.67.
+- Configuration candidate : cout moyen 28.81.
+- Six comparaisons de Wilcoxon appariees, dont quatre
+  significatives apres correction de Holm.
+- Comparaisons a effort egal en temps deterministe
+  et en propagations, sans extrapolation.
+- Analyse de la convergence, de la diversite et de
+  la faisabilite avant et apres recherche locale.
+
+Scripts :
+
+- experiments/analysis/analyze_bench4.py
+- experiments/analysis/analyze_bench4_effort.py
+
+Rapports :
+
+- experiments/analysis/bench4_validation.md
+- experiments/analysis/bench4_neighborhood_budget.md
+- experiments/analysis/bench4_ratio.md
+- experiments/analysis/bench4_initial_ls.md
+- experiments/analysis/bench4_convergence.md
+- experiments/analysis/synthese_bench2_bench3_bench4.md
+
+Les temoins CP-SAT seul et portefeuille restent
+a integrer. La campagne memetique de bench_4
+est terminee.
