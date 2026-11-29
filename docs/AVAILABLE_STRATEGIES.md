@@ -6,7 +6,7 @@ Pour **brancher** une stratégie, ou en **écrire** une nouvelle, voir [`HOWTO.m
 
 Légende de la colonne « Réf. » : ✅ utilisée par l'assemblage de référence ; ➖ disponible, à brancher soi-même.
 
-La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, seuls le croisement et la mutation sont au catalogue.
+La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation et le critère d'arrêt (étape 10k) sont au catalogue.
 
 1. [Encodage](#1-encodage)
 2. [Initialisation](#2-initialisation)
@@ -125,9 +125,11 @@ Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `
 
 | Classe | Paramètres | Réf. |
 |---|---|---|
-| `MiniZincLocalSolver` | `instance`, `adapter: SolverAdapter`, `neighborhood: Neighborhood`, `evaluator: CostEvaluator` | ✅ |
+| `MiniZincLocalSolver` | `instance`, `adapter: SolverAdapter`, `neighborhood: Neighborhood`, `evaluator: CostEvaluator`, `feasible_adapter: SolverAdapter \| None = None` (étape 10k) | ✅ ; `feasible_adapter` sur le modèle de référence si `AssemblySettings.hard_model_when_feasible` |
 
 **`MiniZincLocalSolver`** (décision D11). Fixe les cinq jalons et les quatre activités de chaque employé **non libéré** par le voisinage, puis demande au solveur de ré-optimiser les autres. Quand l'horaire d'entrée est une solution du sous-problème, ajoute la borne « coût ≤ coût actuel », et le résultat n'est jamais pire : avec le modèle `RELAXED`, dès qu'il n'a aucune violation structurelle ; avec le modèle `REFERENCE`, seulement s'il est faisable. Sans solution, rend l'horaire d'entrée avec l'issue du solveur.
+
+**Modèle dur sur les individus faisables** (étape 10k). Avec un `feasible_adapter`, une entrée faisable (ni violation structurelle, ni violation de couverture) est ré-optimisée par lui, avec sa borne ; les entrées infaisables restent à `adapter`. On y met le modèle `REFERENCE` : le sous-problème reste satisfiable, puisque l'entrée en est une solution. Les solutions sont les mêmes qu'avec le modèle assoupli borné (une violation coûte plus que la borne) ; seule la propagation change. Mesuré sur bench_3 : environ 12 % d'effort en moins par appel, coût identique.
 
 Le **voisinage** choisit les employés libérés ; interface `Neighborhood`, même fichier :
 
@@ -238,11 +240,17 @@ Rôle `restart`, interface `RestartPolicy[G]` (`src/ga/population.py`). `restart
 
 Rôle `termination`, interface `TerminationCriterion[G]` (`src/memetic/termination.py`). `is_done(generation, population)` est consulté après chaque génération, à partir de la génération 0 (l'initialisation).
 
-| Classe | Paramètres | Réf. |
-|---|---|---|
-| `GenerationLimit` | `maximum_generations: int` (au moins 1) | ✅ `AssemblySettings.generations` |
+| Classe | Nom | Paramètres | Réf. |
+|---|---|---|---|
+| `GenerationLimit` | `generation_limit` | `maximum_generations: int` (au moins 1) ; le catalogue passe `AssemblySettings.generations` | ✅ |
+| `EffortBudget` | `effort_budget` | `budget: float` (> 0), `metric: str = "deterministic_time"` (ou `"propagations"`, `EffortMetrics`), `maximum_generations: int \| None = None` ; le catalogue passe `AssemblySettings.generations` comme plafond | ➖ |
 
 **`GenerationLimit`**. Exactement `maximum_generations` générations après l'initialisation.
+
+**`EffortBudget`** (étape 10k). Arrêt à la **fin de la génération** où l'effort cumulé du solveur atteint `budget` : le dépassement est d'au plus une génération. L'effort est la somme de `metric` sur tous les appels au `LocalSolver` (initialisation, enfants, restarts) ; un appel qui ne rapporte pas la métrique ne compte pas. Les deux métriques sont déterministes sous limite déterministe et ne dépendent pas de la machine. Le temps déterministe est l'unité de `max_deterministic_time` des témoins « CP-SAT seul » : un budget s'exprime comme le leur.
+- Le critère apprend l'effort par les événements `LocalSearchDone` : c'est aussi un `MetricCollector`, abonné au hub par `ObservationHub.subscribe`. Le catalogue le fait lui-même, avec le hub du contexte de construction (`BuildContext.dispatcher`).
+- `maximum_generations` est un plafond de sécurité : sans lui, un solveur qui ne rapporterait jamais la métrique ferait tourner l'exécution sans fin.
+- Dans une configuration d'expérience : `"strategies": {"termination": {"name": "effort_budget", "parameters": {"budget": 1500, "metric": "deterministic_time"}}}`, avec `settings.generations` comme plafond.
 
 ---
 

@@ -18201,6 +18201,877 @@ Série de tests de Xavier avec la generation d isolée: Generation: 100;
 - **Effort cumulé du solveur** : 7951 appels ; failures 46477 ; propagations 73669007 ; nodes non rapporté ; temps de résolution 67.5 s (non déterministe)
 - Durée de l'exécution : 1741.7 s ; commit `bdb0135f6e695e949945c53233d63a715a8e8e1d` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
 
+## 2026-11-28 16:33 — bench3_base_prolongee_s00
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 0.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s00.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s00_163352.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 80 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1526 appels ; failures 196508 ; propagations 876900506 ; nodes non rapporté ; temps déterministe 314.84 ; temps de résolution 316.6 s (non déterministe)
+- Durée de l'exécution : 816.2 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:33 — bench3_base_prolongee_s01
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 1.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s01.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s01_163352.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 33** (faisable) ; 80 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1509 appels ; failures 190298 ; propagations 879799414 ; nodes non rapporté ; temps déterministe 320.233 ; temps de résolution 319.3 s (non déterministe)
+- Durée de l'exécution : 813.8 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:33 — bench3_base_prolongee_s02
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 2.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s02.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s02_163352.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 29** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 255884 ; propagations 1119191285 ; nodes non rapporté ; temps déterministe 405.209 ; temps de résolution 412.4 s (non déterministe)
+- Durée de l'exécution : 918.6 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:33 — bench3_base_prolongee_s03
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 3.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s03.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s03_163352.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 80 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1526 appels ; failures 199473 ; propagations 845575638 ; nodes non rapporté ; temps déterministe 307.108 ; temps de résolution 308.7 s (non déterministe)
+- Durée de l'exécution : 808.0 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:47 — bench3_base_prolongee_s04
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 4.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s04.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s04_164721.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 28** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 242263 ; propagations 1082921243 ; nodes non rapporté ; temps déterministe 393.204 ; temps de résolution 406.1 s (non déterministe)
+- Durée de l'exécution : 915.7 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:47 — bench3_base_prolongee_s05
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 5.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s05.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s05_164726.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 35** (faisable) ; 80 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1526 appels ; failures 218819 ; propagations 974233884 ; nodes non rapporté ; temps déterministe 357.02 ; temps de résolution 366.7 s (non déterministe)
+- Durée de l'exécution : 870.6 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:47 — bench3_base_prolongee_s06
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 6.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s06.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s06_164729.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 24** (faisable) ; 80 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1509 appels ; failures 195056 ; propagations 858873056 ; nodes non rapporté ; temps déterministe 311.259 ; temps de résolution 317.8 s (non déterministe)
+- Durée de l'exécution : 817.1 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 16:49 — bench3_base_prolongee_s07
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 7.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s07.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s07_164911.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 28** (faisable) ; 80 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1492 appels ; failures 159093 ; propagations 712551825 ; nodes non rapporté ; temps déterministe 256.364 ; temps de résolution 261.7 s (non déterministe)
+- Durée de l'exécution : 755.3 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:01 — bench3_base_prolongee_s08
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 8.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s08.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s08_170106.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 80 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1526 appels ; failures 197176 ; propagations 862826108 ; nodes non rapporté ; temps déterministe 314.523 ; temps de résolution 320.3 s (non déterministe)
+- Durée de l'exécution : 816.8 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:01 — bench3_base_prolongee_s09
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 9.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s09.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s09_170147.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 30** (faisable) ; 80 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1509 appels ; failures 200394 ; propagations 904033703 ; nodes non rapporté ; temps déterministe 326.044 ; temps de résolution 330.1 s (non déterministe)
+- Durée de l'exécution : 820.9 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:01 — bench3_base_prolongee_s10
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 10.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s10.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s10_170157.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 27** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 252680 ; propagations 1114798636 ; nodes non rapporté ; temps déterministe 402.148 ; temps de résolution 410.5 s (non déterministe)
+- Durée de l'exécution : 911.2 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:02 — bench3_base_prolongee_s11
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 11.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s11.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s11_170237.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 23** (faisable) ; 80 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1560 appels ; failures 252633 ; propagations 1118774526 ; nodes non rapporté ; temps déterministe 403.661 ; temps de résolution 408.5 s (non déterministe)
+- Durée de l'exécution : 915.0 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:14 — bench3_base_prolongee_s12
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 12.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s12.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s12_171444.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 32** (faisable) ; 80 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1526 appels ; failures 209744 ; propagations 958427519 ; nodes non rapporté ; temps déterministe 352.053 ; temps de résolution 354.3 s (non déterministe)
+- Durée de l'exécution : 846.0 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:15 — bench3_base_prolongee_s13
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 13.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s13.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s13_171528.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 35** (faisable) ; 80 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1509 appels ; failures 212109 ; propagations 915184607 ; nodes non rapporté ; temps déterministe 327.003 ; temps de résolution 330.7 s (non déterministe)
+- Durée de l'exécution : 817.8 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:17 — bench3_base_prolongee_s14
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 14.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s14.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s14_171709.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 22** (faisable) ; 80 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1492 appels ; failures 166976 ; propagations 754128866 ; nodes non rapporté ; temps déterministe 274.967 ; temps de résolution 273.4 s (non déterministe)
+- Durée de l'exécution : 754.4 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:17 — bench3_base_prolongee_s15
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 15.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s15.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s15_171752.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 35** (faisable) ; 80 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1526 appels ; failures 184905 ; propagations 806189728 ; nodes non rapporté ; temps déterministe 289.645 ; temps de résolution 295.9 s (non déterministe)
+- Durée de l'exécution : 787.8 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 17:28 — bench3_base_prolongee_s16
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 16.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s16.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s16_172850.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 33** (faisable) ; 80 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1509 appels ; failures 220128 ; propagations 970206542 ; nodes non rapporté ; temps déterministe 351.354 ; temps de résolution 358.4 s (non déterministe)
+- Durée de l'exécution : 849.3 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67` — **copie de travail modifiée : ce résultat ne peut pas être reproduit à partir de ce seul commit**
+- Machine : Mac de Pascal (Apple Silicon, arm64), environnement virtuel local, heure locale
+
+## 2026-11-28 22:45 — bench3_base_prolongee_s17
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 17.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s17.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s17_224528.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 37** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 255124 ; propagations 1114398384 ; nodes non rapporté ; temps déterministe 402.614 ; temps de résolution 472.0 s (non déterministe)
+- Durée de l'exécution : 957.7 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 22:45 — bench3_base_prolongee_s18
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 18.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s18.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s18_224528.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 22** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 228825 ; propagations 1008529631 ; nodes non rapporté ; temps déterministe 360.878 ; temps de résolution 425.0 s (non déterministe)
+- Durée de l'exécution : 916.5 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 22:45 — bench3_base_prolongee_s19
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 19.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s19.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s19_224528.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 28** (faisable) ; 80 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1509 appels ; failures 178053 ; propagations 766800568 ; nodes non rapporté ; temps déterministe 274.68 ; temps de résolution 325.2 s (non déterministe)
+- Durée de l'exécution : 805.6 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 22:45 — bench3_base_prolongee_s20
+
+10k, base prolongée : configuration économique de Mély sur bench_3 (population 18, NR=3, NM=12, voisinage 1, budget déterministe 5, stagnation 10, shift_start, recherche locale initiale) prolongée à 80 générations, effort par génération enregistré ; graine 20.
+
+- Configuration : `experiments/config/bench3_base_prolongee/bench3_base_prolongee_s20.json`
+- Résultats : `experiments/results/2026-11-28/bench3_base_prolongee_s20_224528.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start`
+- **Coût obtenu : 38** (faisable) ; 80 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1560 appels ; failures 296215 ; propagations 1290436285 ; nodes non rapporté ; temps déterministe 468.108 ; temps de résolution 543.7 s (non déterministe)
+- Durée de l'exécution : 1036.1 s ; commit `7b80fb8e453114f3e6f232d49972ad350a0a0a67`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 23:26 — bench3_arret_effort_s17
+
+10k, arrêt à l'effort, validation : configuration économique de Mély sur bench_3, arrêtée à 200 unités de temps déterministe cumulé (effort_budget), plafond 80 générations ; doit reproduire la base prolongée de même graine jusqu'à la génération où elle franchit 200 (même machine : serveur) ; graine 17.
+
+- Configuration : `experiments/config/bench3_arret_effort/bench3_arret_effort_s17.json`
+- Résultats : `experiments/results/2026-11-28/bench3_arret_effort_s17_232647.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 200.0, "metric": "deterministic_time"}
+- **Coût obtenu : 50** (faisable) ; 36 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 700 appels ; failures 125087 ; propagations 556371043 ; nodes non rapporté ; temps déterministe 201.575 ; temps de résolution 217.8 s (non déterministe)
+- Durée de l'exécution : 425.9 s ; commit `583233cb53d11ac516e31aa79fd361f0ac66c1f6`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 23:26 — bench3_arret_effort_s18
+
+10k, arrêt à l'effort, validation : configuration économique de Mély sur bench_3, arrêtée à 200 unités de temps déterministe cumulé (effort_budget), plafond 80 générations ; doit reproduire la base prolongée de même graine jusqu'à la génération où elle franchit 200 (même machine : serveur) ; graine 18.
+
+- Configuration : `experiments/config/bench3_arret_effort/bench3_arret_effort_s18.json`
+- Résultats : `experiments/results/2026-11-28/bench3_arret_effort_s18_232647.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 200.0, "metric": "deterministic_time"}
+- **Coût obtenu : 22** (faisable) ; 50 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 952 appels ; failures 130860 ; propagations 568858944 ; nodes non rapporté ; temps déterministe 201.826 ; temps de résolution 217.1 s (non déterministe)
+- Durée de l'exécution : 497.3 s ; commit `583233cb53d11ac516e31aa79fd361f0ac66c1f6`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 23:26 — bench3_arret_effort_s19
+
+10k, arrêt à l'effort, validation : configuration économique de Mély sur bench_3, arrêtée à 200 unités de temps déterministe cumulé (effort_budget), plafond 80 générations ; doit reproduire la base prolongée de même graine jusqu'à la génération où elle franchit 200 (même machine : serveur) ; graine 19.
+
+- Configuration : `experiments/config/bench3_arret_effort/bench3_arret_effort_s19.json`
+- Résultats : `experiments/results/2026-11-28/bench3_arret_effort_s19_232647.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 200.0, "metric": "deterministic_time"}
+- **Coût obtenu : 37** (faisable) ; 53 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1006 appels ; failures 128429 ; propagations 563511222 ; nodes non rapporté ; temps déterministe 202.716 ; temps de résolution 215.7 s (non déterministe)
+- Durée de l'exécution : 512.1 s ; commit `583233cb53d11ac516e31aa79fd361f0ac66c1f6`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-28 23:26 — bench3_arret_effort_s20
+
+10k, arrêt à l'effort, validation : configuration économique de Mély sur bench_3, arrêtée à 200 unités de temps déterministe cumulé (effort_budget), plafond 80 générations ; doit reproduire la base prolongée de même graine jusqu'à la génération où elle franchit 200 (même machine : serveur) ; graine 20.
+
+- Configuration : `experiments/config/bench3_arret_effort/bench3_arret_effort_s20.json`
+- Résultats : `experiments/results/2026-11-28/bench3_arret_effort_s20_232647.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 80 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 200.0, "metric": "deterministic_time"}
+- **Coût obtenu : 38** (faisable) ; 37 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 718 appels ; failures 123166 ; propagations 551837009 ; nodes non rapporté ; temps déterministe 200.194 ; temps de résolution 218.8 s (non déterministe)
+- Durée de l'exécution : 432.3 s ; commit `583233cb53d11ac516e31aa79fd361f0ac66c1f6`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_base_budget_s00
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 0.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s00.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s00_002611.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 30** (faisable) ; 87 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1652 appels ; failures 210289 ; propagations 925442767 ; nodes non rapporté ; temps déterministe 331.168 ; temps de résolution 389.7 s (non déterministe)
+- Durée de l'exécution : 917.1 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_base_budget_s01
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 1.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s01_002611.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 33** (faisable) ; 86 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1634 appels ; failures 204013 ; propagations 938316839 ; nodes non rapporté ; temps déterministe 339.553 ; temps de résolution 398.4 s (non déterministe)
+- Durée de l'exécution : 919.1 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_base_budget_s02
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 2.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s02_002610.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 29** (faisable) ; 67 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1292 appels ; failures 210912 ; propagations 921575901 ; nodes non rapporté ; temps déterministe 333.041 ; temps de résolution 399.0 s (non déterministe)
+- Durée de l'exécution : 815.8 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_base_budget_s03
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 3.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s03_002610.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 38** (faisable) ; 85 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1616 appels ; failures 210764 ; propagations 914075775 ; nodes non rapporté ; temps déterministe 332.819 ; temps de résolution 391.5 s (non déterministe)
+- Durée de l'exécution : 907.2 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:39 — bench3_base_budget_s04
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 4.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s04_003945.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 28** (faisable) ; 70 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1346 appels ; failures 207418 ; propagations 914223654 ; nodes non rapporté ; temps déterministe 331.16 ; temps de résolution 396.6 s (non déterministe)
+- Durée de l'exécution : 829.3 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:40 — bench3_base_budget_s05
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 5.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s05_004006.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 42** (faisable) ; 69 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1328 appels ; failures 205016 ; propagations 905443950 ; nodes non rapporté ; temps déterministe 332.084 ; temps de résolution 395.7 s (non déterministe)
+- Durée de l'exécution : 824.4 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:41 — bench3_base_budget_s06
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 6.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s06_004128.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 24** (faisable) ; 82 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1562 appels ; failures 208213 ; propagations 913300928 ; nodes non rapporté ; temps déterministe 331.787 ; temps de résolution 393.7 s (non déterministe)
+- Durée de l'exécution : 899.8 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:41 — bench3_base_budget_s07
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 7.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s07_004130.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 28** (faisable) ; 93 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1743 appels ; failures 204000 ; propagations 916011025 ; nodes non rapporté ; temps déterministe 331.885 ; temps de résolution 396.1 s (non déterministe)
+- Durée de l'exécution : 958.8 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:53 — bench3_base_budget_s08
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 8.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s08_005335.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 30** (faisable) ; 86 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1651 appels ; failures 217874 ; propagations 949011887 ; nodes non rapporté ; temps déterministe 343.241 ; temps de résolution 408.7 s (non déterministe)
+- Durée de l'exécution : 940.9 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:54 — bench3_base_budget_s09
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 9.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s09_005428.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 30** (faisable) ; 84 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1598 appels ; failures 210044 ; propagations 946752898 ; nodes non rapporté ; temps déterministe 340.195 ; temps de résolution 402.7 s (non déterministe)
+- Durée de l'exécution : 916.2 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:56 — bench3_base_budget_s10
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 10.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s10_005628.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 27** (faisable) ; 66 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1274 appels ; failures 204870 ; propagations 911560407 ; nodes non rapporté ; temps déterministe 330.332 ; temps de résolution 392.5 s (non déterministe)
+- Durée de l'exécution : 804.3 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:57 — bench3_base_budget_s11
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 11.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s11_005729.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 23** (faisable) ; 68 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1327 appels ; failures 211820 ; propagations 939835028 ; nodes non rapporté ; temps déterministe 338.395 ; temps de résolution 408.9 s (non déterministe)
+- Durée de l'exécution : 834.2 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:09 — bench3_base_budget_s12
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 12.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s12_010900.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 27** (faisable) ; 72 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1382 appels ; failures 210306 ; propagations 913099917 ; nodes non rapporté ; temps déterministe 332.584 ; temps de résolution 396.1 s (non déterministe)
+- Durée de l'exécution : 837.6 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:09 — bench3_base_budget_s13
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 13.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s13_010944.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 35** (faisable) ; 81 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1527 appels ; failures 211808 ; propagations 922388413 ; nodes non rapporté ; temps déterministe 331.041 ; temps de résolution 391.7 s (non déterministe)
+- Durée de l'exécution : 881.2 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:10 — bench3_base_budget_s14
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 14.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s14_011046.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 22** (faisable) ; 92 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1725 appels ; failures 204356 ; propagations 914631085 ; nodes non rapporté ; temps déterministe 331.697 ; temps de résolution 388.5 s (non déterministe)
+- Durée de l'exécution : 941.9 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:11 — bench3_base_budget_s15
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 15.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s15_011152.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 35** (faisable) ; 86 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1634 appels ; failures 204564 ; propagations 916727003 ; nodes non rapporté ; temps déterministe 331.397 ; temps de résolution 396.0 s (non déterministe)
+- Durée de l'exécution : 921.5 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:22 — bench3_base_budget_s16
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 16.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s16_012258.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 34** (faisable) ; 74 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1401 appels ; failures 206560 ; propagations 918249027 ; nodes non rapporté ; temps déterministe 334.042 ; temps de résolution 399.5 s (non déterministe)
+- Durée de l'exécution : 850.0 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:23 — bench3_base_budget_s17
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 17.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s17_012343.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 48** (faisable) ; 62 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1202 appels ; failures 207834 ; propagations 916561498 ; nodes non rapporté ; temps déterministe 331.08 ; temps de résolution 392.8 s (non déterministe)
+- Durée de l'exécution : 779.5 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:26 — bench3_base_budget_s18
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 18.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s18_012628.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 22** (faisable) ; 76 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1471 appels ; failures 213892 ; propagations 942418040 ; nodes non rapporté ; temps déterministe 337.021 ; temps de résolution 400.4 s (non déterministe)
+- Durée de l'exécution : 871.6 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:27 — bench3_base_budget_s19
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 19.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s19_012714.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 28** (faisable) ; 92 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1742 appels ; failures 216182 ; propagations 928840231 ; nodes non rapporté ; temps déterministe 333.597 ; temps de résolution 391.0 s (non déterministe)
+- Durée de l'exécution : 943.7 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:36 — bench3_base_budget_s20
+
+10k, base à budget égal : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; référence des leviers suivants ; graine 20.
+
+- Configuration : `experiments/config/bench3_base_budget/bench3_base_budget_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench3_base_budget_s20_013643.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 38** (faisable) ; 59 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1148 appels ; failures 209438 ; propagations 912298078 ; nodes non rapporté ; temps déterministe 330.732 ; temps de résolution 364.6 s (non déterministe)
+- Durée de l'exécution : 703.5 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_modele_dur_s00
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 0.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s00.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s00_002611.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 30** (faisable) ; 90 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1723 appels ; failures 217032 ; propagations 935052785 ; nodes non rapporté ; temps déterministe 333.831 ; temps de résolution 396.0 s (non déterministe)
+- Durée de l'exécution : 937.5 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_modele_dur_s01
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 1.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s01_002610.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 33** (faisable) ; 88 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1670 appels ; failures 202191 ; propagations 918963439 ; nodes non rapporté ; temps déterministe 330.973 ; temps de résolution 390.1 s (non déterministe)
+- Durée de l'exécution : 919.0 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_modele_dur_s02
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 2.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s02_002611.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 29** (faisable) ; 68 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1310 appels ; failures 214476 ; propagations 917005951 ; nodes non rapporté ; temps déterministe 330.687 ; temps de résolution 397.6 s (non déterministe)
+- Durée de l'exécution : 814.1 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:26 — bench3_modele_dur_s03
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 3.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s03_002610.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 48** (faisable) ; 71 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1381 appels ; failures 219869 ; propagations 919984725 ; nodes non rapporté ; temps déterministe 330.755 ; temps de résolution 398.1 s (non déterministe)
+- Durée de l'exécution : 834.9 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:39 — bench3_modele_dur_s04
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 4.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s04_003947.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 28** (faisable) ; 78 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1507 appels ; failures 221117 ; propagations 933152654 ; nodes non rapporté ; temps déterministe 339.183 ; temps de résolution 401.4 s (non déterministe)
+- Durée de l'exécution : 880.5 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:41 — bench3_modele_dur_s05
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 5.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s05_004118.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 36** (faisable) ; 81 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1544 appels ; failures 216060 ; propagations 916267241 ; nodes non rapporté ; temps déterministe 333.22 ; temps de résolution 397.8 s (non déterministe)
+- Durée de l'exécution : 889.2 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:41 — bench3_modele_dur_s06
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 6.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s06_004130.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 24** (faisable) ; 89 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1688 appels ; failures 214294 ; propagations 911562851 ; nodes non rapporté ; temps déterministe 330.361 ; temps de résolution 397.3 s (non déterministe)
+- Durée de l'exécution : 933.4 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:41 — bench3_modele_dur_s07
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 7.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s07_004149.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 28** (faisable) ; 97 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1832 appels ; failures 212510 ; propagations 912991813 ; nodes non rapporté ; temps déterministe 330.448 ; temps de résolution 395.3 s (non déterministe)
+- Durée de l'exécution : 979.2 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:53 — bench3_modele_dur_s08
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 8.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s08_005351.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 34** (faisable) ; 83 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1597 appels ; failures 217112 ; propagations 927936187 ; nodes non rapporté ; temps déterministe 333.337 ; temps de résolution 397.9 s (non déterministe)
+- Durée de l'exécution : 909.1 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:56 — bench3_modele_dur_s09
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 9.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s09_005608.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 32** (faisable) ; 91 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1741 appels ; failures 209334 ; propagations 930130062 ; nodes non rapporté ; temps déterministe 332.007 ; temps de résolution 395.8 s (non déterministe)
+- Durée de l'exécution : 943.5 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:57 — bench3_modele_dur_s10
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 10.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s10_005704.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 26** (faisable) ; 68 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1327 appels ; failures 211456 ; propagations 923555084 ; nodes non rapporté ; temps déterministe 335.858 ; temps de résolution 401.5 s (non déterministe)
+- Durée de l'exécution : 821.7 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 00:58 — bench3_modele_dur_s11
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 11.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s11_005808.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 32** (faisable) ; 70 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1346 appels ; failures 214643 ; propagations 929789034 ; nodes non rapporté ; temps déterministe 335.479 ; temps de résolution 399.0 s (non déterministe)
+- Durée de l'exécution : 826.0 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:09 — bench3_modele_dur_s12
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 12.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s12.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s12_010916.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 27** (faisable) ; 71 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1381 appels ; failures 214740 ; propagations 913282973 ; nodes non rapporté ; temps déterministe 332.812 ; temps de résolution 397.9 s (non déterministe)
+- Durée de l'exécution : 834.9 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:09 — bench3_modele_dur_s13
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 13.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s13.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s13_010953.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 35** (faisable) ; 72 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1365 appels ; failures 217414 ; propagations 911849164 ; nodes non rapporté ; temps déterministe 330.764 ; temps de résolution 394.8 s (non déterministe)
+- Durée de l'exécution : 829.1 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:11 — bench3_modele_dur_s14
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 14.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s14.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s14_011124.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 34** (faisable) ; 90 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1723 appels ; failures 219189 ; propagations 957997882 ; nodes non rapporté ; temps déterministe 346.471 ; temps de résolution 412.7 s (non déterministe)
+- Durée de l'exécution : 958.1 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:11 — bench3_modele_dur_s15
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 15.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s15.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s15_011155.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 38** (faisable) ; 86 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1634 appels ; failures 223218 ; propagations 923787924 ; nodes non rapporté ; temps déterministe 330.487 ; temps de résolution 401.9 s (non déterministe)
+- Durée de l'exécution : 918.9 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:23 — bench3_modele_dur_s16
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 16.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s16.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s16_012312.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 38** (faisable) ; 90 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1706 appels ; failures 219778 ; propagations 936046321 ; nodes non rapporté ; temps déterministe 331.21 ; temps de résolution 401.3 s (non déterministe)
+- Durée de l'exécution : 939.8 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:24 — bench3_modele_dur_s17
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 17.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s17.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s17_012426.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 32** (faisable) ; 92 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1742 appels ; failures 220301 ; propagations 937727861 ; nodes non rapporté ; temps déterministe 337.489 ; temps de résolution 405.5 s (non déterministe)
+- Durée de l'exécution : 954.4 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:27 — bench3_modele_dur_s18
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 18.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s18.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s18_012714.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 22** (faisable) ; 77 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1489 appels ; failures 217696 ; propagations 945968979 ; nodes non rapporté ; temps déterministe 337.941 ; temps de résolution 400.5 s (non déterministe)
+- Durée de l'exécution : 872.6 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:27 — bench3_modele_dur_s19
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 19.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s19.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s19_012722.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 28** (faisable) ; 69 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1328 appels ; failures 215866 ; propagations 921676104 ; nodes non rapporté ; temps déterministe 335.772 ; temps de résolution 395.8 s (non déterministe)
+- Durée de l'exécution : 820.4 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
+## 2026-11-29 01:37 — bench3_modele_dur_s20
+
+10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 20.
+
+- Configuration : `experiments/config/bench3_modele_dur/bench3_modele_dur_s20.json`
+- Résultats : `experiments/results/2026-11-29/bench3_modele_dur_s20_013709.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"}
+- **Coût obtenu : 33** (faisable) ; 77 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1472 appels ; failures 210849 ; propagations 929434895 ; nodes non rapporté ; temps déterministe 336.641 ; temps de résolution 369.6 s (non déterministe)
+- Durée de l'exécution : 790.7 s ; commit `20be03e0fcc012e7620b1b114d7518c6303b08a9`
+- Machine : serveur de Xavier (AMD Ryzen 9 7950X3D, x86_64), conteneur Docker, heure UTC
+
 ## 2026-11-28 20:57 — bench4_calibration_s00
 
 Calibration sur bench_4 : configuration economique, population 18, 26 generations, NR=3, NM=12, voisinage 1, budget deterministe 5, graine 0.

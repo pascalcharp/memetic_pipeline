@@ -41,24 +41,24 @@ Décision de Pascal (2026-11-26) : Mély prend une pause, on termine son protoco
 Référence : `experiments/analysis/synthese_bench2_bench3.md` (sections 15 et 17).
 
 Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de temps réel (médiane), et le protocole complet de Mély compte environ 460 exécutions par instance. bench_4 (8 × 4 × 44) et bench_5 (8 × 5 × 48) sont plus gros : le protocole complet coûterait plusieurs centaines d'heures de calcul. On le **réduit** aux facteurs qui ont changé d'une instance à l'autre. On ne refait les autres que si les résultats contredisent bench_2 et bench_3.
-- [ ] **Lanceur de séries** (`experiments/drivers/`) :
+- [~] **Lanceur de séries** (`experiments/drivers/`) :
   - exécuter un répertoire de configurations en parallèle, avec le nombre de processus en paramètre. Par défaut 4, un par cœur performant, pour ne pas fausser `solveTime` ;
   - une entrée d'EXPLOG.md par exécution, sans écritures concurrentes ;
   - reprise possible : sauter les configurations qui ont déjà un résultat ;
   - générateur des configurations d'une série (instance × réglage × graines) ;
   - tests.
-- [ ] **Calibration :**
+- [~] **Calibration :**
   - la configuration économique, graine 0, sur bench_4 et bench_5 : temps réel, `solveTime`, propagations, coût ;
   - les témoins CP-SAT seul sur les deux instances : 1 thread (10g : deux modèles, 3 graines) et portefeuille (10j) ;
   - estimer le coût de chaque série et fixer le nombre de graines : 21 si c'est abordable, sinon 11, noté dans EXPLOG.md.
-- [ ] **Configurations recommandées**, sur les deux instances :
+- [~] **Configurations recommandées**, sur les deux instances :
   - économique : population 18, 26 générations, NR/NM 3/12, voisinage 1, budget 5, stagnation 10, `shift_start`, recherche locale initiale ;
   - qualité : NR/NM 6/6, voisinage 2, budget 10 ;
   - la candidate jamais testée : NR/NM 3/12, voisinage 2, budget 10 (section 17).
-- [ ] **Facteurs dépendants de l'instance** (section 15) :
+- [~] **Facteurs dépendants de l'instance** (section 15) :
   - voisinage {1, 2} × budget {5, 10} ;
   - recherche locale initiale {vraie, fausse}, avec la configuration économique.
-- [ ] **Facteurs stables sur bench_2 et bench_3** (ratio NR/NM, stagnation, mutation, population) : non refaits, sauf contradiction ci-dessus.
+- [x] **Facteurs stables sur bench_2 et bench_3** (ratio NR/NM, stagnation, mutation, population) : non refaits, sauf contradiction ci-dessus.
 - [ ] **Comparaison avec CP-SAT seul à effort égal :** elle utilise le script d'analyse généralisé en 10j, et compare aux deux témoins (1 thread et portefeuille).
 - [ ] **Rapports :** `experiments/analysis/bench4_*.md` et `bench5_*.md`, et la synthèse mise à jour (bench_2 à bench_5). EXPLOG.md, DEVLOG.
 
@@ -122,13 +122,18 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - Chaque levier comprend ses tests, son entrée au catalogue s'il est configurable, sa série et son rapport.
 
 **Leviers, dans l'ordre :**
-- [ ] **Base prolongée :** la configuration économique avec 80 générations, et l'effort par génération enregistré. Ça donne la courbe coût / effort au-delà de 26 générations et tranche la question de la troncature.
-- [ ] **Arrêt à l'effort :** un `TerminationCriterion` sur l'effort cumulé (propagations ou temps déterministe) au lieu de `GenerationLimit`. Les budgets s'expriment comme ceux des témoins.
-- [ ] **Modèle dur sur les individus faisables :**
+- [x] **Base prolongée :** la configuration économique avec 80 générations, et l'effort par génération enregistré. Ça donne la courbe coût / effort au-delà de 26 générations et tranche la question de la troncature.
+  - Fait le 2026-11-28 (série `bench3_base_prolongee`, rapport [`bench3_base_prolongee.md`](experiments/analysis/bench3_base_prolongee.md)). La troncature est réelle : 16 graines sur 21 s'améliorent après la génération 26 (p = 3 × 10⁻⁵), coût médian de 38 à 30, pour 3,3 fois plus d'effort ; jamais 16.
+  - Constats pour la suite : les restarts prennent 38 % de l'effort après la génération 26 ; avec le voisinage 1, les sous-problèmes consomment environ 0,1 unité sur le budget de 5 par appel.
+- [x] **Arrêt à l'effort :** un `TerminationCriterion` sur l'effort cumulé (propagations ou temps déterministe) au lieu de `GenerationLimit`. Les budgets s'expriment comme ceux des témoins.
+  - Fait le 2026-11-28 : `EffortBudget`, rôle `termination` au catalogue (`effort_budget`), `ObservationHub.subscribe`. Validé sur les graines 17 à 20 (série `bench3_arret_effort`, rapport [`bench3_arret_effort.md`](experiments/analysis/bench3_arret_effort.md)) : arrêt et coût exactement ceux prédits par la base. Pas de série complète : à graine égale, la trajectoire est celle de la base prolongée.
+  - Les leviers suivants se comparent à budget de temps déterministe égal (environ 100 et 330 unités), base et levier sur la même machine.
+- [x] **Modèle dur sur les individus faisables :**
   - `LocalSolver` choisit le `ModelVariant` de référence quand l'individu n'a aucune violation de couverture ;
   - le sous-problème reste satisfiable, puisque l'individu courant en est une solution ;
   - le modèle assoupli ne sert plus qu'à la réparation des enfants infaisables ;
   - mesurer la part des appels faits sur des individus faisables.
+  - Fait le 2026-11-29 (séries `bench3_base_budget` et `bench3_modele_dur`, rapport [`bench3_modele_dur.md`](experiments/analysis/bench3_modele_dur.md)) : aucun effet significatif sur le coût à budget égal (p = 0,18 à 100 unités, 0,50 à 330) ; environ 5 % d'effort en moins. 36 % des appels portent sur des entrées faisables. La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle.
 - [ ] **Voisinages structurés :** nouveau rôle `neighborhood` au catalogue, avec `RandomEmployeesNeighborhood` comme base.
   - Fenêtre temporelle : libérer les employés dont le quart chevauche une plage de périodes. Le design de `TimeWindowNeighborhood` est dans l'archive, étape 5b : choix de la fenêtre, plafond, coût par période à exposer dans `evaluation.py`.
   - Guidé par la couverture : libérer les employés présents sur les périodes les plus mal couvertes.

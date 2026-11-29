@@ -15,6 +15,10 @@ de son ``SolverAdapter`` (D10).
 
     - Sans solution (insatisfiable, ou budget épuisé), on rend l'entrée inchangée, avec l'issue : ce n'est pas
       une erreur.
+    - Modèle dur sur les individus faisables (étape 10k, facultatif) : avec un ``feasible_adapter``, une entrée
+      faisable est ré-optimisée par cet adaptateur (le modèle de référence, couverture dure), avec sa borne ; le
+      sous-problème reste satisfiable, puisque l'entrée en est une solution. Le modèle assoupli ne sert plus qu'aux
+      entrées infaisables, à réparer.
 
 Le ``LocalSolver`` travaille sur le phénotype ``Horaire`` (D5) ; le moteur ré-encode le résultat.
 Les employés sont numérotés à partir de 1, comme dans MiniZinc et dans ``Violation.employee``.
@@ -182,7 +186,13 @@ class RandomEmployeesNeighborhood(Neighborhood):
 
 
 class MiniZincLocalSolver(LocalSolver):
-    """Recherche locale par MiniZinc : fixe les employés non libérés et ré-optimise les autres (D11)."""
+    """Recherche locale par MiniZinc : fixe les employés non libérés et ré-optimise les autres (D11).
+
+    ``adapter`` résout chaque sous-problème. ``feasible_adapter`` (étape 10k, facultatif) le remplace quand
+    l'entrée est faisable (``CostBreakdown.is_feasible`` : ni violation structurelle, ni violation de couverture) :
+    on y met le modèle de référence, à couverture dure, pour une propagation plus forte que la pénalité du modèle
+    assoupli. Les deux adaptateurs partagent la même instance ; chacun garde sa limite d'effort.
+    """
 
     def __init__(
         self,
@@ -190,18 +200,28 @@ class MiniZincLocalSolver(LocalSolver):
         adapter: SolverAdapter,
         neighborhood: Neighborhood,
         evaluator: CostEvaluator,
+        feasible_adapter: SolverAdapter | None = None,
     ) -> None:
         self.instance = instance
         self.adapter = adapter
         self.neighborhood = neighborhood
         self.evaluator = evaluator
+        self.feasible_adapter = feasible_adapter
+
+    def adapter_for(self, horaire: Horaire) -> SolverAdapter:
+        """L'adaptateur qui ré-optimise ``horaire`` : ``feasible_adapter`` si l'entrée est faisable et qu'il est
+        donné, ``adapter`` sinon."""
+        if self.feasible_adapter is not None and self.evaluator.evaluate(horaire).is_feasible:
+            return self.feasible_adapter
+        return self.adapter
 
     def improve(self, horaire: Horaire, rng: random.Random) -> LocalSearchResult:
         freed_employees = self.neighborhood.select(horaire, rng)
+        adapter = self.adapter_for(horaire)
         additional_constraints = self.fixing_constraints(horaire, freed_employees)
-        additional_constraints.extend(self.cost_bound_constraints(horaire))
+        additional_constraints.extend(self.cost_bound_constraints(horaire, adapter))
 
-        solver_run = self.adapter.solve(self.instance, additional_constraints)
+        solver_run = adapter.solve(self.instance, additional_constraints)
 
         return LocalSearchResult(
             horaire=Horaire.from_model_variables(solver_run.variables) if solver_run.outcome.has_solution else horaire,
@@ -241,8 +261,9 @@ class MiniZincLocalSolver(LocalSolver):
 
         return constraints
 
-    def cost_bound_constraints(self, horaire: Horaire) -> list[str]:
-        """La borne de coût du sous-problème, sur l'objectif du modèle résolu (``self.adapter.model``, D12).
+    def cost_bound_constraints(self, horaire: Horaire, adapter: SolverAdapter | None = None) -> list[str]:
+        """La borne de coût du sous-problème, sur l'objectif du modèle résolu par ``adapter`` (``self.adapter`` par
+        défaut ; D12).
 
         Une borne n'est sûre que si ``horaire`` est lui-même une solution du sous-problème :
             - modèle assoupli (``model.penalizes_coverage``) : ``cout_penalise ≤ CostEvaluator.total(horaire)``
@@ -251,15 +272,14 @@ class MiniZincLocalSolver(LocalSolver):
               faisable (aucune violation structurelle ni de couverture) ;
             - sinon, aucune borne (liste vide).
 
-        Utilise ``LocalSearchConstraints.COST_BOUND`` et ``self.adapter.model.objective``.
+        Utilise ``LocalSearchConstraints.COST_BOUND`` et l'objectif du modèle de ``adapter``.
         """
+        model = (self.adapter if adapter is None else adapter).model
         breakdown = self.evaluator.evaluate(horaire)
-        if self.adapter.model.penalizes_coverage:
+        if model.penalizes_coverage:
             if breakdown.structural_violations == 0:
-                return [LocalSearchConstraints.COST_BOUND.format(objective=self.adapter.model.objective,
-                                                                 bound=breakdown.total)]
+                return [LocalSearchConstraints.COST_BOUND.format(objective=model.objective, bound=breakdown.total)]
         else:
             if breakdown.is_feasible:
-                return [LocalSearchConstraints.COST_BOUND.format(objective=self.adapter.model.objective,
-                                                                 bound=breakdown.total)]
+                return [LocalSearchConstraints.COST_BOUND.format(objective=model.objective, bound=breakdown.total)]
         return []

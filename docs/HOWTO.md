@@ -93,6 +93,7 @@ Paramètres de `settings` et valeurs par défaut (`AssemblyDefaults`, `src/memet
 | `neighborhood_size` | entier | 1 | employés libérés par la recherche locale |
 | `deterministic_time_units` | réel | 5.0 | budget de CP-SAT par appel (limite déterministe) |
 | `initial_local_search` | booléen | `true` | passer aussi les individus initiaux et ceux du restart par le `LocalSolver` |
+| `hard_model_when_feasible` | booléen | `false` | ré-optimiser les individus faisables avec le modèle de référence (couverture dure) plutôt qu'avec le modèle assoupli (étape 10k) |
 
 **Choisir les stratégies** (`strategies`, catalogue `src/memetic/catalog.py`). Pour chaque rôle, le nom seul (forme courte) ou un objet avec le nom et les paramètres de la fabrique (forme objet) :
 
@@ -104,8 +105,9 @@ Paramètres de `settings` et valeurs par défaut (`AssemblyDefaults`, `src/memet
 |---|---|---|
 | `crossover` | `uniform_gene` | `uniform_gene` |
 | `mutation` | `shift_start`, `block_boundary`, `activity` | `shift_start` |
+| `termination` | `generation_limit`, `effort_budget` (paramètres `budget`, `metric`) | `generation_limit` |
 
-Ce que fait chaque stratégie : [`AVAILABLE_STRATEGIES.md`](AVAILABLE_STRATEGIES.md), colonne « Nom ». Aucune stratégie du catalogue n'a encore de paramètre ; l'instance, quand une stratégie en a besoin, est fournie par le catalogue. Les autres rôles (sélecteurs, survivants, restart, voisinage) ne sont pas encore au catalogue : pour les changer, passer par Python. Les stratégies choisies sont notées dans le fichier de résultats (`strategies`) et dans l'entrée d'`EXPLOG.md`.
+Ce que fait chaque stratégie : [`AVAILABLE_STRATEGIES.md`](AVAILABLE_STRATEGIES.md), colonne « Nom ». L'instance, le hub et le nombre de générations, quand une stratégie en a besoin, sont fournis par le catalogue. Arrêter à un budget d'effort plutôt qu'à un nombre de générations (étape 10k) : `"termination": {"name": "effort_budget", "parameters": {"budget": 1500, "metric": "deterministic_time"}}` ; `settings.generations` sert alors de plafond de sécurité. Les autres rôles (sélecteurs, survivants, restart, voisinage) ne sont pas encore au catalogue : pour les changer, passer par Python. Les stratégies choisies sont notées dans le fichier de résultats (`strategies`) et dans l'entrée d'`EXPLOG.md`.
 
 Une clé inconnue, une clé obligatoire absente, une valeur du mauvais type, une stratégie inconnue (le message liste les noms permis), des paramètres de stratégie qui ne conviennent pas ou une instance introuvable sont refusés **avant toute exécution** (`InvalidExperimentConfigError`, avec le chemin et la clé en cause dans le message). Les domaines (par exemple une taille au moins 1) sont vérifiés à la construction du moteur.
 
@@ -160,7 +162,7 @@ docker run --rm -v "$PWD":/app memetic-pipeline python -m experiments.drivers.ru
 
 L'image ne contient pas Git : `git_commit` y vaut `inconnu` et `git_dirty`, `null`. L'heure est celle du conteneur (UTC), ce qui change le répertoire du jour et le nom du fichier. Pour une expérience à citer, lancer plutôt en local.
 
-**Ce que `run_experiment` ne fait pas (encore).** Seuls le croisement et la mutation se choisissent dans la configuration ; l'encodage, les sélecteurs, la population, le voisinage et le solveur restent ceux de l'assemblage de référence (`build_block_memetic_config`). Pour essayer un autre composant, passer par Python ([section 2](#2-je-veux-faire-rouler-la-boucle-mémétique-depuis-python), puis sections 3 à 11) ; pour un choix durable, l'ajouter au catalogue (une fabrique et un nom dans `src/memetic/catalog.py`) ou modifier `build_block_memetic_config` ([section 0](#0-le-principe--tout-passe-par-memeticconfig)).
+**Ce que `run_experiment` ne fait pas (encore).** Seuls le croisement, la mutation et le critère d'arrêt se choisissent dans la configuration ; l'encodage, les sélecteurs, la population, le voisinage et le solveur restent ceux de l'assemblage de référence (`build_block_memetic_config`). Pour essayer un autre composant, passer par Python ([section 2](#2-je-veux-faire-rouler-la-boucle-mémétique-depuis-python), puis sections 3 à 11) ; pour un choix durable, l'ajouter au catalogue (une fabrique et un nom dans `src/memetic/catalog.py`) ou modifier `build_block_memetic_config` ([section 0](#0-le-principe--tout-passe-par-memeticconfig)).
 
 ---
 
@@ -186,7 +188,7 @@ print(result.best.cost.total, result.generations, result.restarts)   # 94 4 1
 
 `result` est un `MemeticResult` : `best` (le meilleur individu : `best.genome`, `best.horaire`, `best.cost`), `population` (la population finale), `generations` et `restarts`.
 
-**Paramètres** (`AssemblySettings`) : `population_size`, `crossover_count` (NR), `mutation_count` (NM), `generations`, `master_seed`, `tournament_size`, `stagnation_generations`, `elite_count`, `neighborhood_size` (employés libérés par la recherche locale), `deterministic_time_units` (budget de CP-SAT par appel), `initial_local_search` (passer aussi les individus initiaux par le `LocalSolver`).
+**Paramètres** (`AssemblySettings`) : `population_size`, `crossover_count` (NR), `mutation_count` (NM), `generations`, `master_seed`, `tournament_size`, `stagnation_generations`, `elite_count`, `neighborhood_size` (employés libérés par la recherche locale), `deterministic_time_units` (budget de CP-SAT par appel), `initial_local_search` (passer aussi les individus initiaux par le `LocalSolver`), `hard_model_when_feasible` (modèle de référence pour les individus faisables, étape 10k).
 
 **Reproductibilité** : même graine maître et mêmes paramètres ⇒ même résultat, à condition que CP-SAT reste en monothread sous limite déterministe (le cas de l'assemblage de référence).
 

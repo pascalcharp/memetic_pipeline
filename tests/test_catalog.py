@@ -182,6 +182,7 @@ class TestStrategyChoices(unittest.TestCase):
         self.assertEqual(choices.to_json(), {
             StrategyRoles.CROSSOVER: {StrategyKeys.NAME: StrategyNames.UNIFORM_GENE, StrategyKeys.PARAMETERS: {}},
             StrategyRoles.MUTATION: {StrategyKeys.NAME: StrategyNames.ACTIVITY, StrategyKeys.PARAMETERS: {}},
+            StrategyRoles.TERMINATION: {StrategyKeys.NAME: StrategyNames.GENERATION_LIMIT, StrategyKeys.PARAMETERS: {}},
         })
 
 

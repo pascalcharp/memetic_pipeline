@@ -1185,6 +1185,51 @@ Viennent ensuite les tâches en attente (10e et 10f sur leur branche ; la série
 
 Suite complète verte en local.
 
+## 2026-11-28 — Étape 10k : base prolongée (Pascal et Claude)
+
+**Expérience.** La configuration économique de Mély sur bench_3 (`bench3_validation`), prolongée de 26 à 80 générations, 21 graines : série `bench3_base_prolongee`. L'effort par génération était déjà enregistré depuis 10d (`solver_effort_by_generation`) ; rien à coder de ce côté. Métriques de comparaison, décision de Pascal : les **propagations** et le **temps déterministe** cumulés ; le `solveTime` n'est qu'indicatif.
+
+**Exécution.** Commit `7b80fb8`, copie de travail propre. Graines 0 à 16 sur le Mac (4 processus, sous `caffeinate`) ; graines 17 à 20 sur le serveur de Xavier (x86_64, Docker, image construite depuis notre `Dockerfile` avec git en plus, clone séparé dans `~/pascal` pour ne pas toucher à celui de Mély). Environ 14 min par exécution sur le Mac, 16 min sur le serveur. Chaque exécution a écrit dans un journal séparé, regroupé ensuite dans `EXPLOG.md` par graine, avec la machine : pas d'écritures concurrentes.
+
+**Résultats** (rapport `experiments/analysis/bench3_base_prolongee.md`, script `analyze_bench3_base_prolongee.py`, tests écrits par Claude) :
+- la troncature est réelle : 16 graines sur 21 s'améliorent après la génération 26, Wilcoxon apparié p = 3,1 × 10⁻⁵ ; coût médian de 38 à 30 ; dernière amélioration en médiane à la génération 65 ; jamais l'optimum 16 (meilleur : 22) ;
+- le prix : 3,3 fois plus d'effort (temps déterministe médian de 102 à 327), et un rendement environ 10 fois plus faible après la génération 26 ;
+- les restarts (aucun avant la génération 26, 4 en médiane ensuite) prennent 38 % de l'effort après la génération 26, pour 19 % des améliorations ;
+- avec le voisinage 1, un appel normal consomme environ 0,1 unité de temps déterministe sur un budget de 5 : la recherche locale est limitée par son voisinage, pas par son budget ;
+- le nombre de coûts distincts dans la population tombe de 18 à 6 vers la génération 26, et un restart le remonte à 18. Lecture de Pascal : l'algorithme ralentit parce que nos stratégies de croisement, de mutation et de voisinage bloquent la diversité. Les mesures génotypique et phénotypique valent 1,0 partout (doublons exacts éliminés) : une distance entre individus est nécessaire pour le confirmer ;
+- le mémétique bat toujours CP-SAT 1 thread (10g) à propagations égales ; à effort CPU comparable, le portefeuille (mesure provisoire de 10j) trouve 16 et le mémétique finit à 30.
+
+**Reproductibilité d'une architecture à l'autre.** Les graines 0 à 3 refaites sur le serveur ont exactement la même trajectoire de coût, mais des compteurs d'effort qui diffèrent de 0 à 1,4 % (propagations et temps déterministe, dès la génération 0). Le temps déterministe de CP-SAT n'est donc reproductible qu'à environ 1 % près entre arm64 et x86_64. Ces écarts changent parfois la trajectoire elle-même : la graine 12 diverge dès la génération 3 sur le Mac (37 à la génération 26), alors que sur le serveur elle reproduit exactement `bench3_validation` (29), pourtant d'un autre commit. Règle pour 10k : une base et ses leviers tournent sur la même architecture. Contre-épreuves hors de la série (gardées dans le scratchpad, non versionnées).
+
+## 2026-11-28 — Étape 10k : arrêt à l'effort (Pascal et Claude)
+
+**Code.** `EffortBudget` (`src/memetic/termination.py`) : arrêt à la fin de la génération où l'effort cumulé du solveur atteint un budget, en temps déterministe (par défaut) ou en propagations ; le nombre de générations reste un plafond de sécurité. Décisions de Pascal : critère choisi par un rôle `termination` au catalogue (`generation_limit` par défaut, `effort_budget`), plutôt que par des champs de `AssemblySettings` ; arrêt à la fin de la génération plutôt qu'au milieu d'un lot.
+- Le critère apprend l'effort par les événements `LocalSearchDone`, reçus sur le fil principal : il est aussi un `MetricCollector`. `ObservationHub` gagne `subscribe(collector)`, un ajout qui ne change rien à l'existant. La fabrique du catalogue l'abonne au hub du contexte de construction : `BuildContext` gagne `dispatcher` et `generations`, facultatifs ; `MissingBuildContextError` s'ils manquent.
+- Nom : `EffortBudget` et non `EffortLimit`, déjà pris dans `solver.py` (la limite d'un appel au solveur).
+- `StrategyChoices` gagne `termination` : le rôle apparaît dans les résultats (`strategies`) et dans l'EXPLOG.
+- Tests écrits par Claude : `tests/test_termination.py` (paramètres, cumul, seuil, plafond, remise à zéro, abonnement, catalogue, moteur avec un faux solveur qui rapporte un effort fixe), exécution réelle sur bench_1 dans `test_run_experiment.py`. Suite complète verte (709 tests).
+
+**Validation** (série `bench3_arret_effort`, rapport `experiments/analysis/bench3_arret_effort.md`). La configuration économique arrêtée à un budget refait exactement la trajectoire de la base prolongée : une série complète n'apprendrait rien (décision de Pascal : validation courte). Graines 17 à 20, sur le serveur comme leur base, budget 200 unités : arrêt aux générations prédites (36, 50, 53, 37) avec les coûts prédits (50, 22, 37, 38), trajectoires de coût et d'effort identiques à la base jusqu'à l'arrêt, dépassement du budget d'au plus 1,4 %. Les compteurs sont identiques d'un commit à l'autre (`7b80fb8` puis `583233c`) : les ajouts ne changent pas le comportement du moteur.
+
+## 2026-11-29 — Étape 10k : modèle dur sur les individus faisables (Pascal et Claude)
+
+**Code.** `MiniZincLocalSolver` reçoit un `feasible_adapter` facultatif (le modèle de référence), utilisé quand l'entrée est faisable ; les entrées infaisables restent au modèle assoupli. `cost_bound_constraints` prend l'adaptateur choisi. Réglage `AssemblySettings.hard_model_when_feasible` (faux par défaut), choisi comme les autres paramètres de la recherche locale plutôt qu'au catalogue. Tests écrits par Claude (`test_local_search.py`, `test_integration.py`).
+
+**Attente, vérifiée avant la série.** Pour une entrée faisable, la borne du modèle assoupli exclut déjà toute violation (pénalité ≥ 10⁶) : les deux modèles ont les mêmes solutions. Micro-banc sur les 21 meilleurs horaires de la base prolongée, mêmes employés libérés : coût identique dans les 168 sous-problèmes, effort de 0,86 (voisinage 1) et 0,89 (voisinage 2) fois celui du modèle assoupli. Seuls 36 % des appels portent sur une entrée faisable. Pascal a choisi de lancer la série quand même : résultat propre, et une base complète sur le serveur.
+
+**Séries** (serveur, 8 processus, commit `20be03e`) : `bench3_base_budget` et `bench3_modele_dur`, 21 graines chacune, arrêtées à 330 unités de temps déterministe. Nouvelle analyse générique `compare_at_budget.py` (levier contre base, graine par graine, à budget égal), tests écrits par Claude. Rapport : `experiments/analysis/bench3_modele_dur.md`.
+- Aucun effet significatif sur le coût : au budget 100, 8 graines meilleures et 2 pires (p = 0,18) ; au budget 330, 4 meilleures et 7 pires (p = 0,50).
+- Environ 5 % d'effort en moins à génération égale ; 29 générations contre 24 dans le budget 100, 80 contre 80 dans le budget 330.
+- Les trajectoires divergent dès la génération 10 en médiane (égalités départagées autrement) : les écarts par graine mesurent surtout la sensibilité de l'algorithme.
+- Contrôle : la base du serveur reproduit exactement la base prolongée sur leur préfixe commun (coût et effort identiques pour les graines 17 à 20 ; coût identique pour les graines du Mac sauf s12).
+
+**Incidents.**
+- Premier lancement : le changement de branche a échoué sur le serveur (résultats copiés restés en fichiers non suivis), et la commande a continué. Les 42 exécutions ont échoué à la lecture de leur configuration, sans rien écrire. Relancé avec des commandes enchaînées par `&&`.
+- Contrôle de cohérence d'abord faux : il comparait des trajectoires de longueurs différentes (arrêt au budget avant la génération 80). Corrigé : comparaison sur le préfixe commun.
+- La connexion SSH de surveillance a coupé pendant la série (veille du Mac probable) ; la série n'a pas été affectée. Surveillance relancée sous `caffeinate`.
+
+**Constat pour la suite.** La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle, et les individus d'un restart presque tous. Piste : viser la réparation (voisinage plus grand ou guidé par la couverture pour les infaisables).
+
 ## 2026-11-28 — Étape 10h : expérimentations bench_4 (Mély)
 
 - Calibration des configurations économique et candidate.
