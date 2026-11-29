@@ -234,4 +234,3 @@ Depuis la racine du depot :
 
 Les configurations et resultats sont conserves
 dans experiments/config/ et experiments/results/.
-

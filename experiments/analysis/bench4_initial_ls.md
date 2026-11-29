@@ -142,4 +142,3 @@ voisinage de taille 2 n'a pas ete evalue.
 
     python -m experiments.analysis.analyze_bench4
     python -m experiments.analysis.analyze_bench4_effort
-

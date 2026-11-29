@@ -121,4 +121,3 @@ NR3/NM12 ne peut etre tiree.
 
     python -m experiments.analysis.analyze_bench4
     python -m experiments.analysis.analyze_bench4_effort
-

@@ -170,4 +170,3 @@ Depuis la racine du depot :
 
 Les resultats JSON sont conserves dans experiments/results/.
 Les configurations sont conservees dans experiments/config/.
-

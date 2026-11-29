@@ -173,4 +173,3 @@ generations et efficacite du solveur.
 
     python -m experiments.analysis.analyze_bench4
     python -m experiments.analysis.analyze_bench4_effort
-
