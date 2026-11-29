@@ -105,10 +105,18 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - le modèle assoupli ne sert plus qu'à la réparation des enfants infaisables ;
   - mesurer la part des appels faits sur des individus faisables.
   - Fait le 2026-11-29 (séries `bench3_base_budget` et `bench3_modele_dur`, rapport [`bench3_modele_dur.md`](experiments/analysis/bench3_modele_dur.md)) : aucun effet significatif sur le coût à budget égal (p = 0,18 à 100 unités, 0,50 à 330) ; environ 5 % d'effort en moins. 36 % des appels portent sur des entrées faisables. La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle.
-- [ ] **Voisinages structurés :** nouveau rôle `neighborhood` au catalogue, avec `RandomEmployeesNeighborhood` comme base.
-  - Fenêtre temporelle : libérer les employés dont le quart chevauche une plage de périodes. Le design de `TimeWindowNeighborhood` est dans l'archive, étape 5b : choix de la fenêtre, plafond, coût par période à exposer dans `evaluation.py`.
-  - Guidé par la couverture : libérer les employés présents sur les périodes les plus mal couvertes.
-  - Taille adaptative : augmenter k en cas de stagnation, le ramener en cas d'amélioration.
+- [ ] **Voisinages structurés**, dans l'ordre :
+  - [x] **Rôle `neighborhood` au catalogue**, avec `random_employees` (`RandomEmployeesNeighborhood`) comme base et comme défaut. La taille vient de `settings.neighborhood_size`.
+    - Fait le 2026-11-29 : trajectoires identiques à celles de `main`, vérifiées sur deux exécutions courtes (bench_2 et bench_3).
+  - [ ] **Coût par période :** `CostEvaluator.period_costs(horaire)` dans `evaluation.py` ; la somme vaut `coverage_cost`.
+  - [ ] **Fenêtre temporelle, `TimeWindowNeighborhood` :** design revu le 2026-11-29 (décision de Pascal).
+    - Constat : sur bench_3, tous les quarts couvrent les périodes 14 à 36. Libérer les employés qui chevauchent la fenêtre (design de l'archive, 5b) reviendrait à tout libérer.
+    - On libère donc des **variables**, pas des employés. Pour une fenêtre `W = [t, t+w)`, chez tous les employés : les jalons qui tombent dans `W` et les activités des blocs qui chevauchent `W` ; tout le reste est fixé. Les employés structurellement infaisables restent libérés en entier (D11).
+    - `Neighborhood.select` rend une structure `Release` (employés entiers, couples employé × jalon, couples employé × bloc) au lieu de `frozenset[int]`. `RandomEmployeesNeighborhood` doit produire exactement les mêmes contraintes qu'avant.
+    - Placement : `t` tiré uniformément dans `[first − w + 1, last]`, et `W` coupée à la plage utile, pour que chaque période soit couverte par autant de fenêtres. Pas de plafond.
+    - Calibration de `w` ∈ {6, 9, 12} sur 3 ou 4 graines (variables libérées, effort par appel), puis série de 21 graines au budget 330 contre `bench3_base_budget`.
+  - [ ] **Guidé par la couverture :** paramètre `window_choice = cost_weighted` de la fenêtre. Probabilité proportionnelle au coût de la fenêtre, plus un plancher. Série comparée à la fenêtre uniforme.
+  - [ ] **Taille adaptative :** augmenter k en cas de stagnation, le ramener en cas d'amélioration.
 - [ ] **Portefeuille dans les sous-problèmes :**
   - `threads` > 1 dans `SolverAdapter`, avec l'effort compté en CPU ;
   - ça rendrait peut-être les voisinages 3 et 4 utilisables ;

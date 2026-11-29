@@ -1229,3 +1229,13 @@ Suite complète verte en local.
 - La connexion SSH de surveillance a coupé pendant la série (veille du Mac probable) ; la série n'a pas été affectée. Surveillance relancée sous `caffeinate`.
 
 **Constat pour la suite.** La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle, et les individus d'un restart presque tous. Piste : viser la réparation (voisinage plus grand ou guidé par la couverture pour les infaisables).
+
+## 2026-11-29 — Étape 10k : rôle `neighborhood` au catalogue (Pascal et Claude)
+
+**Code.** Le voisinage de la recherche locale se choisit par son nom, comme le critère d'arrêt : rôle `neighborhood`, nom `random_employees` (défaut). `build_block_memetic_config` crée le voisinage par le catalogue.
+- La taille vient de `settings.neighborhood_size`, passée par `BuildContext.neighborhood_size`, comme `generations` pour `generation_limit` : les configurations existantes gardent leur sens, et il n'y a pas deux sources pour la même taille. Un paramètre `size` dans le choix est refusé.
+- `StrategyChoices` gagne `neighborhood` : le rôle apparaît dans les résultats (`strategies`) et dans l'EXPLOG.
+- Tests écrits par Claude : `TestNeighborhoodCatalog` (`tests/test_catalog.py`), assemblage (`tests/test_integration.py`), configurations (`tests/test_run_experiment.py`). Suite complète verte (770 tests).
+- Contrôle : deux exécutions courtes (bench_2 graine 3, bench_3 graine 0) donnent des populations finales identiques sur `main` et sur la branche.
+
+**Design de la fenêtre temporelle, revu.** Les meilleurs horaires de `bench3_base_budget` commencent entre 1 et 14 et finissent entre 36 et 48 : tous les employés travaillent des périodes 14 à 36. Le design de l'archive (libérer les employés qui chevauchent la fenêtre) libérerait donc tout l'horaire. Décision de Pascal : libérer des variables (jalons et activités touchés par la fenêtre, chez tous les employés), au prix d'un changement de l'interface `Neighborhood`. Détails dans TASKS.md.

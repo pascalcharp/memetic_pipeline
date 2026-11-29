@@ -9,8 +9,8 @@ Le catalogue tient un registre (``OperatorRegistry``, étape 7a) par **rôle** d
 viennent pas du fichier de configuration) et les paramètres du choix. Les noms sont stables : ils figurent dans les
 configurations et dans les fichiers de résultats ; ils ne dépendent pas du nom des classes.
 
-Rôles couverts : le croisement, la mutation et le critère d'arrêt (étape 10k). Les autres rôles (sélecteurs, survivants, restart, voisinage) suivront
-le même patron : un nom dans ``StrategyRoles``, un registre dans ``StrategyCatalog``, un champ dans
+Rôles couverts : le croisement, la mutation, le critère d'arrêt et le voisinage de la recherche locale (étape 10k). Les
+autres rôles (sélecteurs, survivants, restart) suivront le même patron : un nom dans ``StrategyRoles``, un registre dans ``StrategyCatalog``, un champ dans
 ``StrategyChoices``.
 """
 
@@ -30,6 +30,7 @@ from src.ga.operators import (
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
+from src.memetic.local_search import Neighborhood, RandomEmployeesNeighborhood
 from src.memetic.termination import EffortBudget, EffortMetrics, GenerationLimit, TerminationCriterion
 from src.observability.hub import ObservationHub
 from src.utils.io import ProblemInstance
@@ -41,7 +42,8 @@ class StrategyRoles:
     CROSSOVER: str = "crossover"
     MUTATION: str = "mutation"
     TERMINATION: str = "termination"
-    ALL: tuple[str, ...] = (CROSSOVER, MUTATION, TERMINATION)
+    NEIGHBORHOOD: str = "neighborhood"
+    ALL: tuple[str, ...] = (CROSSOVER, MUTATION, TERMINATION, NEIGHBORHOOD)
 
 
 class StrategyNames:
@@ -58,6 +60,8 @@ class StrategyNames:
     # Critères d'arrêt (étape 10k)
     GENERATION_LIMIT: str = "generation_limit"
     EFFORT_BUDGET: str = "effort_budget"
+    # Voisinages de la recherche locale (étape 10k)
+    RANDOM_EMPLOYEES: str = "random_employees"
 
 
 class StrategyKeys:
@@ -74,12 +78,14 @@ class CatalogDefaults:
     CROSSOVER: str = StrategyNames.UNIFORM_GENE
     MUTATION: str = StrategyNames.SHIFT_START
     TERMINATION: str = StrategyNames.GENERATION_LIMIT
+    NEIGHBORHOOD: str = StrategyNames.RANDOM_EMPLOYEES
     # Nom réservé : chaque fabrique reçoit le contexte de construction sous ce nom, en plus des paramètres du choix.
     CONTEXT_PARAMETER: str = "context"
     REGISTRY_NAMES: dict[str, str] = {
         StrategyRoles.CROSSOVER: "croisements",
         StrategyRoles.MUTATION: "mutations",
         StrategyRoles.TERMINATION: "critères d'arrêt",
+        StrategyRoles.NEIGHBORHOOD: "voisinages",
     }
 
 
@@ -118,14 +124,16 @@ class BuildContext:
 
     ``dispatcher`` et ``generations`` servent aux critères d'arrêt (étape 10k) : le hub auquel abonner un critère
     qui écoute les événements, et le nombre de générations de l'assemblage (``AssemblySettings.generations``), limite
-    de ``generation_limit`` et plafond de sécurité de ``effort_budget``. Les fabriques qui en ont besoin lèvent
-    ``MissingBuildContextError`` s'ils manquent.
+    de ``generation_limit`` et plafond de sécurité de ``effort_budget``. ``neighborhood_size`` est le nombre
+    d'employés que libère ``random_employees`` (``AssemblySettings.neighborhood_size``). Les fabriques qui en ont
+    besoin lèvent ``MissingBuildContextError`` s'ils manquent.
     """
 
     instance: ProblemInstance
     encoding: Encoding
     dispatcher: ObservationHub | None = None
     generations: int | None = None
+    neighborhood_size: int | None = None
 
 
 @dataclass(frozen=True)
@@ -146,6 +154,7 @@ class StrategyChoices:
     crossover: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.CROSSOVER))
     mutation: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.MUTATION))
     termination: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.TERMINATION))
+    neighborhood: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.NEIGHBORHOOD))
 
     def by_role(self) -> dict[str, StrategyChoice]:
         """Le choix de chaque rôle, dans l'ordre de ``StrategyRoles.ALL``."""
@@ -153,6 +162,7 @@ class StrategyChoices:
             StrategyRoles.CROSSOVER: self.crossover,
             StrategyRoles.MUTATION: self.mutation,
             StrategyRoles.TERMINATION: self.termination,
+            StrategyRoles.NEIGHBORHOOD: self.neighborhood,
         }
 
     def to_json(self) -> dict[str, dict[str, Any]]:
@@ -223,6 +233,22 @@ def effort_budget_termination(context: BuildContext, budget: float,
     return criterion
 
 
+def random_employees_neighborhood(context: BuildContext) -> RandomEmployeesNeighborhood:
+    """``RandomEmployeesNeighborhood`` avec la taille de l'assemblage (``context.neighborhood_size``) : le voisinage
+    de référence. La taille vient des réglages, pas des paramètres du choix, pour que les configurations existantes
+    (``settings.neighborhood_size``) gardent leur sens.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de taille de voisinage.
+        InvalidNeighborhoodError: si la taille est négative.
+    """
+    if context.neighborhood_size is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
+            name=StrategyNames.RANDOM_EMPLOYEES, field="neighborhood_size"
+        ))
+    return RandomEmployeesNeighborhood(context.instance, size=context.neighborhood_size)
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
@@ -237,6 +263,9 @@ TERMINATION_FACTORIES: dict[str, Callable[..., TerminationCriterion]] = {
     StrategyNames.GENERATION_LIMIT: generation_limit_termination,
     StrategyNames.EFFORT_BUDGET: effort_budget_termination,
 }
+NEIGHBORHOOD_FACTORIES: dict[str, Callable[..., Neighborhood]] = {
+    StrategyNames.RANDOM_EMPLOYEES: random_employees_neighborhood,
+}
 
 
 class StrategyCatalog:
@@ -250,6 +279,7 @@ class StrategyCatalog:
             StrategyRoles.CROSSOVER: CROSSOVER_FACTORIES,
             StrategyRoles.MUTATION: MUTATION_FACTORIES,
             StrategyRoles.TERMINATION: TERMINATION_FACTORIES,
+            StrategyRoles.NEIGHBORHOOD: NEIGHBORHOOD_FACTORIES,
         }
         self._registries: dict[str, OperatorRegistry] = {}
         for role, factories in factories_by_role.items():
