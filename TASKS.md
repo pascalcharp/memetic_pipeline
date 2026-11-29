@@ -93,7 +93,9 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - Chaque levier comprend ses tests, son entrée au catalogue s'il est configurable, sa série et son rapport.
 
 **Leviers, dans l'ordre :**
-- [ ] **Base prolongée :** la configuration économique avec 80 générations, et l'effort par génération enregistré. Ça donne la courbe coût / effort au-delà de 26 générations et tranche la question de la troncature.
+- [x] **Base prolongée :** la configuration économique avec 80 générations, et l'effort par génération enregistré. Ça donne la courbe coût / effort au-delà de 26 générations et tranche la question de la troncature.
+  - Fait le 2026-11-28 (série `bench3_base_prolongee`, rapport [`bench3_base_prolongee.md`](experiments/analysis/bench3_base_prolongee.md)). La troncature est réelle : 16 graines sur 21 s'améliorent après la génération 26 (p = 3 × 10⁻⁵), coût médian de 38 à 30, pour 3,3 fois plus d'effort ; jamais 16.
+  - Constats pour la suite : les restarts prennent 38 % de l'effort après la génération 26 ; avec le voisinage 1, les sous-problèmes consomment environ 0,1 unité sur le budget de 5 par appel.
 - [ ] **Arrêt à l'effort :** un `TerminationCriterion` sur l'effort cumulé (propagations ou temps déterministe) au lieu de `GenerationLimit`. Les budgets s'expriment comme ceux des témoins.
 - [ ] **Modèle dur sur les individus faisables :**
   - `LocalSolver` choisit le `ModelVariant` de référence quand l'individu n'a aucune violation de couverture ;
