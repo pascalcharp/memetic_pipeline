@@ -1240,3 +1240,12 @@ Suite complète verte en local.
 
 **Aparté : bris de symétrie dans le génome** (idée de Pascal). Mesure sur `bench3_base_budget` : la diversité phénotypique (ordre des employés compté) ne dépasse la génotypique (ordre ignoré) que de 0,03 individu par génération en moyenne. Il n'y a donc presque pas de doublons par permutation dans la population, et une forme canonique du génome n'apporterait presque rien. Le vrai gaspillage observé, ce sont des individus distincts de même coût (8 ou 9 coûts distincts sur 18 vers la génération 20). La symétrie peut encore coûter dans le croisement (alignement prévu en 10i) et dans le sous-problème quand k ≥ 2 (contrainte `lex_lesseq` sur les employés libérés, petite idée de 10k).
 
+## 2026-11-29 — Étape 10k : rôle `neighborhood` au catalogue (Pascal et Claude)
+
+**Code.** Le voisinage de la recherche locale se choisit par son nom, comme le critère d'arrêt : rôle `neighborhood`, nom `random_employees` (défaut). `build_block_memetic_config` crée le voisinage par le catalogue.
+- La taille vient de `settings.neighborhood_size`, passée par `BuildContext.neighborhood_size`, comme `generations` pour `generation_limit` : les configurations existantes gardent leur sens, et il n'y a pas deux sources pour la même taille. Un paramètre `size` dans le choix est refusé.
+- `StrategyChoices` gagne `neighborhood` : le rôle apparaît dans les résultats (`strategies`) et dans l'EXPLOG.
+- Tests écrits par Claude : `TestNeighborhoodCatalog` (`tests/test_catalog.py`), assemblage (`tests/test_integration.py`), configurations (`tests/test_run_experiment.py`). Suite complète verte (770 tests).
+- Contrôle : deux exécutions courtes (bench_2 graine 3, bench_3 graine 0) donnent des populations finales identiques sur `main` et sur la branche.
+
+**Design de la fenêtre temporelle, revu.** Les meilleurs horaires de `bench3_base_budget` commencent entre 1 et 14 et finissent entre 36 et 48 : tous les employés travaillent des périodes 14 à 36. Le design de l'archive (libérer les employés qui chevauchent la fenêtre) libérerait donc tout l'horaire. Décision de Pascal : libérer des variables (jalons et activités touchés par la fenêtre, chez tous les employés), au prix d'un changement de l'interface `Neighborhood`. Détails dans TASKS.md.
