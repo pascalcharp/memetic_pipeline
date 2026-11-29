@@ -1,0 +1,29 @@
+{
+  "instance": "bench_3",
+  "description": "10k, modèle dur sur les individus faisables : configuration économique de Mély sur bench_3 avec hard_model_when_feasible, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget ; graine 7.",
+  "settings": {
+    "population_size": 18,
+    "generations": 200,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 7,
+    "hard_model_when_feasible": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 330.0,
+        "metric": "deterministic_time"
+      }
+    }
+  }
+}
