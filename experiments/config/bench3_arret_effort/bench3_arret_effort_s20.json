@@ -1,0 +1,28 @@
+{
+  "instance": "bench_3",
+  "description": "10k, arrêt à l'effort, validation : configuration économique de Mély sur bench_3, arrêtée à 200 unités de temps déterministe cumulé (effort_budget), plafond 80 générations ; doit reproduire la base prolongée de même graine jusqu'à la génération où elle franchit 200 (même machine : serveur) ; graine 20.",
+  "settings": {
+    "population_size": 18,
+    "generations": 80,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "master_seed": 20,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 200.0,
+        "metric": "deterministic_time"
+      }
+    }
+  }
+}

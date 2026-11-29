@@ -34,7 +34,8 @@ memetic_pipeline/
 │   │   ├── analyze_random_restarts.py, bench2_temoin_redemarrages.md # 10d : mémétique contre redémarrages aléatoires (population 6)
 │   │   ├── analyze_random_witness.py, bench2_temoin_aleatoire.md     # 10d : mémétique contre individus aléatoires + LocalSolver (population 18)
 │   │   ├── analyze_bench3_cpsat_alone.py, bench3_cpsat_alone.md      # 10g : mémétique contre CP-SAT seul à effort égal sur bench_3
-│   │   └── analyze_bench3_base_prolongee.py, bench3_base_prolongee.md # 10k : configuration économique de 26 à 80 générations, courbe coût / effort
+│   │   ├── analyze_bench3_base_prolongee.py, bench3_base_prolongee.md # 10k : configuration économique de 26 à 80 générations, courbe coût / effort
+│   │   └── bench3_arret_effort.md                                     # 10k : validation de l'arrêt à l'effort (EffortBudget) contre la base prolongée
 │   ├── config/                 # Configurations JSON des expériences (description, instance, paramètres, stratégies), une série par répertoire
 │   │   ├── <série>/            # Un répertoire par série (bench2_*, bench3_*, dont bench3_cpsat_alone/ pour run_cpsat_alone)
 │   │   ├── xavier_bench_p<population>_<instance>.json # Série de Xavier : population de 1 à 100 × bench_1 à bench_5 (seul bench_1 exécuté)
@@ -59,14 +60,14 @@ memetic_pipeline/
 │   ├── memetic/                # Couplage mémétique, recherche locale et moteur
 │   │   ├── __init__.py
 │   │   ├── assembly.py         # Assemblage de référence avec les vrais composants : AssemblySettings, build_block_memetic_config (9-intégration)
-│   │   ├── catalog.py          # Catalogue des stratégies choisies par leur nom : StrategyCatalog, StrategyChoices, BuildContext (étape 10c)
+│   │   ├── catalog.py          # Catalogue des stratégies choisies par leur nom : StrategyCatalog, StrategyChoices, BuildContext (étapes 10c, 10k)
 │   │   ├── config.py           # MemeticConfig : stratégies, paramètres et hub d'observation d'une exécution (étape 9)
 │   │   ├── engine.py           # Moteur Memetic(NR, NM), lots NR et NM (D7), MemeticResult (étape 9)
 │   │   ├── executor.py         # Exécution des lots : Executor, SequentialExecutor (D7)
 │   │   ├── local_search.py     # Recherche locale : Neighborhood, LocalSolver, MiniZincLocalSolver, LocalSearchRecord, borne selon le modèle (étapes 5b, 5c)
 │   │   ├── seeds.py            # Graines dérivées par tâche : derive_task_seeds, SeedStreams (étape 9)
 │   │   ├── solver.py           # Indirection vers les solveurs : SolverAdapter, CpSatAdapter, ModelVariant, limites d'effort, SolverRun
-│   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit (étape 9)
+│   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit (étape 9), EffortBudget (étape 10k)
 │   ├── model/                  # Modèle CP (MiniZinc) et ses règles côté Python
 │   │   ├── __init__.py
 │   │   ├── evaluation.py       # Coût : couverture (cout_total) et pénalités (CostEvaluator, CostBreakdown, PenaltyWeights)
@@ -117,6 +118,7 @@ memetic_pipeline/
 │   ├── test_registry.py        # Registre (étapes 7a, 10c) : enregistrement et création par nom, vérification des paramètres, compatibilité opérateur / encodage
 │   ├── test_selection.py       # Sélection (étape 7a) : check_selectable, tournoi, tirage uniforme, reproductibilité
 │   ├── test_shift_rules.py     # Constantes du domaine et sondes de cohérence avec horaire.mzn
+│   ├── test_termination.py     # Arrêt à l'effort (étape 10k) : EffortBudget, abonnement au hub, catalogue, moteur avec un faux solveur
 │   ├── test_smoke_minizinc.py  # Test de fumée : CP-SAT résout horaire.mzn sur bench_1 (optimum 94)
 │   └── test_solver.py          # Solveurs : options, modèles (ModelVariant), traduction des statuts, reproductibilité, issues
 ├── .dockerignore

@@ -25,6 +25,15 @@ class ObservationHub:
         self.collectors: tuple[MetricCollector, ...] = tuple(collectors)
         self.sinks: tuple[RecordSink, ...] = tuple(sinks) if sinks else (NullSink(),)
 
+    def subscribe(self, collector: MetricCollector) -> None:
+        """Ajoute ``collector`` après les collecteurs déjà abonnés ; il reçoit les événements émis à partir de
+        maintenant.
+
+        Sert aux composants du moteur qui ont besoin des événements, comme le critère d'arrêt ``EffortBudget``
+        (étape 10k), créés après le hub.
+        """
+        self.collectors = self.collectors + (collector,)
+
     def emit(self, event: Event) -> None:
         """Donne ``event`` à chaque collecteur, dans l'ordre, et écrit leurs enregistrements dans chaque destination.
 

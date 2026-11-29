@@ -21,7 +21,6 @@ from src.memetic.config import MemeticConfig
 from src.memetic.executor import SequentialExecutor
 from src.memetic.local_search import NeighborhoodDefaults, MiniZincLocalSolver, RandomEmployeesNeighborhood
 from src.memetic.solver import SolverDefaults, CpSatAdapter, SolverOptions, DeterministicTimeLimit, ModelVariants
-from src.memetic.termination import GenerationLimit
 from src.model.evaluation import CostEvaluator
 from src.observability.hub import ObservationHub
 from src.utils.io import ProblemInstance
@@ -89,7 +88,9 @@ def build_block_memetic_config(
           ``UniformGeneCrossover()`` et ``ShiftStartMutation(instance)`` ;
         - population : ``PlusSurvivorSelector()``, ``StagnationCriterion(settings.stagnation_generations)``,
           ``EliteRestart(initializer, evaluator, settings.elite_count)`` ;
-        - arrêt : ``GenerationLimit(settings.generations)`` ;
+        - arrêt : créé par le catalogue à partir de ``strategies.termination`` ; par défaut
+          ``GenerationLimit(settings.generations)`` ; ``effort_budget`` (étape 10k) est abonné à ``dispatcher`` et
+          plafonné à ``settings.generations`` ;
         - ``dispatcher`` : celui reçu, ou un ``ObservationHub()`` neuf s'il vaut ``None``.
 
     Chaque appel construit des composants neufs : le critère de convergence a un état, donc une configuration ne
@@ -98,6 +99,7 @@ def build_block_memetic_config(
     Raises:
         UnknownOperatorError, InvalidOperatorParametersError, ReservedStrategyParameterError: si ``strategies``
             nomme une stratégie inconnue ou lui donne des paramètres qui ne conviennent pas (voir ``StrategyCatalog``).
+        InvalidTerminationParameterError: si le critère d'arrêt choisi reçoit un budget ou une métrique invalide.
     """
     encoding = BlockEncoding()
 
@@ -109,9 +111,10 @@ def build_block_memetic_config(
     if dispatcher is None:
         dispatcher = ObservationHub()
     catalog = StrategyCatalog()
-    context = BuildContext(instance=instance, encoding=encoding)
+    context = BuildContext(instance=instance, encoding=encoding, dispatcher=dispatcher, generations=settings.generations)
     crossover = catalog.create(StrategyRoles.CROSSOVER, strategies.crossover, context)
     mutation = catalog.create(StrategyRoles.MUTATION, strategies.mutation, context)
+    termination = catalog.create(StrategyRoles.TERMINATION, strategies.termination, context)
 
     return MemeticConfig(
         encoding=encoding,
@@ -125,7 +128,7 @@ def build_block_memetic_config(
         survivor_selector=PlusSurvivorSelector(),
         convergence=StagnationCriterion(settings.stagnation_generations),
         restart=EliteRestart(initializer=initializer, evaluator=evaluator, elite_count=settings.elite_count),
-        termination=GenerationLimit(settings.generations),
+        termination=termination,
         population_size=settings.population_size,
         crossover_count=settings.crossover_count,
         mutation_count=settings.mutation_count,

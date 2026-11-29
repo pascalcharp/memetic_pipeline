@@ -6,7 +6,7 @@ Pour **brancher** une stratégie, ou en **écrire** une nouvelle, voir [`HOWTO.m
 
 Légende de la colonne « Réf. » : ✅ utilisée par l'assemblage de référence ; ➖ disponible, à brancher soi-même.
 
-La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, seuls le croisement et la mutation sont au catalogue.
+La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation et le critère d'arrêt (étape 10k) sont au catalogue.
 
 1. [Encodage](#1-encodage)
 2. [Initialisation](#2-initialisation)
@@ -238,11 +238,17 @@ Rôle `restart`, interface `RestartPolicy[G]` (`src/ga/population.py`). `restart
 
 Rôle `termination`, interface `TerminationCriterion[G]` (`src/memetic/termination.py`). `is_done(generation, population)` est consulté après chaque génération, à partir de la génération 0 (l'initialisation).
 
-| Classe | Paramètres | Réf. |
-|---|---|---|
-| `GenerationLimit` | `maximum_generations: int` (au moins 1) | ✅ `AssemblySettings.generations` |
+| Classe | Nom | Paramètres | Réf. |
+|---|---|---|---|
+| `GenerationLimit` | `generation_limit` | `maximum_generations: int` (au moins 1) ; le catalogue passe `AssemblySettings.generations` | ✅ |
+| `EffortBudget` | `effort_budget` | `budget: float` (> 0), `metric: str = "deterministic_time"` (ou `"propagations"`, `EffortMetrics`), `maximum_generations: int \| None = None` ; le catalogue passe `AssemblySettings.generations` comme plafond | ➖ |
 
 **`GenerationLimit`**. Exactement `maximum_generations` générations après l'initialisation.
+
+**`EffortBudget`** (étape 10k). Arrêt à la **fin de la génération** où l'effort cumulé du solveur atteint `budget` : le dépassement est d'au plus une génération. L'effort est la somme de `metric` sur tous les appels au `LocalSolver` (initialisation, enfants, restarts) ; un appel qui ne rapporte pas la métrique ne compte pas. Les deux métriques sont déterministes sous limite déterministe et ne dépendent pas de la machine. Le temps déterministe est l'unité de `max_deterministic_time` des témoins « CP-SAT seul » : un budget s'exprime comme le leur.
+- Le critère apprend l'effort par les événements `LocalSearchDone` : c'est aussi un `MetricCollector`, abonné au hub par `ObservationHub.subscribe`. Le catalogue le fait lui-même, avec le hub du contexte de construction (`BuildContext.dispatcher`).
+- `maximum_generations` est un plafond de sécurité : sans lui, un solveur qui ne rapporterait jamais la métrique ferait tourner l'exécution sans fin.
+- Dans une configuration d'expérience : `"strategies": {"termination": {"name": "effort_budget", "parameters": {"budget": 1500, "metric": "deterministic_time"}}}`, avec `settings.generations` comme plafond.
 
 ---
 
