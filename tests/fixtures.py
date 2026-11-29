@@ -14,7 +14,7 @@ from src.ga.chromosome import BlockEncoding, BlockGene, BlockGenome, Encoding
 from src.ga.individual import Individu
 from src.ga.operators import Crossover, Mutation
 from src.ga.population import ConvergenceCriterion, RestartPolicy, RestartResult, SurvivorSelector
-from src.memetic.local_search import LocalSearchResult, LocalSolver
+from src.memetic.local_search import LocalSearchResult, LocalSolver, Release
 from src.memetic.solver import SolveOutcome, SolverStatistics
 from src.model.evaluation import CostBreakdown
 from src.model.horaire import Horaire
@@ -80,7 +80,7 @@ class FakeLocalSolver(LocalSolver):
         return LocalSearchResult(
             horaire=result_horaire,
             outcome=SolveOutcome.FEASIBLE,
-            freed_employees=frozenset(),
+            release=Release.of_employees(frozenset()),
             statistics=SolverStatistics(),
         )
 

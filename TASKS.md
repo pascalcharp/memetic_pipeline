@@ -108,13 +108,22 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [ ] **Voisinages structurés**, dans l'ordre :
   - [x] **Rôle `neighborhood` au catalogue**, avec `random_employees` (`RandomEmployeesNeighborhood`) comme base et comme défaut. La taille vient de `settings.neighborhood_size`.
     - Fait le 2026-11-29 : trajectoires identiques à celles de `main`, vérifiées sur deux exécutions courtes (bench_2 et bench_3).
-  - [ ] **Coût par période :** `CostEvaluator.period_costs(horaire)` dans `evaluation.py` ; la somme vaut `coverage_cost`.
-  - [ ] **Fenêtre temporelle, `TimeWindowNeighborhood` :** design revu le 2026-11-29 (décision de Pascal).
+  - [x] **Coût par période** (fait le 2026-11-29, PR #27) : `CostEvaluator.cell_costs` (sous-couverture, surcouverture et pénalité de couverture, par cellule) et `period_costs` (par période, pénalités de couverture comprises).
+  - [x] **`Release`** (fait le 2026-11-29) : `Neighborhood.select` rend les variables libérées (employés entiers, jalons, activités) ; `RandomEmployeesNeighborhood` produit exactement le texte MiniZinc d'avant (trajectoires identiques à `main`).
+    - Constat pour la fenêtre : sur un horaire de bench_3 (coût 30), libérer les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3 (30 variables), ne donne aucune solution sous 5 unités. Avec 50 unités, l'optimum du sous-problème est prouvé en environ 22 unités, et le coût passe à 22. La calibration de `w` doit regarder la limite par appel en même temps que la largeur ; le `warm_start` (petites idées) devient plus intéressant.
+  - [ ] **Taille des sous-problèmes et point de départ** (avant la fenêtre) :
+    - ajouter `freed_variable_count` (`Release.freed_variable_count`) aux événements `LocalSearchDone`, et donc aux résultats, pour relier l'effort par appel à la taille du sous-problème ;
+    - vérifier si `fzn-cp-sat` accepte `warm_start` (l'horaire courant comme point de départ). Si oui, un sous-problème trop gros ne serait plus un appel perdu, et le seuil de taille deviendrait un réglage d'efficacité.
+  - [ ] **Fenêtre temporelle, `TimeWindowNeighborhood` :** design revu le 2026-11-29 (décisions de Pascal).
     - Constat : sur bench_3, tous les quarts couvrent les périodes 14 à 36. Libérer les employés qui chevauchent la fenêtre (design de l'archive, 5b) reviendrait à tout libérer.
     - On libère donc des **variables**, pas des employés. Pour une fenêtre `W = [t, t+w)`, chez tous les employés : les jalons qui tombent dans `W` et les activités des blocs qui chevauchent `W` ; tout le reste est fixé. Les employés structurellement infaisables restent libérés en entier (D11).
-    - `Neighborhood.select` rend une structure `Release` (employés entiers, couples employé × jalon, couples employé × bloc) au lieu de `frozenset[int]`. `RandomEmployeesNeighborhood` doit produire exactement les mêmes contraintes qu'avant.
-    - Placement : `t` tiré uniformément dans `[first − w + 1, last]`, et `W` coupée à la plage utile, pour que chaque période soit couverte par autant de fenêtres. Pas de plafond.
-    - Calibration de `w` ∈ {6, 9, 12} sur 3 ou 4 graines (variables libérées, effort par appel), puis série de 21 graines au budget 330 contre `bench3_base_budget`.
+    - Placement : `t` tiré uniformément dans `[first − w + 1, last]`, et `W` coupée à la plage utile, pour que chaque période soit couverte par autant de fenêtres.
+    - **Taille contrôlée** (stratégie hybride proposée par Pascal) : une cible d'au plus K variables libérées, ou une fraction des variables. Sur bench_3, il y a 54 variables : un employé entier en libère 9 (17 %), la fenêtre qui a échoué 30 (56 %).
+      - Tant que la fenêtre dépasse la cible, on la rétrécit autour de son centre.
+      - Repli sur `RandomEmployeesNeighborhood` seulement si même la plus petite fenêtre dépasse la cible, par exemple quand des employés infaisables sont libérés d'office.
+    - Calibration : effort par appel et taux de réussite en fonction de `freed_variable_count`, sur plusieurs graines et plusieurs horaires (faisables, et enfants à réparer). Le coût n'est pas proportionnel à la taille (9 variables : 0,007 unité ; 12 : 0,03 ; 30 : environ 22). La cible K et la limite par appel se lisent sur cette courbe.
+    - Série de 21 graines au budget 330 contre `bench3_base_budget`, fenêtre seule à taille contrôlée, pour mesurer ce qu'elle apporte par elle-même.
+  - [ ] **Hybride et ALNS**, après la fenêtre seule : mélanger les voisinages (employés et fenêtre), puis les choisir selon leurs succès (recherche à grand voisinage adaptative). C'est la suite naturelle de la taille adaptative.
   - [ ] **Guidé par la couverture :** paramètre `window_choice = cost_weighted` de la fenêtre. Probabilité proportionnelle au coût de la fenêtre, plus un plancher. Série comparée à la fenêtre uniforme.
   - [ ] **Taille adaptative :** augmenter k en cas de stagnation, le ramener en cas d'amélioration.
 - [ ] **Portefeuille dans les sous-problèmes :**

@@ -240,7 +240,7 @@ class TestNeighborhoodCatalog(unittest.TestCase):
         direct = RandomEmployeesNeighborhood(self.instance, size=NEIGHBORHOOD_SIZE)
         selected = from_catalog.select(horaire, random.Random(SELECTION_SEED))
         self.assertEqual(selected, direct.select(horaire, random.Random(SELECTION_SEED)))
-        self.assertEqual(len(selected), NEIGHBORHOOD_SIZE)
+        self.assertEqual(len(selected.employees), NEIGHBORHOOD_SIZE)
 
     def test_givenZeroSize_whenCreate_thenAcceptedAsInTheClass(self) -> None:
         neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, self.choice, replace(self.context, neighborhood_size=0))

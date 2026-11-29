@@ -121,7 +121,7 @@ Rôle `mutation`, interface `Mutation[G]` (`src/ga/operators.py`). Le moteur fai
 
 ## 7. Recherche locale
 
-Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `improve(horaire, rng)` rend un `LocalSearchResult` : l'horaire amélioré (ou l'horaire d'entrée si aucune solution), l'issue, les employés libérés et les statistiques du solveur.
+Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `improve(horaire, rng)` rend un `LocalSearchResult` : l'horaire amélioré (ou l'horaire d'entrée si aucune solution), l'issue, les variables libérées (`release`, et `freed_employees` pour les employés libérés en entier) et les statistiques du solveur.
 
 | Classe | Paramètres | Réf. |
 |---|---|---|
@@ -131,7 +131,14 @@ Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `
 
 **Modèle dur sur les individus faisables** (étape 10k). Avec un `feasible_adapter`, une entrée faisable (ni violation structurelle, ni violation de couverture) est ré-optimisée par lui, avec sa borne ; les entrées infaisables restent à `adapter`. On y met le modèle `REFERENCE` : le sous-problème reste satisfiable, puisque l'entrée en est une solution. Les solutions sont les mêmes qu'avec le modèle assoupli borné (une violation coûte plus que la borne) ; seule la propagation change. Mesuré sur bench_3 : environ 12 % d'effort en moins par appel, coût identique.
 
-Le **voisinage** choisit les employés libérés ; rôle `neighborhood` au catalogue (étape 10k), interface `Neighborhood`, même fichier :
+Le **voisinage** choisit les variables libérées ; rôle `neighborhood` au catalogue (étape 10k), interface `Neighborhood`, même fichier. `select(horaire, rng)` rend une `Release` (étape 10k) :
+- `employees` : les employés libérés en entier (leurs cinq jalons et leurs quatre activités) ;
+- `milestones` : des couples (employé, jalon), le jalon étant un nom de `ModelVariableNames.MILESTONES` ;
+- `activities` : des couples (employé, bloc), les blocs allant de 1 à 4.
+
+Tout le reste est fixé. Les employés structurellement infaisables doivent être libérés en entier (D11). `Release.of_employees(...)` construit une libération d'employés entiers ; `freed_variable_count` mesure la taille du sous-problème.
+
+Une libération partielle peut coûter beaucoup plus cher au solveur qu'un employé entier : sur bench_3, les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3 (30 variables), demandent environ 22 unités de temps déterministe, alors qu'un employé entier (9 variables) en demande environ 0,01. Le solveur ne reçoit pas l'horaire courant comme point de départ : sous une limite trop basse, il ne trouve rien, pas même l'entrée.
 
 | Classe | Nom | Paramètres | Réf. |
 |---|---|---|---|

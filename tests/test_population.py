@@ -31,7 +31,7 @@ from src.ga.population import (
 from src.ga.chromosome import BlockEncoding
 from src.ga.individual import Individu
 from src.ga.initialization import InitializationResult, RandomBlockInitializer
-from src.memetic.local_search import LocalSearchRecord, LocalSearchResult
+from src.memetic.local_search import LocalSearchRecord, LocalSearchResult, Release
 from src.memetic.solver import SolveOutcome, SolverStatistics
 from src.ga.selection import EmptyPopulationError, InvalidSelectionParameterError, UnevaluatedIndividualError
 from src.model.evaluation import CostBreakdown, CostEvaluator
@@ -178,7 +178,7 @@ class FakeInitializer:
 def fake_search(horaire: Horaire) -> LocalSearchRecord:
     """Recherche locale factice : rend l'horaire reçu."""
     result = LocalSearchResult(
-        horaire=horaire, outcome=SolveOutcome.FEASIBLE, freed_employees=frozenset(), statistics=SolverStatistics()
+        horaire=horaire, outcome=SolveOutcome.FEASIBLE, release=Release.of_employees(frozenset()), statistics=SolverStatistics()
     )
     return LocalSearchRecord(input_horaire=horaire, result=result)
 

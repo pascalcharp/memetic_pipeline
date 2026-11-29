@@ -19,7 +19,7 @@ from datetime import timedelta
 
 from src.ga.chromosome import BlockEncoding, BlockGene, BlockGenome
 from src.ga.individual import Individu
-from src.memetic.local_search import LocalSearchResult
+from src.memetic.local_search import LocalSearchResult, Release
 from src.memetic.solver import SolveOutcome, SolverStatistics
 from src.model.evaluation import CostBreakdown
 from src.observability.collectors import (
@@ -108,7 +108,7 @@ def local_search_done(
     result = LocalSearchResult(
         horaire=single(REFERENCE_SHIFT),
         outcome=SolveOutcome.FEASIBLE,
-        freed_employees=frozenset(),
+        release=Release.of_employees(frozenset()),
         statistics=statistics,
     )
     return LocalSearchDone(
