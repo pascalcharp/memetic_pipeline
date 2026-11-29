@@ -1230,6 +1230,16 @@ Suite complète verte en local.
 
 **Constat pour la suite.** La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle, et les individus d'un restart presque tous. Piste : viser la réparation (voisinage plus grand ou guidé par la couverture pour les infaisables).
 
+## 2026-11-29 — Étape 10k : coût par cellule et par période (Pascal et Claude)
+
+**Code.** `CostEvaluator.cell_costs(horaire)` rend un `CellCosts` : les deux termes de `cout_total` (sous-couverture et surcouverture) et la pénalité de couverture, cellule par cellule, en tableaux en lecture seule de la forme de la demande, à 0 hors de la plage utile. `period_costs(horaire)` en fait la somme par période ; `TimeWindowNeighborhood` s'en servira pour choisir ses fenêtres.
+- Pénalité de couverture comprise (question de Pascal) : une première version l'omettait, en supposant qu'une cellule non couverte aurait un sous-coût quasi dur. C'est faux : sur bench_3, 28 des 96 cellules à demande non nulle ont un sous-coût de 1 ou 2 ; sur bench_1, 4 ont un sous-coût nul. Une violation y aurait été presque invisible pour la fenêtre. Les pénalités structurelles restent dehors : elles portent sur un employé, et la fenêtre libère déjà les employés infaisables en entier (D11).
+- Pas de coût par employé (question de Pascal) : le coût d'une cellule ne dépend que du nombre d'employés présents, et les employés sont interchangeables. Une sous-couverture n'est causée par aucun employé présent ; une surcouverture l'est par tous ensemble. La fenêtre guide donc par le temps, et le solveur choisit qui déplacer.
+- `evaluate` réutilise le même calcul (`cell_costs_from`, `useful_period_mask`) au lieu de le refaire sur la plage utile. Contrôle : mêmes `CostBreakdown` que l'ancienne version sur 3 000 horaires aléatoires des cinq instances, dont la moitié de quarts bruts infaisables (script dans le scratchpad, non versionné).
+- Tests écrits par Claude : `TestCellCosts` (valeurs à la main, pénalité sur une cellule non couverte même à sous-coût nul, poids personnalisé, pénalités structurelles exclues, lecture seule, plage utile, entrée non modifiée, optimum de bench_1) et `TestCellCostsAgreeWithEvaluate` (sommes égales aux termes de `evaluate` sur 200 horaires aléatoires, faisables ou non), dans `tests/test_evaluation.py`. Suite complète verte (772 tests).
+
+**Aparté : bris de symétrie dans le génome** (idée de Pascal). Mesure sur `bench3_base_budget` : la diversité phénotypique (ordre des employés compté) ne dépasse la génotypique (ordre ignoré) que de 0,03 individu par génération en moyenne. Il n'y a donc presque pas de doublons par permutation dans la population, et une forme canonique du génome n'apporterait presque rien. Le vrai gaspillage observé, ce sont des individus distincts de même coût (8 ou 9 coûts distincts sur 18 vers la génération 20). La symétrie peut encore coûter dans le croisement (alignement prévu en 10i) et dans le sous-problème quand k ≥ 2 (contrainte `lex_lesseq` sur les employés libérés, petite idée de 10k).
+
 ## 2026-11-29 — Étape 10k : rôle `neighborhood` au catalogue (Pascal et Claude)
 
 **Code.** Le voisinage de la recherche locale se choisit par son nom, comme le critère d'arrêt : rôle `neighborhood`, nom `random_employees` (défaut). `build_block_memetic_config` crée le voisinage par le catalogue.
