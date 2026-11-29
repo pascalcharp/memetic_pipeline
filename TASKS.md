@@ -99,11 +99,12 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [x] **Arrêt à l'effort :** un `TerminationCriterion` sur l'effort cumulé (propagations ou temps déterministe) au lieu de `GenerationLimit`. Les budgets s'expriment comme ceux des témoins.
   - Fait le 2026-11-28 : `EffortBudget`, rôle `termination` au catalogue (`effort_budget`), `ObservationHub.subscribe`. Validé sur les graines 17 à 20 (série `bench3_arret_effort`, rapport [`bench3_arret_effort.md`](experiments/analysis/bench3_arret_effort.md)) : arrêt et coût exactement ceux prédits par la base. Pas de série complète : à graine égale, la trajectoire est celle de la base prolongée.
   - Les leviers suivants se comparent à budget de temps déterministe égal (environ 100 et 330 unités), base et levier sur la même machine.
-- [ ] **Modèle dur sur les individus faisables :**
+- [x] **Modèle dur sur les individus faisables :**
   - `LocalSolver` choisit le `ModelVariant` de référence quand l'individu n'a aucune violation de couverture ;
   - le sous-problème reste satisfiable, puisque l'individu courant en est une solution ;
   - le modèle assoupli ne sert plus qu'à la réparation des enfants infaisables ;
   - mesurer la part des appels faits sur des individus faisables.
+  - Fait le 2026-11-29 (séries `bench3_base_budget` et `bench3_modele_dur`, rapport [`bench3_modele_dur.md`](experiments/analysis/bench3_modele_dur.md)) : aucun effet significatif sur le coût à budget égal (p = 0,18 à 100 unités, 0,50 à 330) ; environ 5 % d'effort en moins. 36 % des appels portent sur des entrées faisables. La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle.
 - [ ] **Voisinages structurés :** nouveau rôle `neighborhood` au catalogue, avec `RandomEmployeesNeighborhood` comme base.
   - Fenêtre temporelle : libérer les employés dont le quart chevauche une plage de périodes. Le design de `TimeWindowNeighborhood` est dans l'archive, étape 5b : choix de la fenêtre, plafond, coût par période à exposer dans `evaluation.py`.
   - Guidé par la couverture : libérer les employés présents sur les périodes les plus mal couvertes.

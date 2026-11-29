@@ -1210,3 +1210,22 @@ Suite complète verte en local.
 - Tests écrits par Claude : `tests/test_termination.py` (paramètres, cumul, seuil, plafond, remise à zéro, abonnement, catalogue, moteur avec un faux solveur qui rapporte un effort fixe), exécution réelle sur bench_1 dans `test_run_experiment.py`. Suite complète verte (709 tests).
 
 **Validation** (série `bench3_arret_effort`, rapport `experiments/analysis/bench3_arret_effort.md`). La configuration économique arrêtée à un budget refait exactement la trajectoire de la base prolongée : une série complète n'apprendrait rien (décision de Pascal : validation courte). Graines 17 à 20, sur le serveur comme leur base, budget 200 unités : arrêt aux générations prédites (36, 50, 53, 37) avec les coûts prédits (50, 22, 37, 38), trajectoires de coût et d'effort identiques à la base jusqu'à l'arrêt, dépassement du budget d'au plus 1,4 %. Les compteurs sont identiques d'un commit à l'autre (`7b80fb8` puis `583233c`) : les ajouts ne changent pas le comportement du moteur.
+
+## 2026-11-29 — Étape 10k : modèle dur sur les individus faisables (Pascal et Claude)
+
+**Code.** `MiniZincLocalSolver` reçoit un `feasible_adapter` facultatif (le modèle de référence), utilisé quand l'entrée est faisable ; les entrées infaisables restent au modèle assoupli. `cost_bound_constraints` prend l'adaptateur choisi. Réglage `AssemblySettings.hard_model_when_feasible` (faux par défaut), choisi comme les autres paramètres de la recherche locale plutôt qu'au catalogue. Tests écrits par Claude (`test_local_search.py`, `test_integration.py`).
+
+**Attente, vérifiée avant la série.** Pour une entrée faisable, la borne du modèle assoupli exclut déjà toute violation (pénalité ≥ 10⁶) : les deux modèles ont les mêmes solutions. Micro-banc sur les 21 meilleurs horaires de la base prolongée, mêmes employés libérés : coût identique dans les 168 sous-problèmes, effort de 0,86 (voisinage 1) et 0,89 (voisinage 2) fois celui du modèle assoupli. Seuls 36 % des appels portent sur une entrée faisable. Pascal a choisi de lancer la série quand même : résultat propre, et une base complète sur le serveur.
+
+**Séries** (serveur, 8 processus, commit `20be03e`) : `bench3_base_budget` et `bench3_modele_dur`, 21 graines chacune, arrêtées à 330 unités de temps déterministe. Nouvelle analyse générique `compare_at_budget.py` (levier contre base, graine par graine, à budget égal), tests écrits par Claude. Rapport : `experiments/analysis/bench3_modele_dur.md`.
+- Aucun effet significatif sur le coût : au budget 100, 8 graines meilleures et 2 pires (p = 0,18) ; au budget 330, 4 meilleures et 7 pires (p = 0,50).
+- Environ 5 % d'effort en moins à génération égale ; 29 générations contre 24 dans le budget 100, 80 contre 80 dans le budget 330.
+- Les trajectoires divergent dès la génération 10 en médiane (égalités départagées autrement) : les écarts par graine mesurent surtout la sensibilité de l'algorithme.
+- Contrôle : la base du serveur reproduit exactement la base prolongée sur leur préfixe commun (coût et effort identiques pour les graines 17 à 20 ; coût identique pour les graines du Mac sauf s12).
+
+**Incidents.**
+- Premier lancement : le changement de branche a échoué sur le serveur (résultats copiés restés en fichiers non suivis), et la commande a continué. Les 42 exécutions ont échoué à la lecture de leur configuration, sans rien écrire. Relancé avec des commandes enchaînées par `&&`.
+- Contrôle de cohérence d'abord faux : il comparait des trajectoires de longueurs différentes (arrêt au budget avant la génération 80). Corrigé : comparaison sur le préfixe commun.
+- La connexion SSH de surveillance a coupé pendant la série (veille du Mac probable) ; la série n'a pas été affectée. Surveillance relancée sous `caffeinate`.
+
+**Constat pour la suite.** La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle, et les individus d'un restart presque tous. Piste : viser la réparation (voisinage plus grand ou guidé par la couverture pour les infaisables).
