@@ -32,6 +32,8 @@ class ModelVariableNames:
     BREAK2: str = "pause2"
     END: str = "fin"
     ACTIVITIES: str = "activites"
+    # Les cinq jalons d'un quart, dans l'ordre de la journée.
+    MILESTONES: tuple[str, ...] = (START, BREAK1, LUNCH, BREAK2, END)
 
 
 class ShiftStructure:
