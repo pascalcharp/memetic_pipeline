@@ -290,9 +290,9 @@ Rôle `executor`, interface `Executor` (`src/memetic/executor.py`). `map(tâche,
 
 ## 15. Observation : collecteurs et destinations
 
-Rôle `dispatcher` : un `ObservationHub(collectors, sinks)` (`src/observability/hub.py`), qui diffuse chaque événement du moteur aux collecteurs et écrit leurs enregistrements dans chaque destination (D8). Par défaut, un hub sans collecteur : rien n'est mesuré. Le moteur ferme le hub à la fin de `run`. Exemple complet : [`HOWTO.md`, section 2](HOWTO.md#2-je-veux-faire-rouler-la-boucle-mémétique-depuis-python) ; `run_experiment` branche les quatre collecteurs lui-même ([section 1](HOWTO.md#1-je-veux-lancer-une-expérience)).
+Rôle `dispatcher` : un `ObservationHub(collectors, sinks)` (`src/observability/hub.py`), qui diffuse chaque événement du moteur aux collecteurs et écrit leurs enregistrements dans chaque destination (D8). Par défaut, un hub sans collecteur : rien n'est mesuré. Le moteur ferme le hub à la fin de `run`. Exemple complet : [`HOWTO.md`, section 2](HOWTO.md#2-je-veux-faire-rouler-la-boucle-mémétique-depuis-python) ; `run_experiment` branche les cinq collecteurs lui-même ([section 1](HOWTO.md#1-je-veux-lancer-une-expérience)).
 
-**Collecteurs** (interface `MetricCollector`, `src/observability/collectors.py`). Les noms des champs sont des constantes de `RecordFields`, `CostStatisticsFields`, `DiversityFields`, `FeasibilityFields` et `SolverEffortFields`.
+**Collecteurs** (interface `MetricCollector`, `src/observability/collectors.py`). Les noms des champs sont des constantes de `RecordFields`, `CostStatisticsFields`, `DiversityFields`, `FeasibilityFields`, `SolverEffortFields` et `SubproblemSizeFields`.
 
 | Classe | Paramètres | Enregistrement (`RecordNames`) | Quand | Contenu |
 |---|---|---|---|---|
@@ -300,6 +300,7 @@ Rôle `dispatcher` : un `ObservationHub(collectors, sinks)` (`src/observability/
 | `DiversityCollector` | `period_count` (`instance.period_count`), `every: int = 1` | `diversity` | toutes les `every` générations | diversité génotypique (insensible à la permutation des employés), phénotypique (grilles distinctes), nombre de coûts distincts |
 | `FeasibilityRateCollector` | aucun | `feasibility_rates` | par génération et cumulé à la fin, par (origine, opérateur) | taux de faisabilité avant et après le `LocalSolver` |
 | `SolverEffortCollector` | aucun | `solver_effort` | par génération et cumulé à la fin | nombre d'appels, `nodes`, `failures`, `propagations`, `deterministic_time` (temps déterministe consommé, étape 10d), temps de résolution (non déterministe) |
+| `SubproblemSizeCollector` | aucun | `subproblem_sizes` | cumulé à la fin seulement, un enregistrement par (origine, `freed_variables`) | taille du sous-problème (`Release.freed_variable_count`, employés libérés par D11 compris), nombre d'appels, `solutions` (issue avec solution), `improved` (coût total en baisse), `feasible_after`, et le même effort que `SolverEffortCollector` ; étape 10k, pour relier l'effort par appel à la taille |
 
 Les origines sont `initialization`, `crossover`, `mutation` et `restart` (`Origins`, `src/observability/events.py`) ; l'opérateur est le nom de la classe du croisement ou de la mutation, `None` pour l'initialisation et le restart.
 

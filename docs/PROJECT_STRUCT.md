@@ -80,7 +80,7 @@ memetic_pipeline/
 │   │   └── shift_rules.py      # Constantes du domaine : noms des variables MiniZinc, durées, écarts, décalages des fenêtres
 │   ├── observability/          # Observabilité (D8) : événements, collecteurs, destinations, journal, répertoire d'exécution
 │   │   ├── __init__.py
-│   │   ├── collectors.py       # MetricCollector et collecteurs : coût, diversité, taux de faisabilité, charge du solveur (étape 8b)
+│   │   ├── collectors.py       # MetricCollector et collecteurs : coût, diversité, taux de faisabilité, charge du solveur (étape 8b), taille des sous-problèmes (10k)
 │   │   ├── events.py           # Catalogue des événements du moteur, schéma des enregistrements (make_record)
 │   │   ├── hub.py              # ObservationHub : diffuse les événements aux collecteurs, écrit dans les destinations
 │   │   ├── logging_config.py   # Journal de diagnostic : configure_logging, get_logger
