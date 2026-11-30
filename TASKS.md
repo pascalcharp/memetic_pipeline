@@ -89,7 +89,7 @@ Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de tem
 - [x] Tests du traitement des trajectoires présentant un effort terminal non enregistré.
 - [x] Rapport dédié et actualisation des conclusions des rapports bench_4.
 - [x] Documentation dans DEVLOG.md et validation de la provenance.
-- [ ] Intégration de main et validation complète des tests.
+- [x] Intégration de main et validation complète des tests.
 
 La campagne mémétique de bench_4 est terminée.
 Le meilleur coût observé est 14, pour un optimum prouvé de 10.

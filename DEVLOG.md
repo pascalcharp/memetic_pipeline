@@ -1469,3 +1469,12 @@ Suite complète verte (870 tests).
 **Essai** (graine 0, budget 60, au Mac) : coût 21 avec la fenêtre, contre 40 pour `bench3_libre_k1`. La base s00 finit à 30 avec 330 unités ; l'optimum est 16. Seuls 26 appels sur 324 sont des fenêtres, parce que les enfants et les mutants ont presque toujours des cellules découvertes et partent en réparation. Les fenêtres améliorent 24 fois sur 26, pour 0,2 à 0,6 unité par appel.
 
 **Correction d'une précision de l'entrée précédente** : `is_feasible` compte aussi les violations de couverture ; il n'ignore que les cellules quasi dures. Corrigé dans l'entrée de la calibration et dans `analyze_window_calibration.py`.
+
+### Integration de main — PR 25
+
+- Fusion de main et conservation des contributions dans DEVLOG.
+- Le lanceur conserve la comparaison stricte des configurations.
+- Les anciens resultats restent exploitables pour les analyses,
+  mais leur reconnaissance lors d'une reprise n'est pas garantie
+  apres l'evolution des parametres et des strategies.
+- Aucune experimentation historique relancee.
