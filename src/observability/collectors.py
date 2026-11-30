@@ -11,6 +11,7 @@ Règles (D8) :
     - bibliothèque standard seulement (``statistics`` pour moyenne, médiane, écart-type).
 
 Collecteurs prévus (étape 8b, Mély) : coût, diversité, taux de faisabilité par opérateur, charge du solveur (D10).
+Étape 10k : taille des sous-problèmes (``SubproblemSizeCollector``).
 """
 
 from abc import ABC, abstractmethod
@@ -45,6 +46,7 @@ class RecordNames:
     DIVERSITY: str = "diversity"
     FEASIBILITY_RATES: str = "feasibility_rates"
     SOLVER_EFFORT: str = "solver_effort"
+    SUBPROBLEM_SIZES: str = "subproblem_sizes"
 
 
 class Scopes:
@@ -108,6 +110,16 @@ class SolverEffortFields:
     PROPAGATIONS: str = "propagations"
     SOLVE_TIME_SECONDS: str = "solve_time_seconds"
     DETERMINISTIC_TIME: str = "deterministic_time"
+
+
+class SubproblemSizeFields:
+    """Champs de ``RecordNames.SUBPROBLEM_SIZES``, en plus de ceux de ``SolverEffortFields``."""
+
+    ORIGIN: str = "origin"
+    FREED_VARIABLES: str = "freed_variables"
+    SOLUTIONS: str = "solutions"
+    IMPROVED: str = "improved"
+    FEASIBLE_AFTER: str = "feasible_after"
 
 
 class CollectorMessages:
@@ -481,4 +493,83 @@ class SolverEffortCollector(MetricCollector):
                 )
             ]
 
+        return []
+
+
+@dataclass
+class _SubproblemCounts:
+    """Compteurs des appels d'un groupe (origine, taille du sous-problème)."""
+
+    effort: _SolverEffortCounts
+    solutions: int = 0
+    improved: int = 0
+    feasible_after: int = 0
+
+
+class SubproblemSizeCollector(MetricCollector):
+    """Taille des sous-problèmes (étape 10k) : effort et réussite des appels au ``LocalSolver``, par groupe
+    (origine, nombre de variables libérées), à partir des ``LocalSearchDone``. La taille est
+    ``result.release.freed_variable_count`` ; elle compte les employés libérés en entier par la règle D11.
+
+    Sert à relier l'effort par appel à la taille du sous-problème, pour calibrer la fenêtre temporelle.
+
+    Un enregistrement ``RecordNames.SUBPROBLEM_SIZES`` par groupe vu, à ``RunEnded`` seulement : ``scope`` =
+    ``Scopes.CUMULATIVE``, ``generation`` = ``RunEnded.generations``. Les groupes sont triés par origine, puis par
+    taille croissante.
+
+    Champs (``RecordFields``, ``SubproblemSizeFields``, ``SolverEffortFields``) : ``generation``, ``scope``,
+    ``origin``, ``freed_variables`` ; ``calls`` ; ``solutions`` (appels dont l'issue a une solution), ``improved``
+    (appels dont le coût total a baissé), ``feasible_after`` (horaires rendus faisables) ; ``nodes``, ``failures``,
+    ``propagations``, ``solve_time_seconds``, ``deterministic_time`` : sommes, avec la même règle pour ``None`` que
+    ``SolverEffortCollector``."""
+
+    def __init__(self) -> None:
+        self._stats: dict[tuple[str, int], _SubproblemCounts] = {}
+
+    def _update(self, event: LocalSearchDone) -> None:
+        key = (event.origin, event.result.release.freed_variable_count)
+        if key not in self._stats:
+            self._stats[key] = _SubproblemCounts(effort=_SolverEffortCounts())
+        counts = self._stats[key]
+        counts.effort.add(event.result.statistics)
+        counts.solutions += int(event.result.outcome.has_solution)
+        counts.improved += int(event.cost_after.total < event.cost_before.total)
+        counts.feasible_after += int(event.cost_after.is_feasible)
+
+    def _make_records(self, generation: int) -> list[Record]:
+        records: list[Record] = []
+        for (origin, freed_variables) in sorted(self._stats):
+            counts = self._stats[(origin, freed_variables)]
+            effort = counts.effort
+            records.append(
+                make_record(
+                    RecordNames.SUBPROBLEM_SIZES,
+                    **{
+                        RecordFields.GENERATION: int(generation),
+                        RecordFields.SCOPE: Scopes.CUMULATIVE,
+                        SubproblemSizeFields.ORIGIN: origin,
+                        SubproblemSizeFields.FREED_VARIABLES: int(freed_variables),
+                        SolverEffortFields.CALLS: effort.calls,
+                        SubproblemSizeFields.SOLUTIONS: counts.solutions,
+                        SubproblemSizeFields.IMPROVED: counts.improved,
+                        SubproblemSizeFields.FEASIBLE_AFTER: counts.feasible_after,
+                        SolverEffortFields.NODES: effort.nodes,
+                        SolverEffortFields.FAILURES: effort.failures,
+                        SolverEffortFields.PROPAGATIONS: effort.propagations,
+                        SolverEffortFields.SOLVE_TIME_SECONDS: effort.solve_time_seconds,
+                        SolverEffortFields.DETERMINISTIC_TIME: effort.deterministic_time,
+                    },
+                )
+            )
+        return records
+
+    def on_event(self, event: Event) -> list[Record]:
+        if isinstance(event, RunStarted):
+            self._stats.clear()
+            return []
+        if isinstance(event, LocalSearchDone):
+            self._update(event)
+            return []
+        if isinstance(event, RunEnded):
+            return self._make_records(event.generations)
         return []

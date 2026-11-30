@@ -152,7 +152,7 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - Essai de la graine 0 au Mac :
       - k = 1 : environ 3 unités par génération (la base : 4 à 16), coût 49 à la génération 12 ;
       - k = 3 : environ 65 unités par génération (initialisation 75 unités, appels près du plafond de 5), coût 23 après 2 générations (environ 200 unités ; la base s00 finit à 30 avec 330 unités). Il faut donc s'attendre à 4 ou 5 générations seulement.
-  - [ ] **Taille des sous-problèmes :** ajouter `freed_variable_count` (`Release.freed_variable_count`) aux événements `LocalSearchDone`, et donc aux résultats, pour relier l'effort par appel à la taille du sous-problème.
+  - [x] **Taille des sous-problèmes** (fait le 2026-11-29) : l'événement `LocalSearchDone` portait déjà la taille (`result.release.freed_variable_count`). Le nouveau `SubproblemSizeCollector` regroupe les appels par origine et par taille. Résultats : clé `subproblem_sizes`, avec appels, solutions, améliorations, faisables et effort.
   - [ ] **Fenêtre temporelle, `TimeWindowNeighborhood` :** design revu le 2026-11-29 (décisions de Pascal).
     - Constat : sur bench_3, tous les quarts couvrent les périodes 14 à 36. Libérer les employés qui chevauchent la fenêtre (design de l'archive, 5b) reviendrait à tout libérer.
     - On libère donc des **variables**, pas des employés. Pour une fenêtre `W = [t, t+w)`, chez tous les employés : les jalons qui tombent dans `W` et les activités des blocs qui chevauchent `W` ; tout le reste est fixé. Les employés structurellement infaisables restent libérés en entier (D11).

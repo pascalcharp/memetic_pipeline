@@ -1350,3 +1350,21 @@ Suite complète verte (870 tests).
 
 **À noter pour 10j.** Le témoin « CP-SAT seul, 1 thread » (`run_cpsat_alone.py`) appelle `minizinc` sans `-f` : il a tourné en recherche fixe. C'est un témoin plus faible que CP-SAT en recherche libre sur un seul thread.
 
+
+## 2026-11-29 — Étape 10k : taille des sous-problèmes dans les résultats (Pascal et Claude)
+
+**But.** Relier l'effort par appel à la taille du sous-problème, avant de calibrer la fenêtre temporelle.
+
+**Constat.** `LocalSearchDone` portait déjà la taille, par `result.release.freed_variable_count` : l'événement ne change pas. Ce qui manquait, c'est un enregistrement qui la regroupe.
+
+**Implantation.**
+- `SubproblemSizeCollector` (`src/observability/collectors.py`) : un enregistrement `subproblem_sizes` par groupe (origine, `freed_variables`), cumulé à la fin de l'exécution seulement. Les groupes sont triés par origine puis par taille. Champs (`SubproblemSizeFields`, `SolverEffortFields`) :
+  - appels, `solutions` (issue avec solution), `improved` (coût total en baisse), `feasible_after` ;
+  - l'effort, sommé avec la même règle pour `None` que `SolverEffortCollector`.
+- `run_experiment` branche ce cinquième collecteur. Le fichier de résultats gagne la clé `subproblem_sizes`. L'ajout est compatible : la version du schéma reste 1, et `run_series` reconnaît encore les anciens résultats.
+- Tests écrits par Claude :
+  - `TestSubproblemSizeCollector` (`tests/test_collectors.py`) : groupes et tri, sommes et `None`, solutions, améliorations, faisables, remise à zéro ;
+  - `tests/test_run_experiment.py` : la somme des groupes redonne `solver_effort` (appels, propagations, temps déterministe) ; avec le voisinage par défaut, les tailles sont des multiples de 9.
+- Branche partie de `etape-10k-recherche-libre` (PR #29), pour éviter un conflit dans TASKS.md : à fusionner après #29.
+
+**Premier coup d'œil** (bench_3, k = 3, recherche libre, graine 0, budget 150, au Mac) : tous les appels libèrent 27 variables, D11 n'en ajoute jamais. L'effort moyen par appel est de 4,2 unités à l'initialisation, 3,8 pour les enfants du croisement et 3,5 pour les mutations, sur un plafond de 5. Même près d'un optimum local, un sous-problème de 3 employés coûte presque le plafond en recherche libre : c'est ce qui donne environ 65 unités par génération. La trajectoire est identique à celle de l'essai d'avant le collecteur (coût 23 après 2 générations) : le collecteur ne change pas l'exécution.

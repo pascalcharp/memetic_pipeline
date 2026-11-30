@@ -149,6 +149,7 @@ En cas d'erreur (configuration refusée, fichier de résultats déjà présent),
   - `solver_effort` : l'effort cumulé du solveur (D10 : appels, échecs, propagations, temps déterministe, temps de résolution), initialisation et restarts compris ;
   - `solver_effort_by_generation` : le même effort, génération par génération (la génération 0 et les restarts compris) ; la somme redonne `solver_effort`, et le cumul donne l'effort au moment où un coût est atteint ;
   - `feasibility_rates` : taux de faisabilité cumulés avant et après la recherche locale, par origine (initialisation, croisement, mutation, restart) et par opérateur ;
+  - `subproblem_sizes` (étape 10k) : effort et réussite cumulés par origine et par taille du sous-problème (`freed_variables`, le nombre de variables libérées) : appels, solutions, améliorations, horaires faisables, échecs, propagations, temps déterministe ; la somme redonne `solver_effort` ;
   - `cost_statistics` et `diversity` : une entrée par génération.
 - **Une entrée dans `EXPLOG.md`** : description, chemins de la configuration et des résultats, coût obtenu, effort cumulé du solveur, durée, commit et état de la copie de travail.
 

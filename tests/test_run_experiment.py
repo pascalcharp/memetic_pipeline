@@ -32,7 +32,8 @@ from experiments.drivers.run_experiment import (
 )
 from src.memetic.assembly import AssemblyDefaults, AssemblySettings
 from src.memetic.catalog import CatalogDefaults, StrategyChoice, StrategyChoices, StrategyKeys, StrategyNames, StrategyRoles
-from src.observability.collectors import RecordFields, SolverEffortFields
+from src.model.shift_rules import ModelVariableNames, ShiftStructure
+from src.observability.collectors import RecordFields, SolverEffortFields, SubproblemSizeFields
 
 BASE_CONFIG: Path = ProjectPaths.EXPERIMENT_CONFIG_DIR / "integration_bench1.json"
 DESCRIPTION: str = "Essai court du script d'expériences."
@@ -397,6 +398,24 @@ class TestRunExperimentEndToEnd(unittest.TestCase):
                 self.assertEqual(sum(r[field] for r in by_generation), cumulative[field])
         self.assertAlmostEqual(sum(r[SolverEffortFields.DETERMINISTIC_TIME] for r in by_generation),
                                cumulative[SolverEffortFields.DETERMINISTIC_TIME])
+
+    def test_givenRun_whenReadingResults_thenSubproblemSizesAddUpToTheCumulativeEffort(self) -> None:
+        # Étape 10k : effort et réussite par (origine, taille du sous-problème), pour la calibration de la fenêtre.
+        sizes = self.document[ResultKeys.SUBPROBLEM_SIZES]
+        self.assertTrue(sizes)
+        cumulative = self.document[ResultKeys.SOLVER_EFFORT]
+        for field in (SolverEffortFields.CALLS, SolverEffortFields.PROPAGATIONS):
+            with self.subTest(field=field):
+                self.assertEqual(sum(r[field] for r in sizes), cumulative[field])
+        self.assertAlmostEqual(sum(r[SolverEffortFields.DETERMINISTIC_TIME] for r in sizes),
+                               cumulative[SolverEffortFields.DETERMINISTIC_TIME])
+        # Voisinage par défaut : des employés entiers, donc des multiples de 9 variables (D11 peut en ajouter).
+        per_employee = len(ModelVariableNames.MILESTONES) + ShiftStructure.ACTIVITIES_PER_SHIFT
+        for record in sizes:
+            with self.subTest(record=record):
+                self.assertEqual(record[SubproblemSizeFields.FREED_VARIABLES] % per_employee, 0)
+                self.assertGreaterEqual(record[SubproblemSizeFields.FREED_VARIABLES], per_employee)
+                self.assertLessEqual(record[SubproblemSizeFields.SOLUTIONS], record[SolverEffortFields.CALLS])
 
     def test_givenRun_whenReadingResults_thenPerGenerationRecordsArePresent(self) -> None:
         generations = SHORT_SETTINGS["generations"] + 1
