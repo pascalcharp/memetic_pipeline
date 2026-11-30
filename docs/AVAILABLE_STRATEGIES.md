@@ -138,13 +138,27 @@ Le **voisinage** choisit les variables libérées ; rôle `neighborhood` au cata
 
 Tout le reste est fixé. Les employés structurellement infaisables doivent être libérés en entier (D11). `Release.of_employees(...)` construit une libération d'employés entiers ; `freed_variable_count` mesure la taille du sous-problème.
 
-Une libération partielle peut coûter beaucoup plus cher au solveur qu'un employé entier : sur bench_3, les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3 (30 variables), demandent environ 22 unités de temps déterministe, alors qu'un employé entier (9 variables) en demande environ 0,01. Le solveur ne reçoit pas l'horaire courant comme point de départ : sous une limite trop basse, il ne trouve rien, pas même l'entrée.
+Le coût d'une libération partielle dépend de sa forme et du mode de recherche. En recherche fixe, une libération éparse (les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3, soit 30 variables) demande environ 22 unités de temps déterministe sur bench_3. En recherche libre (`free_search`), une fenêtre contiguë de 25 à 28 variables est prouvée optimale en 1,1 unité médiane, alors que 3 employés entiers (27 variables) atteignent le plafond de 5 unités dans 62 % des cas (calibration, `experiments/analysis/bench3_calibration_fenetre.md`). Le solveur ne reçoit pas l'horaire courant comme point de départ : sous une limite trop basse, il ne trouve rien, pas même l'entrée.
 
 | Classe | Nom | Paramètres | Réf. |
 |---|---|---|---|
 | `RandomEmployeesNeighborhood` | `random_employees` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) ; le catalogue passe `AssemblySettings.neighborhood_size`, pas un paramètre du choix | ✅ |
+| `TimeWindowNeighborhood` | `time_window` | `instance`, `target_variables: int = 24` (`NeighborhoodDefaults.WINDOW_TARGET_VARIABLES`, au moins 1), seul paramètre du choix ; `repair_size: int = 1`, que le catalogue prend dans `AssemblySettings.neighborhood_size` | |
 
 **`RandomEmployeesNeighborhood`**. Libère `size` employés tirés au hasard, **plus** tous les employés structurellement infaisables (ils doivent être réparés). `size = 0` ne libère que les infaisables ; `size ≥` nombre d'employés libère tout l'horaire (résolution complète). Plus `size` est grand, plus le sous-problème est gros et la charge du solveur élevée.
+
+**`TimeWindowNeighborhood`** (étape 10k). Fenêtre temporelle à taille contrôlée, avec repli sur des employés entiers pour réparer.
+- **Réparation.** Si l'horaire a une violation structurelle, une violation de couverture ou une cellule quasi dure, le voisinage délègue à `RandomEmployeesNeighborhood(instance, repair_size)`. La calibration montre qu'une fenêtre ne répare presque pas : elle ne couvre que les cellules qui tombent dedans.
+- **Amélioration**, sinon. On tire un centre uniformément dans la plage utile, puis on prend la plus grande fenêtre centrée sur lui, coupée à la plage utile, qui libère au plus `target_variables` variables. Une fenêtre `[début, fin]` libère, chez tous les employés, les jalons qui tombent dedans et les activités des blocs qui la chevauchent (`window_release`). On part de la plage entière et on rétrécit d'une période à la fois.
+- Si aucune fenêtre ne libère entre 1 et `target_variables` variables, on se replie aussi sur les employés entiers.
+- La cible de 24 vient de la calibration en recherche libre : jusqu'à 28 variables, une fenêtre est prouvée optimale avant le plafond de 5 unités. **À utiliser avec `free_search`** : la calibration a été faite en recherche libre, et une fenêtre est bien plus dure en recherche fixe.
+
+Exemple de configuration :
+
+```json
+"strategies": {"neighborhood": {"name": "time_window", "parameters": {"target_variables": 24}}},
+"settings": {"free_search": true, "neighborhood_size": 1}
+```
 
 ---
 

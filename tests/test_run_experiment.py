@@ -176,6 +176,14 @@ class TestLoadExperimentConfig(unittest.TestCase):
         self.assertEqual(config.strategies.neighborhood, StrategyChoice(StrategyNames.RANDOM_EMPLOYEES))
         self.assertEqual(config.strategies.mutation, StrategyChoice(CatalogDefaults.MUTATION))
 
+    def test_givenTimeWindowWithTarget_whenLoaded_thenChoiceKeepsTheTarget(self) -> None:
+        # Étape 10k : la forme objet, avec la cible de la fenêtre en paramètre.
+        choice = {StrategyKeys.NAME: StrategyNames.TIME_WINDOW, StrategyKeys.PARAMETERS: {"target_variables": 16}}
+        content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: choice})
+        config = load_experiment_config(write_config(self.root, content))
+        self.assertEqual(config.strategies.neighborhood,
+                         StrategyChoice(StrategyNames.TIME_WINDOW, {"target_variables": 16}))
+
     def test_givenUnknownNeighborhood_whenLoaded_thenRaisesWithTheNameAndTheKnownNames(self) -> None:
         content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: "voisinage_inexistant"})
         self.assert_invalid(content, StrategyRoles.NEIGHBORHOOD, "voisinage_inexistant", StrategyNames.RANDOM_EMPLOYEES)

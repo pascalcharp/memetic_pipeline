@@ -69,6 +69,12 @@ class NeighborhoodDefaults:
     # k = 0 est permis : seuls les employés infaisables sont alors libérés.
     MIN_RANDOM_EMPLOYEE_COUNT: int = 0
 
+    # Fenêtre temporelle (étape 10k) : au plus K variables libérées. Calibration du 2026-11-29 sur bench_3, en
+    # recherche libre (bench3_calibration_fenetre.md) : jusqu'à 28 variables, une fenêtre est prouvée optimale avant
+    # le plafond de 5 unités.
+    WINDOW_TARGET_VARIABLES: int = 24
+    MIN_WINDOW_TARGET_VARIABLES: int = 1
+
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Exceptions
@@ -78,6 +84,9 @@ class LocalSearchMessages:
     """Gabarits des messages d'erreur de la recherche locale."""
 
     INVALID_NEIGHBORHOOD_SIZE: str = "Le nombre d'employés à libérer doit être au moins {minimum} ; trouvé {value}."
+    INVALID_WINDOW_TARGET: str = (
+        "La fenêtre doit pouvoir libérer au moins {minimum} variable(s) ; cible trouvée : {value}."
+    )
     INVALID_RELEASED_EMPLOYEE: str = "Employé libéré invalide : {employee} (les employés sont numérotés à partir de {first})."
     INVALID_RELEASED_MILESTONE: str = (
         "Jalon libéré invalide pour l'employé {employee} : « {milestone} » ; jalons connus : {known}."
@@ -275,6 +284,103 @@ class RandomEmployeesNeighborhood(Neighborhood):
         chosen = rng.sample(sorted(eligible), min(self.size, len(eligible)))
         freed.extend(chosen)
         return Release.of_employees(frozenset(freed))
+
+
+def activity_blocks(schedule: HoraireEmploye) -> tuple[tuple[int, int], ...]:
+    """Les quatre blocs d'activité de ``schedule``, comme intervalles de périodes (bornes incluses) : du début à la
+    première pause, de la fin de la pause au dîner, de la fin du dîner à la seconde pause, de la fin de la pause à la
+    fin du quart."""
+    return (
+        (schedule.start, schedule.break1 - 1),
+        (schedule.break1 + ShiftStructure.BREAK_DURATION, schedule.lunch - 1),
+        (schedule.lunch + ShiftStructure.LUNCH_DURATION, schedule.break2 - 1),
+        (schedule.break2 + ShiftStructure.BREAK_DURATION, schedule.end),
+    )
+
+
+def window_release(horaire: Horaire, first: int, last: int) -> Release:
+    """Variables libérées par la fenêtre de périodes ``[first, last]`` (bornes incluses), chez tous les employés : les
+    jalons qui tombent dans la fenêtre et les activités des blocs qui la chevauchent (étape 10k)."""
+    milestones: set[tuple[int, str]] = set()
+    activities: set[tuple[int, int]] = set()
+    for employee, schedule in enumerate(horaire.employees, start=ModelIndexing.FIRST_INDEX):
+        for name, value in milestone_values(schedule):
+            if first <= value <= last:
+                milestones.add((employee, name))
+        for block, (low, high) in enumerate(activity_blocks(schedule), start=ModelIndexing.FIRST_INDEX):
+            if low <= last and high >= first:
+                activities.add((employee, block))
+    return Release(milestones=frozenset(milestones), activities=frozenset(activities))
+
+
+class TimeWindowNeighborhood(Neighborhood):
+    """Fenêtre temporelle à taille contrôlée, avec repli sur des employés entiers pour réparer (étape 10k).
+
+    - **Réparation** : si l'horaire a une violation structurelle (D11), une violation de couverture (personne sur une
+      cellule à demande non nulle) ou une cellule quasi dure, on délègue à
+      ``RandomEmployeesNeighborhood(instance, repair_size)``. La calibration (bench3_calibration_fenetre.md) montre
+      qu'une fenêtre ne répare presque pas : elle ne couvre que les cellules qui tombent dedans.
+    - **Amélioration** sinon : un centre tiré uniformément dans la plage utile, puis la plus grande fenêtre centrée
+      sur lui (coupée à la plage utile) qui libère au plus ``target_variables`` variables. On part de la plage
+      entière et on rétrécit d'une période à la fois ; les fenêtres sont emboîtées, donc la taille ne fait que
+      décroître.
+    - Si aucune fenêtre ne libère entre 1 et ``target_variables`` variables (par exemple un centre où personne ne
+      travaille), on se replie aussi sur les employés entiers.
+
+    Le seul aléa vient de ``rng`` : un tirage pour le centre, ou ceux du voisinage par employés.
+    """
+
+    def __init__(
+            self,
+            instance: ProblemInstance,
+            target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES,
+            repair_size: int = NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT,
+    ) -> None:
+        """
+        Raises:
+            InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1 ou ``repair_size`` négatif.
+        """
+        if target_variables < NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES:
+            raise InvalidNeighborhoodError(
+                LocalSearchMessages.INVALID_WINDOW_TARGET.format(
+                    minimum=NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES, value=target_variables
+                )
+            )
+        self.instance = instance
+        self.target_variables = target_variables
+        self.repair = RandomEmployeesNeighborhood(instance, size=repair_size)
+        self.evaluator = CostEvaluator(instance)
+
+    def needs_repair(self, horaire: Horaire) -> bool:
+        """Vrai si l'horaire a une violation (structurelle ou de couverture) ou une cellule quasi dure."""
+        cost = self.evaluator.evaluate(horaire)
+        return not cost.is_feasible or cost.quasi_hard_cells > 0
+
+    def centered_window(self, center: int, width: int) -> tuple[int, int]:
+        """La fenêtre de ``width`` périodes centrée sur ``center``, coupée à la plage utile."""
+        first = max(center - (width - 1) // 2, self.instance.first_useful_period)
+        last = min(center + width // 2, self.instance.last_useful_period)
+        return first, last
+
+    def window_around(self, horaire: Horaire, center: int) -> Release | None:
+        """La plus grande fenêtre centrée sur ``center`` qui libère entre 1 et ``target_variables`` variables, ou
+        ``None`` s'il n'y en a pas."""
+        useful_width = self.instance.last_useful_period - self.instance.first_useful_period + 1
+        for width in range(useful_width, 0, -1):
+            first, last = self.centered_window(center, width)
+            release = window_release(horaire, first, last)
+            if release.freed_variable_count <= self.target_variables:
+                return release if release.freed_variable_count > 0 else None
+        return None
+
+    def select(self, horaire: Horaire, rng: random.Random) -> Release:
+        if self.needs_repair(horaire):
+            return self.repair.select(horaire, rng)
+        center = rng.randint(self.instance.first_useful_period, self.instance.last_useful_period)
+        release = self.window_around(horaire, center)
+        if release is None:
+            return self.repair.select(horaire, rng)
+        return release
 
 
 def milestone_values(schedule: HoraireEmploye) -> tuple[tuple[str, int], ...]:

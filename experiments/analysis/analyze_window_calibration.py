@@ -16,8 +16,8 @@ par forme de l'horaire de départ (optimum, mutant, enfant). Trois tableaux :
 « Cellule découverte » : une cellule qui vaut 10⁶ dans le coût total, soit parce que personne n'y travaille alors que
 la demande est non nulle (``EvaluationDefaults.COVERAGE_VIOLATION_PENALTY``), soit parce qu'elle est sous-couverte
 avec un sous-coût quasi dur (``EvaluationDefaults.QUASI_HARD_UNDER_COST``). Les coûts ordinaires d'un horaire restent
-loin de 10⁶ ; on compte donc ces cellules par division entière du coût total. ``is_feasible`` ne dit que la
-faisabilité structurelle.
+loin de 10⁶ ; on compte donc ces cellules par division entière du coût total. ``is_feasible`` ne suffit pas : il
+compte les violations de couverture, mais pas les cellules quasi dures.
 """
 
 import argparse

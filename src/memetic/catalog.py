@@ -30,7 +30,12 @@ from src.ga.operators import (
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
-from src.memetic.local_search import Neighborhood, RandomEmployeesNeighborhood
+from src.memetic.local_search import (
+    Neighborhood,
+    NeighborhoodDefaults,
+    RandomEmployeesNeighborhood,
+    TimeWindowNeighborhood,
+)
 from src.memetic.termination import EffortBudget, EffortMetrics, GenerationLimit, TerminationCriterion
 from src.observability.hub import ObservationHub
 from src.utils.io import ProblemInstance
@@ -62,6 +67,7 @@ class StrategyNames:
     EFFORT_BUDGET: str = "effort_budget"
     # Voisinages de la recherche locale (étape 10k)
     RANDOM_EMPLOYEES: str = "random_employees"
+    TIME_WINDOW: str = "time_window"
 
 
 class StrategyKeys:
@@ -249,6 +255,25 @@ def random_employees_neighborhood(context: BuildContext) -> RandomEmployeesNeigh
     return RandomEmployeesNeighborhood(context.instance, size=context.neighborhood_size)
 
 
+def time_window_neighborhood(
+        context: BuildContext, target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES
+) -> TimeWindowNeighborhood:
+    """``TimeWindowNeighborhood`` : fenêtre d'au plus ``target_variables`` variables libérées. Le repli de réparation
+    libère ``context.neighborhood_size`` employés entiers, comme le voisinage de référence.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de taille de voisinage.
+        InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1 ou la taille négative.
+    """
+    if context.neighborhood_size is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
+            name=StrategyNames.TIME_WINDOW, field="neighborhood_size"
+        ))
+    return TimeWindowNeighborhood(
+        context.instance, target_variables=target_variables, repair_size=context.neighborhood_size
+    )
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
@@ -265,6 +290,7 @@ TERMINATION_FACTORIES: dict[str, Callable[..., TerminationCriterion]] = {
 }
 NEIGHBORHOOD_FACTORIES: dict[str, Callable[..., Neighborhood]] = {
     StrategyNames.RANDOM_EMPLOYEES: random_employees_neighborhood,
+    StrategyNames.TIME_WINDOW: time_window_neighborhood,
 }
 
 
