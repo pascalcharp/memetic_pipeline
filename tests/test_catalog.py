@@ -34,7 +34,13 @@ from src.memetic.catalog import (
     StrategyRoles,
     UnknownStrategyRoleError,
 )
-from src.memetic.local_search import InvalidNeighborhoodError, Neighborhood, RandomEmployeesNeighborhood
+from src.memetic.local_search import (
+    InvalidNeighborhoodError,
+    Neighborhood,
+    NeighborhoodDefaults,
+    RandomEmployeesNeighborhood,
+    TimeWindowNeighborhood,
+)
 from src.model.horaire import Horaire
 from src.utils.io import load_instance
 
@@ -224,8 +230,9 @@ class TestNeighborhoodCatalog(unittest.TestCase):
     def test_givenCatalog_whenListingRoles_thenNeighborhoodIsARole(self) -> None:
         self.assertIn(StrategyRoles.NEIGHBORHOOD, self.catalog.roles())
 
-    def test_givenCatalog_whenListingNames_thenRandomEmployees(self) -> None:
-        self.assertEqual(self.catalog.names(StrategyRoles.NEIGHBORHOOD), (StrategyNames.RANDOM_EMPLOYEES,))
+    def test_givenCatalog_whenListingNames_thenRandomEmployeesAndTimeWindow(self) -> None:
+        self.assertEqual(set(self.catalog.names(StrategyRoles.NEIGHBORHOOD)),
+                         {StrategyNames.RANDOM_EMPLOYEES, StrategyNames.TIME_WINDOW})
 
     def test_givenRandomEmployees_whenCreate_thenNeighborhoodWithContextInstanceAndSize(self) -> None:
         neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, self.choice, self.context)
@@ -280,6 +287,56 @@ class TestNeighborhoodCatalog(unittest.TestCase):
         choice = StrategyChoice(StrategyNames.RANDOM_EMPLOYEES, {CatalogDefaults.CONTEXT_PARAMETER: 1})
         with self.assertRaises(ReservedStrategyParameterError):
             self.catalog.check(StrategyRoles.NEIGHBORHOOD, choice)
+
+
+class TestTimeWindowCatalog(unittest.TestCase):
+    """Voisinage ``time_window`` (étape 10k ; tests écrits par Claude) : cible en paramètre, repli de la taille du
+    contexte."""
+
+    def setUp(self) -> None:
+        self.instance = load_instance(ProjectPaths.DATA_DIR / NEIGHBORHOOD_INSTANCE)
+        self.context = BuildContext(self.instance, BlockEncoding(), neighborhood_size=NEIGHBORHOOD_SIZE)
+        self.catalog = StrategyCatalog()
+
+    def test_givenNoParameter_whenCreate_thenDefaultTargetAndRepairSizeFromContext(self) -> None:
+        neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, StrategyChoice(StrategyNames.TIME_WINDOW),
+                                           self.context)
+        self.assertIsInstance(neighborhood, TimeWindowNeighborhood)
+        self.assertIs(neighborhood.instance, self.instance)
+        self.assertEqual(neighborhood.target_variables, NeighborhoodDefaults.WINDOW_TARGET_VARIABLES)
+        self.assertEqual(neighborhood.repair.size, NEIGHBORHOOD_SIZE)
+
+    def test_givenTargetParameter_whenCreate_thenTargetIsUsed(self) -> None:
+        choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"target_variables": 16})
+        neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, choice, self.context)
+        self.assertEqual(neighborhood.target_variables, 16)
+
+    def test_givenSameRng_whenSelecting_thenSameReleaseAsTheClassBuiltDirectly(self) -> None:
+        horaire = Horaire.from_model_variables(FEASIBLE_BENCH_3)
+        from_catalog = self.catalog.create(StrategyRoles.NEIGHBORHOOD, StrategyChoice(StrategyNames.TIME_WINDOW),
+                                           self.context)
+        direct = TimeWindowNeighborhood(self.instance, repair_size=NEIGHBORHOOD_SIZE)
+        self.assertEqual(from_catalog.select(horaire, random.Random(SELECTION_SEED)),
+                         direct.select(horaire, random.Random(SELECTION_SEED)))
+
+    def test_givenInvalidTarget_whenCreate_thenInvalidNeighborhoodErrorNamesTheValue(self) -> None:
+        choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"target_variables": 0})
+        with self.assertRaises(InvalidNeighborhoodError) as raised:
+            self.catalog.create(StrategyRoles.NEIGHBORHOOD, choice, self.context)
+        self.assertIn("0", str(raised.exception))
+
+    def test_givenNoSizeInContext_whenCreate_thenMissingContextNamesTheField(self) -> None:
+        with self.assertRaises(MissingBuildContextError) as raised:
+            self.catalog.create(StrategyRoles.NEIGHBORHOOD, StrategyChoice(StrategyNames.TIME_WINDOW),
+                                replace(self.context, neighborhood_size=None))
+        self.assertIn("neighborhood_size", str(raised.exception))
+        self.assertIn(StrategyNames.TIME_WINDOW, str(raised.exception))
+
+    def test_givenUnknownParameter_whenCheck_thenRejectedNamingTheParameter(self) -> None:
+        choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"width": 8})
+        with self.assertRaises(InvalidOperatorParametersError) as raised:
+            self.catalog.check(StrategyRoles.NEIGHBORHOOD, choice)
+        self.assertIn("width", str(raised.exception))
 
 
 if __name__ == "__main__":

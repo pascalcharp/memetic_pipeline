@@ -30,7 +30,9 @@ from src.memetic.local_search import (
     NeighborhoodDefaults,
     RandomEmployeesNeighborhood,
     Release,
+    TimeWindowNeighborhood,
     milestone_values,
+    window_release,
 )
 from src.memetic.solver import (
     CpSatAdapter,
@@ -46,6 +48,8 @@ from src.memetic.solver import (
     SolverStatistics,
 )
 from src.config import ProjectPaths
+from src.ga.chromosome import BlockEncoding
+from src.ga.initialization import RandomBlockInitializer
 from src.model.evaluation import CostEvaluator, PenaltyWeights
 from src.model.feasibility import FeasibilityChecker
 from src.model.horaire import Horaire, HoraireEmploye
@@ -822,6 +826,144 @@ class TestPartialReleaseWithCpSat(unittest.TestCase):
         result = self.improve(Release())
         self.assertTrue(result.outcome.has_solution)
         self.assertEqual(result.horaire, self.horaire)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Fenêtre temporelle (étape 10k ; tests écrits par Claude)
+# ---------------------------------------------------------------------------------------------------------------------
+
+WINDOW_TARGET: int = 16
+REPAIR_SIZE: int = 2
+WINDOW_DRAWS: int = 60
+# Cible qu'aucune fenêtre ne peut respecter au milieu de la journée de bench_3, où tous les employés travaillent.
+TINY_TARGET: int = 1
+
+
+def uncovered_bench_3_schedule(instance: ProblemInstance) -> Horaire:
+    """Un horaire aléatoire structurellement faisable de bench_3, avec des cellules découvertes."""
+    encoding = BlockEncoding()
+    initializer = RandomBlockInitializer(instance, encoding)
+    rng = random.Random(SEED)
+    evaluator = CostEvaluator(instance)
+    while True:
+        horaire = encoding.decode(initializer.random_genome(rng))
+        cost = evaluator.evaluate(horaire)
+        if cost.structural_violations == 0 and (cost.coverage_violations > 0 or cost.quasi_hard_cells > 0):
+            return horaire
+
+
+class TestTimeWindowNeighborhood(unittest.TestCase):
+    """``TimeWindowNeighborhood`` sans MiniZinc, sur bench_3 : fenêtre à taille contrôlée, replis de réparation."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.instance = bench("bench_3")
+        cls.feasible = Horaire.from_model_variables(FEASIBLE_BENCH_3)
+        cls.uncovered = uncovered_bench_3_schedule(cls.instance)
+
+    def neighborhood(self, target: int = WINDOW_TARGET) -> TimeWindowNeighborhood:
+        return TimeWindowNeighborhood(self.instance, target_variables=target, repair_size=REPAIR_SIZE)
+
+    def test_defaults_come_from_the_calibration(self) -> None:
+        neighborhood = TimeWindowNeighborhood(self.instance)
+        self.assertEqual(neighborhood.target_variables, NeighborhoodDefaults.WINDOW_TARGET_VARIABLES)
+        self.assertEqual(neighborhood.repair.size, NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT)
+
+    def test_target_below_one_is_rejected_with_the_value_in_the_message(self) -> None:
+        with self.assertRaises(InvalidNeighborhoodError) as raised:
+            TimeWindowNeighborhood(self.instance, target_variables=0)
+        self.assertIn("0", str(raised.exception))
+
+    def test_negative_repair_size_is_rejected(self) -> None:
+        with self.assertRaises(InvalidNeighborhoodError):
+            TimeWindowNeighborhood(self.instance, repair_size=-1)
+
+    def test_covered_schedule_does_not_need_repair_and_uncovered_one_does(self) -> None:
+        neighborhood = self.neighborhood()
+        self.assertFalse(neighborhood.needs_repair(self.feasible))
+        self.assertTrue(neighborhood.needs_repair(self.uncovered))
+
+    def test_covered_schedule_gets_a_partial_release_within_the_target(self) -> None:
+        neighborhood = self.neighborhood()
+        rng = random.Random(SEED)
+        for _ in range(WINDOW_DRAWS):
+            release = neighborhood.select(self.feasible, rng)
+            with self.subTest(release=release):
+                self.assertEqual(release.employees, frozenset())
+                self.assertGreaterEqual(release.freed_variable_count, 1)
+                self.assertLessEqual(release.freed_variable_count, WINDOW_TARGET)
+
+    def test_window_is_the_largest_centered_window_within_the_target(self) -> None:
+        neighborhood = self.neighborhood()
+        useful_width = self.instance.last_useful_period - self.instance.first_useful_period + 1
+        for center in range(self.instance.first_useful_period, self.instance.last_useful_period + 1):
+            release = neighborhood.window_around(self.feasible, center)
+            if release is None:
+                continue
+            sizes = [window_release(self.feasible, *neighborhood.centered_window(center, width)).freed_variable_count
+                     for width in range(1, useful_width + 1)]
+            with self.subTest(center=center):
+                self.assertEqual(release.freed_variable_count, max(size for size in sizes if size <= WINDOW_TARGET))
+
+    def test_centered_windows_are_clipped_to_the_useful_range(self) -> None:
+        neighborhood = self.neighborhood()
+        first, last = self.instance.first_useful_period, self.instance.last_useful_period
+        self.assertEqual(neighborhood.centered_window(first, 5), (first, first + 2))
+        self.assertEqual(neighborhood.centered_window(last, 4), (last - 1, last))
+        self.assertEqual(neighborhood.centered_window(20, 5), (18, 22))
+
+    def test_uncovered_schedule_is_repaired_with_whole_employees(self) -> None:
+        release = self.neighborhood().select(self.uncovered, random.Random(SEED))
+        self.assertEqual(len(release.employees), REPAIR_SIZE)
+        self.assertEqual(release.milestones, frozenset())
+        self.assertEqual(release.activities, frozenset())
+
+    def test_structurally_infeasible_employee_is_freed_whole(self) -> None:
+        horaire = with_employee(self.feasible, 1, DEGENERATE_SHIFT)
+        release = self.neighborhood().select(horaire, random.Random(SEED))
+        self.assertIn(1, release.employees)
+        self.assertEqual(release.milestones, frozenset())
+
+    def test_repair_draws_the_same_employees_as_the_employee_neighborhood(self) -> None:
+        expected = RandomEmployeesNeighborhood(self.instance, size=REPAIR_SIZE).select(self.uncovered,
+                                                                                      random.Random(OTHER_SEED))
+        self.assertEqual(self.neighborhood().select(self.uncovered, random.Random(OTHER_SEED)), expected)
+
+    def test_target_too_small_for_the_middle_of_the_day_falls_back_to_employees(self) -> None:
+        neighborhood = self.neighborhood(TINY_TARGET)
+        middle = (self.instance.first_useful_period + self.instance.last_useful_period) // 2
+        self.assertIsNone(neighborhood.window_around(self.feasible, middle))
+        rng = random.Random(SEED)
+        releases = [neighborhood.select(self.feasible, rng) for _ in range(WINDOW_DRAWS)]
+        for release in releases:
+            with self.subTest(release=release):
+                whole = len(release.employees) == REPAIR_SIZE and release.freed_variable_count == REPAIR_SIZE * VARIABLES_PER_EMPLOYEE
+                self.assertTrue(whole or release.freed_variable_count <= TINY_TARGET)
+        self.assertTrue(any(release.employees for release in releases))
+
+    def test_same_rng_state_gives_the_same_release_and_input_is_not_modified(self) -> None:
+        before = dataclasses.replace(self.feasible)
+        neighborhood = self.neighborhood()
+        first = neighborhood.select(self.feasible, random.Random(SEED))
+        self.assertEqual(first, neighborhood.select(self.feasible, random.Random(SEED)))
+        self.assertEqual(self.feasible, before)
+
+
+class TestTimeWindowWithCpSat(unittest.TestCase):
+    """La fenêtre résolue par CP-SAT en recherche libre sur l'horaire faisable de bench_3 (coût 30)."""
+
+    def test_window_search_never_worsens_a_covered_schedule(self) -> None:
+        instance = bench("bench_3")
+        horaire = Horaire.from_model_variables(FEASIBLE_BENCH_3)
+        evaluator = CostEvaluator(instance)
+        options = SolverOptions(limit=DeterministicTimeLimit(GENEROUS_UNITS), free_search=True)
+        solver = MiniZincLocalSolver(instance, CpSatAdapter(options, model=ModelVariants.RELAXED),
+                                     TimeWindowNeighborhood(instance), evaluator)
+        result = solver.improve(horaire, random.Random(SEED))
+        self.assertTrue(result.outcome.has_solution)
+        self.assertEqual(result.release.employees, frozenset())
+        self.assertLessEqual(result.release.freed_variable_count, NeighborhoodDefaults.WINDOW_TARGET_VARIABLES)
+        self.assertLessEqual(evaluator.evaluate(result.horaire).total, evaluator.evaluate(horaire).total)
 
 
 if __name__ == "__main__":

@@ -107,7 +107,7 @@ Paramètres de `settings` et valeurs par défaut (`AssemblyDefaults`, `src/memet
 | `crossover` | `uniform_gene` | `uniform_gene` |
 | `mutation` | `shift_start`, `block_boundary`, `activity` | `shift_start` |
 | `termination` | `generation_limit`, `effort_budget` (paramètres `budget`, `metric`) | `generation_limit` |
-| `neighborhood` | `random_employees` (taille : `settings.neighborhood_size`) | `random_employees` |
+| `neighborhood` | `random_employees` (taille : `settings.neighborhood_size`), `time_window` (paramètre `target_variables` ; réparation par `settings.neighborhood_size` employés ; avec `free_search`) | `random_employees` |
 
 Ce que fait chaque stratégie : [`AVAILABLE_STRATEGIES.md`](AVAILABLE_STRATEGIES.md), colonne « Nom ». L'instance, le hub, le nombre de générations et la taille du voisinage, quand une stratégie en a besoin, sont fournis par le catalogue. Arrêter à un budget d'effort plutôt qu'à un nombre de générations (étape 10k) : `"termination": {"name": "effort_budget", "parameters": {"budget": 1500, "metric": "deterministic_time"}}` ; `settings.generations` sert alors de plafond de sécurité. Les autres rôles (sélecteurs, survivants, restart) ne sont pas encore au catalogue : pour les changer, passer par Python. Les stratégies choisies sont notées dans le fichier de résultats (`strategies`) et dans l'entrée d'`EXPLOG.md`.
 

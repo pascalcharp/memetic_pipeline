@@ -12,8 +12,9 @@ Les horaires de départ sont les meilleurs horaires de la série ``bench3_base_b
 Pour chaque horaire, on libère des **fenêtres** de plusieurs largeurs (``CalibrationDefaults.WIDTHS``), placées au
 hasard comme le prévoit le design de ``TimeWindowNeighborhood`` (TASKS.md), et, comme témoins, des **employés
 entiers** (k = 1, 2, 3). Une fenêtre ``W = [début, fin]`` libère, chez tous les employés, les jalons qui tombent dans
-``W`` et les activités des blocs qui chevauchent ``W``. Chaque sous-problème est résolu une fois par CP-SAT en
-recherche libre, avec le modèle assoupli, sous une limite de temps déterministe par appel.
+``W`` et les activités des blocs qui chevauchent ``W`` (``window_release``, ``src/memetic/local_search.py``). Chaque
+sous-problème est résolu une fois par CP-SAT en recherche libre, avec le modèle assoupli, sous une limite de temps
+déterministe par appel.
 
 Le fichier de résultats (JSON) contient les paramètres, la provenance et une ligne par appel (``CalibrationKeys``).
 L'analyse est ``experiments/analysis/analyze_window_calibration.py``.
@@ -35,11 +36,11 @@ from minizinc.error import MiniZincWarning
 from src.config import ProjectPaths
 from src.ga.chromosome import BlockEncoding
 from src.ga.operators import ShiftStartMutation, UniformGeneCrossover
-from src.memetic.local_search import MiniZincLocalSolver, Neighborhood, Release
+from src.memetic.local_search import MiniZincLocalSolver, Neighborhood, Release, window_release
 from src.memetic.solver import CpSatAdapter, DeterministicTimeLimit, ModelVariants, SolverOptions
 from src.model.evaluation import CostEvaluator
 from src.model.horaire import Horaire, HoraireEmploye
-from src.model.shift_rules import ModelIndexing, ModelVariableNames, ShiftStructure
+from src.model.shift_rules import ModelIndexing
 from src.observability.run_directory import current_git_commit
 from src.utils.io import ProblemInstance, load_instance
 
@@ -124,32 +125,6 @@ class ScheduleFileKeys:
 # ---------------------------------------------------------------------------------------------------------------------
 # Fenêtres
 # ---------------------------------------------------------------------------------------------------------------------
-
-def activity_blocks(shift: HoraireEmploye) -> tuple[tuple[int, int], ...]:
-    """Les quatre blocs d'activité du quart, comme intervalles de périodes (bornes incluses)."""
-    return (
-        (shift.start, shift.break1 - 1),
-        (shift.break1 + ShiftStructure.BREAK_DURATION, shift.lunch - 1),
-        (shift.lunch + ShiftStructure.LUNCH_DURATION, shift.break2 - 1),
-        (shift.break2 + ShiftStructure.BREAK_DURATION, shift.end),
-    )
-
-
-def window_release(horaire: Horaire, first: int, last: int) -> Release:
-    """Variables libérées par la fenêtre ``[first, last]`` (bornes incluses), chez tous les employés : les jalons qui
-    tombent dans la fenêtre et les activités des blocs qui la chevauchent."""
-    milestones: set[tuple[int, str]] = set()
-    activities: set[tuple[int, int]] = set()
-    for employee, shift in enumerate(horaire.employees, start=ModelIndexing.FIRST_INDEX):
-        values = (shift.start, shift.break1, shift.lunch, shift.break2, shift.end)
-        for name, value in zip(ModelVariableNames.MILESTONES, values):
-            if first <= value <= last:
-                milestones.add((employee, name))
-        for block, (low, high) in enumerate(activity_blocks(shift), start=ModelIndexing.FIRST_INDEX):
-            if low <= last and high >= first:
-                activities.add((employee, block))
-    return Release(milestones=frozenset(milestones), activities=frozenset(activities))
-
 
 def random_window(width: int, useful_first: int, useful_last: int, rng: random.Random) -> tuple[int, int]:
     """Fenêtre de largeur ``width`` au début tiré uniformément dans ``[useful_first − width + 1, useful_last]``, puis

@@ -1397,9 +1397,35 @@ Suite complète verte (870 tests).
 - **Réparation.** Une fenêtre ne répare presque pas : 6 horaires sur 362 se retrouvent sans cellule découverte. Les employés entiers réparent : 24 sur 33 avec k = 3.
 - Le chiffre de 22 unités pour 30 variables, noté dans TASKS, venait d'une recherche fixe sur une libération éparse.
 
-**Erreur corrigée en cours de route.** Le premier résumé comptait les « réparés » avec `is_feasible`, qui ne dit que la faisabilité structurelle. Les cellules découvertes se lisent dans le coût (10⁶ chacune). L'analyse versionnée les compte ainsi.
+**Erreur corrigée en cours de route.** Le premier résumé comptait les « réparés » avec `is_feasible`, qui ignore les cellules quasi dures (sous-couvertes, avec un sous-coût de 10⁶). Les cellules découvertes se lisent dans le coût (10⁶ chacune), et l'analyse versionnée les compte ainsi. Précision du 2026-11-29, à l'étape de la fenêtre : la première version de cette entrée disait que `is_feasible` ne vérifie que la structure. Il vérifie aussi les violations de couverture, c'est-à-dire personne sur une cellule à demande non nulle.
 
 **Décisions pour `TimeWindowNeighborhood`** (TASKS.md)
 - Cible K = 24 variables au départ.
 - Repli par la couverture, confirmé par Pascal : des employés entiers si l'horaire a des cellules découvertes, une fenêtre sinon.
 - Série contre `bench3_base_budget`, puis peut-être K = 16 et K = 28.
+
+## 2026-11-29 — Étape 10k : voisinage par fenêtre temporelle (Pascal et Claude)
+
+**Implantation** (`src/memetic/local_search.py`)
+- `window_release` et `activity_blocks` passent du banc de calibration à `src`. Le banc les importe, et ses résultats restent identiques.
+- `TimeWindowNeighborhood(instance, target_variables=24, repair_size=1)` :
+  - **réparation** : si l'horaire a une violation structurelle, une violation de couverture ou une cellule quasi dure, le voisinage délègue à `RandomEmployeesNeighborhood(instance, repair_size)`. C'est le repli par la couverture, confirmé par Pascal ;
+  - **amélioration** : un centre tiré uniformément dans la plage utile, puis la plus grande fenêtre centrée sur lui qui libère au plus K variables. On part de la plage entière et on rétrécit d'une période à la fois ; les fenêtres sont emboîtées ;
+  - si aucune fenêtre ne libère entre 1 et K variables, repli sur les employés entiers.
+- Écart au design de TASKS : avec une largeur qui varie, on tire le centre et non le début.
+- Catalogue : nom `time_window`, paramètre `target_variables`. La taille de la réparation vient de `settings.neighborhood_size`, comme pour `random_employees`.
+- Constantes : `NeighborhoodDefaults.WINDOW_TARGET_VARIABLES = 24` (calibration), `MIN_WINDOW_TARGET_VARIABLES = 1`. Message `INVALID_WINDOW_TARGET`.
+
+**Tests** (écrits par Claude)
+- `tests/test_local_search.py` :
+  - `TestTimeWindowNeighborhood`, sans MiniZinc : défauts, validation, détection de la réparation, taille dans la cible, fenêtre maximale pour chaque centre, coupe à la plage utile, réparation par employés entiers (mêmes tirages que `RandomEmployeesNeighborhood`), employé infaisable libéré en entier, repli quand la cible est trop petite, reproductibilité ;
+  - `TestTimeWindowWithCpSat` : une recherche réelle, en recherche libre, sur l'horaire faisable de bench_3 ne fait jamais pire.
+- `tests/test_catalog.py` : `TestTimeWindowCatalog`.
+- `tests/test_run_experiment.py` : configuration avec la forme objet et la cible.
+- Suite complète verte (921 tests).
+
+**Série préparée** : `bench3_fenetre_k24`, 21 graines, sur le serveur. C'est `bench3_libre_k1` avec la fenêtre (K = 24).
+
+**Essai** (graine 0, budget 60, au Mac) : coût 21 avec la fenêtre, contre 40 pour `bench3_libre_k1`. La base s00 finit à 30 avec 330 unités ; l'optimum est 16. Seuls 26 appels sur 324 sont des fenêtres, parce que les enfants et les mutants ont presque toujours des cellules découvertes et partent en réparation. Les fenêtres améliorent 24 fois sur 26, pour 0,2 à 0,6 unité par appel.
+
+**Correction d'une précision de l'entrée précédente** : `is_feasible` compte aussi les violations de couverture ; il n'ignore que les cellules quasi dures. Corrigé dans l'entrée de la calibration et dans `analyze_window_calibration.py`.

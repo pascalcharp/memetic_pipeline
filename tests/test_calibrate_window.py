@@ -2,7 +2,8 @@
 ``experiments/analysis/analyze_window_calibration.py``.
 
 Tests écrits par Claude. Sans MiniZinc : variables libérées par une fenêtre, placement des fenêtres, construction
-des cas, tableaux de l'analyse. Avec MiniZinc et CP-SAT (``TestCaseRunner``, moins d'une seconde) : un appel sur un
+des cas, tableaux de l'analyse. ``window_release`` et ``activity_blocks`` sont dans ``src/memetic/local_search.py``
+depuis l'étape de la fenêtre ; leurs tests restent ici. Avec MiniZinc et CP-SAT (``TestCaseRunner``, moins d'une seconde) : un appel sur un
 optimum local de bench_3.
 """
 
@@ -24,15 +25,13 @@ from experiments.drivers.calibrate_window import (
     CaseRunner,
     ReleaseLabels,
     ScheduleKinds,
-    activity_blocks,
     build_cases,
     random_window,
     run_cases,
     schedule_from_results,
-    window_release,
 )
 from src.config import ProjectPaths
-from src.memetic.local_search import Release
+from src.memetic.local_search import Release, activity_blocks, window_release
 from src.memetic.solver import SolveOutcome
 from src.model.evaluation import EvaluationDefaults
 from src.model.horaire import Horaire, HoraireEmploye
