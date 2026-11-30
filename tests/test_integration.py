@@ -183,6 +183,16 @@ class TestAssembly(unittest.TestCase):
         self.assertEqual(local_solver.feasible_adapter.model, ModelVariants.REFERENCE)
         self.assertEqual(local_solver.feasible_adapter.options, local_solver.adapter.options)
 
+    def test_givenFreeSearch_whenBuilding_thenBothAdaptersUseIt(self) -> None:
+        # Étape 10k (test écrit par Claude).
+        self.assertFalse(self.config.local_solver.adapter.options.free_search)
+        settings = dataclasses.replace(CUSTOM_SETTINGS, free_search=True, hard_model_when_feasible=True)
+        local_solver = build_block_memetic_config(self.instance, settings).local_solver
+        self.assertTrue(local_solver.adapter.options.free_search)
+        self.assertTrue(local_solver.feasible_adapter.options.free_search)
+        self.assertEqual(local_solver.adapter.options.limit,
+                         DeterministicTimeLimit(CUSTOM_SETTINGS.deterministic_time_units))
+
     def test_givenChosenMutation_whenBuilding_thenTheCatalogCreatesItAndTheConfigIsValid(self) -> None:
         strategies = StrategyChoices(mutation=StrategyChoice(StrategyNames.ACTIVITY))
         config = build_block_memetic_config(self.instance, CUSTOM_SETTINGS, strategies=strategies)

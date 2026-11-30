@@ -158,7 +158,7 @@ Tout est dans `src/memetic/solver.py`. Le `MiniZincLocalSolver` reçoit un `Solv
 |---|---|---|---|
 | `CpSatAdapter` | `cp-sat` (OR-Tools CP-SAT) | `DeterministicTimeLimit`, `WallTimeLimit` | ✅ |
 
-**`CpSatAdapter`**. Transmet la graine (`random_seed`), le nombre de threads et la limite. Demande le journal du solveur (`--verbose-solving`), seul endroit où CP-SAT rapporte le temps déterministe consommé : `SolverStatistics.deterministic_time` (étape 10d ; le journal ne change pas la recherche). Les autres solveurs du *bundle* MiniZinc (Gecode, Chuffed, HiGHS) n'ont pas encore d'adaptateur : voir [`HOWTO.md`, section 10](HOWTO.md#10-je-veux-essayer-la-boucle-avec-un-autre-solveur-sur-minizinc).
+**`CpSatAdapter`**. Transmet la graine (`random_seed`), le nombre de threads, la limite et, si elle est demandée, la recherche libre. Demande le journal du solveur (`--verbose-solving`), seul endroit où CP-SAT rapporte le temps déterministe consommé : `SolverStatistics.deterministic_time` (étape 10d ; le journal ne change pas la recherche). Les autres solveurs du *bundle* MiniZinc (Gecode, Chuffed, HiGHS) n'ont pas encore d'adaptateur : voir [`HOWTO.md`, section 10](HOWTO.md#10-je-veux-essayer-la-boucle-avec-un-autre-solveur-sur-minizinc).
 
 **Options** (`SolverOptions`) :
 
@@ -167,6 +167,14 @@ Tout est dans `src/memetic/solver.py`. Le `MiniZincLocalSolver` reçoit un `Solv
 | `limit: EffortLimit` | `DeterministicTimeLimit(5.0)` (`SolverDefaults.DETERMINISTIC_TIME_UNITS`) | l'assemblage passe `AssemblySettings.deterministic_time_units` |
 | `seed: int` | `0` | |
 | `threads: int` | `1` | au moins 1 ; plus d'un thread rend CP-SAT non reproductible |
+| `free_search: bool` | `False` (`SolverDefaults.FREE_SEARCH`) | recherche libre (option `-f` de MiniZinc, étape 10k) ; l'assemblage passe `AssemblySettings.free_search` |
+
+**Recherche libre** (étape 10k).
+- Sans elle, `fzn-cp-sat` avec un seul thread suit une recherche fixe, dans l'ordre des variables (`search_branching: FIXED_SEARCH` dans son journal).
+- Avec elle, il alterne plusieurs stratégies (LP, redémarrages rapides, recherche par cœurs, recherche locale), toujours sur un seul thread et de façon reproductible sous limite déterministe.
+- Mesuré sur 10 optimums locaux de bench_3, à 5 unités par appel : même résultat pour 1 ou 2 employés libérés ; avec 3 employés, gain moyen de 3,6 contre 1,4 ; avec une libération partielle de 30 variables, 9 réussites sur 10 contre 5, et un gain moyen de 8,0 contre 3,1.
+- Fausse par défaut : toutes les exécutions antérieures au 2026-11-29 ont tourné en recherche fixe.
+- `warm_start` (partir de l'horaire courant) n'est pas possible : `fzn-cp-sat` 9.15 ignore cette annotation.
 
 **Limites d'effort** (décision D10), sous-classes d'`EffortLimit` :
 

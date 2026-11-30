@@ -1323,3 +1323,30 @@ et campagne bench_5. La tâche 10h globale reste ouverte.
 
 **Constat.** Une libération « fenêtre » est un sous-problème bien plus dur qu'un employé entier. Sur l'horaire faisable de bench_3 de coût 30, libérer les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3 (30 variables), ne donne aucune solution sous la limite habituelle de 5 unités, pas même l'horaire d'entrée : le solveur ne le reçoit pas comme point de départ. Avec 50 unités, l'optimum du sous-problème est prouvé en environ 22 unités, et le coût passe de 30 à 22. Le dîner et le bloc 3 seuls (12 variables) se résolvent en 0,03 unité (coût 28). La calibration de la fenêtre devra régler la largeur et la limite par appel ensemble.
 
+## 2026-11-29 — Étape 10k : `warm_start` impossible, recherche libre (Pascal et Claude)
+
+**`warm_start`.** Test sur une copie du modèle assoupli, dans le scratchpad : `ann: indications;` et `solve :: indications minimize cout_penalise;`, avec `warm_start_array` sur les cinq jalons et les activités de l'horaire courant. L'annotation arrive dans le FlatZinc, mais `fzn-cp-sat` (OR-Tools 9.15, MiniZinc 2.10.0) l'ignore : son journal ne mentionne aucun indice, et le sous-problème de 30 variables reste sans solution sous 5 unités. Piste abandonnée.
+
+**Recherche libre.** Le même journal montre `search_branching: FIXED_SEARCH` : avec un seul thread, `fzn-cp-sat` suit l'ordre des variables, sauf avec l'option `-f` de MiniZinc. Avec elle, il alterne plusieurs stratégies (LP, redémarrages rapides, recherche par cœurs, recherche locale), toujours sur un seul thread.
+- Reproductible : deux exécutions identiques donnent le même coût et le même temps déterministe.
+- Micro-banc sur les 10 premiers meilleurs horaires de `bench3_base_budget` (optimums locaux, coût proche de 30), à 5 unités par appel (script dans le scratchpad, non versionné) :
+
+| Sous-problème | Réussite (fixe / libre) | Gain moyen (fixe / libre) | Temps dét. médian (fixe / libre) |
+|---|---:|---:|---:|
+| k = 1 | 10 / 10 | 0,0 / 0,0 | 0,001 / 0,001 |
+| k = 2 | 10 / 10 | 0,6 / 0,6 | 0,12 / 0,20 |
+| k = 3 | 8 / 10 | 1,4 / 3,6 | 5 / 5 |
+| dîner et bloc 3 (12 variables) | 10 / 10 | 0,6 / 0,6 | 0,011 / 0,016 |
+| libération partielle (30 variables) | 5 / 10 | 3,1 / 8,0 | 5 / 5 |
+
+- Lecture : la recherche libre ne change rien aux petits sous-problèmes, et elle débloque les gros. L'effondrement des voisinages 3 et 4 dans les séries de Mély vient peut-être en partie de la recherche fixe.
+
+**Code.** `SolverOptions.free_search` (`SolverDefaults.FREE_SEARCH`, faux), transmis par `CpSatAdapter` à minizinc-python (`free_search=True`) seulement s'il est vrai : sans lui, les arguments restent exactement ceux d'avant. Réglage `AssemblySettings.free_search`, qui vaut pour les deux adaptateurs. Contrôle : trajectoires identiques à `main` sur deux exécutions courtes. Tests écrits par Claude :
+- `tests/test_solver.py` : défaut, arguments, mode de recherche lu dans le journal de CP-SAT (`FIXED_SEARCH` ou `AUTOMATIC_SEARCH`), optimum de bench_1, reproductibilité ;
+- `tests/test_local_search.py` : la libération partielle de 30 variables est résolue en recherche libre ;
+- `tests/test_integration.py` (assemblage) et `tests/test_run_experiment.py` (réglage).
+
+Suite complète verte (870 tests).
+
+**À noter pour 10j.** Le témoin « CP-SAT seul, 1 thread » (`run_cpsat_alone.py`) appelle `minizinc` sans `-f` : il a tourné en recherche fixe. C'est un témoin plus faible que CP-SAT en recherche libre sur un seul thread.
+

@@ -1,6 +1,7 @@
 """Tests de l'indirection vers les solveurs (src/memetic/solver.py) : options, traduction, issues, statistiques."""
 
 import dataclasses
+import re
 import unittest
 import warnings
 from datetime import timedelta
@@ -104,6 +105,8 @@ class TestSolverOptions(unittest.TestCase):
         self.assertEqual(options.limit, DeterministicTimeLimit(SolverDefaults.DETERMINISTIC_TIME_UNITS))
         self.assertEqual(options.seed, SolverDefaults.SEED)
         self.assertEqual(options.threads, SolverDefaults.THREADS)
+        self.assertFalse(options.free_search)
+        self.assertEqual(options.free_search, SolverDefaults.FREE_SEARCH)
 
     def test_threads_must_be_positive(self) -> None:
         with self.assertRaises(InvalidSolverOptionsError) as context:
@@ -164,6 +167,15 @@ class TestCpSatAdapterConfiguration(unittest.TestCase):
         flags = arguments[CpSatFlags.FZN_FLAGS_OPTION]
         self.assertNotIn(CpSatFlags.MAX_DETERMINISTIC_TIME, flags)
         self.assertIn("{name}:{value}".format(name=CpSatFlags.RANDOM_SEED, value=SOME_SEED), flags)
+
+    def test_free_search_is_passed_only_when_requested(self) -> None:
+        # Étape 10k : sans recherche libre, les arguments restent exactement ceux d'avant (reproductibilité).
+        fixed = CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(SOME_UNITS))).solver_arguments()
+        free = CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(SOME_UNITS), free_search=True)).solver_arguments()
+        self.assertNotIn(MiniZincPythonArguments.FREE_SEARCH, fixed)
+        self.assertIs(free[MiniZincPythonArguments.FREE_SEARCH], True)
+        del free[MiniZincPythonArguments.FREE_SEARCH]
+        self.assertEqual(free, fixed)
 
     def test_solver_log_is_requested_for_the_deterministic_time(self) -> None:
         # Étape 10d : le temps déterministe consommé n'est rapporté que dans le journal du solveur (-v).
@@ -399,6 +411,57 @@ class TestSharedMiniZincModel(unittest.TestCase):
         self.assertEqual(reused.variables, fresh.variables)
         self.assertEqual(reused.statistics.failures, fresh.statistics.failures)
         self.assertEqual(reused.statistics.propagations, fresh.statistics.propagations)
+
+
+# Mode de recherche de CP-SAT, tel qu'il l'écrit dans son journal (paramètre search_branching).
+SEARCH_BRANCHING_PATTERN: re.Pattern[str] = re.compile(r"search_branching: (\w+)")
+FIXED_SEARCH: str = "FIXED_SEARCH"
+AUTOMATIC_SEARCH: str = "AUTOMATIC_SEARCH"
+
+
+class LogKeepingCpSatAdapter(CpSatAdapter):
+    """``CpSatAdapter`` qui garde le journal du dernier appel, pour y lire le mode de recherche."""
+
+    last_log: str = ""
+
+    def deterministic_time_of(self, solver_comments):  # type: ignore[override]
+        self.last_log = "".join(solver_comments)
+        return CpSatAdapter.deterministic_time_of(solver_comments)
+
+    def search_branching(self) -> str | None:
+        found = SEARCH_BRANCHING_PATTERN.findall(self.last_log)
+        return found[0] if found else None
+
+
+class TestFreeSearch(unittest.TestCase):
+    """Recherche libre (étape 10k) : l'option arrive jusqu'à CP-SAT et reste reproductible ; bench_1."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.bench_1 = bench("bench_1")
+
+    def adapter(self, free_search: bool) -> LogKeepingCpSatAdapter:
+        options = SolverOptions(limit=DeterministicTimeLimit(GENEROUS_DETERMINISTIC_UNITS), free_search=free_search)
+        return LogKeepingCpSatAdapter(options)
+
+    def test_search_mode_follows_the_option(self) -> None:
+        for free_search, expected in ((False, FIXED_SEARCH), (True, AUTOMATIC_SEARCH)):
+            with self.subTest(free_search=free_search):
+                adapter = self.adapter(free_search)
+                adapter.solve(self.bench_1)
+                self.assertEqual(adapter.search_branching(), expected)
+
+    def test_free_search_proves_the_bench_1_optimum(self) -> None:
+        run = self.adapter(True).solve(self.bench_1)
+        self.assertEqual(run.outcome, SolveOutcome.OPTIMAL)
+        self.assertEqual(run.objective, BENCH_1_OPTIMUM)
+
+    def test_free_search_is_reproducible(self) -> None:
+        adapter = self.adapter(True)
+        first, second = adapter.solve(self.bench_1), adapter.solve(self.bench_1)
+        self.assertEqual(first.variables, second.variables)
+        self.assertEqual(first.statistics.propagations, second.statistics.propagations)
+        self.assertEqual(first.statistics.deterministic_time, second.statistics.deterministic_time)
 
 
 if __name__ == "__main__":

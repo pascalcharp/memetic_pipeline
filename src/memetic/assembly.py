@@ -44,6 +44,8 @@ class AssemblyDefaults:
     INITIAL_LOCAL_SEARCH: bool = True
     # Étape 10k : les individus faisables sont ré-optimisés avec le modèle de référence (couverture dure).
     HARD_MODEL_WHEN_FEASIBLE: bool = False
+    # Étape 10k : recherche libre de CP-SAT dans les sous-problèmes (SolverOptions.free_search).
+    FREE_SEARCH: bool = SolverDefaults.FREE_SEARCH
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,7 @@ class AssemblySettings:
     deterministic_time_units: float = AssemblyDefaults.DETERMINISTIC_TIME_UNITS
     initial_local_search: bool = AssemblyDefaults.INITIAL_LOCAL_SEARCH
     hard_model_when_feasible: bool = AssemblyDefaults.HARD_MODEL_WHEN_FEASIBLE
+    free_search: bool = AssemblyDefaults.FREE_SEARCH
 
 
 def build_block_memetic_config(
@@ -81,8 +84,9 @@ def build_block_memetic_config(
     Composants attendus :
         - encodage : ``BlockEncoding`` ;
         - ``LocalSolver`` : ``MiniZincLocalSolver(instance, adapter, neighborhood, evaluator)``, avec
-          ``CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)),
-          model=ModelVariants.RELAXED)`` (monothread et graine par défaut de ``SolverOptions``) et
+          ``CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units),
+          free_search=settings.free_search), model=ModelVariants.RELAXED)`` (monothread et graine par défaut de
+          ``SolverOptions``) et
           le voisinage créé par le catalogue à partir de ``strategies.neighborhood`` (étape 10k), par défaut
           ``RandomEmployeesNeighborhood(instance, size=settings.neighborhood_size)`` ; si
           ``settings.hard_model_when_feasible`` (étape 10k), un second ``CpSatAdapter`` avec
@@ -111,12 +115,13 @@ def build_block_memetic_config(
     """
     encoding = BlockEncoding()
 
-    solver_adaptor = CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)), model=ModelVariants.RELAXED)
+    solver_options = SolverOptions(
+        limit=DeterministicTimeLimit(settings.deterministic_time_units), free_search=settings.free_search
+    )
+    solver_adaptor = CpSatAdapter(solver_options, model=ModelVariants.RELAXED)
     feasible_adapter = None
     if settings.hard_model_when_feasible:
-        feasible_adapter = CpSatAdapter(
-            SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)), model=ModelVariants.REFERENCE
-        )
+        feasible_adapter = CpSatAdapter(solver_options, model=ModelVariants.REFERENCE)
     if dispatcher is None:
         dispatcher = ObservationHub()
     catalog = StrategyCatalog()
