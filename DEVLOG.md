@@ -1368,3 +1368,38 @@ Suite complète verte (870 tests).
 - Branche partie de `etape-10k-recherche-libre` (PR #29), pour éviter un conflit dans TASKS.md : à fusionner après #29.
 
 **Premier coup d'œil** (bench_3, k = 3, recherche libre, graine 0, budget 150, au Mac) : tous les appels libèrent 27 variables, D11 n'en ajoute jamais. L'effort moyen par appel est de 4,2 unités à l'initialisation, 3,8 pour les enfants du croisement et 3,5 pour les mutations, sur un plafond de 5. Même près d'un optimum local, un sous-problème de 3 employés coûte presque le plafond en recherche libre : c'est ce qui donne environ 65 unités par génération. La trajectoire est identique à celle de l'essai d'avant le collecteur (coût 23 après 2 générations) : le collecteur ne change pas l'exécution.
+
+## 2026-11-29 — Étape 10k : calibration de la fenêtre temporelle (Pascal et Claude)
+
+**But.** Mesurer l'effort et la réussite par appel selon le nombre de variables libérées, en recherche libre, pour choisir la cible K de `TimeWindowNeighborhood`.
+
+**Implantation**
+- `experiments/drivers/calibrate_window.py` :
+  - horaires de départ : les 21 meilleurs horaires de `bench3_base_budget`, leurs mutants, et des enfants de croisement ;
+  - libérations : des fenêtres de 2 à 30 périodes, construites et placées selon le design de TASKS.md (`window_release`, `random_window`), et des employés entiers (k = 1 à 3) comme témoins ;
+  - un appel par cas, soit 882 appels, à 5 unités par appel, sur 8 processus.
+- `experiments/analysis/analyze_window_calibration.py` : tableaux par tranche de taille (effort et issue, amélioration, réparation).
+- Rapport : `experiments/analysis/bench3_calibration_fenetre.md`. Données : `experiments/results/2026-11-29/bench3_calibration_fenetre.json` (commit `c19af4d`).
+- Tests écrits par Claude, dans `tests/test_calibrate_window.py` :
+  - variables libérées par une fenêtre, sur des quarts écrits à la main ;
+  - placement et coupe à la plage utile ;
+  - construction des cas ;
+  - tableaux de l'analyse sur des lignes écrites à la main ;
+  - un appel réel à CP-SAT.
+- Le premier essai, fait dans le scratchpad, et l'exécution versionnée donnent exactement les mêmes issues, coûts et temps déterministes.
+
+**Résultats** (détails dans le rapport)
+- **Coût.** Une fenêtre est bien moins chère que des employés entiers de même taille. Jusqu'à 28 variables, elle est toujours prouvée optimale avant le plafond : temps médian de 0,08 unité pour 17 à 20 variables, de 1,1 pour 25 à 28. Avec 3 employés entiers (27 variables), le temps médian est de 5,0 et 62 % des appels atteignent le plafond.
+- **Gain.** Sur les horaires sans cellule découverte, le gain moyen par appel est de :
+  - 1,3 pour une fenêtre de 10 à 12 variables (0,01 unité) ;
+  - 7,1 pour une fenêtre de 25 à 28 variables (1,6 unité) ;
+  - 3,6 pour 3 employés entiers (3,4 unités).
+- **Réparation.** Une fenêtre ne répare presque pas : 6 horaires sur 362 se retrouvent sans cellule découverte. Les employés entiers réparent : 24 sur 33 avec k = 3.
+- Le chiffre de 22 unités pour 30 variables, noté dans TASKS, venait d'une recherche fixe sur une libération éparse.
+
+**Erreur corrigée en cours de route.** Le premier résumé comptait les « réparés » avec `is_feasible`, qui ne dit que la faisabilité structurelle. Les cellules découvertes se lisent dans le coût (10⁶ chacune). L'analyse versionnée les compte ainsi.
+
+**Décisions pour `TimeWindowNeighborhood`** (TASKS.md)
+- Cible K = 24 variables au départ.
+- Repli par la couverture, proposé et à confirmer par Pascal : des employés entiers si l'horaire a des cellules découvertes, une fenêtre sinon.
+- Série contre `bench3_base_budget`, puis peut-être K = 16 et K = 28.
