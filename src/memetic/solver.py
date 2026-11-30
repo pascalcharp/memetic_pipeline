@@ -58,6 +58,10 @@ class SolverDefaults:
     # Plus petite valeur acceptée pour un nombre de threads.
     MIN_THREADS: int = 1
 
+    # Recherche fixe par défaut (étape 10k) : avec un seul thread, fzn-cp-sat suit alors l'ordre des variables
+    # (search_branching: FIXED_SEARCH). C'est le comportement de toutes les exécutions antérieures au 2026-11-29.
+    FREE_SEARCH: bool = False
+
 
 class ModelObjective:
     """Noms des variables objectif des modèles (D12)."""
@@ -128,6 +132,7 @@ class MiniZincPythonArguments:
     THREADS: str = "processes"
     TIME_LIMIT: str = "time_limit"
     INTERMEDIATE_SOLUTIONS: str = "intermediate_solutions"
+    FREE_SEARCH: str = "free_search"
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -201,11 +206,19 @@ class DeterministicTimeLimit(EffortLimit):
 
 @dataclass(frozen=True)
 class SolverOptions:
-    """Options d'une résolution : limite d'effort, graine et nombre de threads."""
+    """Options d'une résolution : limite d'effort, graine, nombre de threads et recherche libre.
+
+    ``free_search`` (étape 10k) laisse le solveur choisir sa stratégie de recherche (option ``-f`` de MiniZinc) au
+    lieu de suivre l'ordre des variables. Avec CP-SAT et un seul thread, il alterne alors plusieurs stratégies
+    (``search_branching: AUTOMATIC_SEARCH``), toujours de façon reproductible sous limite déterministe. Mesuré sur
+    bench_3 : même résultat pour les petits sous-problèmes, nettement meilleur pour les gros (3 employés libérés, ou
+    une libération partielle de 30 variables).
+    """
 
     limit: EffortLimit = field(default_factory=lambda: DeterministicTimeLimit(SolverDefaults.DETERMINISTIC_TIME_UNITS))
     seed: int = SolverDefaults.SEED
     threads: int = SolverDefaults.THREADS
+    free_search: bool = SolverDefaults.FREE_SEARCH
 
     def __post_init__(self) -> None:
         if self.threads < SolverDefaults.MIN_THREADS:
@@ -500,7 +513,7 @@ class CpSatAdapter(SolverAdapter):
     """Adaptateur pour OR-Tools CP-SAT, le solveur par défaut (D2).
 
     Limites comprises : ``DeterministicTimeLimit`` (par défaut, reproductible avec un seul thread)
-    et ``WallTimeLimit``. La graine est transmise dans les deux cas. Le journal du solveur est demandé
+    et ``WallTimeLimit``. La graine est transmise dans les deux cas, et la recherche libre si elle est demandée. Le journal du solveur est demandé
     (``--verbose-solving``) pour lire le temps déterministe consommé (étape 10d).
     """
 
@@ -518,6 +531,9 @@ class CpSatAdapter(SolverAdapter):
             MiniZincPythonArguments.THREADS: self.options.threads,
             CpSatFlags.VERBOSE_SOLVING_OPTION: True,
         }
+        # Absent quand il est faux : les arguments restent exactement ceux d'avant l'étape 10k.
+        if self.options.free_search:
+            arguments[MiniZincPythonArguments.FREE_SEARCH] = True
 
         limit = self.options.limit
         if isinstance(limit, DeterministicTimeLimit):

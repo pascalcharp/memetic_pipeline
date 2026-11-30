@@ -1,0 +1,29 @@
+{
+  "instance": "bench_3",
+  "description": "10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 18.",
+  "settings": {
+    "population_size": 18,
+    "generations": 200,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 3,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 18,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 330.0,
+        "metric": "deterministic_time"
+      }
+    }
+  }
+}

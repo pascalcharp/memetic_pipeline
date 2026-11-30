@@ -133,10 +133,16 @@ class TestLoadExperimentConfig(unittest.TestCase):
             "generations": True,
             "deterministic_time_units": "beaucoup",
             "initial_local_search": 1,
+            "free_search": "oui",
         }
         for key, value in cases.items():
             with self.subTest(key=key):
                 self.assert_invalid(valid_content(**{key: value}), key)
+
+    def test_givenFreeSearch_whenLoaded_thenSettingIsKept(self) -> None:
+        # Étape 10k : la recherche libre se règle dans settings, comme les autres paramètres de la recherche locale.
+        config = load_experiment_config(write_config(self.root, valid_content(free_search=True)))
+        self.assertTrue(config.settings.free_search)
 
     # --- Stratégies (étape 10c) ---------------------------------------------------------------------------------
 

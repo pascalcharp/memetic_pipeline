@@ -807,6 +807,17 @@ class TestPartialReleaseWithCpSat(unittest.TestCase):
                     if not release.is_activity_free(number, block):
                         self.assertEqual(new, old, block)
 
+    def test_free_search_solves_the_window_release_that_fixed_search_struggles_with(self) -> None:
+        # Mesuré le 2026-11-29 : en recherche fixe, ce sous-problème de 30 variables n'a aucune solution sous 5
+        # unités ; en recherche libre, CP-SAT en trouve une meilleure que l'entrée (coût 22 contre 30).
+        release = partial_release(self.instance.employee_count)
+        options = SolverOptions(limit=DeterministicTimeLimit(GENEROUS_UNITS), free_search=True)
+        solver = MiniZincLocalSolver(self.instance, CpSatAdapter(options, model=ModelVariants.RELAXED),
+                                     FixedReleaseNeighborhood(release), self.evaluator)
+        result = solver.improve(self.horaire, random.Random(SEED))
+        self.assertTrue(result.outcome.has_solution)
+        self.assertLessEqual(self.evaluator.evaluate(result.horaire).total, self.evaluator.evaluate(self.horaire).total)
+
     def test_empty_release_returns_the_input(self) -> None:
         result = self.improve(Release())
         self.assertTrue(result.outcome.has_solution)
