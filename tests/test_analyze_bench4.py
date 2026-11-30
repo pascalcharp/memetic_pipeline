@@ -294,6 +294,184 @@ class TestBench4Effort(unittest.TestCase):
             trajectory(run, "deterministic_time")
 
 
+class TestTerminalEffort(unittest.TestCase):
+    """Tests des anomalies historiques de restart terminal."""
+
+    def test_expected_terminal_effort(self) -> None:
+        run = make_trajectory()
+        run["solver_effort"]["deterministic_time"] = 10.0
+
+        points = trajectory(
+            run, "deterministic_time",
+            expected_terminal_effort=2.0,
+        )
+
+        self.assertEqual(points[-1], (2, 8.0, 40))
+
+    def test_unexpected_terminal_effort(self) -> None:
+        run = make_trajectory()
+        run["solver_effort"]["deterministic_time"] = 10.0
+
+        with self.assertRaisesRegex(ValueError, "Effort cumule incoherent"):
+            trajectory(
+                run, "deterministic_time",
+                expected_terminal_effort=1.0,
+            )
+
+    def test_negative_terminal_effort(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Effort invalide"):
+            trajectory(
+                make_trajectory(), "deterministic_time",
+                expected_terminal_effort=-1.0,
+            )
+
+    def test_nonfinite_terminal_effort(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Effort invalide"):
+            trajectory(
+                make_trajectory(), "deterministic_time",
+                expected_terminal_effort=float("nan"),
+            )
+
+
+class TestExtendedEconomicalResults(unittest.TestCase):
+    """Tests du chargement de la campagne prolongee."""
+
+    def setUp(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            ExtendedEconomicalStudy,
+        )
+
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+
+        for name, value in (
+            ("RESULTS", self.root),
+            ("SEEDS", (0, 1)),
+        ):
+            patcher = patch.object(
+                ExtendedEconomicalStudy, name, value
+            )
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+        for seed in (0, 1):
+            run = make_result("economique_effort", seed)
+            run["generations"] = 350
+            run["git_commit"] = "inconnu"
+            run["git_dirty"] = None
+            run["solver_effort"] = {
+                "deterministic_time": 3005.0
+            }
+            self.write_result(run)
+
+    def write_result(self, run: dict, suffix: str = "test") -> None:
+        path = self.root / f"{run['experiment']}_{suffix}.json"
+        path.write_text(json.dumps(run), encoding="utf-8")
+
+    def update_result(self, **changes) -> None:
+        path = self.root / "bench4_economique_effort_s00_test.json"
+        run = json.loads(path.read_text(encoding="utf-8"))
+        run.update(changes)
+        path.write_text(json.dumps(run), encoding="utf-8")
+
+    def test_complete_series(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            load_extended_economical,
+        )
+
+        runs = load_extended_economical()
+        self.assertEqual(set(runs), {0, 1})
+        self.assertEqual(runs[0]["generations"], 350)
+        self.assertIsNone(runs[0]["git_dirty"])
+
+    def test_missing_seed(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            load_extended_economical,
+        )
+
+        path = self.root / "bench4_economique_effort_s01_test.json"
+        path.unlink()
+
+        with self.assertRaisesRegex(ValueError, "Graines invalides"):
+            load_extended_economical()
+
+    def test_duplicate_seed(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            load_extended_economical,
+        )
+
+        run = load_extended_economical()[0]
+        self.write_result(run, "duplicate")
+
+        with self.assertRaisesRegex(ValueError, "Doublon"):
+            load_extended_economical()
+
+    def test_wrong_instance(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            load_extended_economical,
+        )
+
+        self.update_result(instance="bench_3")
+
+        with self.assertRaisesRegex(ValueError, "Instance invalide"):
+            load_extended_economical()
+
+    def test_dirty_code(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            load_extended_economical,
+        )
+
+        self.update_result(git_dirty=True)
+
+        with self.assertRaisesRegex(ValueError, "Code non propre"):
+            load_extended_economical()
+
+    def test_budget_not_reached(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import (
+            load_extended_economical,
+        )
+
+        self.update_result(
+            solver_effort={"deterministic_time": 2999.0}
+        )
+
+        with self.assertRaisesRegex(ValueError, "Budget non atteint"):
+            load_extended_economical()
+
+
+class TestExtendedHolm(unittest.TestCase):
+    """Tests de la correction de Holm aux budgets communs."""
+
+    def test_holm_adjustment(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import holm_adjustment
+
+        result = holm_adjustment({
+            250: 0.01,
+            500: 0.03,
+            1000: 0.031,
+            1500: 0.9,
+        })
+
+        self.assertAlmostEqual(result[250], 0.04)
+        self.assertAlmostEqual(result[500], 0.09)
+        self.assertAlmostEqual(result[1000], 0.09)
+        self.assertAlmostEqual(result[1500], 0.9)
+
+    def test_empty_family(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import holm_adjustment
+
+        self.assertEqual(holm_adjustment({}), {})
+
+    def test_probability_capped_at_one(self) -> None:
+        from experiments.analysis.analyze_bench4_effort import holm_adjustment
+
+        self.assertEqual(
+            holm_adjustment({250: 0.8, 500: 0.9}),
+            {250: 1.0, 500: 1.0},
+        )
+
+
 class TestBench4Statistics(unittest.TestCase):
     """Tests des comparaisons appariees."""
 

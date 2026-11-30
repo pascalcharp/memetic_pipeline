@@ -166,7 +166,8 @@ Aucun meilleur compromis global a effort egal
 ne peut etre etabli avec les donnees actuelles.
 
 Une serie economique prolongee jusqu'a environ
-3000 unites de temps deterministe est proposee.
+3000 unites de temps deterministe a ete realisee.
+Ses resultats sont presentes ci-dessous.
 
 Les proportions de graines faisables indiquent
 les executions ayant atteint au moins une solution
@@ -181,3 +182,26 @@ Depuis la racine du depot :
 
 Les resultats JSON sont conserves dans experiments/results/.
 Les configurations sont conservees dans experiments/config/.
+
+## Complement : comparaison apres prolongation
+
+La campagne economique prolongee a ete realisee
+sur 21 graines, avec un budget global de 3000 unites
+de temps deterministe.
+
+A effort egal, elle obtient des couts significativement
+inferieurs a ceux de la candidate aux budgets etudies
+de 250 a 2000 unites, apres correction de Holm.
+
+A 2500 et 2800 unites, aucune difference significative
+n'est detectee.
+
+A 500 unites, les 21 graines economiques ont atteint
+la faisabilite dans les populations observees, contre
+aucune pour la candidate.
+
+Un petit voisinage avec davantage de generations
+constitue donc une alternative pertinente a un
+voisinage plus grand et plus couteux.
+
+Voir [bench4_economique_effort.md](bench4_economique_effort.md).

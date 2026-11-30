@@ -122,3 +122,17 @@ NR3/NM12 ne peut etre tiree.
 
     python -m experiments.analysis.analyze_bench4
     python -m experiments.analysis.analyze_bench4_effort
+
+## Complement : allocation de l'effort
+
+La campagne economique prolongee confirme l'interet
+du ratio NR3/NM12 dans une configuration utilisant
+un petit voisinage et davantage de generations.
+
+Cette campagne ne constitue toutefois pas une nouvelle
+comparaison directe des ratios NR3/NM12 et NR6/NM6.
+
+Les conclusions de la comparaison initiale des ratios
+restent limitees au protocole a 26 generations.
+
+Voir [bench4_economique_effort.md](bench4_economique_effort.md).

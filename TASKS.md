@@ -80,8 +80,21 @@ Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de tem
 - [x] Cinq rapports bench4 et synthèse bench_2 à bench_4.
 - [ ] Comparaison aux témoins CP-SAT monothread et portefeuille.
 
+### Corrections de la PR 25 — Mély (2026-11-30)
+
+- [x] Correction de la reprise des séries avec arrêt à l'effort.
+- [x] Campagne économique prolongée : 21 graines, budget de 3000 unités.
+- [x] Identification d'une anomalie de collecte lors d'un restart terminal.
+- [x] Intégration de la comparaison économique prolongée / candidate à effort égal.
+- [x] Tests du traitement des trajectoires présentant un effort terminal non enregistré.
+- [x] Rapport dédié et actualisation des conclusions des rapports bench_4.
+- [x] Documentation dans DEVLOG.md et validation de la provenance.
+- [ ] Intégration de main et validation complète des tests.
+
 La campagne mémétique de bench_4 est terminée.
-Le meilleur coût observé est 22, sans preuve d'optimalité.
+Le meilleur coût observé est 14, pour un optimum prouvé de 10.
+La campagne complémentaire porte le total à 147 exécutions.
+Voir experiments/analysis/bench4_economique_effort.md.
 
 Rapport principal :
 [`bench4_validation.md`](experiments/analysis/bench4_validation.md).

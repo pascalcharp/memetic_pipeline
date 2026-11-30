@@ -34,7 +34,7 @@ sur 21 graines, de 0 a 20.
 |---|---:|---:|
 | bench_2 | 38 | 38 |
 | bench_3 | 16 | 17 |
-| bench_4 | 10 | 22 |
+| bench_4 | 10 | 14 |
 
 L'algorithme atteint regulierement l'optimum
 sur bench_2.
@@ -42,9 +42,12 @@ sur bench_2.
 Sur bench_3, aucune configuration etudiee dans
 les campagnes initiales n'atteint l'optimum.
 
-Sur bench_4, le meilleur cout observe est 22.
+Sur bench_4, le meilleur cout observe dans la
+campagne initiale est 22. La campagne complementaire
+obtient ensuite un cout de 14 (voir section 16).
 L'optimum prouve est 10 (docs/PROBLEME.md).
-L'ecart relatif du meilleur cout observe est de 120 %.
+L'ecart relatif est de 120 % pour la campagne initiale
+et de 40 % apres la campagne complementaire.
 
 Les valeurs absolues des couts ne sont pas
 directement comparables entre instances.
@@ -336,14 +339,17 @@ de temps deterministe median que l'economique.
 Le voisinage 2 avec un budget de 5 est preferable
 a la candidate au seuil de 1500 unites.
 
-Les trajectoires economiques s'arretent vers
+Les trajectoires economiques initiales s'arretent vers
 148 unites de temps deterministe median.
-Il est impossible de conclure a un meilleur
-compromis global a effort egal.
 
 Une serie economique arretee par effort_budget
-vers 3000 unites est proposee pour completer
-cette comparaison.
+vers 3000 unites a ete realisee pour completer
+cette comparaison (voir section 16).
+
+La configuration economique prolongee est preferable
+aux budgets etudies de 250 a 2000 unites.
+A 2500 et 2800 unites, aucune difference significative
+n'est detectee apres correction de Holm.
 
 ## 12. Limites
 
@@ -366,8 +372,9 @@ cette comparaison.
 - Comparer bench_4 aux temoins CP-SAT seul
   monothread et portefeuille.
 - Appliquer le protocole reduit a bench_5.
-- Etudier les executions prolongees.
-- Etudier l'arret sous un budget d'effort.
+- Etendre l'etude des executions prolongees et
+  de l'arret a l'effort aux autres configurations
+  et instances pertinentes.
 - Evaluer les ameliorations de la recherche
   locale prevues dans l'etape 10k.
 - Explorer les autres croisements selon
@@ -416,3 +423,58 @@ donc un complement essentiel.
 La validation de la competitivite du
 memetique face aux temoins CP-SAT sur
 bench_4 reste a completer.
+
+## 16. Campagne complementaire sur bench_4
+
+La comparaison initiale a 26 generations a ete completee
+par une campagne economique prolongee de 21 executions,
+avec un budget global de 3000 unites de temps deterministe.
+
+| Indicateur | Economique prolongee | Candidate |
+|---|---:|---:|
+| Solutions sans violations | 21/21 | 21/21 |
+| Cout minimal | 14 | 22 |
+| Cout moyen | 29,19 | 28,81 |
+| Cout median | 30 | 28 |
+| Effort deterministe moyen | 3005,78 | 3158,21 |
+| Generations moyennes | 377,43 | 26 |
+
+Le meilleur cout memetique observe sur bench_4
+est desormais de 14. L'optimum connu est de 10.
+
+### Comparaison a effort egal
+
+La configuration economique prolongee obtient des couts
+significativement inferieurs aux budgets etudies
+de 250 a 2000 unites, apres correction de Holm.
+
+A 2500 et 2800 unites, aucune difference significative
+n'est detectee entre les deux configurations.
+
+La configuration economique atteint egalement
+la faisabilite plus rapidement en termes d'effort.
+
+### Recommandation actualisee
+
+Sur bench_4, la configuration economique prolongee
+est a privilegier aux budgets faibles et intermediaires
+etudies.
+
+Aux budgets eleves etudies, aucune superiorite
+statistique generale n'est demontree entre les
+deux configurations.
+
+Le choix du voisinage doit donc tenir compte
+de l'effort global disponible, et non seulement
+du nombre de generations.
+
+Ces conclusions ne sont pas directement generalisables
+a bench_2, bench_3 ou bench_5.
+
+La comparaison avec les temoins CP-SAT reste a effectuer.
+
+La provenance Git incomplete de la nouvelle campagne
+et les anomalies de collecte des restarts terminaux
+sont documentees dans le rapport dedie.
+
+Voir [bench4_economique_effort.md](bench4_economique_effort.md).

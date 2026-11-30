@@ -84,12 +84,13 @@ sans violation quasi dure.
 Au total, 123 executions sur 126 produisent
 une solution propre.
 
-Le meilleur cout observe est 22, atteint par
+Le meilleur cout observe dans la campagne initiale
+est 22, atteint par
 la configuration voisinage avec la graine 13
 et la configuration candidate avec la graine 9.
 
 L'optimum de bench_4 est prouve a 10
-(voir docs/PROBLEME.md). Le meilleur cout observe
+(voir docs/PROBLEME.md). Le meilleur cout de la campagne initiale
 presente donc un ecart absolu de 12 et un ecart
 relatif de 120 % par rapport a l'optimum.
 
@@ -247,9 +248,9 @@ une comparaison complete aux budgets eleves.
 La comparaison avec CP-SAT seul devra etre
 completee avec les resultats des temoins.
 
-Une prolongation des executions permettrait
-d'etudier l'effet d'un budget d'effort plus
-important et de la limite de generations.
+Une campagne economique prolongee a ete realisee
+pour etudier l'effet d'un budget d'effort plus
+important. Voir la section complementaire.
 
 Les recommandations devront egalement etre
 confrontees aux resultats de bench_5.
@@ -260,6 +261,7 @@ confrontees aux resultats de bench_5.
 - bench4_ratio.md
 - bench4_initial_ls.md
 - bench4_convergence.md
+- bench4_economique_effort.md
 
 ## Reproductibilite
 
@@ -270,3 +272,32 @@ Depuis la racine du depot :
 
 Les configurations et resultats sont conserves
 dans experiments/config/ et experiments/results/.
+
+## Campagne complementaire a effort egal (2026-11-30)
+
+Une nouvelle serie de 21 graines a ete realisee avec la
+configuration economique, prolongee jusqu'a un budget de
+3000 unites de temps deterministe.
+
+Les 21 executions produisent une solution sans violations.
+Le cout minimal est de 14, le cout moyen de 29,19 et
+le cout median de 30.
+
+Le meilleur cout observe sur l'ensemble des campagnes
+memetiques de bench_4 est maintenant de 14, contre un
+optimum connu de 10, soit un ecart relatif de 40 %.
+
+A effort egal, la configuration economique prolongee
+obtient des couts significativement inferieurs a ceux
+de la candidate aux budgets etudies de 250 a 2000 unites,
+apres correction de Holm.
+
+A 2500 et 2800 unites, aucune difference significative
+n'est detectee.
+
+La candidate conserve son interet pour la comparaison
+initiale a 26 generations, mais ne constitue pas une
+recommandation generale a effort egal.
+
+Voir [bench4_economique_effort.md](bench4_economique_effort.md)
+pour le protocole, les resultats et les limites.

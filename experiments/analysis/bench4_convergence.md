@@ -173,3 +173,26 @@ generations et efficacite du solveur.
 
     python -m experiments.analysis.analyze_bench4
     python -m experiments.analysis.analyze_bench4_effort
+
+## Complement : executions prolongees
+
+La campagne economique prolongee a permis d'effectuer
+377,43 generations en moyenne, avec un budget global
+de 3000 unites de temps deterministe.
+
+Le cout moyen des solutions sans violations passe
+de 42,00 dans la campagne economique initiale
+a 29,19 dans la campagne prolongee.
+
+Cette comparaison descriptive porte sur 20 solutions
+sans violations dans la campagne initiale et 21 dans
+la campagne prolongee.
+
+Le meilleur cout observe passe de 26 a 14.
+
+Ces observations confirment l'interet d'explorer
+des executions au-dela de 26 generations, sans
+demontrer que toutes les configurations beneficieraient
+de la meme maniere d'une prolongation.
+
+Voir [bench4_economique_effort.md](bench4_economique_effort.md).

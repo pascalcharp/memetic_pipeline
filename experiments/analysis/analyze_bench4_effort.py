@@ -1,7 +1,9 @@
 """Comparaison des configurations de bench_4 a effort egal."""
 
+import json
 import math
-from statistics import median
+from pathlib import Path
+from statistics import mean, median
 from typing import Any
 
 from experiments.analysis.analyze_bench4 import (
@@ -53,8 +55,15 @@ class EffortMessages:
 def trajectory(
     run: dict[str, Any],
     metric: str,
+    *,
+    expected_terminal_effort: float = 0.0,
 ) -> list[tuple[int, float, int]]:
-    """Construit la trajectoire du meilleur cout et de l'effort cumule."""
+    """Construit la trajectoire du meilleur cout et de l'effort cumule.
+
+    Un effort terminal non enregistre peut etre declare explicitement
+    pour une execution historique affectee par le restart terminal.
+    Cet effort ne produit aucun point supplementaire dans la trajectoire.
+    """
     efforts = {
         event["generation"]: event
         for event in run["solver_effort_by_generation"]
@@ -94,8 +103,14 @@ def trajectory(
 
         points.append((generation, cumulative, best))
 
+    if (
+        not math.isfinite(expected_terminal_effort)
+        or expected_terminal_effort < 0
+    ):
+        raise ValueError(EffortMessages.INVALID_EFFORT.format(metric=metric))
+
     if not math.isclose(
-        cumulative,
+        cumulative + expected_terminal_effort,
         run["solver_effort"][metric],
         rel_tol=1e-8,
         abs_tol=1e-6,
@@ -129,6 +144,194 @@ def feasible_at(
         and event["feasible_count"] > 0
         for event in run["cost_statistics"]
     )
+
+
+class ExtendedEconomicalStudy:
+    """Parametres de la campagne economique prolongee sur bench_4."""
+
+    GROUP = "economique_effort"
+    METRIC = "deterministic_time"
+    SEEDS = tuple(range(21))
+    TARGET_BUDGET = 3000
+    BUDGETS = (100, 250, 500, 1000, 1500, 2000, 2500, 2800)
+    RESULTS = Path(__file__).resolve().parents[1] / "results"
+
+    # Efforts des restarts terminaux absents des points observes.
+    TERMINAL_EFFORTS = {
+        10: 16.975699,
+        12: 23.887738,
+        16: 20.835826,
+        17: 20.046930,
+        19: 21.134580,
+    }
+
+
+def load_extended_economical() -> dict[int, dict[str, Any]]:
+    """Charge la campagne prolongee sans modifier les resultats."""
+    study = ExtendedEconomicalStudy
+    runs = {}
+
+    for path in sorted(study.RESULTS.rglob(
+        f"bench4_{study.GROUP}_s*.json"
+    )):
+        run = json.loads(path.read_text(encoding="utf-8"))
+        seed = run["settings"]["master_seed"]
+
+        if seed in runs:
+            raise ValueError(f"Doublon : {study.GROUP}, graine {seed}")
+
+        if run["instance"] != "bench_4":
+            raise ValueError(f"Instance invalide : {path}")
+
+        if run["experiment"] != f"bench4_{study.GROUP}_s{seed:02d}":
+            raise ValueError(f"Experience invalide : {path}")
+
+        if run["git_dirty"] is True:
+            raise ValueError(f"Code non propre : {path}")
+
+        if run["solver_effort"][study.METRIC] < study.TARGET_BUDGET:
+            raise ValueError(f"Budget non atteint : {path}")
+
+        runs[seed] = run
+
+    if set(runs) != set(study.SEEDS):
+        raise ValueError("Graines invalides : economique_effort")
+
+    return runs
+
+
+def holm_adjustment(probabilities: dict[int, float]) -> dict[int, float]:
+    """Correction de Holm pour une famille de tests."""
+    ordered = sorted(probabilities.items(), key=lambda item: item[1])
+    adjusted = {}
+    previous = 0.0
+
+    for i, (budget, probability) in enumerate(ordered):
+        corrected = min(
+            1.0,
+            max(previous, (len(ordered) - i) * probability),
+        )
+        adjusted[budget] = corrected
+        previous = corrected
+
+    return adjusted
+
+
+def analyze_extended_economical(
+    candidate: dict[int, dict[str, Any]],
+) -> None:
+    """Compare les configurations aux budgets observes communs."""
+    study = ExtendedEconomicalStudy
+    economical = load_extended_economical()
+    metric = study.METRIC
+
+    if set(economical) != set(candidate):
+        raise ValueError("Graines appariees invalides")
+
+    te = {
+        seed: trajectory(
+            run,
+            metric,
+            expected_terminal_effort=study.TERMINAL_EFFORTS.get(seed, 0.0),
+        )
+        for seed, run in economical.items()
+    }
+
+    tc = {
+        seed: trajectory(run, metric)
+        for seed, run in candidate.items()
+    }
+
+    print("\n===== ECONOMIQUE PROLONGEE / CANDIDATE =====")
+
+    print("\nEfforts terminaux non enregistres :")
+    for seed, effort in study.TERMINAL_EFFORTS.items():
+        print(f"Graine {seed} : {effort:.6f}")
+
+    print("\n--- EFFORT TOTAL ---")
+
+    for name, runs in (
+        (study.GROUP, economical),
+        (CANDIDATE, candidate),
+    ):
+        efforts = [run["solver_effort"][metric] for run in runs.values()]
+        print(
+            f"{name} : min={min(efforts):.2f}, "
+            f"max={max(efforts):.2f}, moyenne={mean(efforts):.2f}"
+        )
+
+    probabilities = {}
+
+    for budget in study.BUDGETS:
+        pairs = []
+        feasible_e = 0
+        feasible_c = 0
+
+        for seed in study.SEEDS:
+            if min(te[seed][-1][1], tc[seed][-1][1]) < budget:
+                continue
+
+            first = best_at(te[seed], budget)
+            second = best_at(tc[seed], budget)
+
+            if first is None or second is None:
+                continue
+
+            pairs.append((first, second))
+            feasible_e += feasible_at(economical[seed], first[0])
+            feasible_c += feasible_at(candidate[seed], second[0])
+
+        count = len(pairs)
+        print(f"\nBudget : {budget} | Paires : {count}/{len(study.SEEDS)}")
+
+        if not pairs:
+            continue
+
+        ce = [first[1] for first, _ in pairs]
+        cc = [second[1] for _, second in pairs]
+
+        print(
+            f"Economique : moyenne={mean(ce):.2f}, "
+            f"mediane={median(ce)}, "
+            f"generation mediane={median(a[0] for a, _ in pairs)}, "
+            f"faisables={feasible_e}/{count}"
+        )
+
+        print(
+            f"Candidate : moyenne={mean(cc):.2f}, "
+            f"mediane={median(cc)}, "
+            f"generation mediane={median(b[0] for _, b in pairs)}, "
+            f"faisables={feasible_c}/{count}"
+        )
+
+        differences = [a - b for a, b in zip(ce, cc)]
+
+        print("Victoires economique :", sum(d < 0 for d in differences))
+        print("Egalites :", sum(d == 0 for d in differences))
+        print("Defaites economique :", sum(d > 0 for d in differences))
+
+        if count != len(study.SEEDS):
+            print("Comparaison complete indisponible.")
+            continue
+
+        if all(d == 0 for d in differences):
+            w, probability, nonzero = 0.0, 1.0, 0
+        else:
+            w, probability, nonzero = wilcoxon_signed_rank(differences)
+
+        probabilities[budget] = probability
+        print(f"Wilcoxon : W+={w}, p={probability:.8g}, n={nonzero}")
+
+    print("\n--- CORRECTION DE HOLM ---")
+
+    adjusted = holm_adjustment(probabilities)
+
+    for budget, probability in sorted(probabilities.items()):
+        print(
+            f"Budget {budget} | p={probability:.8g} "
+            f"| p Holm={adjusted[budget]:.8g} "
+            f"| significatif={adjusted[budget] < 0.05}"
+        )
 
 
 def main() -> None:
@@ -239,6 +442,9 @@ def main() -> None:
             ]
 
             print(f"G{generation:02d} : mediane={median(values)}")
+
+
+    analyze_extended_economical(groups[CANDIDATE])
 
 
 if __name__ == "__main__":

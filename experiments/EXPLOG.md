@@ -20661,3 +20661,255 @@ Rapports :
 Les temoins CP-SAT seul et portefeuille restent
 a integrer. La campagne memetique de bench_4
 est terminee.
+
+## 2026-11-29 20:14 — bench4_economique_effort_s00
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 0.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s00.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s00_201415.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 40** (faisable) ; 356 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 6902 appels ; failures 1838917 ; propagations 8312954973 ; nodes non rapporté ; temps déterministe 3002.795 ; temps de résolution 3081.8 s (non déterministe)
+- Durée de l'exécution : 5201.0 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 20:14 — bench4_economique_effort_s03
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 3.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s03.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s03_201415.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 34** (faisable) ; 363 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 7045 appels ; failures 1830419 ; propagations 8267446483 ; nodes non rapporté ; temps déterministe 3000.276 ; temps de résolution 3062.7 s (non déterministe)
+- Durée de l'exécution : 5228.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 20:14 — bench4_economique_effort_s01
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 1.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s01.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s01_201415.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 30** (faisable) ; 379 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 7316 appels ; failures 1904558 ; propagations 8309627833 ; nodes non rapporté ; temps déterministe 3004.623 ; temps de résolution 3091.0 s (non déterministe)
+- Durée de l'exécution : 5339.9 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 20:14 — bench4_economique_effort_s02
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 2.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s02.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s02_201415.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 14** (faisable) ; 395 générations, 31 restart(s)
+- **Effort cumulé du solveur** : 7655 appels ; failures 1856866 ; propagations 8369873847 ; nodes non rapporté ; temps déterministe 3001.643 ; temps de résolution 3074.4 s (non déterministe)
+- Durée de l'exécution : 5424.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 21:41 — bench4_economique_effort_s05
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 5.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s05.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s05_214123.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 34** (faisable) ; 359 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 6973 appels ; failures 1810952 ; propagations 8315571296 ; nodes non rapporté ; temps déterministe 3000.269 ; temps de résolution 3074.6 s (non déterministe)
+- Durée de l'exécution : 5212.4 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 21:43 — bench4_economique_effort_s06
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 6.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s06.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s06_214315.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 34** (faisable) ; 362 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 7027 appels ; failures 1825604 ; propagations 8373220881 ; nodes non rapporté ; temps déterministe 3005.618 ; temps de résolution 3091.7 s (non déterministe)
+- Durée de l'exécution : 5246.6 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 21:40 — bench4_economique_effort_s04
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 4.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s04.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s04_214056.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 22** (faisable) ; 392 générations, 30 restart(s)
+- **Effort cumulé du solveur** : 7584 appels ; failures 1787343 ; propagations 8332363485 ; nodes non rapporté ; temps déterministe 3006.541 ; temps de résolution 3074.9 s (non déterministe)
+- Durée de l'exécution : 5401.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 21:44 — bench4_economique_effort_s07
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 7.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s07.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s07_214440.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 35** (faisable) ; 376 générations, 30 restart(s)
+- **Effort cumulé du solveur** : 7296 appels ; failures 1803498 ; propagations 8346882225 ; nodes non rapporté ; temps déterministe 3003.824 ; temps de résolution 3078.3 s (non déterministe)
+- Durée de l'exécution : 5316.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 23:08 — bench4_economique_effort_s08
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 8.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s08.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s08_230816.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 37** (faisable) ; 349 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 6742 appels ; failures 1797508 ; propagations 8282479828 ; nodes non rapporté ; temps déterministe 3000.96 ; temps de résolution 3056.4 s (non déterministe)
+- Durée de l'exécution : 5132.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 23:10 — bench4_economique_effort_s10
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 10.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s10.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s10_231058.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 29** (faisable) ; 367 générations, 30 restart(s)
+- **Effort cumulé du solveur** : 7134 appels ; failures 1912453 ; propagations 8378610337 ; nodes non rapporté ; temps déterministe 3005.576 ; temps de résolution 3109.0 s (non déterministe)
+- Durée de l'exécution : 5302.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 23:10 — bench4_economique_effort_s09
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 9.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s09.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s09_231042.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 27** (faisable) ; 422 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 8107 appels ; failures 1814749 ; propagations 8363572646 ; nodes non rapporté ; temps déterministe 3013.169 ; temps de résolution 3070.4 s (non déterministe)
+- Durée de l'exécution : 5564.0 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-29 23:13 — bench4_economique_effort_s11
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 11.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s11.json`
+- Résultats : `experiments/results/2026-11-29/bench4_economique_effort_s11_231317.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 18** (faisable) ; 413 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 7945 appels ; failures 1904664 ; propagations 8391474837 ; nodes non rapporté ; temps déterministe 3000.236 ; temps de résolution 3087.1 s (non déterministe)
+- Durée de l'exécution : 5531.9 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 00:33 — bench4_economique_effort_s12
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 12.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s12.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s12_003348.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 29** (faisable) ; 374 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 7226 appels ; failures 1876659 ; propagations 8345658404 ; nodes non rapporté ; temps déterministe 3018.477 ; temps de résolution 3103.6 s (non déterministe)
+- Durée de l'exécution : 5323.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 00:39 — bench4_economique_effort_s13
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 13.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s13.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s13_003920.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 35** (faisable) ; 362 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 6993 appels ; failures 1877836 ; propagations 8374746373 ; nodes non rapporté ; temps déterministe 3002.222 ; temps de résolution 3078.5 s (non déterministe)
+- Durée de l'exécution : 5226.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 00:43 — bench4_economique_effort_s14
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 14.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s14.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s14_004326.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 20** (faisable) ; 396 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 7639 appels ; failures 1831354 ; propagations 8341559149 ; nodes non rapporté ; temps déterministe 3003.717 ; temps de résolution 3065.8 s (non déterministe)
+- Durée de l'exécution : 5413.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 00:45 — bench4_economique_effort_s15
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 15.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s15.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s15_004529.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 23** (faisable) ; 389 générations, 30 restart(s)
+- **Effort cumulé du solveur** : 7530 appels ; failures 1873307 ; propagations 8349409654 ; nodes non rapporté ; temps déterministe 3000.367 ; temps de résolution 3088.8 s (non déterministe)
+- Durée de l'exécution : 5405.0 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 02:02 — bench4_economique_effort_s16
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 16.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s16.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s16_020232.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 32** (faisable) ; 379 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 7316 appels ; failures 1852848 ; propagations 8344232865 ; nodes non rapporté ; temps déterministe 3013.658 ; temps de résolution 3099.9 s (non déterministe)
+- Durée de l'exécution : 5354.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 02:06 — bench4_economique_effort_s17
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 17.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s17.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s17_020627.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 23** (faisable) ; 378 générations, 30 restart(s)
+- **Effort cumulé du solveur** : 7332 appels ; failures 1818966 ; propagations 8422341982 ; nodes non rapporté ; temps déterministe 3010.488 ; temps de résolution 3093.3 s (non déterministe)
+- Durée de l'exécution : 5354.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 02:13 — bench4_economique_effort_s18
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 18.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s18.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s18_021339.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 38** (faisable) ; 375 générations, 30 restart(s)
+- **Effort cumulé du solveur** : 7278 appels ; failures 1859909 ; propagations 8364982968 ; nodes non rapporté ; temps déterministe 3008.609 ; temps de résolution 3080.9 s (non déterministe)
+- Durée de l'exécution : 5318.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 02:15 — bench4_economique_effort_s19
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 19.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s19.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s19_021534.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 23** (faisable) ; 374 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 7243 appels ; failures 1859081 ; propagations 8360574378 ; nodes non rapporté ; temps déterministe 3014.57 ; temps de résolution 3094.3 s (non déterministe)
+- Durée de l'exécution : 5314.4 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-11-30 03:31 — bench4_economique_effort_s20
+
+10h, bench_4 : configuration economique prolongee jusqu'a 3000 unites de temps deterministe cumule, plafond de 1000 generations ; graine 20.
+
+- Configuration : `experiments/config/bench4_economique_effort/bench4_economique_effort_s20.json`
+- Résultats : `experiments/results/2026-11-30/bench4_economique_effort_s20_033146.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 1000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 3000.0, "metric": "deterministic_time"}
+- **Coût obtenu : 36** (faisable) ; 366 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 7099 appels ; failures 1876162 ; propagations 8349783957 ; nodes non rapporté ; temps déterministe 3003.687 ; temps de résolution 2860.5 s (non déterministe)
+- Durée de l'exécution : 4909.0 s ; commit `inconnu` (état de la copie de travail inconnu)

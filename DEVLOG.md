@@ -1311,3 +1311,26 @@ et campagne bench_5. La tâche 10h globale reste ouverte.
 - Validation complète : 815 tests, aucun échec, 6 ignorés.
 - Assistance IA pour les modifications, les tests et la rédaction.
 
+
+## 2026-11-30 — 10h : campagne complémentaire et corrections PR 25
+
+- Campagne économique prolongée sur bench_4 : 21 graines,
+  budget global de 3000 unités de temps déterministe.
+- Les 21 exécutions produisent des solutions sans violations.
+- Coût minimal : 14 ; moyenne : 29,19 ; médiane : 30.
+- Comparaison à effort égal avec la candidate : avantage
+  significatif de l'économique aux budgets étudiés de 250
+  à 2000 unités, après correction de Holm.
+- Aucune différence significative à 2500 et 2800 unités.
+- Identification de cinq anomalies de collecte liées aux
+  restarts terminaux, signalées à Pascal.
+- Traitement explicite des écarts dans le script d'analyse,
+  sans modification du moteur ni des résultats originaux.
+- Ajout du rapport bench4_economique_effort.md et
+  actualisation des rapports précédents et de la synthèse.
+- Provenance Git incomplète dans le conteneur Docker :
+  commit inconnu et état dirty non disponible.
+  Campagne lancée après le commit 0aace29.
+- Développement et rédaction assistés par ChatGPT.
+- Validation : 43 tests ciblés réussis et reproduction
+  des résultats de la comparaison à effort égal.
