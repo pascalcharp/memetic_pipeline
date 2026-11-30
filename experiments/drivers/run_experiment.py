@@ -12,8 +12,8 @@ Trois chemins :
     - ``--log`` : le journal des expériences ; par défaut ``experiments/EXPLOG.md``.
 
 Le script lit la configuration, construit le moteur avec l'assemblage de référence (``build_block_memetic_config``),
-l'exécute avec les quatre collecteurs de 8b, écrit un fichier JSON de résultats et ajoute une entrée au journal :
-description, chemins, coût obtenu et effort cumulé du solveur.
+l'exécute avec les quatre collecteurs de 8b et celui de la taille des sous-problèmes (10k), écrit un fichier JSON de
+résultats et ajoute une entrée au journal : description, chemins, coût obtenu et effort cumulé du solveur.
 
 Format de la configuration (``ConfigKeys``) :
 
@@ -63,6 +63,7 @@ from src.observability.collectors import (
     Scopes,
     SolverEffortCollector,
     SolverEffortFields,
+    SubproblemSizeCollector,
 )
 from src.observability.events import RecordSchema
 from src.observability.hub import ObservationHub
@@ -136,6 +137,7 @@ class ResultKeys:
     SOLVER_EFFORT: str = "solver_effort"
     SOLVER_EFFORT_BY_GENERATION: str = "solver_effort_by_generation"
     FEASIBILITY_RATES: str = "feasibility_rates"
+    SUBPROBLEM_SIZES: str = "subproblem_sizes"
     COST_STATISTICS: str = "cost_statistics"
     DIVERSITY: str = "diversity"
 
@@ -368,8 +370,8 @@ def local_now() -> datetime:
 
 
 def run_experiment(config: ExperimentConfig, clock: Callable[[], datetime] = local_now) -> ExperimentOutcome:
-    """Construit le moteur avec l'assemblage de référence, les stratégies choisies et les quatre collecteurs de 8b,
-    puis l'exécute."""
+    """Construit le moteur avec l'assemblage de référence, les stratégies choisies, les quatre collecteurs de 8b
+    et celui de la taille des sous-problèmes (10k), puis l'exécute."""
     instance: ProblemInstance = load_instance(config.instance_path())
     memory = MemorySink()
     hub = ObservationHub(
@@ -378,6 +380,7 @@ def run_experiment(config: ExperimentConfig, clock: Callable[[], datetime] = loc
             DiversityCollector(instance.period_count),
             FeasibilityRateCollector(),
             SolverEffortCollector(),
+            SubproblemSizeCollector(),
         ),
         sinks=(memory,),
     )
@@ -433,8 +436,8 @@ def cost_to_json(cost: CostBreakdown) -> dict[str, Any]:
 
 def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> dict[str, Any]:
     """Le contenu du fichier de résultats : configuration complète, provenance, meilleur individu, effort cumulé du
-    solveur, taux de faisabilité cumulés, et pour chaque génération les statistiques de coût, la diversité et
-    l'effort du solveur (étape 10d)."""
+    solveur, taux de faisabilité cumulés, effort et réussite par taille de sous-problème (10k), et pour chaque
+    génération les statistiques de coût, la diversité et l'effort du solveur (étape 10d)."""
     best = outcome.result.best
     (solver_effort,) = cumulative_record(outcome, RecordNames.SOLVER_EFFORT)
     return {
@@ -460,6 +463,7 @@ def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> di
         ResultKeys.SOLVER_EFFORT: solver_effort,
         ResultKeys.SOLVER_EFFORT_BY_GENERATION: generation_records(outcome, RecordNames.SOLVER_EFFORT),
         ResultKeys.FEASIBILITY_RATES: cumulative_record(outcome, RecordNames.FEASIBILITY_RATES),
+        ResultKeys.SUBPROBLEM_SIZES: cumulative_record(outcome, RecordNames.SUBPROBLEM_SIZES),
         ResultKeys.COST_STATISTICS: records_of(outcome, RecordNames.COST_STATISTICS),
         ResultKeys.DIVERSITY: records_of(outcome, RecordNames.DIVERSITY),
     }

@@ -32,7 +32,8 @@ from experiments.drivers.run_experiment import (
 )
 from src.memetic.assembly import AssemblyDefaults, AssemblySettings
 from src.memetic.catalog import CatalogDefaults, StrategyChoice, StrategyChoices, StrategyKeys, StrategyNames, StrategyRoles
-from src.observability.collectors import RecordFields, SolverEffortFields
+from src.model.shift_rules import ModelVariableNames, ShiftStructure
+from src.observability.collectors import RecordFields, SolverEffortFields, SubproblemSizeFields
 
 BASE_CONFIG: Path = ProjectPaths.EXPERIMENT_CONFIG_DIR / "integration_bench1.json"
 DESCRIPTION: str = "Essai court du script d'expériences."
@@ -133,10 +134,16 @@ class TestLoadExperimentConfig(unittest.TestCase):
             "generations": True,
             "deterministic_time_units": "beaucoup",
             "initial_local_search": 1,
+            "free_search": "oui",
         }
         for key, value in cases.items():
             with self.subTest(key=key):
                 self.assert_invalid(valid_content(**{key: value}), key)
+
+    def test_givenFreeSearch_whenLoaded_thenSettingIsKept(self) -> None:
+        # Étape 10k : la recherche libre se règle dans settings, comme les autres paramètres de la recherche locale.
+        config = load_experiment_config(write_config(self.root, valid_content(free_search=True)))
+        self.assertTrue(config.settings.free_search)
 
     # --- Stratégies (étape 10c) ---------------------------------------------------------------------------------
 
@@ -162,6 +169,24 @@ class TestLoadExperimentConfig(unittest.TestCase):
         self.assertEqual(config.strategies, StrategyChoices(
             crossover=StrategyChoice(StrategyNames.UNIFORM_GENE), mutation=StrategyChoice(StrategyNames.BLOCK_BOUNDARY)
         ))
+
+    def test_givenNeighborhoodByName_whenLoaded_thenChosenAndOtherRolesKeepTheirDefault(self) -> None:
+        content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: StrategyNames.RANDOM_EMPLOYEES})
+        config = load_experiment_config(write_config(self.root, content))
+        self.assertEqual(config.strategies.neighborhood, StrategyChoice(StrategyNames.RANDOM_EMPLOYEES))
+        self.assertEqual(config.strategies.mutation, StrategyChoice(CatalogDefaults.MUTATION))
+
+    def test_givenTimeWindowWithTarget_whenLoaded_thenChoiceKeepsTheTarget(self) -> None:
+        # Étape 10k : la forme objet, avec la cible de la fenêtre en paramètre.
+        choice = {StrategyKeys.NAME: StrategyNames.TIME_WINDOW, StrategyKeys.PARAMETERS: {"target_variables": 16}}
+        content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: choice})
+        config = load_experiment_config(write_config(self.root, content))
+        self.assertEqual(config.strategies.neighborhood,
+                         StrategyChoice(StrategyNames.TIME_WINDOW, {"target_variables": 16}))
+
+    def test_givenUnknownNeighborhood_whenLoaded_thenRaisesWithTheNameAndTheKnownNames(self) -> None:
+        content = self.with_strategies({StrategyRoles.NEIGHBORHOOD: "voisinage_inexistant"})
+        self.assert_invalid(content, StrategyRoles.NEIGHBORHOOD, "voisinage_inexistant", StrategyNames.RANDOM_EMPLOYEES)
 
     def test_givenUnknownRole_whenLoaded_thenRaisesWithTheRoleAndTheKnownRoles(self) -> None:
         self.assert_invalid(self.with_strategies({"selection": "tournoi"}), "selection", StrategyRoles.MUTATION)
@@ -381,6 +406,24 @@ class TestRunExperimentEndToEnd(unittest.TestCase):
                 self.assertEqual(sum(r[field] for r in by_generation), cumulative[field])
         self.assertAlmostEqual(sum(r[SolverEffortFields.DETERMINISTIC_TIME] for r in by_generation),
                                cumulative[SolverEffortFields.DETERMINISTIC_TIME])
+
+    def test_givenRun_whenReadingResults_thenSubproblemSizesAddUpToTheCumulativeEffort(self) -> None:
+        # Étape 10k : effort et réussite par (origine, taille du sous-problème), pour la calibration de la fenêtre.
+        sizes = self.document[ResultKeys.SUBPROBLEM_SIZES]
+        self.assertTrue(sizes)
+        cumulative = self.document[ResultKeys.SOLVER_EFFORT]
+        for field in (SolverEffortFields.CALLS, SolverEffortFields.PROPAGATIONS):
+            with self.subTest(field=field):
+                self.assertEqual(sum(r[field] for r in sizes), cumulative[field])
+        self.assertAlmostEqual(sum(r[SolverEffortFields.DETERMINISTIC_TIME] for r in sizes),
+                               cumulative[SolverEffortFields.DETERMINISTIC_TIME])
+        # Voisinage par défaut : des employés entiers, donc des multiples de 9 variables (D11 peut en ajouter).
+        per_employee = len(ModelVariableNames.MILESTONES) + ShiftStructure.ACTIVITIES_PER_SHIFT
+        for record in sizes:
+            with self.subTest(record=record):
+                self.assertEqual(record[SubproblemSizeFields.FREED_VARIABLES] % per_employee, 0)
+                self.assertGreaterEqual(record[SubproblemSizeFields.FREED_VARIABLES], per_employee)
+                self.assertLessEqual(record[SubproblemSizeFields.SOLUTIONS], record[SolverEffortFields.CALLS])
 
     def test_givenRun_whenReadingResults_thenPerGenerationRecordsArePresent(self) -> None:
         generations = SHORT_SETTINGS["generations"] + 1

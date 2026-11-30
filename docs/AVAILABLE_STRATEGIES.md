@@ -6,7 +6,7 @@ Pour **brancher** une stratégie, ou en **écrire** une nouvelle, voir [`HOWTO.m
 
 Légende de la colonne « Réf. » : ✅ utilisée par l'assemblage de référence ; ➖ disponible, à brancher soi-même.
 
-La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation et le critère d'arrêt (étape 10k) sont au catalogue.
+La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation, le critère d'arrêt et le voisinage de la recherche locale (étape 10k) sont au catalogue.
 
 1. [Encodage](#1-encodage)
 2. [Initialisation](#2-initialisation)
@@ -121,7 +121,7 @@ Rôle `mutation`, interface `Mutation[G]` (`src/ga/operators.py`). Le moteur fai
 
 ## 7. Recherche locale
 
-Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `improve(horaire, rng)` rend un `LocalSearchResult` : l'horaire amélioré (ou l'horaire d'entrée si aucune solution), l'issue, les employés libérés et les statistiques du solveur.
+Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `improve(horaire, rng)` rend un `LocalSearchResult` : l'horaire amélioré (ou l'horaire d'entrée si aucune solution), l'issue, les variables libérées (`release`, et `freed_employees` pour les employés libérés en entier) et les statistiques du solveur.
 
 | Classe | Paramètres | Réf. |
 |---|---|---|
@@ -131,13 +131,34 @@ Rôle `local_solver`, interface `LocalSolver` (`src/memetic/local_search.py`). `
 
 **Modèle dur sur les individus faisables** (étape 10k). Avec un `feasible_adapter`, une entrée faisable (ni violation structurelle, ni violation de couverture) est ré-optimisée par lui, avec sa borne ; les entrées infaisables restent à `adapter`. On y met le modèle `REFERENCE` : le sous-problème reste satisfiable, puisque l'entrée en est une solution. Les solutions sont les mêmes qu'avec le modèle assoupli borné (une violation coûte plus que la borne) ; seule la propagation change. Mesuré sur bench_3 : environ 12 % d'effort en moins par appel, coût identique.
 
-Le **voisinage** choisit les employés libérés ; interface `Neighborhood`, même fichier :
+Le **voisinage** choisit les variables libérées ; rôle `neighborhood` au catalogue (étape 10k), interface `Neighborhood`, même fichier. `select(horaire, rng)` rend une `Release` (étape 10k) :
+- `employees` : les employés libérés en entier (leurs cinq jalons et leurs quatre activités) ;
+- `milestones` : des couples (employé, jalon), le jalon étant un nom de `ModelVariableNames.MILESTONES` ;
+- `activities` : des couples (employé, bloc), les blocs allant de 1 à 4.
 
-| Classe | Paramètres | Réf. |
-|---|---|---|
-| `RandomEmployeesNeighborhood` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) | ✅ `AssemblySettings.neighborhood_size` |
+Tout le reste est fixé. Les employés structurellement infaisables doivent être libérés en entier (D11). `Release.of_employees(...)` construit une libération d'employés entiers ; `freed_variable_count` mesure la taille du sous-problème.
+
+Le coût d'une libération partielle dépend de sa forme et du mode de recherche. En recherche fixe, une libération éparse (les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3, soit 30 variables) demande environ 22 unités de temps déterministe sur bench_3. En recherche libre (`free_search`), une fenêtre contiguë de 25 à 28 variables est prouvée optimale en 1,1 unité médiane, alors que 3 employés entiers (27 variables) atteignent le plafond de 5 unités dans 62 % des cas (calibration, `experiments/analysis/bench3_calibration_fenetre.md`). Le solveur ne reçoit pas l'horaire courant comme point de départ : sous une limite trop basse, il ne trouve rien, pas même l'entrée.
+
+| Classe | Nom | Paramètres | Réf. |
+|---|---|---|---|
+| `RandomEmployeesNeighborhood` | `random_employees` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) ; le catalogue passe `AssemblySettings.neighborhood_size`, pas un paramètre du choix | ✅ |
+| `TimeWindowNeighborhood` | `time_window` | `instance`, `target_variables: int = 24` (`NeighborhoodDefaults.WINDOW_TARGET_VARIABLES`, au moins 1), seul paramètre du choix ; `repair_size: int = 1`, que le catalogue prend dans `AssemblySettings.neighborhood_size` | |
 
 **`RandomEmployeesNeighborhood`**. Libère `size` employés tirés au hasard, **plus** tous les employés structurellement infaisables (ils doivent être réparés). `size = 0` ne libère que les infaisables ; `size ≥` nombre d'employés libère tout l'horaire (résolution complète). Plus `size` est grand, plus le sous-problème est gros et la charge du solveur élevée.
+
+**`TimeWindowNeighborhood`** (étape 10k). Fenêtre temporelle à taille contrôlée, avec repli sur des employés entiers pour réparer.
+- **Réparation.** Si l'horaire a une violation structurelle, une violation de couverture ou une cellule quasi dure, le voisinage délègue à `RandomEmployeesNeighborhood(instance, repair_size)`. La calibration montre qu'une fenêtre ne répare presque pas : elle ne couvre que les cellules qui tombent dedans.
+- **Amélioration**, sinon. On tire un centre uniformément dans la plage utile, puis on prend la plus grande fenêtre centrée sur lui, coupée à la plage utile, qui libère au plus `target_variables` variables. Une fenêtre `[début, fin]` libère, chez tous les employés, les jalons qui tombent dedans et les activités des blocs qui la chevauchent (`window_release`). On part de la plage entière et on rétrécit d'une période à la fois.
+- Si aucune fenêtre ne libère entre 1 et `target_variables` variables, on se replie aussi sur les employés entiers.
+- La cible de 24 vient de la calibration en recherche libre : jusqu'à 28 variables, une fenêtre est prouvée optimale avant le plafond de 5 unités. **À utiliser avec `free_search`** : la calibration a été faite en recherche libre, et une fenêtre est bien plus dure en recherche fixe.
+
+Exemple de configuration :
+
+```json
+"strategies": {"neighborhood": {"name": "time_window", "parameters": {"target_variables": 24}}},
+"settings": {"free_search": true, "neighborhood_size": 1}
+```
 
 ---
 
@@ -151,7 +172,7 @@ Tout est dans `src/memetic/solver.py`. Le `MiniZincLocalSolver` reçoit un `Solv
 |---|---|---|---|
 | `CpSatAdapter` | `cp-sat` (OR-Tools CP-SAT) | `DeterministicTimeLimit`, `WallTimeLimit` | ✅ |
 
-**`CpSatAdapter`**. Transmet la graine (`random_seed`), le nombre de threads et la limite. Demande le journal du solveur (`--verbose-solving`), seul endroit où CP-SAT rapporte le temps déterministe consommé : `SolverStatistics.deterministic_time` (étape 10d ; le journal ne change pas la recherche). Les autres solveurs du *bundle* MiniZinc (Gecode, Chuffed, HiGHS) n'ont pas encore d'adaptateur : voir [`HOWTO.md`, section 10](HOWTO.md#10-je-veux-essayer-la-boucle-avec-un-autre-solveur-sur-minizinc).
+**`CpSatAdapter`**. Transmet la graine (`random_seed`), le nombre de threads, la limite et, si elle est demandée, la recherche libre. Demande le journal du solveur (`--verbose-solving`), seul endroit où CP-SAT rapporte le temps déterministe consommé : `SolverStatistics.deterministic_time` (étape 10d ; le journal ne change pas la recherche). Les autres solveurs du *bundle* MiniZinc (Gecode, Chuffed, HiGHS) n'ont pas encore d'adaptateur : voir [`HOWTO.md`, section 10](HOWTO.md#10-je-veux-essayer-la-boucle-avec-un-autre-solveur-sur-minizinc).
 
 **Options** (`SolverOptions`) :
 
@@ -160,6 +181,14 @@ Tout est dans `src/memetic/solver.py`. Le `MiniZincLocalSolver` reçoit un `Solv
 | `limit: EffortLimit` | `DeterministicTimeLimit(5.0)` (`SolverDefaults.DETERMINISTIC_TIME_UNITS`) | l'assemblage passe `AssemblySettings.deterministic_time_units` |
 | `seed: int` | `0` | |
 | `threads: int` | `1` | au moins 1 ; plus d'un thread rend CP-SAT non reproductible |
+| `free_search: bool` | `False` (`SolverDefaults.FREE_SEARCH`) | recherche libre (option `-f` de MiniZinc, étape 10k) ; l'assemblage passe `AssemblySettings.free_search` |
+
+**Recherche libre** (étape 10k).
+- Sans elle, `fzn-cp-sat` avec un seul thread suit une recherche fixe, dans l'ordre des variables (`search_branching: FIXED_SEARCH` dans son journal).
+- Avec elle, il alterne plusieurs stratégies (LP, redémarrages rapides, recherche par cœurs, recherche locale), toujours sur un seul thread et de façon reproductible sous limite déterministe.
+- Mesuré sur 10 optimums locaux de bench_3, à 5 unités par appel : même résultat pour 1 ou 2 employés libérés ; avec 3 employés, gain moyen de 3,6 contre 1,4 ; avec une libération partielle de 30 variables, 9 réussites sur 10 contre 5, et un gain moyen de 8,0 contre 3,1.
+- Fausse par défaut : toutes les exécutions antérieures au 2026-11-29 ont tourné en recherche fixe.
+- `warm_start` (partir de l'horaire courant) n'est pas possible : `fzn-cp-sat` 9.15 ignore cette annotation.
 
 **Limites d'effort** (décision D10), sous-classes d'`EffortLimit` :
 
@@ -190,6 +219,13 @@ Rôle `evaluator` (`src/model/evaluation.py`). Il n'y a pas d'interface : une se
 | `CostEvaluator` | `instance`, `weights: PenaltyWeights = PenaltyWeights()` | ✅ (le même objet pour le moteur, le `LocalSolver` et le restart) |
 
 **`CostEvaluator`**. `evaluate(horaire)` rend un `CostBreakdown` : coût de sous-couverture, de sur-couverture, cellules quasi dures, violations de la couverture « au moins un », violations structurelles, pénalités, et `total`, le coût à minimiser. `is_feasible` est vrai s'il n'y a ni violation structurelle ni violation de la couverture « au moins un employé par activité » : depuis D12, cette couverture est une pénalité dans le coût, mais elle compte toujours pour la faisabilité.
+
+**Coût par cellule et par période** (étape 10k). `cell_costs(horaire)` rend un `CellCosts` : trois tableaux en lecture seule, de forme (périodes × activités), à 0 hors de la plage utile.
+- `under` (employés manquants × sous-coût) et `over` (employés de trop × surcoût) : les deux termes de `cout_total`, additionnés dans `coverage_cost` ;
+- `coverage_penalty` : le poids de la pénalité sur chaque cellule non couverte (demande > 0, personne) ;
+- `total` = `coverage_cost + coverage_penalty`.
+
+`period_costs(horaire)` somme `total` par période (tableau de longueur `period_count`, la période p à l'indice p − 1). Les sommes concordent exactement avec `evaluate` : coût de couverture plus pénalités de couverture. Les pénalités structurelles portent sur un employé, pas sur une cellule : elles n'y figurent pas. La pénalité est nécessaire, parce que le sous-coût d'une cellule non couverte peut être faible (1 ou 2 sur bench_3, 0 sur bench_1). Ils servent à guider la recherche locale vers les moments coûteux de la journée. Il n'y a pas de coût par employé : le coût d'une cellule ne dépend que du nombre d'employés présents, et les employés sont interchangeables.
 
 **Poids** (`PenaltyWeights`) : `coverage_violation = 1 000 000` et `structural_violation = 1 000 000` par violation (`EvaluationDefaults`). Le poids de couverture est aussi transmis au modèle `RELAXED`.
 
@@ -268,9 +304,9 @@ Rôle `executor`, interface `Executor` (`src/memetic/executor.py`). `map(tâche,
 
 ## 15. Observation : collecteurs et destinations
 
-Rôle `dispatcher` : un `ObservationHub(collectors, sinks)` (`src/observability/hub.py`), qui diffuse chaque événement du moteur aux collecteurs et écrit leurs enregistrements dans chaque destination (D8). Par défaut, un hub sans collecteur : rien n'est mesuré. Le moteur ferme le hub à la fin de `run`. Exemple complet : [`HOWTO.md`, section 2](HOWTO.md#2-je-veux-faire-rouler-la-boucle-mémétique-depuis-python) ; `run_experiment` branche les quatre collecteurs lui-même ([section 1](HOWTO.md#1-je-veux-lancer-une-expérience)).
+Rôle `dispatcher` : un `ObservationHub(collectors, sinks)` (`src/observability/hub.py`), qui diffuse chaque événement du moteur aux collecteurs et écrit leurs enregistrements dans chaque destination (D8). Par défaut, un hub sans collecteur : rien n'est mesuré. Le moteur ferme le hub à la fin de `run`. Exemple complet : [`HOWTO.md`, section 2](HOWTO.md#2-je-veux-faire-rouler-la-boucle-mémétique-depuis-python) ; `run_experiment` branche les cinq collecteurs lui-même ([section 1](HOWTO.md#1-je-veux-lancer-une-expérience)).
 
-**Collecteurs** (interface `MetricCollector`, `src/observability/collectors.py`). Les noms des champs sont des constantes de `RecordFields`, `CostStatisticsFields`, `DiversityFields`, `FeasibilityFields` et `SolverEffortFields`.
+**Collecteurs** (interface `MetricCollector`, `src/observability/collectors.py`). Les noms des champs sont des constantes de `RecordFields`, `CostStatisticsFields`, `DiversityFields`, `FeasibilityFields`, `SolverEffortFields` et `SubproblemSizeFields`.
 
 | Classe | Paramètres | Enregistrement (`RecordNames`) | Quand | Contenu |
 |---|---|---|---|---|
@@ -278,6 +314,7 @@ Rôle `dispatcher` : un `ObservationHub(collectors, sinks)` (`src/observability/
 | `DiversityCollector` | `period_count` (`instance.period_count`), `every: int = 1` | `diversity` | toutes les `every` générations | diversité génotypique (insensible à la permutation des employés), phénotypique (grilles distinctes), nombre de coûts distincts |
 | `FeasibilityRateCollector` | aucun | `feasibility_rates` | par génération et cumulé à la fin, par (origine, opérateur) | taux de faisabilité avant et après le `LocalSolver` |
 | `SolverEffortCollector` | aucun | `solver_effort` | par génération et cumulé à la fin | nombre d'appels, `nodes`, `failures`, `propagations`, `deterministic_time` (temps déterministe consommé, étape 10d), temps de résolution (non déterministe) |
+| `SubproblemSizeCollector` | aucun | `subproblem_sizes` | cumulé à la fin seulement, un enregistrement par (origine, `freed_variables`) | taille du sous-problème (`Release.freed_variable_count`, employés libérés par D11 compris), nombre d'appels, `solutions` (issue avec solution), `improved` (coût total en baisse), `feasible_after`, et le même effort que `SolverEffortCollector` ; étape 10k, pour relier l'effort par appel à la taille |
 
 Les origines sont `initialization`, `crossover`, `mutation` et `restart` (`Origins`, `src/observability/events.py`) ; l'opérateur est le nom de la classe du croisement ou de la mutation, `None` pour l'initialisation et le restart.
 

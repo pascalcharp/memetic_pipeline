@@ -37,13 +37,15 @@ memetic_pipeline/
 │   │   ├── analyze_bench3_base_prolongee.py, bench3_base_prolongee.md # 10k : configuration économique de 26 à 80 générations, courbe coût / effort
 │   │   ├── bench3_arret_effort.md                                     # 10k : validation de l'arrêt à l'effort (EffortBudget) contre la base prolongée
 │   │   ├── compare_at_budget.py   # 10k : un levier contre sa base, graine par graine, à budget d'effort égal (générique)
-│   │   └── bench3_modele_dur.md   # 10k : modèle dur sur les individus faisables contre la base à budget égal (bench3_base_budget)
+│   │   ├── bench3_modele_dur.md   # 10k : modèle dur sur les individus faisables contre la base à budget égal (bench3_base_budget)
+│   │   └── analyze_window_calibration.py, bench3_calibration_fenetre.md # 10k : calibration de la fenêtre temporelle, effort et réussite selon la taille du sous-problème
 │   ├── config/                 # Configurations JSON des expériences (description, instance, paramètres, stratégies), une série par répertoire
 │   │   ├── <série>/            # Un répertoire par série (bench2_*, bench3_*, dont bench3_cpsat_alone/ pour run_cpsat_alone)
 │   │   ├── xavier_bench_p<population>_<instance>.json # Série de Xavier : population de 1 à 100 × bench_1 à bench_5 (seul bench_1 exécuté)
 │   │   └── integration_bench1.json # Configuration de base : les réglages de la 9-intégration sur bench_1
 │   ├── drivers/                # Scripts de pilotage des expériences
 │   │   ├── __init__.py
+│   │   ├── calibrate_window.py # Calibration de la fenêtre temporelle sur bench_3 : fenêtres et employés entiers, recherche libre (étape 10k)
 │   │   ├── run_cpsat_alone.py  # Témoin CP-SAT seul : instance complète, 1 thread, toutes les solutions intermédiaires avec leur effort (étape 10g)
 │   │   └── run_experiment.py   # Script d'expériences : configuration JSON → exécution mesurée → résultats JSON et entrée d'EXPLOG.md (étape 10a)
 │   └── results/                # Résultats JSON, un répertoire par jour (AAAA-MM-JJ/)
@@ -66,13 +68,13 @@ memetic_pipeline/
 │   │   ├── config.py           # MemeticConfig : stratégies, paramètres et hub d'observation d'une exécution (étape 9)
 │   │   ├── engine.py           # Moteur Memetic(NR, NM), lots NR et NM (D7), MemeticResult (étape 9)
 │   │   ├── executor.py         # Exécution des lots : Executor, SequentialExecutor (D7)
-│   │   ├── local_search.py     # Recherche locale : Neighborhood, LocalSolver, MiniZincLocalSolver, LocalSearchRecord, borne selon le modèle (étapes 5b, 5c)
+│   │   ├── local_search.py     # Recherche locale : Neighborhood, LocalSolver, MiniZincLocalSolver, LocalSearchRecord, borne selon le modèle (étapes 5b, 5c) ; Release et TimeWindowNeighborhood (10k)
 │   │   ├── seeds.py            # Graines dérivées par tâche : derive_task_seeds, SeedStreams (étape 9)
 │   │   ├── solver.py           # Indirection vers les solveurs : SolverAdapter, CpSatAdapter, ModelVariant, limites d'effort, SolverRun
 │   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit (étape 9), EffortBudget (étape 10k)
 │   ├── model/                  # Modèle CP (MiniZinc) et ses règles côté Python
 │   │   ├── __init__.py
-│   │   ├── evaluation.py       # Coût : couverture (cout_total) et pénalités (CostEvaluator, CostBreakdown, PenaltyWeights)
+│   │   ├── evaluation.py       # Coût : couverture (cout_total) et pénalités (CostEvaluator, CostBreakdown, PenaltyWeights) ; coût par cellule et par période (CellCosts, étape 10k)
 │   │   ├── feasibility.py      # Faisabilité structurelle d'un horaire (FeasibilityChecker, Violation, StructuralRule)
 │   │   ├── horaire.mzn         # Modèle MiniZinc fourni, couverture dure : référence, gardé inchangé (D12)
 │   │   ├── horaire_assoupli.mzn # Modèle du pipeline : couverture « au moins 1 » en pénalité (D12, étape 5c)
@@ -80,7 +82,7 @@ memetic_pipeline/
 │   │   └── shift_rules.py      # Constantes du domaine : noms des variables MiniZinc, durées, écarts, décalages des fenêtres
 │   ├── observability/          # Observabilité (D8) : événements, collecteurs, destinations, journal, répertoire d'exécution
 │   │   ├── __init__.py
-│   │   ├── collectors.py       # MetricCollector et collecteurs : coût, diversité, taux de faisabilité, charge du solveur (étape 8b)
+│   │   ├── collectors.py       # MetricCollector et collecteurs : coût, diversité, taux de faisabilité, charge du solveur (étape 8b), taille des sous-problèmes (10k)
 │   │   ├── events.py           # Catalogue des événements du moteur, schéma des enregistrements (make_record)
 │   │   ├── hub.py              # ObservationHub : diffuse les événements aux collecteurs, écrit dans les destinations
 │   │   ├── logging_config.py   # Journal de diagnostic : configure_logging, get_logger
@@ -94,12 +96,12 @@ memetic_pipeline/
 │   ├── __init__.py
 │   ├── fixtures.py             # Outil de test (pas un test) : individus aux coûts choisis, génome de référence, faux objets (LocalSolver, opérateurs, stratégies de population, collecteur)
 │   ├── minizinc_probe.py       # Outil de test (pas un test) : sonde horaire.mzn pour vérifier la cohérence avec Python
-│   ├── test_catalog.py         # Catalogue des stratégies (étape 10c) : noms, création avec le contexte, vérification des paramètres, choix par défaut
+│   ├── test_catalog.py         # Catalogue des stratégies (étapes 10c, 10k) : noms, création avec le contexte, vérification des paramètres, choix par défaut, rôle neighborhood
 │   ├── test_config.py          # MemeticConfig.validate : compatibilité opérateurs / encodage, paramètres invalides
 │   ├── test_chromosome.py      # Génotype : allers-retours, génomes infaisables, conditions de D1, solutions MiniZinc
 │   ├── test_collectors.py      # Collecteurs (étape 8b) : événements construits à la main, valeurs attendues calculées à la main
 │   ├── test_engine.py          # Moteur (étape 9) : faux objets, lots NR et NM, graines, événements (initialisation et restart compris), reproductibilité
-│   ├── test_evaluation.py      # Évaluation : cas à la main, totaux de couverture, pénalités, coût comparé à MiniZinc
+│   ├── test_evaluation.py      # Évaluation : cas à la main, totaux de couverture, pénalités, coût comparé à MiniZinc, coût par cellule et par période
 │   ├── test_executor.py        # Exécution des lots : SequentialExecutor
 │   ├── test_feasibility.py     # Faisabilité structurelle : bornes exactes, violations isolées, verdict comparé à MiniZinc
 │   ├── test_horaire.py         # Phénotype : construction, forme, grille comparée à la 2ᵉ sortie de MiniZinc
@@ -107,7 +109,7 @@ memetic_pipeline/
 │   ├── test_integration.py     # 9-intégration : assemblage de référence, puis exécution complète sur bench_1 avec CP-SAT (~30 s)
 │   ├── test_initialization.py  # Initialisation (étape 6) : faux solveur, puis CP-SAT sur bench_1 et bench_5 avec les deux modèles
 │   ├── test_io.py              # Lecture des instances : 5 bench, cas d'erreur, plage utile comparée à MiniZinc
-│   ├── test_local_search.py    # Recherche locale (étapes 5b, 5c) : voisinage, fixation, bornes des deux modèles, CP-SAT
+│   ├── test_local_search.py    # Recherche locale (étapes 5b, 5c, 10k) : voisinages (employés, fenêtre), fixation, bornes des deux modèles, CP-SAT
 │   ├── test_minizinc_env.py    # Localisation de MiniZinc, solveurs, messages d'erreur
 │   ├── test_relaxed_model.py   # Modèle assoupli (étape 5c) : référence inchangée, mêmes optimums, validation croisée Python / MiniZinc
 │   ├── test_observability.py   # Observabilité : schéma, destinations, ObservationHub, journal, répertoire d'exécution
@@ -117,6 +119,7 @@ memetic_pipeline/
 │   ├── test_analyze_bench3_cpsat_alone.py # Analyse « CP-SAT seul à effort égal » (étape 10g) sur des données construites
 │   ├── test_analyze_bench3_base_prolongee.py # Analyse de la base prolongée (étape 10k) sur des données construites
 │   ├── test_compare_at_budget.py # Comparaison à budget égal (étape 10k) sur des données construites
+│   ├── test_calibrate_window.py # Calibration de la fenêtre (étape 10k) : variables libérées par une fenêtre, placement, cas, tableaux, un appel à CP-SAT
 │   ├── test_run_experiment.py  # Script d'expériences (étapes 10a, 10c) : configuration et stratégies, chemins, résultats, journal, exécution courte sur bench_1
 │   ├── test_registry.py        # Registre (étapes 7a, 10c) : enregistrement et création par nom, vérification des paramètres, compatibilité opérateur / encodage
 │   ├── test_selection.py       # Sélection (étape 7a) : check_selectable, tournoi, tirage uniforme, reproductibilité

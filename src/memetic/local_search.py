@@ -1,8 +1,9 @@
 """Recherche locale par MiniZinc : le ``SolveurLocal`` du pseudo-code (décisions D2 et D11).
 
-Principe (recherche à grand voisinage) : un ``Neighborhood`` choisit les employés à **libérer** ; tous les
-autres sont fixés à leur valeur actuelle. MiniZinc ré-optimise les employés libérés, sous la limite d'effort
-de son ``SolverAdapter`` (D10).
+Principe (recherche à grand voisinage) : un ``Neighborhood`` choisit les variables à **libérer** (une ``Release``) ;
+toutes les autres sont fixées à leur valeur actuelle. MiniZinc ré-optimise les variables libérées, sous la limite
+d'effort de son ``SolverAdapter`` (D10). Une ``Release`` libère des employés entiers, ou seulement certains jalons et
+certaines activités d'un employé (étape 10k, pour les voisinages structurés comme la fenêtre temporelle).
 
     - Les employés structurellement infaisables sont toujours libérés : fixés, ils rendraient le sous-problème
       insatisfiable, puisque leurs jalons sont hors domaine.
@@ -31,7 +32,7 @@ from dataclasses import dataclass
 from src.memetic.solver import ModelObjective, SolveOutcome, SolverAdapter, SolverStatistics
 from src.model.evaluation import CostEvaluator
 from src.model.feasibility import FeasibilityChecker
-from src.model.horaire import Horaire
+from src.model.horaire import Horaire, HoraireEmploye
 from src.model.shift_rules import ModelVariableNames, ShiftStructure, ModelIndexing
 from src.utils.io import ProblemInstance
 
@@ -68,6 +69,12 @@ class NeighborhoodDefaults:
     # k = 0 est permis : seuls les employés infaisables sont alors libérés.
     MIN_RANDOM_EMPLOYEE_COUNT: int = 0
 
+    # Fenêtre temporelle (étape 10k) : au plus K variables libérées. Calibration du 2026-11-29 sur bench_3, en
+    # recherche libre (bench3_calibration_fenetre.md) : jusqu'à 28 variables, une fenêtre est prouvée optimale avant
+    # le plafond de 5 unités.
+    WINDOW_TARGET_VARIABLES: int = 24
+    MIN_WINDOW_TARGET_VARIABLES: int = 1
+
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Exceptions
@@ -77,6 +84,16 @@ class LocalSearchMessages:
     """Gabarits des messages d'erreur de la recherche locale."""
 
     INVALID_NEIGHBORHOOD_SIZE: str = "Le nombre d'employés à libérer doit être au moins {minimum} ; trouvé {value}."
+    INVALID_WINDOW_TARGET: str = (
+        "La fenêtre doit pouvoir libérer au moins {minimum} variable(s) ; cible trouvée : {value}."
+    )
+    INVALID_RELEASED_EMPLOYEE: str = "Employé libéré invalide : {employee} (les employés sont numérotés à partir de {first})."
+    INVALID_RELEASED_MILESTONE: str = (
+        "Jalon libéré invalide pour l'employé {employee} : « {milestone} » ; jalons connus : {known}."
+    )
+    INVALID_RELEASED_BLOCK: str = (
+        "Bloc d'activité libéré invalide pour l'employé {employee} : {block} (blocs {first} à {last})."
+    )
 
 
 class LocalSearchError(Exception):
@@ -85,6 +102,84 @@ class LocalSearchError(Exception):
 
 class InvalidNeighborhoodError(LocalSearchError):
     """Un paramètre du voisinage est hors de son domaine."""
+
+
+class InvalidReleaseError(LocalSearchError):
+    """Une ``Release`` nomme un employé, un jalon ou un bloc d'activité qui n'existe pas."""
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Variables libérées
+# ---------------------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Release:
+    """Les variables qu'un voisinage laisse libres dans le sous-problème ; toutes les autres sont fixées.
+
+    - ``employees`` : employés libérés en entier (leurs cinq jalons et leurs quatre activités) ;
+    - ``milestones`` : couples (employé, nom du jalon), le nom étant pris dans ``ModelVariableNames.MILESTONES`` ;
+    - ``activities`` : couples (employé, bloc), les blocs étant numérotés de 1 à
+      ``ShiftStructure.ACTIVITIES_PER_SHIFT``.
+
+    Les employés sont numérotés à partir de 1. Un couple dont l'employé est déjà libéré en entier est permis, et ne
+    change rien. Le numéro maximal d'employé n'est pas vérifié ici, faute d'instance.
+
+    Raises:
+        InvalidReleaseError: si un employé, un jalon ou un bloc est hors de son domaine.
+    """
+
+    employees: frozenset[int] = frozenset()
+    milestones: frozenset[tuple[int, str]] = frozenset()
+    activities: frozenset[tuple[int, int]] = frozenset()
+
+    def __post_init__(self) -> None:
+        touched = set(self.employees)
+        touched.update(employee for employee, _ in self.milestones)
+        touched.update(employee for employee, _ in self.activities)
+        for employee in touched:
+            if employee < ModelIndexing.FIRST_INDEX:
+                raise InvalidReleaseError(LocalSearchMessages.INVALID_RELEASED_EMPLOYEE.format(
+                    employee=employee, first=ModelIndexing.FIRST_INDEX
+                ))
+        for employee, milestone in self.milestones:
+            if milestone not in ModelVariableNames.MILESTONES:
+                raise InvalidReleaseError(LocalSearchMessages.INVALID_RELEASED_MILESTONE.format(
+                    employee=employee, milestone=milestone, known=", ".join(ModelVariableNames.MILESTONES)
+                ))
+        last_block = ShiftStructure.ACTIVITIES_PER_SHIFT
+        for employee, block in self.activities:
+            if not ModelIndexing.FIRST_INDEX <= block <= last_block:
+                raise InvalidReleaseError(LocalSearchMessages.INVALID_RELEASED_BLOCK.format(
+                    employee=employee, block=block, first=ModelIndexing.FIRST_INDEX, last=last_block
+                ))
+
+    @classmethod
+    def of_employees(cls, employees: frozenset[int] | set[int]) -> "Release":
+        """Une ``Release`` qui libère ces employés en entier, et rien d'autre."""
+        return cls(employees=frozenset(employees))
+
+    def is_milestone_free(self, employee: int, milestone: str) -> bool:
+        """Vrai si le jalon ``milestone`` de ``employee`` est libre."""
+        return employee in self.employees or (employee, milestone) in self.milestones
+
+    def is_activity_free(self, employee: int, block: int) -> bool:
+        """Vrai si l'activité du bloc ``block`` de ``employee`` est libre."""
+        return employee in self.employees or (employee, block) in self.activities
+
+    @property
+    def touched_employees(self) -> frozenset[int]:
+        """Les employés dont au moins une variable est libre."""
+        partial = {employee for employee, _ in self.milestones} | {employee for employee, _ in self.activities}
+        return self.employees | frozenset(partial)
+
+    @property
+    def freed_variable_count(self) -> int:
+        """Nombre de variables libres : neuf par employé libéré en entier, plus les jalons et les activités des autres
+        employés. Mesure la taille du sous-problème."""
+        per_employee = len(ModelVariableNames.MILESTONES) + ShiftStructure.ACTIVITIES_PER_SHIFT
+        partial_milestones = sum(1 for employee, _ in self.milestones if employee not in self.employees)
+        partial_activities = sum(1 for employee, _ in self.activities if employee not in self.employees)
+        return per_employee * len(self.employees) + partial_milestones + partial_activities
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -96,14 +191,18 @@ class LocalSearchResult:
     """Résultat d'un appel au ``LocalSolver``.
 
     ``horaire`` est la meilleure solution trouvée, ou l'horaire d'entrée inchangé si ``outcome`` n'a pas de
-    solution. ``freed_employees`` donne les employés libérés (à partir de 1). ``statistics`` mesure la charge
-    du solveur (D10).
+    solution. ``release`` donne les variables libérées. ``statistics`` mesure la charge du solveur (D10).
     """
 
     horaire: Horaire
     outcome: SolveOutcome
-    freed_employees: frozenset[int]
+    release: Release
     statistics: SolverStatistics
+
+    @property
+    def freed_employees(self) -> frozenset[int]:
+        """Les employés libérés en entier (numéros à partir de 1)."""
+        return self.release.employees
 
 
 @dataclass(frozen=True)
@@ -121,13 +220,15 @@ class LocalSearchRecord:
 # ---------------------------------------------------------------------------------------------------------------------
 
 class Neighborhood(ABC):
-    """Stratégie de voisinage (D5, D11) : choisit les employés que le sous-problème laisse libres."""
+    """Stratégie de voisinage (D5, D11) : choisit les variables que le sous-problème laisse libres."""
 
     @abstractmethod
-    def select(self, horaire: Horaire, rng: random.Random) -> frozenset[int]:
-        """Employés à libérer dans ``horaire`` (numéros à partir de 1). Ne modifie pas ``horaire``.
+    def select(self, horaire: Horaire, rng: random.Random) -> Release:
+        """Variables à libérer dans ``horaire``. Ne modifie pas ``horaire``.
 
-        Le seul aléa provient de ``rng`` : même état de ``rng`` ⇒ même sélection.
+        Les employés structurellement infaisables doivent être libérés en entier : fixés, même en partie, ils
+        rendraient le sous-problème insatisfiable (D11). Le seul aléa provient de ``rng`` : même état de ``rng`` ⇒
+        même sélection.
         """
 
 
@@ -170,7 +271,7 @@ class RandomEmployeesNeighborhood(Neighborhood):
         self.size = size
         self.feasibility_checker = FeasibilityChecker(instance)
 
-    def select(self, horaire: Horaire, rng: random.Random) -> frozenset[int]:
+    def select(self, horaire: Horaire, rng: random.Random) -> Release:
         freed = []
         eligible = set(range(ModelIndexing.FIRST_INDEX, self.instance.employee_count + 1))
 
@@ -182,7 +283,110 @@ class RandomEmployeesNeighborhood(Neighborhood):
 
         chosen = rng.sample(sorted(eligible), min(self.size, len(eligible)))
         freed.extend(chosen)
-        return frozenset(freed)
+        return Release.of_employees(frozenset(freed))
+
+
+def activity_blocks(schedule: HoraireEmploye) -> tuple[tuple[int, int], ...]:
+    """Les quatre blocs d'activité de ``schedule``, comme intervalles de périodes (bornes incluses) : du début à la
+    première pause, de la fin de la pause au dîner, de la fin du dîner à la seconde pause, de la fin de la pause à la
+    fin du quart."""
+    return (
+        (schedule.start, schedule.break1 - 1),
+        (schedule.break1 + ShiftStructure.BREAK_DURATION, schedule.lunch - 1),
+        (schedule.lunch + ShiftStructure.LUNCH_DURATION, schedule.break2 - 1),
+        (schedule.break2 + ShiftStructure.BREAK_DURATION, schedule.end),
+    )
+
+
+def window_release(horaire: Horaire, first: int, last: int) -> Release:
+    """Variables libérées par la fenêtre de périodes ``[first, last]`` (bornes incluses), chez tous les employés : les
+    jalons qui tombent dans la fenêtre et les activités des blocs qui la chevauchent (étape 10k)."""
+    milestones: set[tuple[int, str]] = set()
+    activities: set[tuple[int, int]] = set()
+    for employee, schedule in enumerate(horaire.employees, start=ModelIndexing.FIRST_INDEX):
+        for name, value in milestone_values(schedule):
+            if first <= value <= last:
+                milestones.add((employee, name))
+        for block, (low, high) in enumerate(activity_blocks(schedule), start=ModelIndexing.FIRST_INDEX):
+            if low <= last and high >= first:
+                activities.add((employee, block))
+    return Release(milestones=frozenset(milestones), activities=frozenset(activities))
+
+
+class TimeWindowNeighborhood(Neighborhood):
+    """Fenêtre temporelle à taille contrôlée, avec repli sur des employés entiers pour réparer (étape 10k).
+
+    - **Réparation** : si l'horaire a une violation structurelle (D11), une violation de couverture (personne sur une
+      cellule à demande non nulle) ou une cellule quasi dure, on délègue à
+      ``RandomEmployeesNeighborhood(instance, repair_size)``. La calibration (bench3_calibration_fenetre.md) montre
+      qu'une fenêtre ne répare presque pas : elle ne couvre que les cellules qui tombent dedans.
+    - **Amélioration** sinon : un centre tiré uniformément dans la plage utile, puis la plus grande fenêtre centrée
+      sur lui (coupée à la plage utile) qui libère au plus ``target_variables`` variables. On part de la plage
+      entière et on rétrécit d'une période à la fois ; les fenêtres sont emboîtées, donc la taille ne fait que
+      décroître.
+    - Si aucune fenêtre ne libère entre 1 et ``target_variables`` variables (par exemple un centre où personne ne
+      travaille), on se replie aussi sur les employés entiers.
+
+    Le seul aléa vient de ``rng`` : un tirage pour le centre, ou ceux du voisinage par employés.
+    """
+
+    def __init__(
+            self,
+            instance: ProblemInstance,
+            target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES,
+            repair_size: int = NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT,
+    ) -> None:
+        """
+        Raises:
+            InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1 ou ``repair_size`` négatif.
+        """
+        if target_variables < NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES:
+            raise InvalidNeighborhoodError(
+                LocalSearchMessages.INVALID_WINDOW_TARGET.format(
+                    minimum=NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES, value=target_variables
+                )
+            )
+        self.instance = instance
+        self.target_variables = target_variables
+        self.repair = RandomEmployeesNeighborhood(instance, size=repair_size)
+        self.evaluator = CostEvaluator(instance)
+
+    def needs_repair(self, horaire: Horaire) -> bool:
+        """Vrai si l'horaire a une violation (structurelle ou de couverture) ou une cellule quasi dure."""
+        cost = self.evaluator.evaluate(horaire)
+        return not cost.is_feasible or cost.quasi_hard_cells > 0
+
+    def centered_window(self, center: int, width: int) -> tuple[int, int]:
+        """La fenêtre de ``width`` périodes centrée sur ``center``, coupée à la plage utile."""
+        first = max(center - (width - 1) // 2, self.instance.first_useful_period)
+        last = min(center + width // 2, self.instance.last_useful_period)
+        return first, last
+
+    def window_around(self, horaire: Horaire, center: int) -> Release | None:
+        """La plus grande fenêtre centrée sur ``center`` qui libère entre 1 et ``target_variables`` variables, ou
+        ``None`` s'il n'y en a pas."""
+        useful_width = self.instance.last_useful_period - self.instance.first_useful_period + 1
+        for width in range(useful_width, 0, -1):
+            first, last = self.centered_window(center, width)
+            release = window_release(horaire, first, last)
+            if release.freed_variable_count <= self.target_variables:
+                return release if release.freed_variable_count > 0 else None
+        return None
+
+    def select(self, horaire: Horaire, rng: random.Random) -> Release:
+        if self.needs_repair(horaire):
+            return self.repair.select(horaire, rng)
+        center = rng.randint(self.instance.first_useful_period, self.instance.last_useful_period)
+        release = self.window_around(horaire, center)
+        if release is None:
+            return self.repair.select(horaire, rng)
+        return release
+
+
+def milestone_values(schedule: HoraireEmploye) -> tuple[tuple[str, int], ...]:
+    """Les cinq jalons de ``schedule`` avec leur valeur, dans l'ordre de ``ModelVariableNames.MILESTONES``."""
+    values = (schedule.start, schedule.break1, schedule.lunch, schedule.break2, schedule.end)
+    return tuple(zip(ModelVariableNames.MILESTONES, values))
 
 
 class MiniZincLocalSolver(LocalSolver):
@@ -216,9 +420,9 @@ class MiniZincLocalSolver(LocalSolver):
         return self.adapter
 
     def improve(self, horaire: Horaire, rng: random.Random) -> LocalSearchResult:
-        freed_employees = self.neighborhood.select(horaire, rng)
+        release = self.neighborhood.select(horaire, rng)
         adapter = self.adapter_for(horaire)
-        additional_constraints = self.fixing_constraints(horaire, freed_employees)
+        additional_constraints = self.fixing_constraints(horaire, release)
         additional_constraints.extend(self.cost_bound_constraints(horaire, adapter))
 
         solver_run = adapter.solve(self.instance, additional_constraints)
@@ -226,12 +430,16 @@ class MiniZincLocalSolver(LocalSolver):
         return LocalSearchResult(
             horaire=Horaire.from_model_variables(solver_run.variables) if solver_run.outcome.has_solution else horaire,
             outcome=solver_run.outcome,
-            freed_employees=freed_employees,
+            release=release,
             statistics=solver_run.statistics,
         )
 
-    def fixing_constraints(self, horaire: Horaire, freed_employees: frozenset[int]) -> list[str]:
-        """Contraintes MiniZinc qui fixent les cinq jalons et les quatre activités de chaque employé non libéré.
+    def fixing_constraints(self, horaire: Horaire, release: Release) -> list[str]:
+        """Contraintes MiniZinc qui fixent chaque jalon et chaque activité que ``release`` ne libère pas.
+
+        Ordre : employé par employé, ses cinq jalons (ordre de ``ModelVariableNames.MILESTONES``) puis ses quatre
+        activités. Pour une ``Release`` d'employés entiers, c'est exactement le texte d'avant l'étape 10k : les
+        trajectoires des exécutions passées restent reproductibles.
 
         Utilise ``LocalSearchConstraints.FIX_MILESTONE`` et ``FIX_ACTIVITY``, avec les noms de
         ``ModelVariableNames``.
@@ -239,22 +447,19 @@ class MiniZincLocalSolver(LocalSolver):
         constraints = []
 
         for number, schedule in enumerate(horaire.employees, start=ModelIndexing.FIRST_INDEX):
-            if number not in freed_employees:
-                constraints.extend([
-                    LocalSearchConstraints.FIX_MILESTONE.format(variable=name, employee=number,value=value)
-                    for name, value in [(ModelVariableNames.START, schedule.start),
-                                        (ModelVariableNames.BREAK1, schedule.break1),
-                                        (ModelVariableNames.LUNCH, schedule.lunch),
-                                        (ModelVariableNames.BREAK2, schedule.break2),
-                                        (ModelVariableNames.END, schedule.end)]
-                ])
+            for name, value in milestone_values(schedule):
+                if not release.is_milestone_free(number, name):
+                    constraints.append(
+                        LocalSearchConstraints.FIX_MILESTONE.format(variable=name, employee=number, value=value)
+                    )
 
-                for block, activity in enumerate(schedule.activities, start=ModelIndexing.FIRST_INDEX):
+            for block, activity in enumerate(schedule.activities, start=ModelIndexing.FIRST_INDEX):
+                if not release.is_activity_free(number, block):
                     constraints.append(
                         LocalSearchConstraints.FIX_ACTIVITY.format(
                             variable=ModelVariableNames.ACTIVITIES,
                             employee=number,
-                            block=block ,
+                            block=block,
                             value=activity
                         )
                     )

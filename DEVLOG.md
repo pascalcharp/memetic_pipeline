@@ -1334,3 +1334,138 @@ et campagne bench_5. La tâche 10h globale reste ouverte.
 - Développement et rédaction assistés par ChatGPT.
 - Validation : 43 tests ciblés réussis et reproduction
   des résultats de la comparaison à effort égal.
+## 2026-11-29 — Étape 10k : coût par cellule et par période (Pascal et Claude)
+
+**Code.** `CostEvaluator.cell_costs(horaire)` rend un `CellCosts` : les deux termes de `cout_total` (sous-couverture et surcouverture) et la pénalité de couverture, cellule par cellule, en tableaux en lecture seule de la forme de la demande, à 0 hors de la plage utile. `period_costs(horaire)` en fait la somme par période ; `TimeWindowNeighborhood` s'en servira pour choisir ses fenêtres.
+- Pénalité de couverture comprise (question de Pascal) : une première version l'omettait, en supposant qu'une cellule non couverte aurait un sous-coût quasi dur. C'est faux : sur bench_3, 28 des 96 cellules à demande non nulle ont un sous-coût de 1 ou 2 ; sur bench_1, 4 ont un sous-coût nul. Une violation y aurait été presque invisible pour la fenêtre. Les pénalités structurelles restent dehors : elles portent sur un employé, et la fenêtre libère déjà les employés infaisables en entier (D11).
+- Pas de coût par employé (question de Pascal) : le coût d'une cellule ne dépend que du nombre d'employés présents, et les employés sont interchangeables. Une sous-couverture n'est causée par aucun employé présent ; une surcouverture l'est par tous ensemble. La fenêtre guide donc par le temps, et le solveur choisit qui déplacer.
+- `evaluate` réutilise le même calcul (`cell_costs_from`, `useful_period_mask`) au lieu de le refaire sur la plage utile. Contrôle : mêmes `CostBreakdown` que l'ancienne version sur 3 000 horaires aléatoires des cinq instances, dont la moitié de quarts bruts infaisables (script dans le scratchpad, non versionné).
+- Tests écrits par Claude : `TestCellCosts` (valeurs à la main, pénalité sur une cellule non couverte même à sous-coût nul, poids personnalisé, pénalités structurelles exclues, lecture seule, plage utile, entrée non modifiée, optimum de bench_1) et `TestCellCostsAgreeWithEvaluate` (sommes égales aux termes de `evaluate` sur 200 horaires aléatoires, faisables ou non), dans `tests/test_evaluation.py`. Suite complète verte (772 tests).
+
+**Aparté : bris de symétrie dans le génome** (idée de Pascal). Mesure sur `bench3_base_budget` : la diversité phénotypique (ordre des employés compté) ne dépasse la génotypique (ordre ignoré) que de 0,03 individu par génération en moyenne. Il n'y a donc presque pas de doublons par permutation dans la population, et une forme canonique du génome n'apporterait presque rien. Le vrai gaspillage observé, ce sont des individus distincts de même coût (8 ou 9 coûts distincts sur 18 vers la génération 20). La symétrie peut encore coûter dans le croisement (alignement prévu en 10i) et dans le sous-problème quand k ≥ 2 (contrainte `lex_lesseq` sur les employés libérés, petite idée de 10k).
+
+## 2026-11-29 — Étape 10k : rôle `neighborhood` au catalogue (Pascal et Claude)
+
+**Code.** Le voisinage de la recherche locale se choisit par son nom, comme le critère d'arrêt : rôle `neighborhood`, nom `random_employees` (défaut). `build_block_memetic_config` crée le voisinage par le catalogue.
+- La taille vient de `settings.neighborhood_size`, passée par `BuildContext.neighborhood_size`, comme `generations` pour `generation_limit` : les configurations existantes gardent leur sens, et il n'y a pas deux sources pour la même taille. Un paramètre `size` dans le choix est refusé.
+- `StrategyChoices` gagne `neighborhood` : le rôle apparaît dans les résultats (`strategies`) et dans l'EXPLOG.
+- Tests écrits par Claude : `TestNeighborhoodCatalog` (`tests/test_catalog.py`), assemblage (`tests/test_integration.py`), configurations (`tests/test_run_experiment.py`). Suite complète verte (770 tests).
+- Contrôle : deux exécutions courtes (bench_2 graine 3, bench_3 graine 0) donnent des populations finales identiques sur `main` et sur la branche.
+
+**Design de la fenêtre temporelle, revu.** Les meilleurs horaires de `bench3_base_budget` commencent entre 1 et 14 et finissent entre 36 et 48 : tous les employés travaillent des périodes 14 à 36. Le design de l'archive (libérer les employés qui chevauchent la fenêtre) libérerait donc tout l'horaire. Décision de Pascal : libérer des variables (jalons et activités touchés par la fenêtre, chez tous les employés), au prix d'un changement de l'interface `Neighborhood`. Détails dans TASKS.md.
+
+## 2026-11-29 — Étape 10k : `Release`, libération de variables (Pascal et Claude)
+
+**Code.** `Neighborhood.select` rend une `Release` au lieu d'un ensemble d'employés : employés libérés en entier, couples (employé, jalon) et couples (employé, bloc d'activité). `MiniZincLocalSolver.fixing_constraints` fixe tout ce qu'elle ne libère pas. `LocalSearchResult` porte la `release`, et `freed_employees` devient une propriété (les employés libérés en entier). `ModelVariableNames.MILESTONES` donne les cinq jalons dans l'ordre de la journée.
+- Les contraintes sont émises dans le même ordre qu'avant (employé par employé, cinq jalons puis quatre activités) : pour une libération d'employés entiers, le texte MiniZinc est identique caractère pour caractère. Contrôle : deux exécutions courtes (bench_2 graine 3, bench_3 graine 0) donnent des populations finales identiques sur `main` et sur la branche.
+- `Release` vérifie son domaine (`InvalidReleaseError` : employé < 1, jalon inconnu, bloc hors de 1 à 4). Le numéro maximal d'employé n'est pas vérifié, faute d'instance.
+- Tests écrits par Claude, dans `tests/test_local_search.py` : `TestRelease` (domaine, requêtes, taille, égalité), `TestPartialFixingConstraints` (texte identique à l'ancienne implantation sur 30 tirages, contrainte retirée seule pour un jalon ou une activité libre, paires redondantes, nombre de contraintes) et `TestPartialReleaseWithCpSat` (jamais pire, variables fixées inchangées, libération vide). Suite complète verte (806 tests).
+
+**Constat.** Une libération « fenêtre » est un sous-problème bien plus dur qu'un employé entier. Sur l'horaire faisable de bench_3 de coût 30, libérer les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3 (30 variables), ne donne aucune solution sous la limite habituelle de 5 unités, pas même l'horaire d'entrée : le solveur ne le reçoit pas comme point de départ. Avec 50 unités, l'optimum du sous-problème est prouvé en environ 22 unités, et le coût passe de 30 à 22. Le dîner et le bloc 3 seuls (12 variables) se résolvent en 0,03 unité (coût 28). La calibration de la fenêtre devra régler la largeur et la limite par appel ensemble.
+
+## 2026-11-29 — Étape 10k : `warm_start` impossible, recherche libre (Pascal et Claude)
+
+**`warm_start`.** Test sur une copie du modèle assoupli, dans le scratchpad : `ann: indications;` et `solve :: indications minimize cout_penalise;`, avec `warm_start_array` sur les cinq jalons et les activités de l'horaire courant. L'annotation arrive dans le FlatZinc, mais `fzn-cp-sat` (OR-Tools 9.15, MiniZinc 2.10.0) l'ignore : son journal ne mentionne aucun indice, et le sous-problème de 30 variables reste sans solution sous 5 unités. Piste abandonnée.
+
+**Recherche libre.** Le même journal montre `search_branching: FIXED_SEARCH` : avec un seul thread, `fzn-cp-sat` suit l'ordre des variables, sauf avec l'option `-f` de MiniZinc. Avec elle, il alterne plusieurs stratégies (LP, redémarrages rapides, recherche par cœurs, recherche locale), toujours sur un seul thread.
+- Reproductible : deux exécutions identiques donnent le même coût et le même temps déterministe.
+- Micro-banc sur les 10 premiers meilleurs horaires de `bench3_base_budget` (optimums locaux, coût proche de 30), à 5 unités par appel (script dans le scratchpad, non versionné) :
+
+| Sous-problème | Réussite (fixe / libre) | Gain moyen (fixe / libre) | Temps dét. médian (fixe / libre) |
+|---|---:|---:|---:|
+| k = 1 | 10 / 10 | 0,0 / 0,0 | 0,001 / 0,001 |
+| k = 2 | 10 / 10 | 0,6 / 0,6 | 0,12 / 0,20 |
+| k = 3 | 8 / 10 | 1,4 / 3,6 | 5 / 5 |
+| dîner et bloc 3 (12 variables) | 10 / 10 | 0,6 / 0,6 | 0,011 / 0,016 |
+| libération partielle (30 variables) | 5 / 10 | 3,1 / 8,0 | 5 / 5 |
+
+- Lecture : la recherche libre ne change rien aux petits sous-problèmes, et elle débloque les gros. L'effondrement des voisinages 3 et 4 dans les séries de Mély vient peut-être en partie de la recherche fixe.
+
+**Code.** `SolverOptions.free_search` (`SolverDefaults.FREE_SEARCH`, faux), transmis par `CpSatAdapter` à minizinc-python (`free_search=True`) seulement s'il est vrai : sans lui, les arguments restent exactement ceux d'avant. Réglage `AssemblySettings.free_search`, qui vaut pour les deux adaptateurs. Contrôle : trajectoires identiques à `main` sur deux exécutions courtes. Tests écrits par Claude :
+- `tests/test_solver.py` : défaut, arguments, mode de recherche lu dans le journal de CP-SAT (`FIXED_SEARCH` ou `AUTOMATIC_SEARCH`), optimum de bench_1, reproductibilité ;
+- `tests/test_local_search.py` : la libération partielle de 30 variables est résolue en recherche libre ;
+- `tests/test_integration.py` (assemblage) et `tests/test_run_experiment.py` (réglage).
+
+Suite complète verte (870 tests).
+
+**À noter pour 10j.** Le témoin « CP-SAT seul, 1 thread » (`run_cpsat_alone.py`) appelle `minizinc` sans `-f` : il a tourné en recherche fixe. C'est un témoin plus faible que CP-SAT en recherche libre sur un seul thread.
+
+
+## 2026-11-29 — Étape 10k : taille des sous-problèmes dans les résultats (Pascal et Claude)
+
+**But.** Relier l'effort par appel à la taille du sous-problème, avant de calibrer la fenêtre temporelle.
+
+**Constat.** `LocalSearchDone` portait déjà la taille, par `result.release.freed_variable_count` : l'événement ne change pas. Ce qui manquait, c'est un enregistrement qui la regroupe.
+
+**Implantation.**
+- `SubproblemSizeCollector` (`src/observability/collectors.py`) : un enregistrement `subproblem_sizes` par groupe (origine, `freed_variables`), cumulé à la fin de l'exécution seulement. Les groupes sont triés par origine puis par taille. Champs (`SubproblemSizeFields`, `SolverEffortFields`) :
+  - appels, `solutions` (issue avec solution), `improved` (coût total en baisse), `feasible_after` ;
+  - l'effort, sommé avec la même règle pour `None` que `SolverEffortCollector`.
+- `run_experiment` branche ce cinquième collecteur. Le fichier de résultats gagne la clé `subproblem_sizes`. L'ajout est compatible : la version du schéma reste 1, et `run_series` reconnaît encore les anciens résultats.
+- Tests écrits par Claude :
+  - `TestSubproblemSizeCollector` (`tests/test_collectors.py`) : groupes et tri, sommes et `None`, solutions, améliorations, faisables, remise à zéro ;
+  - `tests/test_run_experiment.py` : la somme des groupes redonne `solver_effort` (appels, propagations, temps déterministe) ; avec le voisinage par défaut, les tailles sont des multiples de 9.
+- Branche partie de `etape-10k-recherche-libre` (PR #29), pour éviter un conflit dans TASKS.md : à fusionner après #29.
+
+**Premier coup d'œil** (bench_3, k = 3, recherche libre, graine 0, budget 150, au Mac) : tous les appels libèrent 27 variables, D11 n'en ajoute jamais. L'effort moyen par appel est de 4,2 unités à l'initialisation, 3,8 pour les enfants du croisement et 3,5 pour les mutations, sur un plafond de 5. Même près d'un optimum local, un sous-problème de 3 employés coûte presque le plafond en recherche libre : c'est ce qui donne environ 65 unités par génération. La trajectoire est identique à celle de l'essai d'avant le collecteur (coût 23 après 2 générations) : le collecteur ne change pas l'exécution.
+
+## 2026-11-29 — Étape 10k : calibration de la fenêtre temporelle (Pascal et Claude)
+
+**But.** Mesurer l'effort et la réussite par appel selon le nombre de variables libérées, en recherche libre, pour choisir la cible K de `TimeWindowNeighborhood`.
+
+**Implantation**
+- `experiments/drivers/calibrate_window.py` :
+  - horaires de départ : les 21 meilleurs horaires de `bench3_base_budget`, leurs mutants, et des enfants de croisement ;
+  - libérations : des fenêtres de 2 à 30 périodes, construites et placées selon le design de TASKS.md (`window_release`, `random_window`), et des employés entiers (k = 1 à 3) comme témoins ;
+  - un appel par cas, soit 882 appels, à 5 unités par appel, sur 8 processus.
+- `experiments/analysis/analyze_window_calibration.py` : tableaux par tranche de taille (effort et issue, amélioration, réparation).
+- Rapport : `experiments/analysis/bench3_calibration_fenetre.md`. Données : `experiments/results/2026-11-29/bench3_calibration_fenetre.json` (commit `c19af4d`).
+- Tests écrits par Claude, dans `tests/test_calibrate_window.py` :
+  - variables libérées par une fenêtre, sur des quarts écrits à la main ;
+  - placement et coupe à la plage utile ;
+  - construction des cas ;
+  - tableaux de l'analyse sur des lignes écrites à la main ;
+  - un appel réel à CP-SAT.
+- Le premier essai, fait dans le scratchpad, et l'exécution versionnée donnent exactement les mêmes issues, coûts et temps déterministes.
+
+**Résultats** (détails dans le rapport)
+- **Coût.** Une fenêtre est bien moins chère que des employés entiers de même taille. Jusqu'à 28 variables, elle est toujours prouvée optimale avant le plafond : temps médian de 0,08 unité pour 17 à 20 variables, de 1,1 pour 25 à 28. Avec 3 employés entiers (27 variables), le temps médian est de 5,0 et 62 % des appels atteignent le plafond.
+- **Gain.** Sur les horaires sans cellule découverte, le gain moyen par appel est de :
+  - 1,3 pour une fenêtre de 10 à 12 variables (0,01 unité) ;
+  - 7,1 pour une fenêtre de 25 à 28 variables (1,6 unité) ;
+  - 3,6 pour 3 employés entiers (3,4 unités).
+- **Réparation.** Une fenêtre ne répare presque pas : 6 horaires sur 362 se retrouvent sans cellule découverte. Les employés entiers réparent : 24 sur 33 avec k = 3.
+- Le chiffre de 22 unités pour 30 variables, noté dans TASKS, venait d'une recherche fixe sur une libération éparse.
+
+**Erreur corrigée en cours de route.** Le premier résumé comptait les « réparés » avec `is_feasible`, qui ignore les cellules quasi dures (sous-couvertes, avec un sous-coût de 10⁶). Les cellules découvertes se lisent dans le coût (10⁶ chacune), et l'analyse versionnée les compte ainsi. Précision du 2026-11-29, à l'étape de la fenêtre : la première version de cette entrée disait que `is_feasible` ne vérifie que la structure. Il vérifie aussi les violations de couverture, c'est-à-dire personne sur une cellule à demande non nulle.
+
+**Décisions pour `TimeWindowNeighborhood`** (TASKS.md)
+- Cible K = 24 variables au départ.
+- Repli par la couverture, confirmé par Pascal : des employés entiers si l'horaire a des cellules découvertes, une fenêtre sinon.
+- Série contre `bench3_base_budget`, puis peut-être K = 16 et K = 28.
+
+## 2026-11-29 — Étape 10k : voisinage par fenêtre temporelle (Pascal et Claude)
+
+**Implantation** (`src/memetic/local_search.py`)
+- `window_release` et `activity_blocks` passent du banc de calibration à `src`. Le banc les importe, et ses résultats restent identiques.
+- `TimeWindowNeighborhood(instance, target_variables=24, repair_size=1)` :
+  - **réparation** : si l'horaire a une violation structurelle, une violation de couverture ou une cellule quasi dure, le voisinage délègue à `RandomEmployeesNeighborhood(instance, repair_size)`. C'est le repli par la couverture, confirmé par Pascal ;
+  - **amélioration** : un centre tiré uniformément dans la plage utile, puis la plus grande fenêtre centrée sur lui qui libère au plus K variables. On part de la plage entière et on rétrécit d'une période à la fois ; les fenêtres sont emboîtées ;
+  - si aucune fenêtre ne libère entre 1 et K variables, repli sur les employés entiers.
+- Écart au design de TASKS : avec une largeur qui varie, on tire le centre et non le début.
+- Catalogue : nom `time_window`, paramètre `target_variables`. La taille de la réparation vient de `settings.neighborhood_size`, comme pour `random_employees`.
+- Constantes : `NeighborhoodDefaults.WINDOW_TARGET_VARIABLES = 24` (calibration), `MIN_WINDOW_TARGET_VARIABLES = 1`. Message `INVALID_WINDOW_TARGET`.
+
+**Tests** (écrits par Claude)
+- `tests/test_local_search.py` :
+  - `TestTimeWindowNeighborhood`, sans MiniZinc : défauts, validation, détection de la réparation, taille dans la cible, fenêtre maximale pour chaque centre, coupe à la plage utile, réparation par employés entiers (mêmes tirages que `RandomEmployeesNeighborhood`), employé infaisable libéré en entier, repli quand la cible est trop petite, reproductibilité ;
+  - `TestTimeWindowWithCpSat` : une recherche réelle, en recherche libre, sur l'horaire faisable de bench_3 ne fait jamais pire.
+- `tests/test_catalog.py` : `TestTimeWindowCatalog`.
+- `tests/test_run_experiment.py` : configuration avec la forme objet et la cible.
+- Suite complète verte (921 tests).
+
+**Série préparée** : `bench3_fenetre_k24`, 21 graines, sur le serveur. C'est `bench3_libre_k1` avec la fenêtre (K = 24).
+
+**Essai** (graine 0, budget 60, au Mac) : coût 21 avec la fenêtre, contre 40 pour `bench3_libre_k1`. La base s00 finit à 30 avec 330 unités ; l'optimum est 16. Seuls 26 appels sur 324 sont des fenêtres, parce que les enfants et les mutants ont presque toujours des cellules découvertes et partent en réparation. Les fenêtres améliorent 24 fois sur 26, pour 0,2 à 0,6 unité par appel.
+
+**Correction d'une précision de l'entrée précédente** : `is_feasible` compte aussi les violations de couverture ; il n'ignore que les cellules quasi dures. Corrigé dans l'entrée de la calibration et dans `analyze_window_calibration.py`.

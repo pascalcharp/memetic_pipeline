@@ -7,7 +7,8 @@ exécutions de même graine soient identiques.
 
 Les paramètres numériques viennent de ``AssemblySettings`` (valeurs par défaut dans ``AssemblyDefaults``). Le
 croisement et la mutation sont choisis par leur nom (``StrategyChoices``, catalogue de l'étape 10c) ; sans choix, on
-obtient la configuration de référence du prototype.
+obtient la configuration de référence du prototype. Le critère d'arrêt et le voisinage de la recherche locale passent
+aussi par le catalogue (étape 10k).
 """
 
 from dataclasses import dataclass
@@ -19,7 +20,7 @@ from src.ga.selection import SelectionDefaults, TournamentSelector, UniformMutab
 from src.memetic.catalog import BuildContext, StrategyCatalog, StrategyChoices, StrategyRoles
 from src.memetic.config import MemeticConfig
 from src.memetic.executor import SequentialExecutor
-from src.memetic.local_search import NeighborhoodDefaults, MiniZincLocalSolver, RandomEmployeesNeighborhood
+from src.memetic.local_search import NeighborhoodDefaults, MiniZincLocalSolver
 from src.memetic.solver import SolverDefaults, CpSatAdapter, SolverOptions, DeterministicTimeLimit, ModelVariants
 from src.model.evaluation import CostEvaluator
 from src.observability.hub import ObservationHub
@@ -43,6 +44,8 @@ class AssemblyDefaults:
     INITIAL_LOCAL_SEARCH: bool = True
     # Étape 10k : les individus faisables sont ré-optimisés avec le modèle de référence (couverture dure).
     HARD_MODEL_WHEN_FEASIBLE: bool = False
+    # Étape 10k : recherche libre de CP-SAT dans les sous-problèmes (SolverOptions.free_search).
+    FREE_SEARCH: bool = SolverDefaults.FREE_SEARCH
 
 
 @dataclass(frozen=True)
@@ -67,6 +70,7 @@ class AssemblySettings:
     deterministic_time_units: float = AssemblyDefaults.DETERMINISTIC_TIME_UNITS
     initial_local_search: bool = AssemblyDefaults.INITIAL_LOCAL_SEARCH
     hard_model_when_feasible: bool = AssemblyDefaults.HARD_MODEL_WHEN_FEASIBLE
+    free_search: bool = AssemblyDefaults.FREE_SEARCH
 
 
 def build_block_memetic_config(
@@ -80,8 +84,10 @@ def build_block_memetic_config(
     Composants attendus :
         - encodage : ``BlockEncoding`` ;
         - ``LocalSolver`` : ``MiniZincLocalSolver(instance, adapter, neighborhood, evaluator)``, avec
-          ``CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)),
-          model=ModelVariants.RELAXED)`` (monothread et graine par défaut de ``SolverOptions``) et
+          ``CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units),
+          free_search=settings.free_search), model=ModelVariants.RELAXED)`` (monothread et graine par défaut de
+          ``SolverOptions``) et
+          le voisinage créé par le catalogue à partir de ``strategies.neighborhood`` (étape 10k), par défaut
           ``RandomEmployeesNeighborhood(instance, size=settings.neighborhood_size)`` ; si
           ``settings.hard_model_when_feasible`` (étape 10k), un second ``CpSatAdapter`` avec
           ``model=ModelVariants.REFERENCE`` et la même limite, comme ``feasible_adapter`` ;
@@ -105,23 +111,31 @@ def build_block_memetic_config(
         UnknownOperatorError, InvalidOperatorParametersError, ReservedStrategyParameterError: si ``strategies``
             nomme une stratégie inconnue ou lui donne des paramètres qui ne conviennent pas (voir ``StrategyCatalog``).
         InvalidTerminationParameterError: si le critère d'arrêt choisi reçoit un budget ou une métrique invalide.
+        InvalidNeighborhoodError: si le voisinage choisi reçoit une taille invalide.
     """
     encoding = BlockEncoding()
 
-    solver_adaptor = CpSatAdapter(SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)), model=ModelVariants.RELAXED)
+    solver_options = SolverOptions(
+        limit=DeterministicTimeLimit(settings.deterministic_time_units), free_search=settings.free_search
+    )
+    solver_adaptor = CpSatAdapter(solver_options, model=ModelVariants.RELAXED)
     feasible_adapter = None
     if settings.hard_model_when_feasible:
-        feasible_adapter = CpSatAdapter(
-            SolverOptions(limit=DeterministicTimeLimit(settings.deterministic_time_units)), model=ModelVariants.REFERENCE
-        )
-    neighborhood = RandomEmployeesNeighborhood(instance, size=settings.neighborhood_size)
-    evaluator = CostEvaluator(instance)
-    local_solver = MiniZincLocalSolver(instance, solver_adaptor, neighborhood, evaluator, feasible_adapter)
-    initializer = RandomBlockInitializer(instance, encoding, local_solver if settings.initial_local_search else None)
+        feasible_adapter = CpSatAdapter(solver_options, model=ModelVariants.REFERENCE)
     if dispatcher is None:
         dispatcher = ObservationHub()
     catalog = StrategyCatalog()
-    context = BuildContext(instance=instance, encoding=encoding, dispatcher=dispatcher, generations=settings.generations)
+    context = BuildContext(
+        instance=instance,
+        encoding=encoding,
+        dispatcher=dispatcher,
+        generations=settings.generations,
+        neighborhood_size=settings.neighborhood_size,
+    )
+    neighborhood = catalog.create(StrategyRoles.NEIGHBORHOOD, strategies.neighborhood, context)
+    evaluator = CostEvaluator(instance)
+    local_solver = MiniZincLocalSolver(instance, solver_adaptor, neighborhood, evaluator, feasible_adapter)
+    initializer = RandomBlockInitializer(instance, encoding, local_solver if settings.initial_local_search else None)
     crossover = catalog.create(StrategyRoles.CROSSOVER, strategies.crossover, context)
     mutation = catalog.create(StrategyRoles.MUTATION, strategies.mutation, context)
     termination = catalog.create(StrategyRoles.TERMINATION, strategies.termination, context)

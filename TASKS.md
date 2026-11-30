@@ -147,10 +147,46 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - le modèle assoupli ne sert plus qu'à la réparation des enfants infaisables ;
   - mesurer la part des appels faits sur des individus faisables.
   - Fait le 2026-11-29 (séries `bench3_base_budget` et `bench3_modele_dur`, rapport [`bench3_modele_dur.md`](experiments/analysis/bench3_modele_dur.md)) : aucun effet significatif sur le coût à budget égal (p = 0,18 à 100 unités, 0,50 à 330) ; environ 5 % d'effort en moins. 36 % des appels portent sur des entrées faisables. La recherche locale perd surtout sur la réparation : 40 à 45 % des enfants restent infaisables après elle.
-- [ ] **Voisinages structurés :** nouveau rôle `neighborhood` au catalogue, avec `RandomEmployeesNeighborhood` comme base.
-  - Fenêtre temporelle : libérer les employés dont le quart chevauche une plage de périodes. Le design de `TimeWindowNeighborhood` est dans l'archive, étape 5b : choix de la fenêtre, plafond, coût par période à exposer dans `evaluation.py`.
-  - Guidé par la couverture : libérer les employés présents sur les périodes les plus mal couvertes.
-  - Taille adaptative : augmenter k en cas de stagnation, le ramener en cas d'amélioration.
+- [ ] **Voisinages structurés**, dans l'ordre :
+  - [x] **Rôle `neighborhood` au catalogue**, avec `random_employees` (`RandomEmployeesNeighborhood`) comme base et comme défaut. La taille vient de `settings.neighborhood_size`.
+    - Fait le 2026-11-29 : trajectoires identiques à celles de `main`, vérifiées sur deux exécutions courtes (bench_2 et bench_3).
+  - [x] **Coût par période** (fait le 2026-11-29, PR #27) : `CostEvaluator.cell_costs` (sous-couverture, surcouverture et pénalité de couverture, par cellule) et `period_costs` (par période, pénalités de couverture comprises).
+  - [x] **`Release`** (fait le 2026-11-29) : `Neighborhood.select` rend les variables libérées (employés entiers, jalons, activités) ; `RandomEmployeesNeighborhood` produit exactement le texte MiniZinc d'avant (trajectoires identiques à `main`).
+    - Constat pour la fenêtre : sur un horaire de bench_3 (coût 30), libérer les pauses et le dîner de tous les employés, avec les activités des blocs 2 et 3 (30 variables), ne donne aucune solution sous 5 unités. Avec 50 unités, l'optimum du sous-problème est prouvé en environ 22 unités, et le coût passe à 22. La calibration de `w` doit regarder la limite par appel en même temps que la largeur ; le `warm_start` (petites idées) devient plus intéressant.
+  - [x] **`warm_start` : impossible** (vérifié le 2026-11-29). L'annotation arrive dans le FlatZinc, mais `fzn-cp-sat` 9.15 l'ignore : son journal ne mentionne aucun indice reçu, et le sous-problème reste sans solution.
+  - [x] **Recherche libre, option** (fait le 2026-11-29) : `SolverOptions.free_search` et `AssemblySettings.free_search`, fausse par défaut, trajectoires identiques à `main`. Découverte en vérifiant `warm_start` : avec un seul thread, `fzn-cp-sat` suit une recherche fixe (`FIXED_SEARCH`). Micro-banc sur 10 optimums locaux de bench_3, à 5 unités par appel :
+    - même résultat pour k = 1 et 2 ;
+    - k = 3 : gain moyen de 3,6 contre 1,4 ;
+    - libération partielle de 30 variables : 9 réussites sur 10 contre 5, gain moyen de 8,0 contre 3,1.
+  - [ ] **Recherche libre, séries :** k = 3 avec recherche libre contre `bench3_base_budget`, au budget 330 (21 graines). Peut-être aussi k = 2.
+    - Configurations prêtes, sur le serveur, à comparer avec `compare_at_budget` :
+      - `bench3_libre_k1` : recherche libre seule, k = 1 ;
+      - `bench3_libre_k3` : recherche libre et k = 3.
+    - Essai de la graine 0 au Mac :
+      - k = 1 : environ 3 unités par génération (la base : 4 à 16), coût 49 à la génération 12 ;
+      - k = 3 : environ 65 unités par génération (initialisation 75 unités, appels près du plafond de 5), coût 23 après 2 générations (environ 200 unités ; la base s00 finit à 30 avec 330 unités). Il faut donc s'attendre à 4 ou 5 générations seulement.
+  - [x] **Taille des sous-problèmes** (fait le 2026-11-29) : l'événement `LocalSearchDone` portait déjà la taille (`result.release.freed_variable_count`). Le nouveau `SubproblemSizeCollector` regroupe les appels par origine et par taille. Résultats : clé `subproblem_sizes`, avec appels, solutions, améliorations, faisables et effort.
+  - [ ] **Fenêtre temporelle, `TimeWindowNeighborhood` :** design revu le 2026-11-29 (décisions de Pascal). **Voisinage écrit le 2026-11-29** (`time_window` au catalogue) ; il reste la série.
+    - Constat : sur bench_3, tous les quarts couvrent les périodes 14 à 36. Libérer les employés qui chevauchent la fenêtre (design de l'archive, 5b) reviendrait à tout libérer.
+    - On libère donc des **variables**, pas des employés. Pour une fenêtre `W = [t, t+w)`, chez tous les employés : les jalons qui tombent dans `W` et les activités des blocs qui chevauchent `W` ; tout le reste est fixé. Les employés structurellement infaisables restent libérés en entier (D11).
+    - Placement : `t` tiré uniformément dans `[first − w + 1, last]`, et `W` coupée à la plage utile, pour que chaque période soit couverte par autant de fenêtres.
+    - [x] **Calibration** (faite le 2026-11-29, `experiments/analysis/bench3_calibration_fenetre.md`) : 882 appels en recherche libre, à 5 unités par appel, sur les 21 meilleurs horaires de `bench3_base_budget`, leurs mutants et des enfants de croisement ; fenêtres de 2 à 30 périodes, et employés entiers comme témoins.
+      - Une fenêtre est bien moins chère que des employés entiers de même taille. Jusqu'à 28 variables, elle est toujours prouvée optimale avant le plafond : temps médian de 0,08 unité à 17-20 variables, de 1,1 à 25-28. Avec 3 employés entiers (27 variables), le temps médian est de 5,0 et 62 % des appels atteignent le plafond. Au-delà de 28 variables, 24 % des fenêtres atteignent le plafond.
+      - Sur les horaires sans cellule découverte, le gain moyen par appel est de 1,3 pour une fenêtre de 10 à 12 variables (0,01 unité), de 7,1 pour une fenêtre de 25 à 28 (1,6 unité), et de 3,6 pour 3 employés entiers (3,4 unités).
+      - Une fenêtre ne répare presque pas : elle ne couvre que les cellules qui tombent dedans (6 horaires sans cellule découverte sur 362). Les employés entiers réparent : 24 sur 33 avec k = 3.
+      - Le chiffre de 22 unités pour 30 variables venait d'une recherche fixe, sur une libération éparse.
+    - **Taille contrôlée** (stratégie hybride proposée par Pascal) : une cible d'au plus **K = 24 variables** au départ, d'après la calibration. Sur bench_3, il y a 54 variables : un employé entier en libère 9 (17 %), 3 employés 27.
+      - Tant que la fenêtre dépasse la cible, on la rétrécit autour de son centre.
+      - Repli sur `RandomEmployeesNeighborhood` si même la plus petite fenêtre dépasse la cible, par exemple quand des employés infaisables sont libérés d'office.
+    - **Repli par la couverture** (issu de la calibration, confirmé par Pascal le 2026-11-29) : si l'horaire a des cellules découvertes (personne alors que la demande est non nulle, ou un sous-coût quasi dur), on libère des employés entiers (réparation) ; sinon une fenêtre (amélioration). Sans ce repli, la série « fenêtre seule » perdrait les réparations de l'initialisation et des enfants : ils ont en moyenne 22 cellules découvertes.
+    - [x] **Voisinage** (fait le 2026-11-29) : `TimeWindowNeighborhood`, nom `time_window`, paramètre `target_variables`, réparation par `settings.neighborhood_size` employés entiers.
+      - Écart au design : le centre de la fenêtre est tiré uniformément dans la plage utile, et la fenêtre est la plus grande, centrée sur lui, qui respecte la cible. La largeur varie avec le centre, donc le début ne peut plus être tiré dans `[first − w + 1, last]`.
+      - Le repli pour les employés infaisables est compris dans la réparation : une violation structurelle déclenche aussi la libération d'employés entiers.
+    - [ ] **Série `bench3_fenetre_k24`** (configurations prêtes, serveur) : 21 graines au budget 330, avec la fenêtre (K = 24), la réparation par 1 employé et la recherche libre. Bases : `bench3_libre_k1` (même chose sans la fenêtre) et `bench3_base_budget`. Si le budget le permet, aussi K = 16 et K = 28.
+      - Essai de la graine 0 au Mac, au budget 60 : coût **21** avec la fenêtre, contre 40 pour `bench3_libre_k1` au même budget (l'optimum est 16 ; la base s00 finit à 30 avec 330 unités). Sur 324 appels, seulement 26 sont des fenêtres : les enfants et les mutants ont presque toujours des cellules découvertes, donc on les répare. Une fenêtre améliore presque toujours (24 sur 26), pour 0,2 à 0,6 unité.
+  - [ ] **Hybride et ALNS**, après la fenêtre seule : mélanger les voisinages (employés et fenêtre), puis les choisir selon leurs succès (recherche à grand voisinage adaptative). C'est la suite naturelle de la taille adaptative.
+  - [ ] **Guidé par la couverture :** paramètre `window_choice = cost_weighted` de la fenêtre. Probabilité proportionnelle au coût de la fenêtre, plus un plancher. Série comparée à la fenêtre uniforme.
+  - [ ] **Taille adaptative :** augmenter k en cas de stagnation, le ramener en cas d'amélioration.
 - [ ] **Portefeuille dans les sous-problèmes :**
   - `threads` > 1 dans `SolverAdapter`, avec l'effort compté en CPU ;
   - ça rendrait peut-être les voisinages 3 et 4 utilisables ;

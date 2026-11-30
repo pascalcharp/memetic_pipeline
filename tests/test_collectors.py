@@ -19,9 +19,10 @@ from datetime import timedelta
 
 from src.ga.chromosome import BlockEncoding, BlockGene, BlockGenome
 from src.ga.individual import Individu
-from src.memetic.local_search import LocalSearchResult
+from src.memetic.local_search import LocalSearchResult, Release
 from src.memetic.solver import SolveOutcome, SolverStatistics
 from src.model.evaluation import CostBreakdown
+from src.model.shift_rules import ModelVariableNames
 from src.observability.collectors import (
     CollectorDefaults,
     CollectorError,
@@ -39,6 +40,8 @@ from src.observability.collectors import (
     Scopes,
     SolverEffortCollector,
     SolverEffortFields,
+    SubproblemSizeCollector,
+    SubproblemSizeFields,
 )
 from src.observability.events import (
     Converged,
@@ -104,11 +107,13 @@ def local_search_done(
         feasible_before: bool = True,
         feasible_after: bool = True,
         statistics: SolverStatistics = SolverStatistics(),
+        release: Release = Release.of_employees(frozenset()),
+        outcome: SolveOutcome = SolveOutcome.FEASIBLE,
 ) -> LocalSearchDone:
     result = LocalSearchResult(
         horaire=single(REFERENCE_SHIFT),
-        outcome=SolveOutcome.FEASIBLE,
-        freed_employees=frozenset(),
+        outcome=outcome,
+        release=release,
         statistics=statistics,
     )
     return LocalSearchDone(
@@ -153,7 +158,7 @@ def scenario_events() -> list[Event]:
 def all_collectors() -> list[MetricCollector]:
     period_count = synthetic_instance(EMPLOYEE_COUNT).period_count
     return [CostStatisticsCollector(), DiversityCollector(period_count), FeasibilityRateCollector(),
-            SolverEffortCollector()]
+            SolverEffortCollector(), SubproblemSizeCollector()]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -210,6 +215,7 @@ class TestCommonRules(unittest.TestCase):
             DiversityCollector: RecordNames.DIVERSITY,
             FeasibilityRateCollector: RecordNames.FEASIBILITY_RATES,
             SolverEffortCollector: RecordNames.SOLVER_EFFORT,
+            SubproblemSizeCollector: RecordNames.SUBPROBLEM_SIZES,
         }
         for collector in all_collectors():
             with self.subTest(collector=type(collector).__name__):
@@ -544,6 +550,112 @@ class TestSolverEffortCollector(unittest.TestCase):
                 0.25,
                 places=PLACES,
             )
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Taille des sous-problèmes (étape 10k ; tests écrits par Claude)
+# ---------------------------------------------------------------------------------------------------------------------
+
+# Un employé entier (9 variables), deux employés entiers (18), et une libération partielle : 2 jalons et 1 activité
+# de l'employé 1 (3 variables).
+ONE_EMPLOYEE: Release = Release.of_employees(frozenset({1}))
+TWO_EMPLOYEES: Release = Release.of_employees(frozenset({1, 2}))
+PARTIAL: Release = Release(employees=frozenset(), milestones=frozenset({(1, ModelVariableNames.START), (1, ModelVariableNames.END)}),
+                           activities=frozenset({(1, 1)}))
+
+
+class TestSubproblemSizeCollector(unittest.TestCase):
+
+    def events(self) -> list[Event]:
+        population = (labeled_individual("A", FEASIBLE_COST),)
+        return [
+            RunStarted(master_seed=SEED, population_size=1, crossover_count=1, mutation_count=1),
+            local_search_done(0, Origins.INITIALIZATION, None, False, True, release=TWO_EMPLOYEES,
+                              statistics=SolverStatistics(failures=4, propagations=40, deterministic_time=2.0)),
+            GenerationEnded(generation=0, population=population),
+            local_search_done(1, Origins.CROSSOVER, CROSSOVER_NAME, False, False, release=TWO_EMPLOYEES,
+                              outcome=SolveOutcome.NO_SOLUTION,
+                              statistics=SolverStatistics(failures=6, propagations=60, deterministic_time=5.0)),
+            local_search_done(1, Origins.MUTATION, MUTATION_NAME, release=ONE_EMPLOYEE,
+                              statistics=SolverStatistics(failures=1, propagations=10, deterministic_time=0.25)),
+            local_search_done(1, Origins.MUTATION, MUTATION_NAME, False, True, release=ONE_EMPLOYEE,
+                              statistics=SolverStatistics(failures=2, propagations=None, deterministic_time=0.5)),
+            GenerationEnded(generation=1, population=population),
+            local_search_done(2, Origins.MUTATION, MUTATION_NAME, release=PARTIAL, outcome=SolveOutcome.OPTIMAL),
+            GenerationEnded(generation=2, population=population),
+            RunEnded(generations=2, best=population[0]),
+        ]
+
+    def records(self) -> list[dict]:
+        return records_of(SubproblemSizeCollector(), self.events())
+
+    def by_group(self) -> dict[tuple[str, int], dict]:
+        return {(r[SubproblemSizeFields.ORIGIN], r[SubproblemSizeFields.FREED_VARIABLES]): r for r in self.records()}
+
+    def test_givenGenerations_whenGenerationEnded_thenNoRecordBeforeTheEndOfTheRun(self) -> None:
+        collector = SubproblemSizeCollector()
+        for event in self.events()[:-1]:
+            with self.subTest(event=type(event).__name__):
+                self.assertEqual(collector.on_event(event), [])
+
+    def test_givenRunEnded_whenObserved_thenOneCumulativeRecordPerOriginAndSize(self) -> None:
+        records = self.records()
+        self.assertEqual(set(self.by_group()), {
+            (Origins.INITIALIZATION.value, 18), (Origins.CROSSOVER.value, 18),
+            (Origins.MUTATION.value, 9), (Origins.MUTATION.value, 3),
+        })
+        for record in records:
+            self.assertEqual(record[RecordFields.SCOPE], Scopes.CUMULATIVE)
+            self.assertEqual(record[RecordFields.GENERATION], 2)
+
+    def test_givenGroups_whenRunEnded_thenSortedByOriginThenBySize(self) -> None:
+        keys = [(r[SubproblemSizeFields.ORIGIN], r[SubproblemSizeFields.FREED_VARIABLES]) for r in self.records()]
+        self.assertEqual(keys, sorted(keys))
+        mutation_sizes = [size for origin, size in keys if origin == Origins.MUTATION.value]
+        self.assertEqual(mutation_sizes, [3, 9])
+
+    def test_givenCallsOfOneGroup_whenRunEnded_thenEffortIsSummedIgnoringNone(self) -> None:
+        record = self.by_group()[(Origins.MUTATION.value, 9)]
+        self.assertEqual(record[SolverEffortFields.CALLS], 2)
+        self.assertEqual(record[SolverEffortFields.FAILURES], 3)
+        self.assertEqual(record[SolverEffortFields.PROPAGATIONS], 10)
+        self.assertAlmostEqual(record[SolverEffortFields.DETERMINISTIC_TIME], 0.75, places=PLACES)
+        self.assertIsNone(record[SolverEffortFields.NODES])
+
+    def test_givenGroupWithoutReportedStatistics_whenRunEnded_thenStatisticsAreNone(self) -> None:
+        record = self.by_group()[(Origins.MUTATION.value, 3)]
+        self.assertEqual(record[SolverEffortFields.CALLS], 1)
+        for field in (SolverEffortFields.NODES, SolverEffortFields.FAILURES, SolverEffortFields.PROPAGATIONS,
+                      SolverEffortFields.SOLVE_TIME_SECONDS, SolverEffortFields.DETERMINISTIC_TIME):
+            self.assertIsNone(record[field])
+
+    def test_givenOutcomesAndCosts_whenRunEnded_thenSolutionsImprovementsAndFeasibilityAreCounted(self) -> None:
+        groups = self.by_group()
+        # Faisable → faisable, même coût : solution, mais pas d'amélioration ; infaisable → faisable : amélioration.
+        mutation = groups[(Origins.MUTATION.value, 9)]
+        self.assertEqual((mutation[SubproblemSizeFields.SOLUTIONS], mutation[SubproblemSizeFields.IMPROVED],
+                          mutation[SubproblemSizeFields.FEASIBLE_AFTER]), (2, 1, 2))
+        # Sans solution, l'horaire reste infaisable.
+        crossover = groups[(Origins.CROSSOVER.value, 18)]
+        self.assertEqual((crossover[SubproblemSizeFields.SOLUTIONS], crossover[SubproblemSizeFields.IMPROVED],
+                          crossover[SubproblemSizeFields.FEASIBLE_AFTER]), (0, 0, 0))
+
+    def test_givenInitializationCalls_whenRunEnded_thenTheyFormTheirOwnGroups(self) -> None:
+        record = self.by_group()[(Origins.INITIALIZATION.value, 18)]
+        self.assertEqual(record[SolverEffortFields.CALLS], 1)
+        self.assertAlmostEqual(record[SolverEffortFields.DETERMINISTIC_TIME], 2.0, places=PLACES)
+
+    def test_givenRunStarted_whenNewRunBegins_thenGroupsAreReset(self) -> None:
+        collector = SubproblemSizeCollector()
+        population = (labeled_individual("A", FEASIBLE_COST),)
+        for event in self.events():
+            collector.on_event(event)
+        collector.on_event(RunStarted(master_seed=SEED, population_size=1, crossover_count=0, mutation_count=1))
+        collector.on_event(local_search_done(1, Origins.MUTATION, MUTATION_NAME, release=ONE_EMPLOYEE))
+        records = collector.on_event(RunEnded(generations=1, best=population[0]))
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0][SolverEffortFields.CALLS], 1)
+        self.assertEqual(records[0][SubproblemSizeFields.FREED_VARIABLES], 9)
+
 
 class TestInvalidCollectorPopulation(unittest.TestCase):
     """Vérifie que les collecteurs refusent les populations invalides."""

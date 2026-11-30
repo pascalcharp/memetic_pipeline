@@ -39,7 +39,7 @@ from src.memetic.assembly import AssemblyDefaults, AssemblySettings, build_block
 from src.memetic.catalog import StrategyChoice, StrategyChoices, StrategyNames
 from src.memetic.config import MemeticConfig
 from src.memetic.engine import Memetic, MemeticResult
-from src.memetic.local_search import MiniZincLocalSolver, RandomEmployeesNeighborhood
+from src.memetic.local_search import InvalidNeighborhoodError, MiniZincLocalSolver, RandomEmployeesNeighborhood
 from src.memetic.solver import CpSatAdapter, DeterministicTimeLimit, ModelVariants, SolverDefaults
 from src.memetic.termination import GenerationLimit
 from src.model.evaluation import CostEvaluator
@@ -183,6 +183,16 @@ class TestAssembly(unittest.TestCase):
         self.assertEqual(local_solver.feasible_adapter.model, ModelVariants.REFERENCE)
         self.assertEqual(local_solver.feasible_adapter.options, local_solver.adapter.options)
 
+    def test_givenFreeSearch_whenBuilding_thenBothAdaptersUseIt(self) -> None:
+        # Étape 10k (test écrit par Claude).
+        self.assertFalse(self.config.local_solver.adapter.options.free_search)
+        settings = dataclasses.replace(CUSTOM_SETTINGS, free_search=True, hard_model_when_feasible=True)
+        local_solver = build_block_memetic_config(self.instance, settings).local_solver
+        self.assertTrue(local_solver.adapter.options.free_search)
+        self.assertTrue(local_solver.feasible_adapter.options.free_search)
+        self.assertEqual(local_solver.adapter.options.limit,
+                         DeterministicTimeLimit(CUSTOM_SETTINGS.deterministic_time_units))
+
     def test_givenChosenMutation_whenBuilding_thenTheCatalogCreatesItAndTheConfigIsValid(self) -> None:
         strategies = StrategyChoices(mutation=StrategyChoice(StrategyNames.ACTIVITY))
         config = build_block_memetic_config(self.instance, CUSTOM_SETTINGS, strategies=strategies)
@@ -195,6 +205,19 @@ class TestAssembly(unittest.TestCase):
         config = build_block_memetic_config(self.instance, CUSTOM_SETTINGS, strategies=StrategyChoices())
         self.assertIsInstance(config.crossover, type(self.config.crossover))
         self.assertIsInstance(config.mutation, type(self.config.mutation))
+        self.assertIsInstance(config.local_solver.neighborhood, type(self.config.local_solver.neighborhood))
+
+    def test_givenNeighborhoodChosenByName_whenBuilding_thenCatalogNeighborhoodWithTheSettingsSize(self) -> None:
+        strategies = StrategyChoices(neighborhood=StrategyChoice(StrategyNames.RANDOM_EMPLOYEES))
+        config = build_block_memetic_config(self.instance, CUSTOM_SETTINGS, strategies=strategies)
+        neighborhood = config.local_solver.neighborhood
+        self.assertIsInstance(neighborhood, RandomEmployeesNeighborhood)
+        self.assertIs(neighborhood.instance, self.instance)
+        self.assertEqual(neighborhood.size, CUSTOM_SETTINGS.neighborhood_size)
+
+    def test_givenNegativeNeighborhoodSize_whenBuilding_thenInvalidNeighborhoodError(self) -> None:
+        with self.assertRaises(InvalidNeighborhoodError):
+            build_block_memetic_config(self.instance, AssemblySettings(neighborhood_size=-1))
 
     def test_givenNoDispatcher_whenBuilding_thenEachConfigHasItsOwnHub(self) -> None:
         first = build_block_memetic_config(self.instance)
