@@ -146,6 +146,12 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - k = 3 : gain moyen de 3,6 contre 1,4 ;
     - libération partielle de 30 variables : 9 réussites sur 10 contre 5, gain moyen de 8,0 contre 3,1.
   - [ ] **Recherche libre, séries :** k = 3 avec recherche libre contre `bench3_base_budget`, au budget 330 (21 graines). Peut-être aussi k = 2.
+    - Configurations prêtes, sur le serveur, à comparer avec `compare_at_budget` :
+      - `bench3_libre_k1` : recherche libre seule, k = 1 ;
+      - `bench3_libre_k3` : recherche libre et k = 3.
+    - Essai de la graine 0 au Mac :
+      - k = 1 : environ 3 unités par génération (la base : 4 à 16), coût 49 à la génération 12 ;
+      - k = 3 : environ 65 unités par génération (initialisation 75 unités, appels près du plafond de 5), coût 23 après 2 générations (environ 200 unités ; la base s00 finit à 30 avec 330 unités). Il faut donc s'attendre à 4 ou 5 générations seulement.
   - [ ] **Taille des sous-problèmes :** ajouter `freed_variable_count` (`Release.freed_variable_count`) aux événements `LocalSearchDone`, et donc aux résultats, pour relier l'effort par appel à la taille du sous-problème.
   - [ ] **Fenêtre temporelle, `TimeWindowNeighborhood` :** design revu le 2026-11-29 (décisions de Pascal).
     - Constat : sur bench_3, tous les quarts couvrent les périodes 14 à 36. Libérer les employés qui chevauchent la fenêtre (design de l'archive, 5b) reviendrait à tout libérer.
