@@ -1401,5 +1401,5 @@ Suite complète verte (870 tests).
 
 **Décisions pour `TimeWindowNeighborhood`** (TASKS.md)
 - Cible K = 24 variables au départ.
-- Repli par la couverture, proposé et à confirmer par Pascal : des employés entiers si l'horaire a des cellules découvertes, une fenêtre sinon.
+- Repli par la couverture, confirmé par Pascal : des employés entiers si l'horaire a des cellules découvertes, une fenêtre sinon.
 - Série contre `bench3_base_budget`, puis peut-être K = 16 et K = 28.
