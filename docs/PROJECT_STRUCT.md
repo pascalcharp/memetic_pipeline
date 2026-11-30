@@ -37,13 +37,15 @@ memetic_pipeline/
 │   │   ├── analyze_bench3_base_prolongee.py, bench3_base_prolongee.md # 10k : configuration économique de 26 à 80 générations, courbe coût / effort
 │   │   ├── bench3_arret_effort.md                                     # 10k : validation de l'arrêt à l'effort (EffortBudget) contre la base prolongée
 │   │   ├── compare_at_budget.py   # 10k : un levier contre sa base, graine par graine, à budget d'effort égal (générique)
-│   │   └── bench3_modele_dur.md   # 10k : modèle dur sur les individus faisables contre la base à budget égal (bench3_base_budget)
+│   │   ├── bench3_modele_dur.md   # 10k : modèle dur sur les individus faisables contre la base à budget égal (bench3_base_budget)
+│   │   └── analyze_window_calibration.py, bench3_calibration_fenetre.md # 10k : calibration de la fenêtre temporelle, effort et réussite selon la taille du sous-problème
 │   ├── config/                 # Configurations JSON des expériences (description, instance, paramètres, stratégies), une série par répertoire
 │   │   ├── <série>/            # Un répertoire par série (bench2_*, bench3_*, dont bench3_cpsat_alone/ pour run_cpsat_alone)
 │   │   ├── xavier_bench_p<population>_<instance>.json # Série de Xavier : population de 1 à 100 × bench_1 à bench_5 (seul bench_1 exécuté)
 │   │   └── integration_bench1.json # Configuration de base : les réglages de la 9-intégration sur bench_1
 │   ├── drivers/                # Scripts de pilotage des expériences
 │   │   ├── __init__.py
+│   │   ├── calibrate_window.py # Calibration de la fenêtre temporelle sur bench_3 : fenêtres et employés entiers, recherche libre (étape 10k)
 │   │   ├── run_cpsat_alone.py  # Témoin CP-SAT seul : instance complète, 1 thread, toutes les solutions intermédiaires avec leur effort (étape 10g)
 │   │   └── run_experiment.py   # Script d'expériences : configuration JSON → exécution mesurée → résultats JSON et entrée d'EXPLOG.md (étape 10a)
 │   └── results/                # Résultats JSON, un répertoire par jour (AAAA-MM-JJ/)
@@ -117,6 +119,7 @@ memetic_pipeline/
 │   ├── test_analyze_bench3_cpsat_alone.py # Analyse « CP-SAT seul à effort égal » (étape 10g) sur des données construites
 │   ├── test_analyze_bench3_base_prolongee.py # Analyse de la base prolongée (étape 10k) sur des données construites
 │   ├── test_compare_at_budget.py # Comparaison à budget égal (étape 10k) sur des données construites
+│   ├── test_calibrate_window.py # Calibration de la fenêtre (étape 10k) : variables libérées par une fenêtre, placement, cas, tableaux, un appel à CP-SAT
 │   ├── test_run_experiment.py  # Script d'expériences (étapes 10a, 10c) : configuration et stratégies, chemins, résultats, journal, exécution courte sur bench_1
 │   ├── test_registry.py        # Registre (étapes 7a, 10c) : enregistrement et création par nom, vérification des paramètres, compatibilité opérateur / encodage
 │   ├── test_selection.py       # Sélection (étape 7a) : check_selectable, tournoi, tirage uniforme, reproductibilité
