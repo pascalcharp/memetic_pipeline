@@ -21417,3 +21417,603 @@ est terminee.
 - **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
 - **Effort cumulé du solveur** : 108 appels ; failures 563435 ; propagations 588043759 ; nodes non rapporté ; temps déterministe 377.622 ; temps de résolution 424.9 s (non déterministe)
 - Durée de l'exécution : 474.7 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 12:56 — bench2_portefeuille_s00
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_2, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_portefeuille_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench2_portefeuille_s00_125644.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 38** (optimum prouvé) ; 6 solutions intermédiaires
+- **Effort du solveur** : propagations 23917 ; failures 3 ; temps de résolution 1.1 s (non déterministe)
+- Temps CPU total des processus enfants : 8.872212 s
+- Durée de l'exécution : 1.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench2_portefeuille_s01
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_2, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_portefeuille_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench2_portefeuille_s01_125646.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 38** (optimum prouvé) ; 5 solutions intermédiaires
+- **Effort du solveur** : propagations 0 ; failures 0 ; temps de résolution 0.7 s (non déterministe)
+- Temps CPU total des processus enfants : 5.376966 s
+- Durée de l'exécution : 0.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench2_portefeuille_s02
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_2, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_portefeuille_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench2_portefeuille_s02_125647.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 38** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 23758 ; failures 0 ; temps de résolution 1.1 s (non déterministe)
+- Temps CPU total des processus enfants : 8.517852 s
+- Durée de l'exécution : 1.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench2_portefeuille_s03
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_2, graine 3
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_portefeuille_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench2_portefeuille_s03_125649.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 3 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 38** (optimum prouvé) ; 7 solutions intermédiaires
+- **Effort du solveur** : propagations 0 ; failures 0 ; temps de résolution 1.1 s (non déterministe)
+- Temps CPU total des processus enfants : 8.925792 s
+- Durée de l'exécution : 1.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench2_portefeuille_s04
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_2, graine 4
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_portefeuille_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench2_portefeuille_s04_125651.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 4 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 38** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 19367 ; failures 0 ; temps de résolution 0.9 s (non déterministe)
+- Temps CPU total des processus enfants : 7.244263999999999 s
+- Durée de l'exécution : 1.0 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench3_portefeuille_s00
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_3, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_portefeuille_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench3_portefeuille_s00_125652.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 16** (optimum prouvé) ; 25 solutions intermédiaires
+- **Effort du solveur** : propagations 367423 ; failures 0 ; temps de résolution 1.1 s (non déterministe)
+- Temps CPU total des processus enfants : 6.880070000000001 s
+- Durée de l'exécution : 1.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench3_portefeuille_s01
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_3, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_portefeuille_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench3_portefeuille_s01_125654.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 16** (optimum prouvé) ; 30 solutions intermédiaires
+- **Effort du solveur** : propagations 128334 ; failures 0 ; temps de résolution 1.8 s (non déterministe)
+- Temps CPU total des processus enfants : 11.785597 s
+- Durée de l'exécution : 2.0 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench3_portefeuille_s02
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_3, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_portefeuille_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench3_portefeuille_s02_125656.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 16** (optimum prouvé) ; 30 solutions intermédiaires
+- **Effort du solveur** : propagations 131561 ; failures 0 ; temps de résolution 1.0 s (non déterministe)
+- Temps CPU total des processus enfants : 6.401984999999999 s
+- Durée de l'exécution : 1.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench3_portefeuille_s03
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_3, graine 3
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_portefeuille_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench3_portefeuille_s03_125658.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 3 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 16** (optimum prouvé) ; 22 solutions intermédiaires
+- **Effort du solveur** : propagations 456090 ; failures 0 ; temps de résolution 1.0 s (non déterministe)
+- Temps CPU total des processus enfants : 6.054517 s
+- Durée de l'exécution : 1.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 12:56 — bench3_portefeuille_s04
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_3, graine 4
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_portefeuille_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench3_portefeuille_s04_125659.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 4 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 16** (optimum prouvé) ; 25 solutions intermédiaires
+- **Effort du solveur** : propagations 519255 ; failures 0 ; temps de résolution 1.5 s (non déterministe)
+- Temps CPU total des processus enfants : 10.174585 s
+- Durée de l'exécution : 1.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:01 — bench4_portefeuille_s00
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_4, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_portefeuille_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench4_portefeuille_s00_130133.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 10** (optimum prouvé) ; 29 solutions intermédiaires
+- **Effort du solveur** : propagations 863197 ; failures 0 ; temps de résolution 1.8 s (non déterministe)
+- Temps CPU total des processus enfants : 12.387906000000001 s
+- Durée de l'exécution : 2.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:01 — bench5_portefeuille_s00
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_5, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_portefeuille_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench5_portefeuille_s00_130136.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 267** (optimum prouvé) ; 31 solutions intermédiaires
+- **Effort du solveur** : propagations 3670912 ; failures 0 ; temps de résolution 53.8 s (non déterministe)
+- Temps CPU total des processus enfants : 425.0922350000001 s
+- Durée de l'exécution : 54.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:24 — bench4_portefeuille_s01
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_4, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_portefeuille_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench4_portefeuille_s01_132425.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 10** (optimum prouvé) ; 22 solutions intermédiaires
+- **Effort du solveur** : propagations 187404 ; failures 0 ; temps de résolution 1.7 s (non déterministe)
+- Temps CPU total des processus enfants : 11.410854999999998 s
+- Durée de l'exécution : 2.0 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:24 — bench4_portefeuille_s02
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_4, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_portefeuille_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench4_portefeuille_s02_132427.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 10** (optimum prouvé) ; 27 solutions intermédiaires
+- **Effort du solveur** : propagations 234960 ; failures 0 ; temps de résolution 1.3 s (non déterministe)
+- Temps CPU total des processus enfants : 8.307779000000002 s
+- Durée de l'exécution : 1.6 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:24 — bench4_portefeuille_s03
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_4, graine 3
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_portefeuille_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench4_portefeuille_s03_132429.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 3 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 10** (optimum prouvé) ; 17 solutions intermédiaires
+- **Effort du solveur** : propagations 1971848 ; failures 0 ; temps de résolution 1.4 s (non déterministe)
+- Temps CPU total des processus enfants : 9.406634 s
+- Durée de l'exécution : 1.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:24 — bench4_portefeuille_s04
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_4, graine 4
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_portefeuille_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench4_portefeuille_s04_132432.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 4 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 10** (optimum prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 1698592 ; failures 0 ; temps de résolution 1.5 s (non déterministe)
+- Temps CPU total des processus enfants : 10.069721999999999 s
+- Durée de l'exécution : 1.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:24 — bench5_portefeuille_s01
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_5, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_portefeuille_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench5_portefeuille_s01_132434.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 267** (optimum prouvé) ; 33 solutions intermédiaires
+- **Effort du solveur** : propagations 302496 ; failures 0 ; temps de résolution 30.2 s (non déterministe)
+- Temps CPU total des processus enfants : 237.24007 s
+- Durée de l'exécution : 30.6 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:25 — bench5_portefeuille_s02
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_5, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_portefeuille_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench5_portefeuille_s02_132505.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 267** (optimum prouvé) ; 40 solutions intermédiaires
+- **Effort du solveur** : propagations 274844 ; failures 0 ; temps de résolution 61.0 s (non déterministe)
+- Temps CPU total des processus enfants : 481.733135 s
+- Durée de l'exécution : 61.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:26 — bench5_portefeuille_s03
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_5, graine 3
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_portefeuille_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench5_portefeuille_s03_132606.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 3 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 267** (optimum prouvé) ; 34 solutions intermédiaires
+- **Effort du solveur** : propagations 1079416 ; failures 0 ; temps de résolution 60.5 s (non déterministe)
+- Temps CPU total des processus enfants : 477.879952 s
+- Durée de l'exécution : 60.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:27 — bench5_portefeuille_s04
+
+Temoin fort CP-SAT, portefeuille 8 threads, bench_5, graine 4
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_portefeuille_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench5_portefeuille_s04_132708.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 4 ; 8 thread ; limite déterministe 3000.0
+- **Meilleur coût : 267** (optimum prouvé) ; 35 solutions intermédiaires
+- **Effort du solveur** : propagations 1482111 ; failures 0 ; temps de résolution 32.4 s (non déterministe)
+- Temps CPU total des processus enfants : 254.20698 s
+- Durée de l'exécution : 32.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:42 — bench2_interleave_s00
+
+CP-SAT portefeuille monothread deterministe, bench_2, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_interleave_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench2_interleave_s00_134213.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 7.7 s (non déterministe)
+- Temps CPU total des processus enfants : 7.812966 s
+- Durée de l'exécution : 7.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:42 — bench2_interleave_s01
+
+CP-SAT portefeuille monothread deterministe, bench_2, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_interleave_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench2_interleave_s01_134221.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 3.6 s (non déterministe)
+- Temps CPU total des processus enfants : 3.7071 s
+- Durée de l'exécution : 3.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:42 — bench2_interleave_s02
+
+CP-SAT portefeuille monothread deterministe, bench_2, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_interleave_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench2_interleave_s02_134225.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 8.3 s (non déterministe)
+- Temps CPU total des processus enfants : 8.333746999999999 s
+- Durée de l'exécution : 8.4 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:42 — bench3_interleave_s00
+
+CP-SAT portefeuille monothread deterministe, bench_3, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_interleave_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench3_interleave_s00_134234.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 21183151 ; failures 23581 ; temps de résolution 26.6 s (non déterministe)
+- Temps CPU total des processus enfants : 26.732135 s
+- Durée de l'exécution : 26.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:43 — bench3_interleave_s01
+
+CP-SAT portefeuille monothread deterministe, bench_3, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_interleave_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench3_interleave_s01_134301.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 17** (non prouvé) ; 14 solutions intermédiaires
+- **Effort du solveur** : propagations 21183151 ; failures 23581 ; temps de résolution 27.2 s (non déterministe)
+- Temps CPU total des processus enfants : 27.348746 s
+- Durée de l'exécution : 27.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:43 — bench3_interleave_s02
+
+CP-SAT portefeuille monothread deterministe, bench_3, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench3_interleave_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench3_interleave_s02_134329.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 21183151 ; failures 23581 ; temps de résolution 25.4 s (non déterministe)
+- Temps CPU total des processus enfants : 25.55573 s
+- Durée de l'exécution : 25.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:43 — bench4_interleave_s00
+
+CP-SAT portefeuille monothread deterministe, bench_4, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_interleave_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench4_interleave_s00_134355.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 21006355 ; failures 26301 ; temps de résolution 28.3 s (non déterministe)
+- Temps CPU total des processus enfants : 28.40523 s
+- Durée de l'exécution : 28.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:44 — bench4_interleave_s01
+
+CP-SAT portefeuille monothread deterministe, bench_4, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_interleave_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench4_interleave_s01_134424.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 21006356 ; failures 26301 ; temps de résolution 30.1 s (non déterministe)
+- Temps CPU total des processus enfants : 30.190748000000003 s
+- Durée de l'exécution : 30.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:44 — bench4_interleave_s02
+
+CP-SAT portefeuille monothread deterministe, bench_4, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_interleave_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench4_interleave_s02_134455.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 21006356 ; failures 26301 ; temps de résolution 29.6 s (non déterministe)
+- Temps CPU total des processus enfants : 29.776788 s
+- Durée de l'exécution : 29.9 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:45 — bench5_interleave_s00
+
+CP-SAT portefeuille monothread deterministe, bench_5, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_interleave_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench5_interleave_s00_134526.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 277** (non prouvé) ; 60 solutions intermédiaires
+- **Effort du solveur** : propagations 33842732 ; failures 16096 ; temps de résolution 30.7 s (non déterministe)
+- Temps CPU total des processus enfants : 30.942290000000003 s
+- Durée de l'exécution : 31.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:45 — bench5_interleave_s01
+
+CP-SAT portefeuille monothread deterministe, bench_5, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_interleave_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench5_interleave_s01_134557.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 280** (non prouvé) ; 49 solutions intermédiaires
+- **Effort du solveur** : propagations 32983130 ; failures 15511 ; temps de résolution 32.1 s (non déterministe)
+- Temps CPU total des processus enfants : 32.288776 s
+- Durée de l'exécution : 32.4 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:46 — bench5_interleave_s02
+
+CP-SAT portefeuille monothread deterministe, bench_5, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_interleave_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench5_interleave_s02_134630.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 30.0
+- **Meilleur coût : 275** (non prouvé) ; 52 solutions intermédiaires
+- **Effort du solveur** : propagations 33576323 ; failures 16328 ; temps de résolution 30.0 s (non déterministe)
+- Temps CPU total des processus enfants : 30.222198000000002 s
+- Durée de l'exécution : 30.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:47 — bench2_classique_reference_s00
+
+CP-SAT classique monothread, bench_2, reference, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_classique_reference_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench2_classique_reference_s00_134701.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 38** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 38511321 ; failures 640940 ; temps de résolution 31.6 s (non déterministe)
+- Temps CPU total des processus enfants : 31.586834 s
+- Durée de l'exécution : 31.7 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:47 — bench2_classique_reference_s01
+
+CP-SAT classique monothread, bench_2, reference, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_classique_reference_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench2_classique_reference_s01_134733.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 38** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 37063219 ; failures 601078 ; temps de résolution 30.7 s (non déterministe)
+- Temps CPU total des processus enfants : 30.675071 s
+- Durée de l'exécution : 30.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:48 — bench2_classique_reference_s02
+
+CP-SAT classique monothread, bench_2, reference, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_classique_reference_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench2_classique_reference_s02_134804.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 38** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 39063594 ; failures 631743 ; temps de résolution 31.3 s (non déterministe)
+- Temps CPU total des processus enfants : 31.227518999999997 s
+- Durée de l'exécution : 31.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:48 — bench2_classique_relaxed_s00
+
+CP-SAT classique monothread, bench_2, relaxed, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_classique_relaxed_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench2_classique_relaxed_s00_134836.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `relaxed` ; graine 0 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 38** (non prouvé) ; 217 solutions intermédiaires
+- **Effort du solveur** : propagations 25519821 ; failures 156954 ; temps de résolution 23.1 s (non déterministe)
+- Temps CPU total des processus enfants : 23.100166 s
+- Durée de l'exécution : 23.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:49 — bench2_classique_relaxed_s01
+
+CP-SAT classique monothread, bench_2, relaxed, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_classique_relaxed_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench2_classique_relaxed_s01_134900.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `relaxed` ; graine 1 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 38** (non prouvé) ; 200 solutions intermédiaires
+- **Effort du solveur** : propagations 20394280 ; failures 175258 ; temps de résolution 23.0 s (non déterministe)
+- Temps CPU total des processus enfants : 23.071252 s
+- Durée de l'exécution : 23.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:49 — bench2_classique_relaxed_s02
+
+CP-SAT classique monothread, bench_2, relaxed, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench2_classique_relaxed_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench2_classique_relaxed_s02_134924.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `relaxed` ; graine 2 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 38** (non prouvé) ; 200 solutions intermédiaires
+- **Effort du solveur** : propagations 19002252 ; failures 151312 ; temps de résolution 21.6 s (non déterministe)
+- Temps CPU total des processus enfants : 21.690471 s
+- Durée de l'exécution : 21.8 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:49 — bench4_classique_reference_s00
+
+CP-SAT classique monothread, bench_4, reference, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_classique_reference_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench4_classique_reference_s00_134946.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 2585056 ; failures 341 ; temps de résolution 17.8 s (non déterministe)
+- Temps CPU total des processus enfants : 17.980689 s
+- Durée de l'exécution : 18.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:50 — bench4_classique_reference_s01
+
+CP-SAT classique monothread, bench_4, reference, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_classique_reference_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench4_classique_reference_s01_135004.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 2572230 ; failures 316 ; temps de résolution 17.6 s (non déterministe)
+- Temps CPU total des processus enfants : 17.824146000000002 s
+- Durée de l'exécution : 17.9 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:50 — bench4_classique_reference_s02
+
+CP-SAT classique monothread, bench_4, reference, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_classique_reference_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench4_classique_reference_s02_135023.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 2618074 ; failures 371 ; temps de résolution 17.9 s (non déterministe)
+- Temps CPU total des processus enfants : 18.11799 s
+- Durée de l'exécution : 18.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:50 — bench4_classique_relaxed_s00
+
+CP-SAT classique monothread, bench_4, relaxed, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_classique_relaxed_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench4_classique_relaxed_s00_135041.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `relaxed` ; graine 0 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 201000000** (non prouvé) ; 13 solutions intermédiaires
+- **Effort du solveur** : propagations 68179084 ; failures 152 ; temps de résolution 16.8 s (non déterministe)
+- Temps CPU total des processus enfants : 17.00649 s
+- Durée de l'exécution : 17.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:50 — bench4_classique_relaxed_s01
+
+CP-SAT classique monothread, bench_4, relaxed, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_classique_relaxed_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench4_classique_relaxed_s01_135059.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `relaxed` ; graine 1 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 207000000** (non prouvé) ; 12 solutions intermédiaires
+- **Effort du solveur** : propagations 63123453 ; failures 158 ; temps de résolution 16.6 s (non déterministe)
+- Temps CPU total des processus enfants : 16.870532 s
+- Durée de l'exécution : 16.9 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:51 — bench4_classique_relaxed_s02
+
+CP-SAT classique monothread, bench_4, relaxed, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench4_classique_relaxed_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench4_classique_relaxed_s02_135116.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `relaxed` ; graine 2 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 201000000** (non prouvé) ; 13 solutions intermédiaires
+- **Effort du solveur** : propagations 68166344 ; failures 191 ; temps de résolution 16.8 s (non déterministe)
+- Temps CPU total des processus enfants : 17.010774 s
+- Durée de l'exécution : 17.1 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:51 — bench5_classique_reference_s00
+
+CP-SAT classique monothread, bench_5, reference, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_classique_reference_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench5_classique_reference_s00_135134.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 4722648 ; failures 205 ; temps de résolution 15.9 s (non déterministe)
+- Temps CPU total des processus enfants : 16.115506000000003 s
+- Durée de l'exécution : 16.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:51 — bench5_classique_reference_s01
+
+CP-SAT classique monothread, bench_5, reference, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_classique_reference_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench5_classique_reference_s01_135151.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 4718075 ; failures 202 ; temps de résolution 16.0 s (non déterministe)
+- Temps CPU total des processus enfants : 16.261998 s
+- Durée de l'exécution : 16.3 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:52 — bench5_classique_reference_s02
+
+CP-SAT classique monothread, bench_5, reference, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_classique_reference_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench5_classique_reference_s02_135207.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 4705295 ; failures 195 ; temps de résolution 15.8 s (non déterministe)
+- Temps CPU total des processus enfants : 16.105403000000003 s
+- Durée de l'exécution : 16.2 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:52 — bench5_classique_relaxed_s00
+
+CP-SAT classique monothread, bench_5, relaxed, graine 0
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_classique_relaxed_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench5_classique_relaxed_s00_135224.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `relaxed` ; graine 0 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 175001000** (non prouvé) ; 12 solutions intermédiaires
+- **Effort du solveur** : propagations 80613453 ; failures 80 ; temps de résolution 16.2 s (non déterministe)
+- Temps CPU total des processus enfants : 16.443111 s
+- Durée de l'exécution : 16.5 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:52 — bench5_classique_relaxed_s01
+
+CP-SAT classique monothread, bench_5, relaxed, graine 1
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_classique_relaxed_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench5_classique_relaxed_s01_135241.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `relaxed` ; graine 1 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 175001000** (non prouvé) ; 12 solutions intermédiaires
+- **Effort du solveur** : propagations 80997158 ; failures 80 ; temps de résolution 16.2 s (non déterministe)
+- Temps CPU total des processus enfants : 16.540238 s
+- Durée de l'exécution : 16.6 s ; commit `inconnu` (état de la copie de travail inconnu)
+
+## 2026-12-01 13:52 — bench5_classique_relaxed_s02
+
+CP-SAT classique monothread, bench_5, relaxed, graine 2
+
+- Configuration : `experiments/config/cpsat_portefeuille/bench5_classique_relaxed_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench5_classique_relaxed_s02_135258.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `relaxed` ; graine 2 ; 1 thread ; recherche entrelacée False ; limite déterministe 30.0
+- **Meilleur coût : 175001000** (non prouvé) ; 12 solutions intermédiaires
+- **Effort du solveur** : propagations 78603579 ; failures 80 ; temps de résolution 16.1 s (non déterministe)
+- Temps CPU total des processus enfants : 16.363036 s
+- Durée de l'exécution : 16.4 s ; commit `inconnu` (état de la copie de travail inconnu)

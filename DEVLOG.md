@@ -1528,3 +1528,35 @@ Suite complète verte (870 tests).
 - Premier portefeuille, avec la réparation par 1, 2 et 3 employés : l'exploration coûte cher (1,4 et 3,1 unités par appel pour 2 et 3 employés sur bench_3). Résultats : 35 à 60 unités sur bench_3 (`fenetre_k24` : 21) ; 17 à 330 unités ; 284 sur bench_5 à 300 unités.
 - Portefeuille avec 1 seul employé : **16 sur bench_3 dès 100 unités** (l'optimum, en 180 générations à 330 unités), et **277 sur bench_5** à 300 unités, en 55 générations (optimum 267).
 - **Décision : portefeuille de réparation par défaut = fenêtres ciblées 8 et 16, et 1 employé.** Les poids finissent par favoriser la fenêtre de réparation de cible 8.
+
+## 2026-12-01 — Étape 10j : témoin fort CP-SAT (Mély)
+
+- Ajout du paramètre facultatif threads au driver CP-SAT.
+- Mesure du temps CPU total des processus enfants.
+- Ajout du paramètre interleave_search.
+- Validation expérimentale du portefeuille monothread
+  déterministe avec num_workers:1.
+- Trois répétitions de calibration aux traces identiques.
+- Observation de propagations non cumulatives avec le
+  portefeuille.
+- 20 expérimentations multithreads : 20 optimums prouvés.
+- 12 expérimentations avec portefeuille monothread.
+- 18 expérimentations classiques supplémentaires.
+- Généralisation du script d'analyse aux quatre instances
+  et aux trois témoins.
+- Intégration en lecture seule des résultats des branches
+  10h et 10k.
+- Production de douze analyses comparatives.
+- Rapport principal : experiments/analysis/temoin_portefeuille.md.
+- Validation complète : 990 tests, aucun échec, 6 ignorés.
+
+Limites restantes :
+- CPU mesuré incluant la compilation MiniZinc.
+- Absence de mesure CPU intermédiaire.
+- Portée exacte des compteurs de propagations à confirmer.
+- Provenance Git automatique indisponible dans Docker.
+- Comparaison à effort CPU égal conservatrice, non exacte.
+
+Assistance IA utilisée pour les modifications du driver,
+les tests, les scripts d'analyse et la documentation.
+Aucune modification des algorithmes du moteur mémétique.
