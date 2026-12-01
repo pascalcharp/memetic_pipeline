@@ -4,7 +4,7 @@ Usage, depuis la racine du dépôt :
 
     python -m experiments.drivers.run_cpsat_alone CONFIG [--results-dir RÉPERTOIRE] [--log JOURNAL]
 
-CP-SAT résout l'instance entière, dans les conditions des sous-problèmes du mémétique : un seul thread, limite
+CP-SAT résout l'instance entière, dans les conditions des sous-problèmes du mémétique : un thread par défaut, limite
 déterministe (``max_deterministic_time``), graine fixée. On garde **toutes** ses solutions intermédiaires, chacune
 avec l'effort dépensé au moment où elle est trouvée (``solveTime``, propagations, failures), pour tracer le meilleur
 coût en fonction de l'effort cumulé et le comparer à celui du mémétique (docs/archive/TODO.md, étape 10 : courbes « meilleur coût
@@ -31,6 +31,11 @@ import re
 import subprocess
 import sys
 import time
+
+try:
+    import resource
+except ImportError:
+    resource = None
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -65,6 +70,8 @@ class CpSatAloneKeys:
     MODEL: str = "model"
     SEED: str = "seed"
     DETERMINISTIC_TIME_UNITS: str = "deterministic_time_units"
+
+    THREADS: str = "threads"
 
     REQUIRED: tuple[str, ...] = (DESCRIPTION, INSTANCE, MODEL, SEED, DETERMINISTIC_TIME_UNITS)
 
@@ -135,6 +142,7 @@ class CpSatAloneResultKeys:
     THREADS: str = "threads"
     STARTED_AT: str = "started_at"
     DURATION_SECONDS: str = "duration_seconds"
+    CPU_TIME_SECONDS: str = "cpu_time_seconds"
     GIT_COMMIT: str = "git_commit"
     GIT_DIRTY: str = "git_dirty"
     PYTHON_VERSION: str = "python_version"
@@ -164,6 +172,7 @@ class CpSatAloneTexts:
         "- **Meilleur coût : {best}** ({proof}) ; {solutions} solutions intermédiaires\n"
         "- **Effort du solveur** : propagations {propagations} ; failures {failures} ; "
         "temps de résolution {solve_time} s (non déterministe)\n"
+        "- Temps CPU total des processus enfants : {cpu_time} s\n"
         "- Durée de l'exécution : {duration} s ; commit `{git_commit}`{git_state}\n"
     )
     PROVEN: str = "optimum prouvé"
@@ -185,6 +194,7 @@ class CpSatAloneMessages:
     UNKNOWN_MODEL: str = "Configuration {path} : modèle {model} inconnu ; modèles permis : {allowed}."
     INSTANCE_NOT_FOUND: str = "Configuration {path} : instance {instance} introuvable ({instance_path})."
     NON_POSITIVE_LIMIT: str = "Configuration {path} : limite déterministe {value} non strictement positive."
+    NON_POSITIVE_THREADS: str = "Configuration {path} : threads doit être strictement positif ; trouvé {value}."
     WRONG_TYPE: str = "Configuration {path} : la clé {key} doit être de type {expected} ; trouvé {value!r}."
     SOLVER_FAILURE: str = "MiniZinc a échoué (code {code}) sur {instance} : {detail}"
 
@@ -215,6 +225,7 @@ class CpSatAloneConfig:
     model: str
     seed: int
     deterministic_time_units: float
+    threads: int = CpSatAloneDefaults.THREADS
 
     @property
     def name(self) -> str:
@@ -244,7 +255,7 @@ def load_cpsat_alone_config(path: Path) -> CpSatAloneConfig:
         if key not in raw:
             raise InvalidCpSatAloneConfigError(CpSatAloneMessages.MISSING_KEY.format(path=path, key=key))
     for key in raw:
-        if key not in CpSatAloneKeys.REQUIRED:
+        if key not in CpSatAloneKeys.REQUIRED and key != CpSatAloneKeys.THREADS:
             raise InvalidCpSatAloneConfigError(CpSatAloneMessages.UNKNOWN_KEY.format(path=path, key=key))
     check_type(path, CpSatAloneKeys.DESCRIPTION, raw[CpSatAloneKeys.DESCRIPTION], (str,))
     check_type(path, CpSatAloneKeys.INSTANCE, raw[CpSatAloneKeys.INSTANCE], (str,))
@@ -260,6 +271,12 @@ def load_cpsat_alone_config(path: Path) -> CpSatAloneConfig:
     units = raw[CpSatAloneKeys.DETERMINISTIC_TIME_UNITS]
     if units <= 0:
         raise InvalidCpSatAloneConfigError(CpSatAloneMessages.NON_POSITIVE_LIMIT.format(path=path, value=units))
+    threads = raw.get(CpSatAloneKeys.THREADS, CpSatAloneDefaults.THREADS)
+    check_type(path, CpSatAloneKeys.THREADS, threads, (int,))
+    if threads <= 0:
+        raise InvalidCpSatAloneConfigError(
+            CpSatAloneMessages.NON_POSITIVE_THREADS.format(path=path, value=threads)
+        )
     config = CpSatAloneConfig(
         path=path,
         description=raw[CpSatAloneKeys.DESCRIPTION],
@@ -267,6 +284,7 @@ def load_cpsat_alone_config(path: Path) -> CpSatAloneConfig:
         model=model,
         seed=raw[CpSatAloneKeys.SEED],
         deterministic_time_units=float(units),
+        threads=threads,
     )
     if not config.instance_path.exists():
         raise InvalidCpSatAloneConfigError(CpSatAloneMessages.INSTANCE_NOT_FOUND.format(
@@ -346,7 +364,7 @@ def solution_point(statistics: Mapping[str, Any]) -> dict[str, Any]:
 # ---------------------------------------------------------------------------------------------------------------------
 
 def minizinc_command(config: CpSatAloneConfig, executable: Path) -> list[str]:
-    """La ligne de commande : CP-SAT, un thread, toutes les solutions et leurs statistiques, limite et graine."""
+    """La ligne de commande : CP-SAT, nombre de threads configurable, toutes les solutions et leurs statistiques, limite et graine."""
     parameters = CpSatFlags.PARAMETER_SEPARATOR.join((
         CpSatFlags.PARAMETER_TEMPLATE.format(
             name=CpSatFlags.MAX_DETERMINISTIC_TIME, value=config.deterministic_time_units),
@@ -355,7 +373,7 @@ def minizinc_command(config: CpSatAloneConfig, executable: Path) -> list[str]:
     command = [
         str(executable),
         MiniZincCliFlags.SOLVER, MiniZincConfig.DEFAULT_SOLVER_ID,
-        MiniZincCliFlags.THREADS, str(CpSatAloneDefaults.THREADS),
+        MiniZincCliFlags.THREADS, str(config.threads),
         MiniZincCliFlags.ALL_INTERMEDIATE_SOLUTIONS, MiniZincCliFlags.STATISTICS,
         MiniZincCliFlags.LONG_OPTION_PREFIX + CpSatFlags.FZN_FLAGS_OPTION, CpSatFlags.PARAMS_TEMPLATE.format(parameters=parameters),
     ]
@@ -366,23 +384,38 @@ def minizinc_command(config: CpSatAloneConfig, executable: Path) -> list[str]:
     return command + [str(config.model_file), str(config.instance_path)]
 
 
-def run_cpsat_alone(config: CpSatAloneConfig) -> tuple[SolverTrace, float, str]:
-    """Lance la résolution ; rend la trace, la durée murale et la version de MiniZinc.
+def children_cpu_time() -> float | None:
+    """Temps CPU cumulé des enfants terminés, utilisateur et système."""
+    if resource is None:
+        return None
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return usage.ru_utime + usage.ru_stime
+
+
+def run_cpsat_alone(config: CpSatAloneConfig) -> tuple[SolverTrace, float, str, float | None]:
+    """Lance la résolution ; rend la trace, la durée murale, la version de MiniZinc et le temps CPU total.
 
     Raises:
         CpSatAloneSolverError: si ``minizinc`` se termine avec un code non nul.
     """
     driver = locate_minizinc_driver()
+    cpu_before = children_cpu_time()
     start = time.perf_counter()
     completed = subprocess.run(
         minizinc_command(config, Path(driver.executable)), capture_output=True, text=True, check=False,
     )
     duration = time.perf_counter() - start
+    cpu_after = children_cpu_time()
+    cpu_time = (
+        cpu_after - cpu_before
+        if cpu_before is not None and cpu_after is not None
+        else None
+    )
     if completed.returncode != 0:
         raise CpSatAloneSolverError(CpSatAloneMessages.SOLVER_FAILURE.format(
             code=completed.returncode, instance=config.instance_name, detail=completed.stderr.strip(),
         ))
-    return parse_minizinc_output(completed.stdout), duration, version_text(driver.parsed_version)
+    return parse_minizinc_output(completed.stdout), duration, version_text(driver.parsed_version), cpu_time
 
 
 def version_text(version: Sequence[int]) -> str:
@@ -393,6 +426,7 @@ def version_text(version: Sequence[int]) -> str:
 def results_document(
         config: CpSatAloneConfig, trace: SolverTrace, duration: float, minizinc_version: str,
         started_at: datetime, git_commit: str, git_dirty: bool | None,
+        cpu_time: float | None = None,
 ) -> dict[str, Any]:
     """Le contenu du fichier de résultats."""
     keys = CpSatAloneResultKeys
@@ -407,7 +441,8 @@ def results_document(
         keys.MODEL_FILE: display_path(config.model_file),
         keys.SEED: config.seed,
         keys.DETERMINISTIC_TIME_UNITS: config.deterministic_time_units,
-        keys.THREADS: CpSatAloneDefaults.THREADS,
+        keys.THREADS: config.threads,
+        keys.CPU_TIME_SECONDS: cpu_time,
         keys.STARTED_AT: started_at.isoformat(),
         keys.DURATION_SECONDS: duration,
         keys.GIT_COMMIT: git_commit,
@@ -443,6 +478,7 @@ def explog_entry(document: Mapping[str, Any], results_path: Path, started_at: da
         propagations=final.get(MiniZincOutput.PROPAGATIONS),
         failures=final.get(MiniZincOutput.FAILURES),
         solve_time=None if solve_time is None else round(solve_time, ExperimentDefaults.DURATION_DECIMALS),
+        cpu_time=document.get(keys.CPU_TIME_SECONDS),
         duration=round(document[keys.DURATION_SECONDS], ExperimentDefaults.DURATION_DECIMALS),
         git_commit=document[keys.GIT_COMMIT],
         git_state=git_state_text(document[keys.GIT_DIRTY]),
@@ -479,8 +515,8 @@ def main(argv: Sequence[str] | None = None, clock: Callable[[], datetime] = loca
     started_at = clock()
     git_commit = current_git_commit()
     git_dirty = working_tree_is_dirty(excluded=ExperimentDefaults.GIT_DIRTY_EXCLUDED)
-    trace, duration, minizinc_version = run_cpsat_alone(config)
-    document = results_document(config, trace, duration, minizinc_version, started_at, git_commit, git_dirty)
+    trace, duration, minizinc_version, cpu_time = run_cpsat_alone(config)
+    document = results_document(config, trace, duration, minizinc_version, started_at, git_commit, git_dirty, cpu_time)
     results_dir = arguments.results_dir if arguments.results_dir is not None else default_results_dir(started_at)
     results_path = write_results(document, results_dir, config.name, started_at)
     append_explog_entry(arguments.log, explog_entry(document, results_path, started_at))

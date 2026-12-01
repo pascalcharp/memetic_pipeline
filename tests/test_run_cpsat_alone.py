@@ -146,7 +146,18 @@ class TestLoadConfig(unittest.TestCase):
                 self.assert_rejected(content, key)
 
     def test_unknown_key(self) -> None:
-        self.assert_rejected(raw_config(threads=8), "threads")
+        self.assert_rejected(raw_config(unknown=8), "unknown")
+
+    def test_default_threads(self) -> None:
+        self.assertEqual(self.load(raw_config()).threads, 1)
+
+    def test_portfolio_threads(self) -> None:
+        self.assertEqual(self.load(raw_config(threads=8)).threads, 8)
+
+    def test_invalid_threads(self) -> None:
+        for value in (0, -1, True, 1.5, "8", None):
+            with self.subTest(value=value):
+                self.assert_rejected(raw_config(threads=value), "threads")
 
     def test_unknown_model(self) -> None:
         self.assert_rejected(raw_config(**{CpSatAloneKeys.MODEL: "souple"}), "souple", ModelChoices.REFERENCE)
@@ -240,6 +251,14 @@ class TestCommand(unittest.TestCase):
         self.assertIn(MiniZincCliFlags.STATISTICS, command)
         self.assertNotIn(MiniZincCliFlags.DEFINE, command)
 
+    def test_portfolio_command(self) -> None:
+        from dataclasses import replace
+
+        config = replace(config_of(), threads=8)
+        command = minizinc_command(config, EXECUTABLE)
+        index = command.index(MiniZincCliFlags.THREADS)
+        self.assertEqual(command[index + 1], "8")
+
     def test_limit_and_seed_passed_to_cp_sat(self) -> None:
         command = minizinc_command(config_of(), EXECUTABLE)
         parameters = command[command.index(MiniZincCliFlags.LONG_OPTION_PREFIX + CpSatFlags.FZN_FLAGS_OPTION) + 1]
@@ -274,6 +293,18 @@ class TestDocumentAndLog(unittest.TestCase):
         self.assertEqual(document[CpSatAloneResultKeys.MINIZINC_VERSION], VERSION)
         self.assertEqual(document[CpSatAloneResultKeys.MODEL_FILE], "src/model/horaire.mzn")
         json.dumps(document)
+
+    def test_portfolio_document(self) -> None:
+        from dataclasses import replace
+
+        config = replace(config_of(), threads=8)
+        document = results_document(
+            config, parse_minizinc_output(SAMPLE_OUTPUT),
+            DURATION, VERSION, FIXED_TIME, GIT_COMMIT, False,
+            cpu_time=25.0,
+        )
+        self.assertEqual(document[CpSatAloneResultKeys.THREADS], 8)
+        self.assertEqual(document[CpSatAloneResultKeys.CPU_TIME_SECONDS], 25.0)
 
     def test_document_without_solution(self) -> None:
         document = self.document("=====UNKNOWN=====\n")
