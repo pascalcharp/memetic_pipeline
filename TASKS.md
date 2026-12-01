@@ -248,13 +248,32 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 
 **Cadre :** la thèse de 10f, selon laquelle le croisement est un compromis entre la **distance** aux parents et la **réparabilité**.
 - Un seul croisement existe (`uniform_gene`), et il ignore la permutation des employés (limite D3).
-- Chaque nouveau croisement entre au catalogue et se compare à `uniform_gene` sur bench_2 et bench_3, avec la configuration économique (21 graines).
+- Chaque nouveau croisement entre au catalogue et se compare à `uniform_gene` ~~sur bench_2 et bench_3, avec la configuration économique (21 graines)~~.
 - Critères de comparaison : coût, effort cumulé, et distance et réparabilité des enfants.
+- **Révision du 2026-12-01** (décisions de Pascal) :
+  - **base des comparaisons : l'ALNS de 10k, avec le meilleur λ** (`reward_memory`, série λ en cours sur bench_4 et bench_5) ;
+  - **instances : bench_3 et bench_4**, à effort égal (`compare_at_budget`). bench_2 est saturé (21 graines sur 21 à l'optimum) ;
+  - pourquoi le croisement compte maintenant : le témoin de 10j (`temoin_portefeuille.md`) montre que CP-SAT seul, qui fait déjà de la LNS, est très fort. Le croisement est ce que l'algorithme génétique ajoute à une LNS ;
+  - le témoin fort (1+1) de 10e n'est pas prioritaire : on le roulera pendant la rédaction du rapport, si la question « mieux qu'une marche aléatoire ? » n'est pas réglée de façon convaincante.
 
 **Travail, dans l'ordre :**
-- [ ] **Mesure d'abord :** distance des enfants à leurs parents, et faisabilité avant et après la recherche locale, par opérateur. C'est la deuxième expérience de 10f, et le critère qui permet de comparer les croisements autrement que par le coût final.
+- [ ] **Mesure d'abord :** distance des enfants à leurs parents, et faisabilité avant et après la recherche locale, par opérateur. C'est la deuxième expérience de 10f, et le critère qui permet de comparer les croisements autrement que par le coût final. Branche `etape-10i-mesure-croisement`, plan du 2026-12-01 :
+  - [x] **Distance entre horaires** (`src/model/distance.py`, fait le 2026-12-01 ; 0,035 ms pour deux grilles 8 × 48) :
+    - les employés sont interchangeables : la distance de deux horaires est le nombre minimal de cellules employé × période qui diffèrent, sur le meilleur appariement des employés ;
+    - l'appariement est un problème d'affectation, résolu par l'**algorithme hongrois** (Kuhn-Munkres, en E³), écrit dans le projet plutôt que d'ajouter scipy (pas de changement de l'image Docker) ;
+    - distance normalisée par le nombre de cellules, dans [0, 1] ;
+    - tests : comparaison à la force brute sur des petites matrices aléatoires ; distance nulle entre un horaire et une permutation de ses employés ; symétrie ; cas limites (un employé, horaires identiques) ;
+    - l'appariement servira aussi au croisement avec alignement des employés.
+  - [x] **Parents dans les événements** (fait le 2026-12-01) : un événement `OffspringCreated` (génération, origine, opérateur, parents, enfant avant la recherche locale), émis depuis le fil principal juste avant `LocalSearchDone`, pour rester compatible avec D7. Les mutants ont un seul parent.
+  - [x] **Collecteur `OffspringDistanceCollector`** et clé de résultats (fait le 2026-12-01 ; script `analyze_offspring_distances` ; ajouts de Pascal : distance entre les parents et équilibre de l'enfant entre eux, pour séparer l'opérateur de la diversité de la population, et survie à la sélection, critère d'utilité) :
+    - par opérateur (croisement, mutation) : distance de l'enfant au parent le plus proche et au plus éloigné, avant et après la recherche locale ;
+    - croisée avec la faisabilité avant et après la recherche locale ;
+    - totaux et histogrammes cumulés par génération, comme `SubproblemSizeCollector` ;
+    - script d'analyse et tests.
+  - [ ] **Témoin sans croisement** (NR = 0, NM augmenté pour garder le même nombre d'enfants par génération), sur la base ALNS : il situe les mutants sur l'axe distance–réparabilité.
+  - [ ] **Série de mesure** : `uniform_gene` et le témoin sans croisement, sur bench_3 et bench_4, base ALNS, 21 graines. Elle devient la référence de chaque nouveau croisement.
 - [ ] **Croisement avec alignement des employés (D3) :**
-  - apparier les employés des deux parents avant l'échange uniforme, par une affectation de coût minimal sur la distance des grilles employé × période ;
+  - apparier les employés des deux parents avant l'échange uniforme, par une affectation de coût minimal sur la distance des grilles employé × période (l'algorithme hongrois de la mesure) ;
   - les enfants restent plus près de leurs deux parents ;
   - c'est le croisement le plus simple qui corrige un défaut connu.
 - [ ] **Croisement glouton guidé par la couverture :**

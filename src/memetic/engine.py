@@ -10,7 +10,8 @@ Déroulement d'une exécution (``run``) :
         a. lot NR (D7) : tirer d'un coup les ``NR × parent_count`` parents dans P (``parent_selector``), puis NR
            tâches indépendantes, chacune : ``crossover.recombine``, et pour chaque enfant : décoder, évaluer (coût
            avant), ``local_solver``, ré-encoder l'horaire rendu (``encoding.encode``), évaluer. Après le lot :
-           émettre ``LocalSearchDone`` et ``IndividualCreated`` pour chaque enfant, puis P = P + enfants ;
+           émettre ``OffspringCreated``, ``LocalSearchDone`` et ``IndividualCreated`` pour chaque enfant, puis
+           P = P + enfants ;
         b. lot NM : tirer d'un coup les NM individus à muter dans P (``mutable_selector``), puis NM tâches, chacune :
            ``mutation.mutate`` sur le génome, puis comme en a. ;
         c. ``survivor_selector.select`` sur parents + nouveaux, ramenée à ``population_size`` ; émettre
@@ -35,11 +36,13 @@ from src.memetic.config import MemeticConfig
 from src.memetic.local_search import LocalSearchRecord, LocalSearchResult
 from src.memetic.seeds import SeedStreams, derive_task_seeds
 from src.model.evaluation import CostBreakdown
+from src.model.horaire import Horaire
 from src.observability.events import (
     Converged,
     GenerationEnded,
     IndividualCreated,
     LocalSearchDone,
+    OffspringCreated,
     Origins,
     Restarted,
     RunEnded,
@@ -83,11 +86,14 @@ class MutationTask[G]:
 @dataclass(frozen=True)
 class ImprovedChild[G]:
     """Un nouvel individu produit par une tâche : résultat du ``LocalSolver``, coût avant la recherche locale, et
-    individu ré-encodé et évalué (son coût est le coût après)."""
+    individu ré-encodé et évalué (son coût est le coût après). ``parents`` et ``horaire_before`` (étape 10i) sont
+    les horaires des parents et celui de l'enfant avant la recherche locale, pour ``OffspringCreated``."""
 
     search: LocalSearchResult
     cost_before: CostBreakdown
     individual: Individu[G]
+    parents: tuple[Horaire, ...]
+    horaire_before: Horaire
 
 
 class Memetic[G]:
@@ -202,8 +208,17 @@ class Memetic[G]:
     def publish(
             self, children: Sequence[ImprovedChild[G]], generation: int, origin: Origins, operator: str
     ) -> tuple[Individu[G], ...]:
-        """Émet ``LocalSearchDone`` puis ``IndividualCreated`` pour chaque enfant, dans l'ordre ; rend les individus."""
+        """Émet ``OffspringCreated``, ``LocalSearchDone`` puis ``IndividualCreated`` pour chaque enfant, dans l'ordre ;
+        rend les individus."""
         for child in children:
+            self.config.dispatcher.emit(OffspringCreated(
+                generation=generation,
+                origin=origin.value,
+                operator=operator,
+                parents=child.parents,
+                child=child.horaire_before,
+                cost_before=child.cost_before,
+            ))
             self.config.dispatcher.emit(LocalSearchDone(
                 generation=generation,
                 origin=origin.value,
@@ -241,17 +256,18 @@ class Memetic[G]:
         """Un croisement, puis la recherche locale de chaque enfant, avec le générateur de la tâche."""
         rng = random.Random(task.seed)
         child_genomes = self.config.crossover.recombine(task.parents, rng)
-        return tuple(self.improve(genome, rng) for genome in child_genomes)
+        parents = tuple(self.config.encoding.decode(parent) for parent in task.parents)
+        return tuple(self.improve(genome, rng, parents) for genome in child_genomes)
 
     def run_mutation_task(self, task: MutationTask[G]) -> ImprovedChild[G]:
         """Une mutation, puis la recherche locale du mutant, avec le générateur de la tâche."""
         rng = random.Random(task.seed)
         mutant = self.config.mutation.mutate(task.genome, rng)
-        return self.improve(mutant, rng)
+        return self.improve(mutant, rng, (self.config.encoding.decode(task.genome),))
 
-    def improve(self, genome: G, rng: random.Random) -> ImprovedChild[G]:
+    def improve(self, genome: G, rng: random.Random, parents: tuple[Horaire, ...]) -> ImprovedChild[G]:
         """Décode ``genome``, l'évalue (coût avant), le passe au ``LocalSolver``, ré-encode l'horaire rendu et
-        l'évalue (coût après)."""
+        l'évalue (coût après). ``parents`` sont gardés pour ``OffspringCreated``."""
         encoding = self.config.encoding
         evaluator = self.config.evaluator
         horaire = encoding.decode(genome)
@@ -259,7 +275,8 @@ class Memetic[G]:
         search = self.config.local_solver.improve(horaire, rng)
         individual = Individu.from_genome(encoding.encode(search.horaire), encoding)
         individual = individual.with_cost(evaluator.evaluate(individual.horaire))
-        return ImprovedChild(search=search, cost_before=cost_before, individual=individual)
+        return ImprovedChild(search=search, cost_before=cost_before, individual=individual, parents=parents,
+                             horaire_before=horaire)
 
     # -----------------------------------------------------------------------------------------------------------------
     # Utilitaires

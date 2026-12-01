@@ -12,6 +12,7 @@ Règles (D8) :
 
 Collecteurs prévus (étape 8b, Mély) : coût, diversité, taux de faisabilité par opérateur, charge du solveur (D10).
 Étape 10k : taille des sous-problèmes (``SubproblemSizeCollector``).
+Étape 10i : distance des enfants à leurs parents (``OffspringDistanceCollector``).
 """
 
 from abc import ABC, abstractmethod
@@ -19,11 +20,16 @@ from collections import Counter
 from dataclasses import dataclass
 from statistics import mean, median, pstdev
 
+from src.ga.individual import Individu
 from src.memetic.solver import SolverStatistics
+from src.model.distance import nearest_and_farthest, schedule_distance
+from src.model.horaire import Horaire
 from src.observability.events import (
     Event, 
     GenerationEnded,  
+    IndividualCreated,
     LocalSearchDone,
+    OffspringCreated,
     Record,
     RunEnded, 
     RunStarted,
@@ -37,6 +43,13 @@ class CollectorDefaults:
     # DiversityCollector : une mesure toutes les N générations (la diversité génotypique compare des génomes).
     DIVERSITY_EVERY_GENERATIONS: int = 1
     MIN_DIVERSITY_EVERY_GENERATIONS: int = 1
+    # OffspringDistanceCollector : largeur des classes de distance normalisée au parent le plus proche.
+    DISTANCE_BIN_WIDTH: float = 0.05
+    MIN_DISTANCE_BIN_WIDTH_EXCLUSIVE: float = 0.0
+    MAX_DISTANCE_BIN_WIDTH: float = 1.0
+    # Chiffres gardés pour le quotient distance / largeur et pour la borne inférieure d'une classe (évite
+    # 0.15000000000000002, et 0,15 classé dans la classe 0,10).
+    DISTANCE_BIN_DIGITS: int = 6
 
 
 class RecordNames:
@@ -47,6 +60,7 @@ class RecordNames:
     FEASIBILITY_RATES: str = "feasibility_rates"
     SOLVER_EFFORT: str = "solver_effort"
     SUBPROBLEM_SIZES: str = "subproblem_sizes"
+    OFFSPRING_DISTANCES: str = "offspring_distances"
 
 
 class Scopes:
@@ -122,6 +136,29 @@ class SubproblemSizeFields:
     FEASIBLE_AFTER: str = "feasible_after"
 
 
+class OffspringDistanceFields:
+    """Champs de ``RecordNames.OFFSPRING_DISTANCES``. Les distances sont normalisées (``ScheduleDistance.normalized``,
+    dans [0, 1]) ; les champs ``*_sum`` sont des sommes sur les enfants du groupe, à diviser par ``count``."""
+
+    ORIGIN: str = "origin"
+    OPERATOR: str = "operator"
+    NEAREST_BIN: str = "nearest_bin"
+    BIN_WIDTH: str = "bin_width"
+    COUNT: str = "count"
+    FEASIBLE_BEFORE: str = "feasible_before"
+    FEASIBLE_AFTER: str = "feasible_after"
+    IMPROVED: str = "improved"
+    NEAREST_BEFORE_SUM: str = "nearest_before_sum"
+    FARTHEST_BEFORE_SUM: str = "farthest_before_sum"
+    NEAREST_AFTER_SUM: str = "nearest_after_sum"
+    FARTHEST_AFTER_SUM: str = "farthest_after_sum"
+    SEARCH_MOVE_SUM: str = "search_move_sum"
+    SURVIVED: str = "survived"
+    PARENTS_DISTANCE_SUM: str = "parents_distance_sum"
+    BALANCE_SUM: str = "balance_sum"
+    BALANCE_COUNT: str = "balance_count"
+
+
 class CollectorMessages:
     """Gabarits des messages d'erreur des collecteurs."""
 
@@ -131,6 +168,7 @@ class CollectorMessages:
     INVALID_POPULATION: str = (
         "La population doit être non vide et tous ses individus doivent être évalués."
     )
+    INVALID_BIN_WIDTH: str = "La largeur des classes de distance doit être dans ]{minimum}, {maximum}] ; trouvé {value}."
 
 class CollectorError(Exception):
     """Erreur de base des collecteurs."""
@@ -569,6 +607,182 @@ class SubproblemSizeCollector(MetricCollector):
             return []
         if isinstance(event, LocalSearchDone):
             self._update(event)
+            return []
+        if isinstance(event, RunEnded):
+            return self._make_records(event.generations)
+        return []
+
+
+@dataclass
+class _OffspringCounts:
+    """Compteurs et sommes de distances d'un groupe (origine, opérateur, classe de distance)."""
+
+    count: int = 0
+    feasible_before: int = 0
+    feasible_after: int = 0
+    improved: int = 0
+    nearest_before_sum: float = 0.0
+    farthest_before_sum: float = 0.0
+    nearest_after_sum: float = 0.0
+    farthest_after_sum: float = 0.0
+    search_move_sum: float = 0.0
+    survived: int = 0
+    parents_distance_sum: float = 0.0
+    balance_sum: float = 0.0
+    balance_count: int = 0
+
+
+type _OffspringKey = tuple[str, str, float]
+
+
+class OffspringDistanceCollector(MetricCollector):
+    """Distance des enfants à leurs parents, avant et après la recherche locale, et réparabilité (étape 10i).
+
+    Sert la thèse du rapport : le croisement est un compromis entre la **distance** de l'enfant à ses parents et sa
+    **réparabilité** par la recherche locale. Les distances sont insensibles à l'ordre des employés
+    (``src/model/distance.py``) et normalisées dans [0, 1].
+
+    Chaque ``OffspringCreated`` (enfant avant la recherche locale, avec ses parents) est mis en attente, puis complété
+    par le ``LocalSearchDone`` qui le suit (le moteur les émet l'un après l'autre, D7). Pour cet enfant :
+        - ``nearest_before``, ``farthest_before`` : distance au parent le plus proche et au plus éloigné, avant la
+          recherche locale (le même parent pour un mutant) ;
+        - ``nearest_after``, ``farthest_after`` : les mêmes, pour l'horaire rendu par la recherche locale ;
+        - ``search_move`` : distance entre l'enfant avant et après la recherche locale ;
+        - faisabilité avant et après, et amélioration du coût total ;
+        - pour un enfant de deux parents ou plus : ``parents_distance``, la distance entre les deux parents les plus
+          éloignés l'un de l'autre, et l'**équilibre** ``nearest_before / (nearest_before + farthest_before)``, dans
+          [0, 0,5] : 0 pour une copie d'un parent, 0,5 pour un enfant à égale distance des deux. L'équilibre décrit
+          l'opérateur ; la distance des parents décrit la diversité de la population. L'équilibre n'est pas défini
+          quand l'enfant est à distance nulle des deux parents (parents identiques) : ``balance_count`` compte les
+          enfants où il l'est ;
+        - **survie** : l'``IndividualCreated`` qui suit donne l'individu de l'enfant ; au ``GenerationEnded`` de sa
+          génération, l'enfant a survécu s'il est dans la population gardée par la sélection des survivants
+          (reconnu par identité : la sélection rend les objets reçus, et un doublon d'un individu existant ne
+          compte pas). C'est le critère d'utilité : une copie réparée d'un parent est faisable, mais rarement gardée.
+    Les ``LocalSearchDone`` sans enfant en attente (initialisation, restart) sont ignorés.
+
+    Les enfants sont groupés par (origine, opérateur, classe de ``nearest_before``) ; une classe est désignée par sa
+    borne inférieure, multiple de ``bin_width``. Ces classes donnent la courbe « réparabilité selon la distance ».
+
+    Un enregistrement ``RecordNames.OFFSPRING_DISTANCES`` par groupe vu, à ``RunEnded`` seulement : ``scope`` =
+    ``Scopes.CUMULATIVE``, ``generation`` = ``RunEnded.generations``, groupes triés. Champs : ``RecordFields`` et
+    ``OffspringDistanceFields``.
+    """
+
+    def __init__(self, period_count: int, bin_width: float = CollectorDefaults.DISTANCE_BIN_WIDTH) -> None:
+        """
+        Raises:
+            InvalidCollectorParameterError: si ``bin_width`` n'est pas dans ]0, 1].
+        """
+        if not CollectorDefaults.MIN_DISTANCE_BIN_WIDTH_EXCLUSIVE < bin_width <= CollectorDefaults.MAX_DISTANCE_BIN_WIDTH:
+            raise InvalidCollectorParameterError(CollectorMessages.INVALID_BIN_WIDTH.format(
+                minimum=CollectorDefaults.MIN_DISTANCE_BIN_WIDTH_EXCLUSIVE,
+                maximum=CollectorDefaults.MAX_DISTANCE_BIN_WIDTH, value=bin_width,
+            ))
+        self.period_count = period_count
+        self.bin_width = bin_width
+        self._pending: OffspringCreated | None = None
+        self._awaiting_individual: _OffspringKey | None = None
+        self._born: list[tuple[_OffspringKey, Individu]] = []
+        self._stats: dict[_OffspringKey, _OffspringCounts] = {}
+
+    def bin_of(self, distance: float) -> float:
+        """La borne inférieure de la classe de ``distance`` (la distance 1 tombe dans la dernière classe)."""
+        last_bin = int(round(1.0 / self.bin_width)) - 1
+        # Le quotient est arrondi avant la partie entière : 0,15 / 0,05 vaut 2,9999… en virgule flottante.
+        quotient = round(distance / self.bin_width, CollectorDefaults.DISTANCE_BIN_DIGITS)
+        index = min(int(quotient), max(last_bin, 0))
+        return round(index * self.bin_width, CollectorDefaults.DISTANCE_BIN_DIGITS)
+
+    def parents_distance(self, parents: tuple[Horaire, ...]) -> float:
+        """La plus grande distance normalisée entre deux parents (0 pour un seul parent)."""
+        largest = 0.0
+        for first_index in range(len(parents)):
+            for second_index in range(first_index + 1, len(parents)):
+                distance = schedule_distance(parents[first_index], parents[second_index], self.period_count)
+                largest = max(largest, distance.normalized)
+        return largest
+
+    def _complete(self, offspring: OffspringCreated, search: LocalSearchDone) -> _OffspringKey:
+        after: Horaire = search.result.horaire
+        nearest_before, farthest_before = nearest_and_farthest(offspring.child, offspring.parents, self.period_count)
+        nearest_after, farthest_after = nearest_and_farthest(after, offspring.parents, self.period_count)
+        move = schedule_distance(offspring.child, after, self.period_count)
+        key = (offspring.origin, offspring.operator, self.bin_of(nearest_before.normalized))
+        counts = self._stats.setdefault(key, _OffspringCounts())
+        counts.count += 1
+        counts.feasible_before += int(search.cost_before.is_feasible)
+        counts.feasible_after += int(search.cost_after.is_feasible)
+        counts.improved += int(search.cost_after.total < search.cost_before.total)
+        counts.nearest_before_sum += nearest_before.normalized
+        counts.farthest_before_sum += farthest_before.normalized
+        counts.nearest_after_sum += nearest_after.normalized
+        counts.farthest_after_sum += farthest_after.normalized
+        counts.search_move_sum += move.normalized
+        if len(offspring.parents) > 1:
+            counts.parents_distance_sum += self.parents_distance(offspring.parents)
+            spread = nearest_before.normalized + farthest_before.normalized
+            if spread > 0:
+                counts.balance_sum += nearest_before.normalized / spread
+                counts.balance_count += 1
+        return key
+
+    def _count_survivors(self, population: tuple[Individu, ...]) -> None:
+        kept = {id(individual) for individual in population}
+        for key, individual in self._born:
+            self._stats[key].survived += int(id(individual) in kept)
+        self._born.clear()
+
+    def _make_records(self, generation: int) -> list[Record]:
+        records: list[Record] = []
+        for key in sorted(self._stats):
+            origin, operator, nearest_bin = key
+            counts = self._stats[key]
+            records.append(make_record(RecordNames.OFFSPRING_DISTANCES, **{
+                RecordFields.GENERATION: int(generation),
+                RecordFields.SCOPE: Scopes.CUMULATIVE,
+                OffspringDistanceFields.ORIGIN: origin,
+                OffspringDistanceFields.OPERATOR: operator,
+                OffspringDistanceFields.NEAREST_BIN: float(nearest_bin),
+                OffspringDistanceFields.BIN_WIDTH: float(self.bin_width),
+                OffspringDistanceFields.COUNT: counts.count,
+                OffspringDistanceFields.FEASIBLE_BEFORE: counts.feasible_before,
+                OffspringDistanceFields.FEASIBLE_AFTER: counts.feasible_after,
+                OffspringDistanceFields.IMPROVED: counts.improved,
+                OffspringDistanceFields.NEAREST_BEFORE_SUM: float(counts.nearest_before_sum),
+                OffspringDistanceFields.FARTHEST_BEFORE_SUM: float(counts.farthest_before_sum),
+                OffspringDistanceFields.NEAREST_AFTER_SUM: float(counts.nearest_after_sum),
+                OffspringDistanceFields.FARTHEST_AFTER_SUM: float(counts.farthest_after_sum),
+                OffspringDistanceFields.SEARCH_MOVE_SUM: float(counts.search_move_sum),
+                OffspringDistanceFields.SURVIVED: counts.survived,
+                OffspringDistanceFields.PARENTS_DISTANCE_SUM: float(counts.parents_distance_sum),
+                OffspringDistanceFields.BALANCE_SUM: float(counts.balance_sum),
+                OffspringDistanceFields.BALANCE_COUNT: counts.balance_count,
+            }))
+        return records
+
+    def on_event(self, event: Event) -> list[Record]:
+        if isinstance(event, RunStarted):
+            self._stats.clear()
+            self._pending = None
+            self._awaiting_individual = None
+            self._born.clear()
+            return []
+        if isinstance(event, OffspringCreated):
+            self._pending = event
+            return []
+        if isinstance(event, LocalSearchDone):
+            if self._pending is not None:
+                self._awaiting_individual = self._complete(self._pending, event)
+                self._pending = None
+            return []
+        if isinstance(event, IndividualCreated):
+            if self._awaiting_individual is not None:
+                self._born.append((self._awaiting_individual, event.individual))
+                self._awaiting_individual = None
+            return []
+        if isinstance(event, GenerationEnded):
+            self._count_survivors(event.population)
             return []
         if isinstance(event, RunEnded):
             return self._make_records(event.generations)

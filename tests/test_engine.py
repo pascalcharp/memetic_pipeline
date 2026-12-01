@@ -11,7 +11,8 @@ Déroulement attendu, tel que les tests le vérifient :
     - ``run`` valide la configuration avant tout (aucun événement si elle est invalide) ;
     - événements : ``RunStarted`` en premier, ``RunEnded`` en dernier ; génération 0 : un ``IndividualCreated``
       (origine ``Origins.INITIALIZATION``, opérateur ``None``) par individu initial, puis ``GenerationEnded(0)`` ;
-      génération g ≥ 1 : pour chaque nouvel individu, ``LocalSearchDone`` puis ``IndividualCreated`` (origine
+      génération g ≥ 1 : pour chaque nouvel individu, ``OffspringCreated`` (étape 10i), ``LocalSearchDone`` puis
+      ``IndividualCreated`` (origine
       ``CROSSOVER`` ou ``MUTATION``, opérateur = nom de la classe de l'opérateur), puis ``GenerationEnded(g)``, puis,
       si le critère converge, ``Converged(g)`` et ``Restarted(g)`` ;
     - par génération : NR appels à ``crossover.recombine``, NM appels à ``mutation.mutate``, un appel au
@@ -52,6 +53,7 @@ from src.observability.events import (
     Converged,
     GenerationEnded,
     IndividualCreated,
+    OffspringCreated,
     LocalSearchDone,
     Origins,
     Restarted,
@@ -392,6 +394,48 @@ class TestMemeticRunWithFakes(unittest.TestCase):
         self.assertEqual(events[converged_index].generation, CONVERGENCE_CALL)
         self.assertIsInstance(events[converged_index + 1], Restarted)
         self.assertEqual(events[converged_index + 1].generation, CONVERGENCE_CALL)
+
+    def test_givenRun_whenObserved_thenOneOffspringCreatedPerChildWithItsParents(self) -> None:
+        # Étape 10i (test écrit par Claude) : deux parents pour un enfant de croisement, un pour un mutant.
+        config = fake_config()
+        _, events = observed_run(config)
+        offspring = [event for event in events if isinstance(event, OffspringCreated)]
+        new_per_generation = CROSSOVER_COUNT * CHILDREN_PER_CROSSOVER + MUTATION_COUNT
+        self.assertEqual(len(offspring), new_per_generation * GENERATIONS)
+        parent_counts = Counter((Origins(event.origin), event.operator, len(event.parents)) for event in offspring)
+        self.assertEqual(parent_counts, Counter({
+            (Origins.CROSSOVER, FakeCrossover.__name__, config.crossover.parent_count()):
+                CROSSOVER_COUNT * CHILDREN_PER_CROSSOVER * GENERATIONS,
+            (Origins.MUTATION, FakeMutation.__name__, 1): MUTATION_COUNT * GENERATIONS,
+        }))
+
+    def test_givenRun_whenObserved_thenOffspringCreatedComesJustBeforeTheLocalSearchOfTheSameChild(self) -> None:
+        config = fake_config()
+        _, events = observed_run(config)
+        offspring_indices = [index for index, event in enumerate(events) if isinstance(event, OffspringCreated)]
+        children = [events[index].child for index in offspring_indices]
+        # L'enfant de l'événement est l'horaire passé au LocalSolver, dans le même ordre.
+        self.assertEqual(children, config.local_solver.received)
+        for index in offspring_indices:
+            offspring, search = events[index], events[index + 1]
+            self.assertIsInstance(search, LocalSearchDone)
+            self.assertEqual((offspring.generation, offspring.origin, offspring.operator),
+                             (search.generation, search.origin, search.operator))
+            self.assertEqual(offspring.cost_before, search.cost_before)
+            self.assertEqual(offspring.cost_before, config.evaluator.evaluate(offspring.child))
+
+    def test_givenRun_whenObserved_thenParentsAreTheDecodedGenomesGivenToTheOperators(self) -> None:
+        config = fake_config()
+        _, events = observed_run(config)
+        decode = config.encoding.decode
+        crossover_parents = [tuple(decode(genome) for genome in parents) for parents in config.crossover.received]
+        mutation_parents = [(decode(genome),) for genome in config.mutation.received]
+        offspring = [event for event in events if isinstance(event, OffspringCreated)]
+        seen_crossover = [event.parents for event in offspring if event.origin == Origins.CROSSOVER.value]
+        seen_mutation = [event.parents for event in offspring if event.origin == Origins.MUTATION.value]
+        expected_crossover = [parents for parents in crossover_parents for _ in range(CHILDREN_PER_CROSSOVER)]
+        self.assertEqual(seen_crossover, expected_crossover)
+        self.assertEqual(seen_mutation, mutation_parents)
 
     def test_givenNoConvergence_whenRun_thenNoRestart(self) -> None:
         config = fake_config()
