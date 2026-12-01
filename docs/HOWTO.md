@@ -150,6 +150,7 @@ En cas d'erreur (configuration refusée, fichier de résultats déjà présent),
   - `solver_effort_by_generation` : le même effort, génération par génération (la génération 0 et les restarts compris) ; la somme redonne `solver_effort`, et le cumul donne l'effort au moment où un coût est atteint ;
   - `feasibility_rates` : taux de faisabilité cumulés avant et après la recherche locale, par origine (initialisation, croisement, mutation, restart) et par opérateur ;
   - `subproblem_sizes` (étape 10k) : effort et réussite cumulés par origine et par taille du sous-problème (`freed_variables`, le nombre de variables libérées) : appels, solutions, améliorations, horaires faisables, échecs, propagations, temps déterministe ; la somme redonne `solver_effort` ;
+  - `offspring_distances` (étape 10i) : par origine, opérateur et classe de distance au parent le plus proche, les enfants, faisables avant et après la recherche locale, améliorés, les sommes des distances normalisées aux parents (avant et après la recherche locale) et du déplacement de la recherche, les enfants gardés par la sélection (`survived`), et pour les croisements la distance entre les parents et l'équilibre de l'enfant entre eux ; lire avec `python -m experiments.analysis.analyze_offspring_distances SÉRIE` ;
   - `cost_statistics` et `diversity` : une entrée par génération.
 - **Une entrée dans `EXPLOG.md`** : description, chemins de la configuration et des résultats, coût obtenu, effort cumulé du solveur, durée, commit et état de la copie de travail.
 

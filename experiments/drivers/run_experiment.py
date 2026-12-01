@@ -65,6 +65,7 @@ from src.observability.collectors import (
     SolverEffortCollector,
     SolverEffortFields,
     SubproblemSizeCollector,
+    OffspringDistanceCollector,
 )
 from src.observability.events import RecordSchema
 from src.observability.hub import ObservationHub
@@ -139,6 +140,7 @@ class ResultKeys:
     SOLVER_EFFORT_BY_GENERATION: str = "solver_effort_by_generation"
     FEASIBILITY_RATES: str = "feasibility_rates"
     SUBPROBLEM_SIZES: str = "subproblem_sizes"
+    OFFSPRING_DISTANCES: str = "offspring_distances"
     ADAPTIVE_WEIGHTS: str = "adaptive_weights"
     COST_STATISTICS: str = "cost_statistics"
     DIVERSITY: str = "diversity"
@@ -372,8 +374,9 @@ def local_now() -> datetime:
 
 
 def run_experiment(config: ExperimentConfig, clock: Callable[[], datetime] = local_now) -> ExperimentOutcome:
-    """Construit le moteur avec l'assemblage de référence, les stratégies choisies, les quatre collecteurs de 8b
-    et celui de la taille des sous-problèmes (10k), puis l'exécute."""
+    """Construit le moteur avec l'assemblage de référence, les stratégies choisies, les quatre collecteurs de 8b,
+    celui de la taille des sous-problèmes (10k) et celui de la distance des enfants à leurs parents (10i), puis
+    l'exécute."""
     instance: ProblemInstance = load_instance(config.instance_path())
     memory = MemorySink()
     hub = ObservationHub(
@@ -383,6 +386,7 @@ def run_experiment(config: ExperimentConfig, clock: Callable[[], datetime] = loc
             FeasibilityRateCollector(),
             SolverEffortCollector(),
             SubproblemSizeCollector(),
+            OffspringDistanceCollector(instance.period_count),
         ),
         sinks=(memory,),
     )
@@ -468,6 +472,7 @@ def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> di
         ResultKeys.SOLVER_EFFORT_BY_GENERATION: generation_records(outcome, RecordNames.SOLVER_EFFORT),
         ResultKeys.FEASIBILITY_RATES: cumulative_record(outcome, RecordNames.FEASIBILITY_RATES),
         ResultKeys.SUBPROBLEM_SIZES: cumulative_record(outcome, RecordNames.SUBPROBLEM_SIZES),
+        ResultKeys.OFFSPRING_DISTANCES: cumulative_record(outcome, RecordNames.OFFSPRING_DISTANCES),
         ResultKeys.ADAPTIVE_WEIGHTS: records_of(outcome, AdaptiveRecordNames.WEIGHTS),
         ResultKeys.COST_STATISTICS: records_of(outcome, RecordNames.COST_STATISTICS),
         ResultKeys.DIVERSITY: records_of(outcome, RecordNames.DIVERSITY),

@@ -33,7 +33,12 @@ from experiments.drivers.run_experiment import (
 from src.memetic.assembly import AssemblyDefaults, AssemblySettings
 from src.memetic.catalog import CatalogDefaults, StrategyChoice, StrategyChoices, StrategyKeys, StrategyNames, StrategyRoles
 from src.model.shift_rules import ModelVariableNames, ShiftStructure
-from src.observability.collectors import RecordFields, SolverEffortFields, SubproblemSizeFields
+from src.observability.collectors import (
+    OffspringDistanceFields,
+    RecordFields,
+    SolverEffortFields,
+    SubproblemSizeFields,
+)
 
 BASE_CONFIG: Path = ProjectPaths.EXPERIMENT_CONFIG_DIR / "integration_bench1.json"
 DESCRIPTION: str = "Essai court du script d'expériences."
@@ -406,6 +411,23 @@ class TestRunExperimentEndToEnd(unittest.TestCase):
                 self.assertEqual(sum(r[field] for r in by_generation), cumulative[field])
         self.assertAlmostEqual(sum(r[SolverEffortFields.DETERMINISTIC_TIME] for r in by_generation),
                                cumulative[SolverEffortFields.DETERMINISTIC_TIME])
+
+    def test_givenRun_whenReadingResults_thenOneOffspringDistancePerChild(self) -> None:
+        # Étape 10i (test écrit par Claude) : un enfant par recherche locale de croisement ou de mutation.
+        distances = self.document[ResultKeys.OFFSPRING_DISTANCES]
+        children_per_generation = (SHORT_SETTINGS["crossover_count"] * CHILDREN_PER_CROSSOVER
+                                   + SHORT_SETTINGS["mutation_count"])
+        self.assertEqual(sum(r[OffspringDistanceFields.COUNT] for r in distances),
+                         children_per_generation * self.document[ResultKeys.GENERATIONS])
+        for record in distances:
+            with self.subTest(record=record):
+                count = record[OffspringDistanceFields.COUNT]
+                self.assertLessEqual(record[OffspringDistanceFields.NEAREST_BEFORE_SUM],
+                                     record[OffspringDistanceFields.FARTHEST_BEFORE_SUM])
+                self.assertLessEqual(record[OffspringDistanceFields.FARTHEST_BEFORE_SUM], count)
+                self.assertLessEqual(record[OffspringDistanceFields.FEASIBLE_AFTER], count)
+                self.assertLessEqual(record[OffspringDistanceFields.SURVIVED], count)
+                self.assertLessEqual(record[OffspringDistanceFields.BALANCE_COUNT], count)
 
     def test_givenRun_whenReadingResults_thenSubproblemSizesAddUpToTheCumulativeEffort(self) -> None:
         # Étape 10k : effort et réussite par (origine, taille du sous-problème), pour la calibration de la fenêtre.
