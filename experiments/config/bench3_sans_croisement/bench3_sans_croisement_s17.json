@@ -1,0 +1,35 @@
+{
+  "instance": "bench_3",
+  "description": "10i, témoin sans croisement de 10i (NR = 0, NM = 18 : autant d'enfants par génération que NR = 3 avec 2 enfants par croisement, plus NM = 12) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench3_croisement_uniforme ; graine 17.",
+  "settings": {
+    "population_size": 18,
+    "generations": 800,
+    "crossover_count": 0,
+    "mutation_count": 18,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 17,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 330.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {
+        "reward_memory": 0.9
+      }
+    }
+  }
+}

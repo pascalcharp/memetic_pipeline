@@ -273,8 +273,9 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - croisée avec la faisabilité avant et après la recherche locale ;
     - totaux et histogrammes cumulés par génération, comme `SubproblemSizeCollector` ;
     - script d'analyse et tests.
-  - [ ] **Témoin sans croisement** (NR = 0, NM augmenté pour garder le même nombre d'enfants par génération), sur la base ALNS : il situe les mutants sur l'axe distance–réparabilité.
-  - [ ] **Série de mesure** : `uniform_gene` et le témoin sans croisement, sur bench_3 et bench_4, base ALNS, 21 graines. Elle devient la référence de chaque nouveau croisement.
+  - [x] **Témoin sans croisement** (configurations prêtes le 2026-12-01) : NR = 0, NM = 18, soit 18 enfants par génération comme NR = 3 (2 enfants par croisement) plus NM = 12 ; base ALNS à λ = 0,9 : il situe les mutants sur l'axe distance–réparabilité.
+  - [ ] **Série de mesure** (branche `etape-10i-serie-croisement`) : `bench3_croisement_uniforme`, `bench3_sans_croisement` (330 unités, plafond 800 générations), `bench4_croisement_uniforme`, `bench4_sans_croisement` (1 000 unités, plafond 1 500 générations) ; 21 graines, ALNS à λ = 0,9, recherche libre, configuration économique de Mély. Fumée au Mac (bench_3, 15 unités) : 18 enfants par génération dans les deux séries, clé `offspring_distances` remplie. Elle devient la référence de chaque nouveau croisement.
+    - Analyse prévue : `compare_at_budget` (coût et effort, croisement contre sans croisement) ; `analyze_offspring_distances` (distance, réparabilité et survie par opérateur et par classe de distance) ; question : le croisement apporte-t-il quelque chose à la LNS adaptative, et où se situent ses enfants sur l'axe distance–réparabilité par rapport aux mutants ?
 - [ ] **Croisement avec alignement des employés (D3) :**
   - apparier les employés des deux parents avant l'échange uniforme, par une affectation de coût minimal sur la distance des grilles employé × période (l'algorithme hongrois de la mesure) ;
   - les enfants restent plus près de leurs deux parents ;
