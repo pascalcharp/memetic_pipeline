@@ -210,7 +210,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
       - **Reproductibilité (D7)** : les poids ne changent qu'entre les lots. Le voisinage s'abonne au hub, comme `EffortBudget`, et apprend des événements `LocalSearchDone`, que le moteur émet dans un ordre déterministe. Pendant un lot, les poids sont figés : deux exécutions de même graine restent identiques, et un exécuteur parallèle restera possible.
       - L'événement doit dire quel voisinage du portefeuille a servi : à ajouter à `Release` ou à `LocalSearchResult`.
       - La taille adaptative (ancien item : augmenter k en cas de stagnation, le ramener en cas d'amélioration) devient un cas particulier : des voisinages de plusieurs tailles dans le portefeuille.
-    - [ ] **Étape 3 : séries** sur bench_3 (`adaptive` contre `fenetre_k24`, 21 graines, 330 unités), puis sur bench_4 et bench_5 (contre l'essai exploratoire en cours). L'essai en cours sur bench_5 (réparation par 1, 2 ou 3 employés) sert de référence pour la réparation.
+    - [ ] **Étape 3 : séries** sur bench_3 (`adaptive` contre `fenetre_k24`, 21 graines, 330 unités), puis sur bench_4 et bench_5 (contre l'essai exploratoire en cours).
+      - Configurations `bench3_alns` prêtes (serveur) : celles de `bench3_fenetre_k24`, avec `adaptive` par défaut et un plafond de 400 générations. L'ALNS fait environ 180 générations dans 330 unités, alors que `fenetre_k24` n'a jamais dépassé 85 générations sous son plafond de 200. L'essai en cours sur bench_5 (réparation par 1, 2 ou 3 employés) sert de référence pour la réparation.
 - [ ] **Portefeuille dans les sous-problèmes :**
   - `threads` > 1 dans `SolverAdapter`, avec l'effort compté en CPU ;
   - ça rendrait peut-être les voisinages 3 et 4 utilisables ;
