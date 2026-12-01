@@ -76,6 +76,10 @@ class NeighborhoodDefaults:
     # le plafond de 5 unités.
     WINDOW_TARGET_VARIABLES: int = 24
     MIN_WINDOW_TARGET_VARIABLES: int = 1
+    # Cible des fenêtres de réparation centrées sur une cellule découverte. Calibration du 2026-11-30 (bench_3 et
+    # bench_4, bench34_calibration_reparation.md) : 16 couvre plus de 80 % des cellules d'une cible de 24, pour 7 à
+    # 15 % de son effort.
+    REPAIR_TARGET_VARIABLES: int = 16
 
     # Choix du centre pondéré par le coût (étape 10k) : chaque période reçoit son coût plus ce plancher, exprimé en
     # part du coût moyen d'une période utile, pour que les périodes sans coût restent possibles.
@@ -376,18 +380,21 @@ class TimeWindowNeighborhood(Neighborhood):
             repair_size: int = NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT,
             repair: str = RepairModes.EMPLOYEES,
             window_choice: str = WindowChoices.UNIFORM,
+            repair_target_variables: int = NeighborhoodDefaults.REPAIR_TARGET_VARIABLES,
     ) -> None:
-        """
+        """``repair_target_variables`` est la cible des fenêtres de réparation (``repair = "targeted_window"``).
+
         Raises:
-            InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1, ``repair_size`` négatif, ou si
-                ``repair`` ou ``window_choice`` n'est pas une valeur connue.
+            InvalidNeighborhoodError: si ``target_variables`` ou ``repair_target_variables`` est inférieur à 1,
+                ``repair_size`` négatif, ou si ``repair`` ou ``window_choice`` n'est pas une valeur connue.
         """
-        if target_variables < NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES:
-            raise InvalidNeighborhoodError(
-                LocalSearchMessages.INVALID_WINDOW_TARGET.format(
-                    minimum=NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES, value=target_variables
+        for target in (target_variables, repair_target_variables):
+            if target < NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES:
+                raise InvalidNeighborhoodError(
+                    LocalSearchMessages.INVALID_WINDOW_TARGET.format(
+                        minimum=NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES, value=target
+                    )
                 )
-            )
         for parameter, value, known in (("repair", repair, RepairModes.ALL),
                                         ("window_choice", window_choice, WindowChoices.ALL)):
             if value not in known:
@@ -396,6 +403,7 @@ class TimeWindowNeighborhood(Neighborhood):
                 ))
         self.instance = instance
         self.target_variables = target_variables
+        self.repair_target_variables = repair_target_variables
         self.repair = RandomEmployeesNeighborhood(instance, size=repair_size)
         self.repair_mode = repair
         self.window_choice = window_choice
@@ -415,7 +423,7 @@ class TimeWindowNeighborhood(Neighborhood):
         if len(periods) == 0:
             return None
         center = int(periods[rng.randrange(len(periods))]) + ModelIndexing.FIRST_INDEX
-        return self.window_around(horaire, center)
+        return self.window_around(horaire, center, self.repair_target_variables)
 
     def choose_center(self, horaire: Horaire, rng: random.Random) -> int:
         """Le centre de la fenêtre d'amélioration, selon ``window_choice``."""
@@ -436,14 +444,16 @@ class TimeWindowNeighborhood(Neighborhood):
         last = min(center + width // 2, self.instance.last_useful_period)
         return first, last
 
-    def window_around(self, horaire: Horaire, center: int) -> Release | None:
-        """La plus grande fenêtre centrée sur ``center`` qui libère entre 1 et ``target_variables`` variables, ou
-        ``None`` s'il n'y en a pas."""
+    def window_around(self, horaire: Horaire, center: int, target: int | None = None) -> Release | None:
+        """La plus grande fenêtre centrée sur ``center`` qui libère entre 1 et ``target`` variables (par défaut
+        ``target_variables``), ou ``None`` s'il n'y en a pas."""
+        if target is None:
+            target = self.target_variables
         useful_width = self.instance.last_useful_period - self.instance.first_useful_period + 1
         for width in range(useful_width, 0, -1):
             first, last = self.centered_window(center, width)
             release = window_release(horaire, first, last)
-            if release.freed_variable_count <= self.target_variables:
+            if release.freed_variable_count <= target:
                 return release if release.freed_variable_count > 0 else None
         return None
 

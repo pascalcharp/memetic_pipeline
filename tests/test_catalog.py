@@ -342,6 +342,13 @@ class TestTimeWindowCatalog(unittest.TestCase):
         self.assertEqual(neighborhood.repair_mode, RepairModes.TARGETED_WINDOW)
         self.assertEqual(neighborhood.window_choice, WindowChoices.COST_WEIGHTED)
 
+    def test_givenRepairTarget_whenCreate_thenRepairTargetIsUsed(self) -> None:
+        choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"repair": RepairModes.TARGETED_WINDOW,
+                                                             "repair_target_variables": 12})
+        neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, choice, self.context)
+        self.assertEqual(neighborhood.repair_target_variables, 12)
+        self.assertEqual(neighborhood.target_variables, NeighborhoodDefaults.WINDOW_TARGET_VARIABLES)
+
     def test_givenNoMode_whenCreate_thenOriginalModes(self) -> None:
         neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, StrategyChoice(StrategyNames.TIME_WINDOW),
                                            self.context)

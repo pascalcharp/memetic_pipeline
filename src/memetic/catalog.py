@@ -262,10 +262,12 @@ def time_window_neighborhood(
         target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES,
         repair: str = RepairModes.EMPLOYEES,
         window_choice: str = WindowChoices.UNIFORM,
+        repair_target_variables: int = NeighborhoodDefaults.REPAIR_TARGET_VARIABLES,
 ) -> TimeWindowNeighborhood:
     """``TimeWindowNeighborhood`` : fenêtre d'au plus ``target_variables`` variables libérées. La réparation par
     employés entiers libère ``context.neighborhood_size`` employés, comme le voisinage de référence. ``repair`` et
-    ``window_choice`` choisissent les variantes guidées par la couverture (``RepairModes``, ``WindowChoices``).
+    ``window_choice`` choisissent les variantes guidées par la couverture (``RepairModes``, ``WindowChoices``) ;
+    ``repair_target_variables`` est la cible des fenêtres de réparation (``NeighborhoodDefaults``).
 
     Raises:
         MissingBuildContextError: si le contexte n'a pas de taille de voisinage.
@@ -282,6 +284,7 @@ def time_window_neighborhood(
         repair_size=context.neighborhood_size,
         repair=repair,
         window_choice=window_choice,
+        repair_target_variables=repair_target_variables,
     )
 
 
