@@ -305,6 +305,7 @@ def adaptive_neighborhood(
         improve_targets: Sequence[int] = AdaptiveDefaults.IMPROVE_TARGETS,
         probability_floor: float = AdaptiveDefaults.PROBABILITY_FLOOR,
         reaction: float = AdaptiveDefaults.REACTION,
+        reward_memory: float = AdaptiveDefaults.REWARD_MEMORY,
 ) -> AdaptiveNeighborhood:
     """``AdaptiveNeighborhood`` (ALNS, étape 10k), abonné au hub du contexte. Portefeuilles :
         - réparation : une fenêtre centrée sur une cellule découverte par cible de ``repair_targets``
@@ -315,7 +316,8 @@ def adaptive_neighborhood(
 
     Raises:
         MissingBuildContextError: si le contexte n'a pas de hub ou pas de taille de voisinage.
-        InvalidAdaptiveParameterError: si un portefeuille est vide, ou si le plancher ou la réaction est invalide.
+        InvalidAdaptiveParameterError: si un portefeuille est vide, ou si le plancher, la réaction ou la mémoire de la
+            récompense est invalide.
         InvalidNeighborhoodError: si une cible ou un nombre d'employés est invalide.
     """
     for field_name, value in (("dispatcher", context.dispatcher), ("neighborhood_size", context.neighborhood_size)):
@@ -340,7 +342,8 @@ def adaptive_neighborhood(
         for target in improve_targets
     }
     neighborhood = AdaptiveNeighborhood(context.instance, repair_operators, improve_operators,
-                                        probability_floor=probability_floor, reaction=reaction)
+                                        probability_floor=probability_floor, reaction=reaction,
+                                        reward_memory=reward_memory)
     context.dispatcher.subscribe(neighborhood)
     return neighborhood
 

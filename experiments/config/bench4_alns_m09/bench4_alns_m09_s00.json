@@ -1,0 +1,35 @@
+{
+  "instance": "bench_4",
+  "description": "10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 0.",
+  "settings": {
+    "population_size": 18,
+    "generations": 800,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 0,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 1000.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {
+        "reward_memory": 0.9
+      }
+    }
+  }
+}

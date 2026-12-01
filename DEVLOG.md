@@ -1582,3 +1582,20 @@ Aucune modification des algorithmes du moteur mémétique.
 - 113 horaires de départ, tirés des meilleurs horaires de l'essai.
 - La fenêtre ciblée de cible 8 reste la plus rentable : 158 cellules couvertes par unité d'effort, contre 21 pour 1 employé entier.
 - La cible 16 coûte 0,67 unité par appel sur bench_5, plus qu'un employé entier (0,43), pour autant de cellules couvertes : avec 5 activités, le coût d'une fenêtre croît vite avec sa taille.
+
+## 2026-12-01 — Étape 10k : mémoire de la récompense de l'ALNS (Pascal et Claude)
+
+**Implantation**
+- `AdaptiveNeighborhood` gagne `reward_memory` (λ, dans [0, 1[), aussi au catalogue. À chaque génération, gain, effort et appels de chaque voisinage sont cumulés avec escompte (`OperatorTotals.discount_and_add`). Le score est le rapport du gain cumulé à l'effort cumulé, normalisé par le meilleur du contexte.
+- Avec λ = 0 (défaut), le cumul est la génération seule : comportement identique à celui d'avant.
+- Motivation (`bench3_alns.md`, point 3) : avec 2 appels d'amélioration par génération en médiane, la normalisation génération par génération désignait qui avait amélioré, pas qui rapporte le plus par unité d'effort.
+
+**Tests** (écrits par Claude, `tests/test_adaptive.py`) : paramètre invalide, score comme rapport des cumuls, voisinage non appelé dans la génération encore noté, remise à zéro, paramètre au catalogue.
+
+**Fumée au Mac** (bench_3, graines 0 à 3, 330 unités, λ = 0,9 contre 0)
+- La récompense suit l'efficacité : probabilité moyenne de la fenêtre d'amélioration de 16 de 0,51 à 0,76 ; part de l'effort de la fenêtre de 24 de 50 % à 34 % ; environ 25 % de générations en plus.
+- Coût inchangé : bench_3 plafonne à 16–17 dès 100 unités. La décision se prendra sur bench_4 et bench_5 (série lancée sur le serveur).
+
+**Portefeuille entrelacé de CP-SAT** (piste ouverte par le témoin de 10j)
+- Essayé puis retiré : en recherche libre avec un seul thread, `fzn-cp-sat` pose déjà `interleave_search: true` avec un portefeuille de sous-solveurs (journal du solveur). Ajouter l'option ne change rien : trajectoires identiques au bit près sur bench_4 (graine 0, 100 unités).
+- Constat noté dans la docstring de `SolverOptions`. Le témoin monothread de 10j tourne sans `-f` : une variante avec `-f` serait le vrai témoin fort monothread.

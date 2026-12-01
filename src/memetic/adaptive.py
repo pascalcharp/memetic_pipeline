@@ -44,6 +44,13 @@ class AdaptiveDefaults:
     MIN_REACTION_EXCLUSIVE: float = 0.0
     MAX_REACTION: float = 1.0
     INITIAL_WEIGHT: float = 1.0
+    # Mémoire de la récompense : à chaque génération, gain et effort cumulés ← mémoire × cumul + totaux de la
+    # génération ; le score est leur rapport. 0 = la génération seule (comportement d'origine). Avec peu d'appels par
+    # génération, la génération seule désigne qui a amélioré, pas qui rapporte le plus par unité d'effort
+    # (bench3_alns.md, point 3).
+    REWARD_MEMORY: float = 0.0
+    MIN_REWARD_MEMORY: float = 0.0
+    MAX_REWARD_MEMORY_EXCLUSIVE: float = 1.0
     # Effort minimal au dénominateur du score (un appel peut ne rapporter aucun temps déterministe).
     MIN_EFFORT: float = 1e-6
     # Portefeuilles par défaut (calibrations du 2026-11-29 et du 2026-11-30). Fumées du 2026-11-30 (graine 0) : avec
@@ -88,6 +95,7 @@ class AdaptiveMessages:
     DUPLICATE_OPERATOR: str = "Le voisinage « {name} » figure dans les deux portefeuilles."
     INVALID_FLOOR: str = "Le plancher de probabilité doit être entre {minimum} et {maximum} ; trouvé {value}."
     INVALID_REACTION: str = "La réaction doit être dans ]{minimum}, {maximum}] ; trouvé {value}."
+    INVALID_REWARD_MEMORY: str = "La mémoire de la récompense doit être dans [{minimum}, {maximum}[ ; trouvé {value}."
 
 
 class AdaptiveError(Exception):
@@ -100,11 +108,18 @@ class InvalidAdaptiveParameterError(AdaptiveError):
 
 @dataclass
 class OperatorTotals:
-    """Appels, gain et effort d'un voisinage depuis la dernière mise à jour des poids."""
+    """Appels, gain et effort d'un voisinage : depuis la dernière mise à jour des poids, ou cumulés avec escompte
+    (``AdaptiveNeighborhood.memory`` ; les appels y deviennent fractionnaires)."""
 
-    calls: int = 0
+    calls: float = 0
     gain: float = 0.0
     effort: float = 0.0
+
+    def discount_and_add(self, factor: float, totals: "OperatorTotals") -> None:
+        """``self ← factor × self + totals``, champ par champ."""
+        self.calls = factor * self.calls + totals.calls
+        self.gain = factor * self.gain + totals.gain
+        self.effort = factor * self.effort + totals.effort
 
 
 def needs_repair(cost: CostBreakdown) -> bool:
@@ -121,9 +136,11 @@ class AdaptiveNeighborhood(Neighborhood, MetricCollector):
       le voisinage, qui fait ensuite sa propre sélection avec le même ``rng``.
     - ``on_event`` : ``LocalSearchDone`` accumule, pour le voisinage nommé par ``Release.operator``, le gain
       (``max(0, coût avant − coût après)``) et l'effort (temps déterministe). À ``GenerationEnded``, pour chaque
-      contexte, le score de chaque voisinage appelé est son gain divisé par son effort, puis divisé par le meilleur
-      score du contexte ; son poids devient ``(1 − réaction) × poids + réaction × score``. Les poids des voisinages non
-      appelés ne changent pas. Un enregistrement ``adaptive_weights`` garde les poids, les probabilités et les totaux
+      contexte, le gain et l'effort de chaque voisinage sont cumulés avec escompte (``memory ← reward_memory ×
+      memory + totaux de la génération``) ; le score d'un voisinage déjà appelé est son gain cumulé divisé par son
+      effort cumulé, puis divisé par le meilleur score du contexte ; son poids devient ``(1 − réaction) × poids +
+      réaction × score``. Avec ``reward_memory = 0`` (défaut), seule la génération compte, et les poids des voisinages
+      non appelés dans la génération ne changent pas. Un enregistrement ``adaptive_weights`` garde les poids, les probabilités et les totaux
       de la génération. ``RunStarted`` remet tout à zéro.
 
     Le voisinage doit être abonné au hub de l'exécution (``ObservationHub.subscribe``), comme ``EffortBudget`` ; le
@@ -137,11 +154,13 @@ class AdaptiveNeighborhood(Neighborhood, MetricCollector):
             improve_operators: Mapping[str, Neighborhood],
             probability_floor: float = AdaptiveDefaults.PROBABILITY_FLOOR,
             reaction: float = AdaptiveDefaults.REACTION,
+            reward_memory: float = AdaptiveDefaults.REWARD_MEMORY,
     ) -> None:
         """
         Raises:
             InvalidAdaptiveParameterError: si un portefeuille est vide, si un nom figure dans les deux portefeuilles,
-                si ``probability_floor`` n'est pas dans [0, 1] ou ``reaction`` dans ]0, 1].
+                si ``probability_floor`` n'est pas dans [0, 1], ``reaction`` dans ]0, 1] ou ``reward_memory``
+                dans [0, 1[.
         """
         portfolios = {AdaptiveContexts.REPAIR: dict(repair_operators),
                       AdaptiveContexts.IMPROVE: dict(improve_operators)}
@@ -161,20 +180,28 @@ class AdaptiveNeighborhood(Neighborhood, MetricCollector):
                 minimum=AdaptiveDefaults.MIN_REACTION_EXCLUSIVE, maximum=AdaptiveDefaults.MAX_REACTION,
                 value=reaction,
             ))
+        if not AdaptiveDefaults.MIN_REWARD_MEMORY <= reward_memory < AdaptiveDefaults.MAX_REWARD_MEMORY_EXCLUSIVE:
+            raise InvalidAdaptiveParameterError(AdaptiveMessages.INVALID_REWARD_MEMORY.format(
+                minimum=AdaptiveDefaults.MIN_REWARD_MEMORY, maximum=AdaptiveDefaults.MAX_REWARD_MEMORY_EXCLUSIVE,
+                value=reward_memory,
+            ))
         self.instance = instance
         self.portfolios = portfolios
         self.context_of_operator = {name: context for context, operators in portfolios.items() for name in operators}
         self.probability_floor = probability_floor
         self.reaction = reaction
+        self.reward_memory = reward_memory
         self.evaluator = CostEvaluator(instance)
         self.weights: dict[str, float] = {}
         self.totals: dict[str, OperatorTotals] = {}
+        self.memory: dict[str, OperatorTotals] = {}
         self.reset()
 
     def reset(self) -> None:
-        """Poids initiaux et totaux à zéro."""
+        """Poids initiaux, totaux et mémoire à zéro."""
         self.weights = {name: AdaptiveDefaults.INITIAL_WEIGHT for name in self.context_of_operator}
         self.totals = {name: OperatorTotals() for name in self.context_of_operator}
+        self.memory = {name: OperatorTotals() for name in self.context_of_operator}
 
     # -----------------------------------------------------------------------------------------------------------------
     # Sélection
@@ -228,10 +255,12 @@ class AdaptiveNeighborhood(Neighborhood, MetricCollector):
         totals.effort += event.result.statistics.deterministic_time or 0.0
 
     def update_weights(self) -> None:
-        """Nouveaux poids à partir des totaux de la génération, contexte par contexte."""
+        """Nouveaux poids à partir de la mémoire, mise à jour avec les totaux de la génération, contexte par contexte."""
+        for name, totals in self.totals.items():
+            self.memory[name].discount_and_add(self.reward_memory, totals)
         for operators in self.portfolios.values():
-            scores = {name: self.totals[name].gain / max(self.totals[name].effort, AdaptiveDefaults.MIN_EFFORT)
-                      for name in operators if self.totals[name].calls > 0}
+            scores = {name: self.memory[name].gain / max(self.memory[name].effort, AdaptiveDefaults.MIN_EFFORT)
+                      for name in operators if self.memory[name].calls > 0}
             if not scores:
                 continue
             best = max(scores.values())
