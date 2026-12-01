@@ -6,9 +6,11 @@ Tests écrits par un agent de codage (Claude), relus par le membre responsable.
 import unittest
 
 from experiments.analysis.compare_at_budget import (
+    BudgetComparisonDefaults,
     BudgetComparisonError,
     feasible_input_share,
     paired_costs,
+    parse_arguments,
     point_within_budget,
 )
 from experiments.analysis.analyze_bench3_base_prolongee import trajectory
@@ -97,6 +99,18 @@ class TestFeasibleInputShare(unittest.TestCase):
 
     def test_no_calls(self) -> None:
         self.assertEqual(feasible_input_share(run_document(0, [1], rates=[])), 0.0)
+
+
+class TestSeedCount(unittest.TestCase):
+    """Option --seeds, pour les essais exploratoires à moins de 21 graines (ajoutée le 2026-12-01, écrite par Claude)."""
+
+    def test_default_is_the_twenty_one_seeds_of_the_series(self) -> None:
+        arguments = parse_arguments(["base", "levier"])
+        self.assertEqual(arguments.seeds, BudgetComparisonDefaults.SEED_COUNT)
+        self.assertEqual(BudgetComparisonDefaults.SEED_COUNT, 21)
+
+    def test_smaller_count_is_accepted(self) -> None:
+        self.assertEqual(parse_arguments(["base", "levier", "--seeds", "7"]).seeds, 7)
 
 
 if __name__ == "__main__":

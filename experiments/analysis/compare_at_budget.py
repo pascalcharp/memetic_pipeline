@@ -3,6 +3,7 @@
 Usage, depuis la racine du dépôt :
 
     python -m experiments.analysis.compare_at_budget BASE LEVIER [--budgets 100 330] [--metric deterministic_time]
+        [--seeds 21]
 
     python -m experiments.analysis.compare_at_budget bench3_base_budget bench3_modele_dur
 
@@ -27,6 +28,7 @@ from typing import Any
 
 from experiments.analysis.analyze_bench3_base_prolongee import (
     GenerationPoint,
+    ProlongedConstants,
     cost_text,
     effort_to_reach,
     load_series,
@@ -46,6 +48,8 @@ class BudgetComparisonDefaults:
     BUDGETS: tuple[float, ...] = (100.0, 330.0)
     METRIC: str = EffortMetrics.DETERMINISTIC_TIME
     TARGETS: tuple[int, ...] = (40, 35, 30, 25, 20)
+    # Nombre de graines des séries (0 à SEED_COUNT − 1) ; les essais exploratoires en ont moins.
+    SEED_COUNT: int = len(ProlongedConstants.SEEDS)
     # Champs de feasibility_rates (FeasibilityRateCollector).
     RATE_COUNT: str = "count"
     RATE_FEASIBLE_BEFORE: str = "feasible_before"
@@ -221,13 +225,16 @@ def parse_arguments(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("lever", help="série du levier")
     parser.add_argument("--budgets", type=float, nargs="+", default=list(BudgetComparisonDefaults.BUDGETS))
     parser.add_argument("--metric", choices=EffortMetrics.ALL, default=BudgetComparisonDefaults.METRIC)
+    parser.add_argument("--seeds", type=int, default=BudgetComparisonDefaults.SEED_COUNT,
+                        help="nombre de graines des deux séries (graines 0 à SEEDS − 1)")
     return parser.parse_args(argv)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
     arguments = parse_arguments(argv)
-    base_runs = load_series(arguments.base)
-    lever_runs = load_series(arguments.lever)
+    seeds = range(arguments.seeds)
+    base_runs = load_series(arguments.base, seeds=seeds)
+    lever_runs = load_series(arguments.lever, seeds=seeds)
     pairs = [paired_costs(base_runs, lever_runs, arguments.metric, budget) for budget in arguments.budgets]
     print_costs(pairs, arguments.base, arguments.lever, arguments.metric)
     print_generations(base_runs, lever_runs, arguments.base, arguments.lever, arguments.metric, arguments.budgets)
