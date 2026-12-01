@@ -48,7 +48,7 @@ class AdaptiveDefaults:
     # génération ; le score est leur rapport. 0 = la génération seule (comportement d'origine). Avec peu d'appels par
     # génération, la génération seule désigne qui a amélioré, pas qui rapporte le plus par unité d'effort
     # (bench3_alns.md, point 3).
-    REWARD_MEMORY: float = 0.0
+    REWARD_MEMORY: float = 0.9  # Série λ sur bench_4 et bench_5 (bench45_alns_lambda.md), décision du 2026-12-01.
     MIN_REWARD_MEMORY: float = 0.0
     MAX_REWARD_MEMORY_EXCLUSIVE: float = 1.0
     # Effort minimal au dénominateur du score (un appel peut ne rapporter aucun temps déterministe).
@@ -139,8 +139,9 @@ class AdaptiveNeighborhood(Neighborhood, MetricCollector):
       contexte, le gain et l'effort de chaque voisinage sont cumulés avec escompte (``memory ← reward_memory ×
       memory + totaux de la génération``) ; le score d'un voisinage déjà appelé est son gain cumulé divisé par son
       effort cumulé, puis divisé par le meilleur score du contexte ; son poids devient ``(1 − réaction) × poids +
-      réaction × score``. Avec ``reward_memory = 0`` (défaut), seule la génération compte, et les poids des voisinages
-      non appelés dans la génération ne changent pas. Un enregistrement ``adaptive_weights`` garde les poids, les probabilités et les totaux
+      réaction × score``. Par défaut, ``reward_memory = 0,9`` (``bench45_alns_lambda.md``). Avec ``reward_memory = 0``,
+      seule la génération compte (l'ALNS de ``bench3_alns.md``), et les poids des voisinages non appelés dans la
+      génération ne changent pas. Un enregistrement ``adaptive_weights`` garde les poids, les probabilités et les totaux
       de la génération. ``RunStarted`` remet tout à zéro.
 
     Le voisinage doit être abonné au hub de l'exécution (``ObservationHub.subscribe``), comme ``EffortBudget`` ; le

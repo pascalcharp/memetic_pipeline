@@ -1634,3 +1634,19 @@ Aucune modification des algorithmes du moteur mémétique.
 **Portefeuille entrelacé de CP-SAT** (piste ouverte par le témoin de 10j)
 - Essayé puis retiré : en recherche libre avec un seul thread, `fzn-cp-sat` pose déjà `interleave_search: true` avec un portefeuille de sous-solveurs (journal du solveur). Ajouter l'option ne change rien : trajectoires identiques au bit près sur bench_4 (graine 0, 100 unités).
 - Constat noté dans la docstring de `SolverOptions`. Le témoin monothread de 10j tourne sans `-f` : une variante avec `-f` serait le vrai témoin fort monothread.
+
+## 2026-12-01 — Étape 10k : série λ sur bench_4 et bench_5, λ = 0,9 par défaut (Pascal et Claude)
+
+**Série** (serveur, commit `b3ba741`, rapport `experiments/analysis/bench45_alns_lambda.md`) : `bench4_alns_m00`, `bench4_alns_m09`, `bench5_alns_m00`, `bench5_alns_m09` ; 7 graines, 1 000 unités, recherche libre ; 28 exécutions, aucune au plafond de 800 générations.
+
+**Résultats**
+- λ = 0,9 fait ce qu'on attendait de la correction : en amélioration, la fenêtre de 16 (3,5 à 5 fois plus rentable par unité d'effort) passe d'environ 45 % à 72 % des appels ; la réparation change peu. 6 à 30 % de générations en plus dans le même budget.
+- Descente plus rapide une fois la réparation faite : bench_4, coût 20 en 35 unités contre 57 ; bench_5, coût 275 en 226 contre 280, et atteint par les 7 graines contre 6.
+- Même coût final ; aucun écart significatif sur 7 graines. En fin de budget sur bench_4, λ = 0 est légèrement devant (médiane 11 contre 12, p = 0,44). Hypothèse non vérifiée : la fenêtre de 24, moins sollicitée, servirait à sortir des plateaux.
+- Contre la fenêtre seule (`bench4_fenetre_k24`, `bench5_fenetre_k24_r1`), l'ALNS confirme bench_3 : convergence 2 à 3 fois plus rapide, même coût final.
+
+**Décision (Pascal)** : λ = 0,9 par défaut (`AdaptiveDefaults.REWARD_MEMORY`), et base de l'étude des croisements (10i). Choix sur l'allocation de l'effort et la vitesse, pas sur une victoire statistique. La configuration `bench3_alns` ne fixait pas λ : elle fixe maintenant `"reward_memory": 0.0`, pour reproduire `bench3_alns.md` à l'identique.
+
+**Tests** (écrits par Claude) : les tests de la règle de base de `AdaptiveNeighborhood` fixent λ = 0 explicitement (`NO_MEMORY`), pour ne plus dépendre du défaut ; suite complète verte.
+
+**Divers** : `main` fusionnée dans la branche (conflit du DEVLOG : les deux entrées gardées) ; résultats et entrées de l'EXPLOG rapatriés du serveur.

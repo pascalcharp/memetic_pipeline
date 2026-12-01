@@ -55,6 +55,7 @@ TOLERANCE: float = 0.03
 REACTION: float = 0.5
 FLOOR: float = 0.2
 MEMORY: float = 0.5
+NO_MEMORY: float = 0.0
 
 
 class FixedNeighborhood(Neighborhood):
@@ -94,8 +95,10 @@ class TestAdaptiveNeighborhood(unittest.TestCase):
     def setUp(self) -> None:
         self.repair = {"r_a": FixedNeighborhood(1), "r_b": FixedNeighborhood(2)}
         self.improve = {"i_a": FixedNeighborhood(3), "i_b": FixedNeighborhood(4)}
+        # λ = 0 : ces tests décrivent la règle de base, génération par génération ; la mémoire de la récompense
+        # (défaut 0,9 depuis le 2026-12-01) a ses propres tests, dans TestRewardMemory.
         self.neighborhood = AdaptiveNeighborhood(self.instance, self.repair, self.improve,
-                                                 probability_floor=FLOOR, reaction=REACTION)
+                                                 probability_floor=FLOOR, reaction=REACTION, reward_memory=NO_MEMORY)
 
     # Paramètres
 
@@ -257,7 +260,7 @@ class TestRewardMemory(unittest.TestCase):
         neighborhood.on_event(GenerationEnded(generation=2, population=()))
 
     def test_without_memory_the_last_generation_alone_decides(self) -> None:
-        neighborhood = self.build(0.0)
+        neighborhood = self.build(NO_MEMORY)
         self.play(neighborhood)
         # Génération 1 : i_a → 1, i_b → 0,2 ; génération 2 : i_a → 0, i_b → 1.
         weight_a = (1 - REACTION) * ((1 - REACTION) * 1.0 + REACTION * 1.0) + REACTION * 0.0

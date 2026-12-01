@@ -22689,3 +22689,339 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 17** (faisable) ; 220 générations, 17 restart(s)
 - **Effort cumulé du solveur** : 4267 appels ; failures 397668 ; propagations 456914725 ; nodes non rapporté ; temps déterministe 330.349 ; temps de résolution 335.3 s (non déterministe)
 - Durée de l'exécution : 1488.2 s ; commit `2b1839d6b3a11efbd3d7e7e30bb359a33e900005`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s00
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 0.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s00_160816.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 270** (faisable) ; 179 générations, 11 restart(s)
+- **Effort cumulé du solveur** : 3427 appels ; failures 786434 ; propagations 1185139576 ; nodes non rapporté ; temps déterministe 1002.529 ; temps de résolution 930.9 s (non déterministe)
+- Durée de l'exécution : 2180.1 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s04
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 4.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s04_160816.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 269** (faisable) ; 175 générations, 11 restart(s)
+- **Effort cumulé du solveur** : 3355 appels ; failures 835394 ; propagations 1254799862 ; nodes non rapporté ; temps déterministe 1020.184 ; temps de résolution 974.2 s (non déterministe)
+- Durée de l'exécution : 2194.5 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s02
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 2.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s02_160816.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 269** (faisable) ; 190 générations, 12 restart(s)
+- **Effort cumulé du solveur** : 3642 appels ; failures 815923 ; propagations 1205832455 ; nodes non rapporté ; temps déterministe 1001.847 ; temps de résolution 938.6 s (non déterministe)
+- Durée de l'exécution : 2261.7 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s05
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 5.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s05.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s05_160816.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 272** (faisable) ; 213 générations, 14 restart(s)
+- **Effort cumulé du solveur** : 4090 appels ; failures 887307 ; propagations 1305156492 ; nodes non rapporté ; temps déterministe 1002.46 ; temps de résolution 952.7 s (non déterministe)
+- Durée de l'exécution : 2427.8 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s06
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 6.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s06.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s06_160816.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 274** (faisable) ; 224 générations, 14 restart(s)
+- **Effort cumulé du solveur** : 4288 appels ; failures 997066 ; propagations 1386427493 ; nodes non rapporté ; temps déterministe 1007.36 ; temps de résolution 968.9 s (non déterministe)
+- Durée de l'exécution : 2511.5 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s01
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 1.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s01_160816.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 275** (faisable) ; 238 générations, 15 restart(s)
+- **Effort cumulé du solveur** : 4557 appels ; failures 1033446 ; propagations 1320425487 ; nodes non rapporté ; temps déterministe 1002.192 ; temps de résolution 967.5 s (non déterministe)
+- Durée de l'exécution : 2598.1 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:08 — bench5_alns_m00_s03
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m09 ; graine 3.
+
+- Configuration : `experiments/config/bench5_alns_m00/bench5_alns_m00_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m00_s03_160816.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 276** (faisable) ; 237 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 4590 appels ; failures 975206 ; propagations 1372680771 ; nodes non rapporté ; temps déterministe 1001.379 ; temps de résolution 959.2 s (non déterministe)
+- Durée de l'exécution : 2599.6 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s04
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 4.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s04_165136.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 268** (faisable) ; 203 générations, 12 restart(s)
+- **Effort cumulé du solveur** : 3876 appels ; failures 811493 ; propagations 1276368753 ; nodes non rapporté ; temps déterministe 1000.53 ; temps de résolution 941.2 s (non déterministe)
+- Durée de l'exécution : 2361.4 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s03
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 3.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s03_165136.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 270** (faisable) ; 241 générations, 17 restart(s)
+- **Effort cumulé du solveur** : 4645 appels ; failures 924628 ; propagations 1298581949 ; nodes non rapporté ; temps déterministe 1001.331 ; temps de résolution 962.8 s (non déterministe)
+- Durée de l'exécution : 2653.5 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s00
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 0.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s00_165136.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 273** (faisable) ; 268 générations, 17 restart(s)
+- **Effort cumulé du solveur** : 5131 appels ; failures 917543 ; propagations 1334877285 ; nodes non rapporté ; temps déterministe 1001.377 ; temps de résolution 955.1 s (non déterministe)
+- Durée de l'exécution : 2817.2 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s05
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 5.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s05.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s05_165136.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 269 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5200 appels ; failures 987757 ; propagations 1382141756 ; nodes non rapporté ; temps déterministe 1005.516 ; temps de résolution 948.7 s (non déterministe)
+- Durée de l'exécution : 2833.0 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s06
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 6.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s06.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s06_165136.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 269 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 5166 appels ; failures 1074643 ; propagations 1447882633 ; nodes non rapporté ; temps déterministe 1001.187 ; temps de résolution 967.1 s (non déterministe)
+- Durée de l'exécution : 2840.0 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s02
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 2.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s02_165136.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 270** (faisable) ; 268 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5165 appels ; failures 1027823 ; propagations 1399178948 ; nodes non rapporté ; temps déterministe 1000.718 ; temps de résolution 969.5 s (non déterministe)
+- Durée de l'exécution : 2843.4 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 16:51 — bench5_alns_m09_s01
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench5_fenetre_k24_r1 et à bench5_alns_m00 ; graine 1.
+
+- Configuration : `experiments/config/bench5_alns_m09/bench5_alns_m09_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench5_alns_m09_s01_165136.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 273** (faisable) ; 290 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5561 appels ; failures 1089819 ; propagations 1462905454 ; nodes non rapporté ; temps déterministe 1014.432 ; temps de résolution 987.0 s (non déterministe)
+- Durée de l'exécution : 2992.8 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s03
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 3.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s03_174129.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 11** (faisable) ; 567 générations, 44 restart(s)
+- **Effort cumulé du solveur** : 10972 appels ; failures 979018 ; propagations 1601749709 ; nodes non rapporté ; temps déterministe 1001.926 ; temps de résolution 1033.4 s (non déterministe)
+- Durée de l'exécution : 4658.2 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s00
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 0.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s00_174129.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 10** (faisable) ; 618 générations, 48 restart(s)
+- **Effort cumulé du solveur** : 11958 appels ; failures 913143 ; propagations 1557142060 ; nodes non rapporté ; temps déterministe 1000.641 ; temps de résolution 1049.6 s (non déterministe)
+- Durée de l'exécution : 4998.9 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s04
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 4.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s04_174129.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 13** (faisable) ; 619 générations, 53 restart(s)
+- **Effort cumulé du solveur** : 12061 appels ; failures 992352 ; propagations 1618486609 ; nodes non rapporté ; temps déterministe 1000.614 ; temps de résolution 1060.2 s (non déterministe)
+- Durée de l'exécution : 5036.8 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s01
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 1.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s01_174129.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 13** (faisable) ; 650 générations, 52 restart(s)
+- **Effort cumulé du solveur** : 12602 appels ; failures 1011552 ; propagations 1633989219 ; nodes non rapporté ; temps déterministe 1001.806 ; temps de résolution 1073.8 s (non déterministe)
+- Durée de l'exécution : 5227.5 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s05
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 5.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s05.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s05_174129.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 11** (faisable) ; 653 générations, 56 restart(s)
+- **Effort cumulé du solveur** : 12724 appels ; failures 887961 ; propagations 1640646740 ; nodes non rapporté ; temps déterministe 1000.246 ; temps de résolution 1051.3 s (non déterministe)
+- Durée de l'exécution : 5231.2 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s06
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 6.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s06.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s06_174129.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 13** (faisable) ; 656 générations, 52 restart(s)
+- **Effort cumulé du solveur** : 12710 appels ; failures 869337 ; propagations 1600391070 ; nodes non rapporté ; temps déterministe 1001.002 ; temps de résolution 1051.4 s (non déterministe)
+- Durée de l'exécution : 5237.1 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 17:41 — bench4_alns_m00_s02
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,0, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m09 ; graine 2.
+
+- Configuration : `experiments/config/bench4_alns_m00/bench4_alns_m00_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m00_s02_174129.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.0}
+- **Coût obtenu : 11** (faisable) ; 676 générations, 55 restart(s)
+- **Effort cumulé du solveur** : 13121 appels ; failures 916302 ; propagations 1626579212 ; nodes non rapporté ; temps déterministe 1001.819 ; temps de résolution 1063.8 s (non déterministe)
+- Durée de l'exécution : 5363.2 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s02
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 2.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s02_191053.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 649 générations, 56 restart(s)
+- **Effort cumulé du solveur** : 12652 appels ; failures 992464 ; propagations 1636272303 ; nodes non rapporté ; temps déterministe 1000.569 ; temps de résolution 1066.9 s (non déterministe)
+- Durée de l'exécution : 5250.6 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s05
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 5.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s05.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s05_191053.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 685 générations, 58 restart(s)
+- **Effort cumulé du solveur** : 13334 appels ; failures 978312 ; propagations 1668935750 ; nodes non rapporté ; temps déterministe 1002.498 ; temps de résolution 1067.2 s (non déterministe)
+- Durée de l'exécution : 5463.1 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s00
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 0.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s00_191053.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 686 générations, 57 restart(s)
+- **Effort cumulé du solveur** : 13335 appels ; failures 999173 ; propagations 1652483779 ; nodes non rapporté ; temps déterministe 1000.08 ; temps de résolution 1080.3 s (non déterministe)
+- Durée de l'exécution : 5489.9 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s01
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 1.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s01_191053.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 689 générations, 58 restart(s)
+- **Effort cumulé du solveur** : 13406 appels ; failures 945823 ; propagations 1655251498 ; nodes non rapporté ; temps déterministe 1002.463 ; temps de résolution 1072.6 s (non déterministe)
+- Durée de l'exécution : 5503.6 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s03
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 3.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s03_191053.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 704 générations, 59 restart(s)
+- **Effort cumulé du solveur** : 13693 appels ; failures 997486 ; propagations 1748871599 ; nodes non rapporté ; temps déterministe 1000.957 ; temps de résolution 1081.5 s (non déterministe)
+- Durée de l'exécution : 5589.9 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s04
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 4.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s04_191053.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 719 générations, 61 restart(s)
+- **Effort cumulé du solveur** : 13997 appels ; failures 1006979 ; propagations 1669640678 ; nodes non rapporté ; temps déterministe 1000.225 ; temps de résolution 1087.6 s (non déterministe)
+- Durée de l'exécution : 5689.8 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
+
+## 2026-12-01 19:10 — bench4_alns_m09_s06
+
+10k, ALNS (adaptive, portefeuilles par défaut) avec mémoire de la récompense 0,9, recherche libre ; configuration économique de Mély sur bench_4, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; à comparer à bench4_fenetre_k24 et à bench4_alns_m00 ; graine 6.
+
+- Configuration : `experiments/config/bench4_alns_m09/bench4_alns_m09_s06.json`
+- Résultats : `experiments/results/2026-12-01/bench4_alns_m09_s06_191053.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 14** (faisable) ; 741 générations, 62 restart(s)
+- **Effort cumulé du solveur** : 14410 appels ; failures 926705 ; propagations 1689302449 ; nodes non rapporté ; temps déterministe 1001.03 ; temps de résolution 1085.9 s (non déterministe)
+- Durée de l'exécution : 5805.1 s ; commit `b3ba741b40105006b5b37bacb2ee0d662aacd9c4`
