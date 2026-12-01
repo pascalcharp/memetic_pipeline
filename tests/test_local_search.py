@@ -16,6 +16,7 @@ import warnings
 from collections.abc import Sequence
 from typing import Any
 
+import numpy as np
 from minizinc.error import MiniZincWarning
 
 from src.memetic.local_search import (
@@ -30,7 +31,9 @@ from src.memetic.local_search import (
     NeighborhoodDefaults,
     RandomEmployeesNeighborhood,
     Release,
+    RepairModes,
     TimeWindowNeighborhood,
+    WindowChoices,
     milestone_values,
     window_release,
 )
@@ -949,8 +952,121 @@ class TestTimeWindowNeighborhood(unittest.TestCase):
         self.assertEqual(self.feasible, before)
 
 
+class TestCoverageGuidedWindow(unittest.TestCase):
+    """Variantes guidées par la couverture de ``TimeWindowNeighborhood`` (étape 10k, stratégie hybride, étape 1 ;
+    tests écrits par Claude), sur bench_3, sans MiniZinc."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.instance = bench("bench_3")
+        cls.evaluator = CostEvaluator(cls.instance)
+        cls.feasible = Horaire.from_model_variables(FEASIBLE_BENCH_3)
+        cls.uncovered = uncovered_bench_3_schedule(cls.instance)
+
+    def neighborhood(self, repair: str = RepairModes.TARGETED_WINDOW,
+                     window_choice: str = WindowChoices.UNIFORM) -> TimeWindowNeighborhood:
+        return TimeWindowNeighborhood(self.instance, target_variables=WINDOW_TARGET, repair_size=REPAIR_SIZE,
+                                      repair=repair, window_choice=window_choice)
+
+    def test_unknown_modes_are_rejected_naming_the_value_and_the_known_ones(self) -> None:
+        for arguments, value, known in (({"repair": "magique"}, "magique", RepairModes.TARGETED_WINDOW),
+                                        ({"window_choice": "au_pif"}, "au_pif", WindowChoices.COST_WEIGHTED)):
+            with self.subTest(arguments=arguments):
+                with self.assertRaises(InvalidNeighborhoodError) as raised:
+                    TimeWindowNeighborhood(self.instance, **arguments)
+                self.assertIn(value, str(raised.exception))
+                self.assertIn(known, str(raised.exception))
+
+    def test_defaults_keep_the_original_behaviour(self) -> None:
+        default = TimeWindowNeighborhood(self.instance, target_variables=WINDOW_TARGET, repair_size=REPAIR_SIZE)
+        explicit = self.neighborhood(RepairModes.EMPLOYEES, WindowChoices.UNIFORM)
+        for horaire in (self.feasible, self.uncovered):
+            with self.subTest(horaire=horaire is self.feasible):
+                self.assertEqual(default.select(horaire, random.Random(SEED)),
+                                 explicit.select(horaire, random.Random(SEED)))
+
+    def test_targeted_repair_frees_a_window_around_an_uncovered_cell(self) -> None:
+        neighborhood = self.neighborhood()
+        uncovered_periods = {int(period) + ModelIndexing.FIRST_INDEX
+                             for period in np.nonzero(self.evaluator.uncovered_cells(self.uncovered))[0]}
+        rng = random.Random(SEED)
+        for _ in range(WINDOW_DRAWS):
+            release = neighborhood.select(self.uncovered, rng)
+            with self.subTest(release=release):
+                self.assertEqual(release.employees, frozenset())
+                self.assertLessEqual(release.freed_variable_count, WINDOW_TARGET)
+                self.assertTrue(any(release == neighborhood.window_around(self.uncovered, period)
+                                    for period in uncovered_periods))
+
+    def test_targeted_repair_varies_the_cell(self) -> None:
+        neighborhood = self.neighborhood()
+        rng = random.Random(SEED)
+        self.assertGreater(len({neighborhood.select(self.uncovered, rng) for _ in range(WINDOW_DRAWS)}), 1)
+
+    def test_targeted_repair_keeps_whole_employees_for_structural_violations(self) -> None:
+        horaire = with_employee(self.feasible, 1, DEGENERATE_SHIFT)
+        release = self.neighborhood().select(horaire, random.Random(SEED))
+        self.assertIn(1, release.employees)
+
+    def test_targeted_repair_falls_back_to_employees_when_no_window_fits(self) -> None:
+        neighborhood = TimeWindowNeighborhood(self.instance, target_variables=TINY_TARGET, repair_size=REPAIR_SIZE,
+                                              repair=RepairModes.TARGETED_WINDOW)
+        rng = random.Random(SEED)
+        releases = [neighborhood.select(self.uncovered, rng) for _ in range(WINDOW_DRAWS)]
+        self.assertTrue(any(len(release.employees) == REPAIR_SIZE for release in releases))
+        for release in releases:
+            self.assertTrue(release.employees or release.freed_variable_count <= TINY_TARGET)
+
+    def test_covered_schedule_is_unaffected_by_the_repair_mode(self) -> None:
+        self.assertEqual(self.neighborhood(RepairModes.TARGETED_WINDOW).select(self.feasible, random.Random(SEED)),
+                         self.neighborhood(RepairModes.EMPLOYEES).select(self.feasible, random.Random(SEED)))
+
+    def test_cost_weighted_centers_follow_the_period_costs(self) -> None:
+        neighborhood = self.neighborhood(window_choice=WindowChoices.COST_WEIGHTED)
+        costs = self.evaluator.period_costs(self.feasible)
+        first, last = self.instance.first_useful_period, self.instance.last_useful_period
+        useful = costs[first - ModelIndexing.FIRST_INDEX:last]
+        costly = {period for period in range(first, last + 1)
+                  if costs[period - ModelIndexing.FIRST_INDEX] > useful.mean()}
+        rng = random.Random(SEED)
+        centers = [neighborhood.choose_center(self.feasible, rng) for _ in range(DRAW_COUNT * 5)]
+        for center in centers:
+            self.assertTrue(first <= center <= last)
+        share_costly = sum(center in costly for center in centers) / len(centers)
+        share_expected_uniform = len(costly) / (last - first + 1)
+        self.assertGreater(share_costly, share_expected_uniform)
+
+    def test_cost_weighted_floor_keeps_every_useful_period_possible(self) -> None:
+        neighborhood = self.neighborhood(window_choice=WindowChoices.COST_WEIGHTED)
+        rng = random.Random(SEED)
+        centers = {neighborhood.choose_center(self.feasible, rng) for _ in range(DRAW_COUNT * 25)}
+        self.assertEqual(centers, set(range(self.instance.first_useful_period,
+                                            self.instance.last_useful_period + 1)))
+
+    def test_cost_weighted_windows_stay_within_the_target(self) -> None:
+        neighborhood = self.neighborhood(window_choice=WindowChoices.COST_WEIGHTED)
+        rng = random.Random(SEED)
+        for _ in range(WINDOW_DRAWS):
+            release = neighborhood.select(self.feasible, rng)
+            self.assertEqual(release.employees, frozenset())
+            self.assertLessEqual(release.freed_variable_count, WINDOW_TARGET)
+
+
 class TestTimeWindowWithCpSat(unittest.TestCase):
     """La fenêtre résolue par CP-SAT en recherche libre sur l'horaire faisable de bench_3 (coût 30)."""
+
+    def test_targeted_repair_never_worsens_an_uncovered_schedule(self) -> None:
+        # Étape 10k, réparation guidée : une fenêtre centrée sur une cellule découverte, résolue en recherche libre.
+        instance = bench("bench_3")
+        horaire = uncovered_bench_3_schedule(instance)
+        evaluator = CostEvaluator(instance)
+        options = SolverOptions(limit=DeterministicTimeLimit(GENEROUS_UNITS), free_search=True)
+        neighborhood = TimeWindowNeighborhood(instance, repair=RepairModes.TARGETED_WINDOW)
+        solver = MiniZincLocalSolver(instance, CpSatAdapter(options, model=ModelVariants.RELAXED), neighborhood,
+                                     evaluator)
+        result = solver.improve(horaire, random.Random(SEED))
+        self.assertEqual(result.release.employees, frozenset())
+        self.assertLessEqual(evaluator.evaluate(result.horaire).total, evaluator.evaluate(horaire).total)
 
     def test_window_search_never_worsens_a_covered_schedule(self) -> None:
         instance = bench("bench_3")

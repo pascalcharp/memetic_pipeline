@@ -371,6 +371,45 @@ class TestCellCosts(unittest.TestCase):
         self.assertEqual(int(periods.sum()), TestBench1Optimum.OPTIMUM_COST)
 
 
+class TestUncoveredCells(unittest.TestCase):
+    """``uncovered_cells`` et ``quasi_hard_cells_mask`` (étape 10k, réparation guidée ; tests écrits par Claude)."""
+
+    def test_cell_with_demand_and_nobody_is_uncovered(self) -> None:
+        # Le quart de référence ne travaille pas en période 5.
+        evaluator = CostEvaluator(instance_with(demand_cells={(5, 1): 1}))
+        self.assertEqual(cells_of(evaluator.uncovered_cells(single(REFERENCE_SHIFT))), {(5, 1): 1})
+
+    def test_short_cell_with_quasi_hard_under_cost_is_uncovered(self) -> None:
+        # Deux employés demandés, un seul travaille : sous-couverte, au sous-coût quasi dur.
+        cell = (10, 1)
+        evaluator = CostEvaluator(instance_with(demand_cells={cell: 2}, under_cost_cells={cell: QUASI_HARD},
+                                                employee_count=2))
+        self.assertTrue(evaluator.quasi_hard_cells_mask(evaluator.coverage_totals(single(REFERENCE_SHIFT)))[9, 0])
+        self.assertEqual(cells_of(evaluator.uncovered_cells(single(REFERENCE_SHIFT))), {cell: 1})
+
+    def test_short_cell_with_ordinary_under_cost_is_not_uncovered(self) -> None:
+        evaluator = CostEvaluator(instance_with(demand_cells={(10, 1): 2}, employee_count=2))
+        self.assertEqual(cells_of(evaluator.uncovered_cells(single(REFERENCE_SHIFT))), {})
+
+    def test_covered_cells_and_cells_outside_the_useful_range_are_not_uncovered(self) -> None:
+        evaluator = CostEvaluator(instance_with(demand_cells=dict.fromkeys(REFERENCE_WORK_CELLS, 1)))
+        self.assertEqual(cells_of(evaluator.uncovered_cells(single(REFERENCE_SHIFT))), {})
+
+    def test_counts_agree_with_evaluate_on_random_schedules(self) -> None:
+        rng = random.Random(RANDOM_SCHEDULE_SEED)
+        for name in BENCHMARK_NAMES:
+            instance = load_instance(ProjectPaths.DATA_DIR / f"{name}{INSTANCE_EXTENSION}")
+            evaluator = CostEvaluator(instance)
+            for index, horaire in enumerate(random_schedules(instance, rng)):
+                with self.subTest(instance=name, schedule=index):
+                    cost = evaluator.evaluate(horaire)
+                    coverage = evaluator.coverage_totals(horaire)
+                    self.assertEqual(int(np.count_nonzero(evaluator.quasi_hard_cells_mask(coverage))),
+                                     cost.quasi_hard_cells)
+                    has_uncovered = bool(evaluator.uncovered_cells(horaire).any())
+                    self.assertEqual(has_uncovered, cost.coverage_violations > 0 or cost.quasi_hard_cells > 0)
+
+
 class TestCellCostsAgreeWithEvaluate(unittest.TestCase):
     """Propriétés sur des horaires aléatoires des cinq instances, faisables ou non : les sommes de ``cell_costs`` et
     de ``period_costs`` sont les termes de ``evaluate`` (pénalités de couverture comprises, pénalités structurelles

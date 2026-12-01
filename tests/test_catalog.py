@@ -39,7 +39,9 @@ from src.memetic.local_search import (
     Neighborhood,
     NeighborhoodDefaults,
     RandomEmployeesNeighborhood,
+    RepairModes,
     TimeWindowNeighborhood,
+    WindowChoices,
 )
 from src.model.horaire import Horaire
 from src.utils.io import load_instance
@@ -331,6 +333,26 @@ class TestTimeWindowCatalog(unittest.TestCase):
                                 replace(self.context, neighborhood_size=None))
         self.assertIn("neighborhood_size", str(raised.exception))
         self.assertIn(StrategyNames.TIME_WINDOW, str(raised.exception))
+
+    def test_givenGuidedModes_whenCreate_thenModesArePassed(self) -> None:
+        # Étape 10k, stratégie hybride, étape 1.
+        choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"repair": RepairModes.TARGETED_WINDOW,
+                                                             "window_choice": WindowChoices.COST_WEIGHTED})
+        neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, choice, self.context)
+        self.assertEqual(neighborhood.repair_mode, RepairModes.TARGETED_WINDOW)
+        self.assertEqual(neighborhood.window_choice, WindowChoices.COST_WEIGHTED)
+
+    def test_givenNoMode_whenCreate_thenOriginalModes(self) -> None:
+        neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, StrategyChoice(StrategyNames.TIME_WINDOW),
+                                           self.context)
+        self.assertEqual(neighborhood.repair_mode, RepairModes.EMPLOYEES)
+        self.assertEqual(neighborhood.window_choice, WindowChoices.UNIFORM)
+
+    def test_givenUnknownMode_whenCreate_thenInvalidNeighborhoodErrorNamesTheValue(self) -> None:
+        choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"repair": "magique"})
+        with self.assertRaises(InvalidNeighborhoodError) as raised:
+            self.catalog.create(StrategyRoles.NEIGHBORHOOD, choice, self.context)
+        self.assertIn("magique", str(raised.exception))
 
     def test_givenUnknownParameter_whenCheck_thenRejectedNamingTheParameter(self) -> None:
         choice = StrategyChoice(StrategyNames.TIME_WINDOW, {"width": 8})

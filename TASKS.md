@@ -182,9 +182,28 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
       - bench_5 : `bench5_fenetre_k24_r1`, `_r2` et `_r3`, avec une réparation par 1, 2 ou 3 employés. Le témoin `libre_k1` y serait identique à `_r1` tant que la population n'est pas réparée ; les variantes de réparation préparent l'hybride (escalade de la réparation).
       - 35 exécutions, environ 4 à 5 heures sur 8 processus. On compare aussi, sans appariement, aux configurations de Mély sur bench_4, qui ont dépensé environ trois fois plus.
     - [ ] Selon les résultats : 21 graines sur l'instance la plus intéressante, puis comparaison au témoin fort de 10j (CP-SAT avec son portefeuille).
-  - [ ] **Hybride et ALNS**, après la fenêtre seule : mélanger les voisinages (employés et fenêtre), puis les choisir selon leurs succès (recherche à grand voisinage adaptative). C'est la suite naturelle de la taille adaptative.
-  - [ ] **Guidé par la couverture :** paramètre `window_choice = cost_weighted` de la fenêtre. Probabilité proportionnelle au coût de la fenêtre, plus un plancher. Série comparée à la fenêtre uniforme.
-  - [ ] **Taille adaptative :** augmenter k en cas de stagnation, le ramener en cas d'amélioration.
+  - [ ] **Stratégie hybride** (plan du 2026-11-30, accepté par Pascal). Elle part de trois constats des séries :
+    - **La réparation est le goulot.** Sur bench_3, réparer en libérant 1 employé suffit (83 % des appels de `fenetre_k24`, 0,16 unité par appel). Sur bench_5, une cellule sans personne résiste pendant 30 générations : un employé tiré au hasard n'est presque jamais celui qui pourrait la couvrir. Tant qu'elle persiste, la fenêtre ne s'active jamais.
+    - **Les fenêtres sont efficaces, mais tirées au hasard** : elles améliorent l'horaire 30 % du temps, pour 0,58 unité par appel.
+    - **Les gros voisinages paient, mais tuent l'évolution** : `libre_k3` ne fait que 4 générations.
+    - [x] **Étape 1 : réparation guidée par la couverture, sans état** (faite le 2026-11-30) : `time_window` gagne `repair = "targeted_window"` et `window_choice = "cost_weighted"` ; les valeurs par défaut gardent le comportement d'origine (trajectoire de `bench3_fenetre_k24` s00 identique). Fumée au Mac, bench_5, graine 0, 300 unités :
+      - réparation guidée : population réparée à la génération 6, coût 290 (optimum 267), contre 1 000 322 (une cellule sans personne pendant 30 générations) avec la réparation par 1 employé. 140 appels de réparation sur 144 améliorent, aucun repli sur les employés ;
+      - mais les fenêtres de réparation coûtent 2,3 unités par appel : seulement 7 générations. **À faire** : une cible propre à la réparation (`repair_target_variables`, par exemple 16), à calibrer ;
+      - le centre pondéré n'a pas encore joué : la population n'est réparée qu'à la génération 6, juste avant la fin du budget. Il faudra un budget plus long.
+      - Plan d'origine :
+      - Si l'horaire a des cellules découvertes, on choisit la pire avec `CostEvaluator.cell_costs`, et on libère une **fenêtre centrée sur cette cellule**, chez tous les employés, avec la même cible de K variables (24 au départ). On se replie sur des employés entiers si aucune fenêtre ne convient, ou pour les employés structurellement infaisables (D11).
+      - Pourquoi centrée : une fenêtre placée au hasard ne couvre que les cellules qui tombent dedans (6 horaires réparés sur 362 dans la calibration). Centrée sur la cellule, elle libère précisément les variables des employés qui peuvent la couvrir.
+      - Même mécanique pour l'amélioration (ancien item « guidé par la couverture », `window_choice = cost_weighted`) : choisir le centre de la fenêtre avec une probabilité proportionnelle au coût de la période (`period_costs`), plus un plancher, plutôt qu'uniformément.
+      - Le voisinage reste sans état, donc compatible avec D7 (tâches indépendantes, exécution parallèle possible).
+      - Test décisif : la fumée de bench_5, où la réparation par employés aléatoires échoue. Puis comparaison à `fenetre_k24` sur bench_3.
+      - La calibration ne mesure pas les fenêtres centrées sur une cellule : recalibrer K pour la réparation si les appels plafonnent.
+    - [ ] **Étape 2 : choix adaptatif des voisinages (ALNS).**
+      - Un portefeuille de voisinages : réparation guidée, réparation par k employés, fenêtres de plusieurs tailles. Chacun a un poids, mis à jour selon le **gain par unité d'effort** (décision de Pascal), plutôt que le taux de succès. Une fenêtre qui améliore 3 fois sur 10 mais gagne gros doit compter plus qu'une réparation qui réussit presque toujours mais gagne peu.
+      - Deux jeux de poids : un pour les horaires à réparer, un pour ceux à améliorer.
+      - **Reproductibilité (D7)** : les poids ne changent qu'entre les lots. Le voisinage s'abonne au hub, comme `EffortBudget`, et apprend des événements `LocalSearchDone`, que le moteur émet dans un ordre déterministe. Pendant un lot, les poids sont figés : deux exécutions de même graine restent identiques, et un exécuteur parallèle restera possible.
+      - L'événement doit dire quel voisinage du portefeuille a servi : à ajouter à `Release` ou à `LocalSearchResult`.
+      - La taille adaptative (ancien item : augmenter k en cas de stagnation, le ramener en cas d'amélioration) devient un cas particulier : des voisinages de plusieurs tailles dans le portefeuille.
+    - [ ] **Étape 3 : séries** sur bench_3 (contre `fenetre_k24`), puis sur bench_4 et bench_5. L'essai en cours sur bench_5 (réparation par 1, 2 ou 3 employés) sert de référence pour la réparation.
 - [ ] **Portefeuille dans les sous-problèmes :**
   - `threads` > 1 dans `SolverAdapter`, avec l'effort compté en CPU ;
   - ça rendrait peut-être les voisinages 3 et 4 utilisables ;

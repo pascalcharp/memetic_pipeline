@@ -29,6 +29,8 @@ import random
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
+import numpy as np
+
 from src.memetic.solver import ModelObjective, SolveOutcome, SolverAdapter, SolverStatistics
 from src.model.evaluation import CostEvaluator
 from src.model.feasibility import FeasibilityChecker
@@ -75,6 +77,32 @@ class NeighborhoodDefaults:
     WINDOW_TARGET_VARIABLES: int = 24
     MIN_WINDOW_TARGET_VARIABLES: int = 1
 
+    # Choix du centre pondéré par le coût (étape 10k) : chaque période reçoit son coût plus ce plancher, exprimé en
+    # part du coût moyen d'une période utile, pour que les périodes sans coût restent possibles.
+    WINDOW_WEIGHT_FLOOR_SHARE: float = 0.1
+    # Poids de chaque période quand l'horaire n'a aucun coût sur la plage utile (tirage uniforme).
+    UNIFORM_WEIGHT: float = 1.0
+
+
+class RepairModes:
+    """Réparation de ``TimeWindowNeighborhood`` quand l'horaire a des cellules découvertes (étape 10k)."""
+
+    # Des employés entiers tirés au hasard (RandomEmployeesNeighborhood) : le comportement d'origine.
+    EMPLOYEES: str = "employees"
+    # Une fenêtre centrée sur une cellule découverte tirée au hasard, avec repli sur des employés entiers.
+    TARGETED_WINDOW: str = "targeted_window"
+    ALL: tuple[str, ...] = (EMPLOYEES, TARGETED_WINDOW)
+
+
+class WindowChoices:
+    """Choix du centre de la fenêtre d'amélioration de ``TimeWindowNeighborhood`` (étape 10k)."""
+
+    # Uniforme sur la plage utile : le comportement d'origine.
+    UNIFORM: str = "uniform"
+    # Probabilité proportionnelle au coût de la période (period_costs), plus un plancher.
+    COST_WEIGHTED: str = "cost_weighted"
+    ALL: tuple[str, ...] = (UNIFORM, COST_WEIGHTED)
+
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Exceptions
@@ -87,6 +115,7 @@ class LocalSearchMessages:
     INVALID_WINDOW_TARGET: str = (
         "La fenêtre doit pouvoir libérer au moins {minimum} variable(s) ; cible trouvée : {value}."
     )
+    UNKNOWN_WINDOW_MODE: str = "{parameter} inconnu pour la fenêtre : « {value} » ; valeurs permises : {known}."
     INVALID_RELEASED_EMPLOYEE: str = "Employé libéré invalide : {employee} (les employés sont numérotés à partir de {first})."
     INVALID_RELEASED_MILESTONE: str = (
         "Jalon libéré invalide pour l'employé {employee} : « {milestone} » ; jalons connus : {known}."
@@ -327,7 +356,17 @@ class TimeWindowNeighborhood(Neighborhood):
     - Si aucune fenêtre ne libère entre 1 et ``target_variables`` variables (par exemple un centre où personne ne
       travaille), on se replie aussi sur les employés entiers.
 
-    Le seul aléa vient de ``rng`` : un tirage pour le centre, ou ceux du voisinage par employés.
+    Deux variantes guidées par la couverture (étape 10k, stratégie hybride, étape 1) ; les valeurs par défaut gardent
+    le comportement d'origine :
+        - ``repair = RepairModes.TARGETED_WINDOW`` : sans violation structurelle, la réparation libère la plus grande
+          fenêtre (dans la cible) centrée sur une cellule découverte tirée au hasard, ce qui libère les variables des
+          employés qui peuvent la couvrir. Repli sur les employés entiers si aucune fenêtre ne convient. Une violation
+          structurelle déclenche toujours la réparation par employés entiers (D11) ;
+        - ``window_choice = WindowChoices.COST_WEIGHTED`` : le centre de la fenêtre d'amélioration est tiré avec une
+          probabilité proportionnelle au coût de la période (``CostEvaluator.period_costs``), plus un plancher
+          (``NeighborhoodDefaults.WINDOW_WEIGHT_FLOOR_SHARE`` du coût moyen d'une période utile).
+
+    Le seul aléa vient de ``rng`` : un tirage pour le centre ou la cellule, ou ceux du voisinage par employés.
     """
 
     def __init__(
@@ -335,10 +374,13 @@ class TimeWindowNeighborhood(Neighborhood):
             instance: ProblemInstance,
             target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES,
             repair_size: int = NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT,
+            repair: str = RepairModes.EMPLOYEES,
+            window_choice: str = WindowChoices.UNIFORM,
     ) -> None:
         """
         Raises:
-            InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1 ou ``repair_size`` négatif.
+            InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1, ``repair_size`` négatif, ou si
+                ``repair`` ou ``window_choice`` n'est pas une valeur connue.
         """
         if target_variables < NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES:
             raise InvalidNeighborhoodError(
@@ -346,15 +388,47 @@ class TimeWindowNeighborhood(Neighborhood):
                     minimum=NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES, value=target_variables
                 )
             )
+        for parameter, value, known in (("repair", repair, RepairModes.ALL),
+                                        ("window_choice", window_choice, WindowChoices.ALL)):
+            if value not in known:
+                raise InvalidNeighborhoodError(LocalSearchMessages.UNKNOWN_WINDOW_MODE.format(
+                    parameter=parameter, value=value, known=", ".join(known)
+                ))
         self.instance = instance
         self.target_variables = target_variables
         self.repair = RandomEmployeesNeighborhood(instance, size=repair_size)
+        self.repair_mode = repair
+        self.window_choice = window_choice
         self.evaluator = CostEvaluator(instance)
 
     def needs_repair(self, horaire: Horaire) -> bool:
         """Vrai si l'horaire a une violation (structurelle ou de couverture) ou une cellule quasi dure."""
         cost = self.evaluator.evaluate(horaire)
         return not cost.is_feasible or cost.quasi_hard_cells > 0
+
+    def targeted_repair(self, horaire: Horaire, rng: random.Random) -> Release | None:
+        """La fenêtre de réparation centrée sur une cellule découverte tirée au hasard, ou ``None`` si l'horaire a une
+        violation structurelle (D11 : réparation par employés entiers) ou si aucune fenêtre ne convient."""
+        if self.evaluator.evaluate(horaire).structural_violations > 0:
+            return None
+        periods, _ = np.nonzero(self.evaluator.uncovered_cells(horaire))
+        if len(periods) == 0:
+            return None
+        center = int(periods[rng.randrange(len(periods))]) + ModelIndexing.FIRST_INDEX
+        return self.window_around(horaire, center)
+
+    def choose_center(self, horaire: Horaire, rng: random.Random) -> int:
+        """Le centre de la fenêtre d'amélioration, selon ``window_choice``."""
+        first, last = self.instance.first_useful_period, self.instance.last_useful_period
+        if self.window_choice == WindowChoices.UNIFORM:
+            return rng.randint(first, last)
+        costs = self.evaluator.period_costs(horaire)[first - ModelIndexing.FIRST_INDEX:last]
+        mean_cost = float(costs.mean())
+        if mean_cost > 0:
+            weights = [float(cost) + NeighborhoodDefaults.WINDOW_WEIGHT_FLOOR_SHARE * mean_cost for cost in costs]
+        else:
+            weights = [NeighborhoodDefaults.UNIFORM_WEIGHT] * len(costs)
+        return rng.choices(range(first, last + 1), weights=weights)[0]
 
     def centered_window(self, center: int, width: int) -> tuple[int, int]:
         """La fenêtre de ``width`` périodes centrée sur ``center``, coupée à la plage utile."""
@@ -375,8 +449,12 @@ class TimeWindowNeighborhood(Neighborhood):
 
     def select(self, horaire: Horaire, rng: random.Random) -> Release:
         if self.needs_repair(horaire):
+            if self.repair_mode == RepairModes.TARGETED_WINDOW:
+                release = self.targeted_repair(horaire, rng)
+                if release is not None:
+                    return release
             return self.repair.select(horaire, rng)
-        center = rng.randint(self.instance.first_useful_period, self.instance.last_useful_period)
+        center = self.choose_center(horaire, rng)
         release = self.window_around(horaire, center)
         if release is None:
             return self.repair.select(horaire, rng)
