@@ -13,6 +13,8 @@ Les propagations ne dépendent pas de la machine ; le temps de résolution, si (
 sur la même machine que le témoin). On donne les deux.
 """
 
+import argparse
+import subprocess
 import json
 import statistics
 from collections import defaultdict
@@ -21,7 +23,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from experiments.drivers.run_cpsat_alone import CpSatAloneResultKeys
+class CpSatAloneResultKeys:
+    """Champs des resultats CP-SAT utilises par l'analyse."""
+
+    MODEL = "model"
+    SEED = "seed"
+    OBJECTIVE = "objective"
+    BEST_OBJECTIVE = "best_objective"
+    PROVEN_OPTIMAL = "proven_optimal"
+    SOLUTIONS = "solutions"
+    FINAL_STATISTICS = "final_statistics"
+    PROPAGATIONS = "propagations"
+    SOLVE_TIME_SECONDS = "solve_time_seconds"
+
 from src.config import ProjectPaths
 
 
@@ -96,9 +110,16 @@ def load_cpsat_runs(paths: Sequence[Path]) -> list[dict[str, Any]]:
 
 
 def memetic_key(document: dict[str, Any]) -> tuple[Any, ...]:
-    settings = document[AnalysisConstants.SETTINGS]
-    mutation = document[AnalysisConstants.STRATEGIES][AnalysisConstants.MUTATION_ROLE][AnalysisConstants.NAME]
-    return tuple(settings[field] for field in AnalysisConstants.CONFIG_FIELDS) + (mutation,)
+    """Identifie une configuration complete, sans sa graine."""
+    settings = {
+        key: value
+        for key, value in document[AnalysisConstants.SETTINGS].items()
+        if key != AnalysisConstants.SEED
+    }
+    return (
+        json.dumps(settings, sort_keys=True),
+        json.dumps(document.get(AnalysisConstants.STRATEGIES, {}), sort_keys=True),
+    )
 
 
 def load_memetic_groups(paths: Sequence[Path]) -> dict[tuple[Any, ...], MemeticGroup]:
@@ -121,7 +142,7 @@ def best_at_effort(solutions: Sequence[dict[str, Any]], field: str, effort: floa
     """Le meilleur coût trouvé par CP-SAT avec au plus ``effort`` ; ``None`` s'il n'avait encore rien trouvé."""
     best = None
     for point in solutions:
-        if point[field] is not None and point[field] <= effort:
+        if point.get(field) is not None and point[field] <= effort:
             best = point[CpSatAloneResultKeys.OBJECTIVE]
     return best
 
@@ -135,16 +156,20 @@ def effort_to_reach(solutions: Sequence[dict[str, Any]], field: str, cost: float
 
 
 def describe(key: tuple[Any, ...]) -> str:
-    population, generations, nr, nm, neighborhood, units, stagnation, initial_ls, mutation = key
-    return (f"pop {population}, {generations} gén., NR/NM {nr}/{nm}, voisinage {neighborhood}, budget {units:g}, "
-            f"stagnation {stagnation}, RL initiale {initial_ls}, {mutation}")
+    settings = json.loads(key[0])
+    strategies = json.loads(key[1])
+    return json.dumps(
+        {"settings": settings, "strategies": strategies},
+        ensure_ascii=False,
+        sort_keys=True,
+    )
 
 
 def run_ended_mark(run: dict[str, Any], field: str, effort: float) -> str:
     """Une marque quand le run de CP-SAT s'est arrêté (limite atteinte) avant l'effort comparé : son coût est alors
     celui de la fin du run, et il pourrait encore baisser avec plus d'effort."""
-    final_effort = run[CpSatAloneResultKeys.FINAL_STATISTICS][AnalysisConstants.FINAL_STAT_NAMES[field]]
-    return AnalysisConstants.RUN_ENDED_MARK if final_effort < effort else ""
+    final_effort = run[CpSatAloneResultKeys.FINAL_STATISTICS].get(AnalysisConstants.FINAL_STAT_NAMES[field])
+    return AnalysisConstants.RUN_ENDED_MARK if final_effort is not None and final_effort < effort else ""
 
 
 def cost_text(cost: float | None) -> str:
@@ -175,7 +200,14 @@ def print_comparison(groups: dict[tuple[Any, ...], MemeticGroup], runs: Sequence
         f"CP-SAT {model} au même effort (par graine)" for model in models) + " |"
     print(header)
     print("|---|---:|---:|" + "---|" * len(models))
-    for group in sorted(groups.values(), key=lambda g: g.median_effort(field)):
+    eligible_groups = [
+        group for group in groups.values()
+        if all(
+            run.get("solver_effort", {}).get(field) is not None
+            for run in group.runs
+        )
+    ]
+    for group in sorted(eligible_groups, key=lambda g: g.median_effort(field)):
         effort = group.median_effort(field)
         cells = []
         for model in models:
@@ -207,16 +239,223 @@ def print_effort_to_reach(groups: dict[tuple[Any, ...], MemeticGroup], runs: Seq
     print()
 
 
+class WitnessChoices:
+    """Les trois temoins CP-SAT."""
+    CLASSIC = "classique"
+    MONOTHREAD = "monothread"
+    MULTITHREAD = "multithread"
+    ALL = (CLASSIC, MONOTHREAD, MULTITHREAD)
+
+
+def witness_kind(run: dict[str, Any]) -> str:
+    """Identifie le temoin a partir des parametres enregistres."""
+    if run.get("threads", 1) > 1:
+        return WitnessChoices.MULTITHREAD
+    if run.get("interleave_search", False):
+        return WitnessChoices.MONOTHREAD
+    return WitnessChoices.CLASSIC
+
+
+def load_documents(branches: Sequence[str]) -> dict[str, dict[str, Any]]:
+    """Lit les resultats locaux et ceux des branches, sans fusion."""
+    documents = {}
+    for path in result_files():
+        relative = path.relative_to(ProjectPaths.EXPERIMENT_RESULTS_DIR)
+        documents[str(relative)] = json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
+    prefix = "experiments/results/"
+    for branch in branches:
+        paths = subprocess.check_output(
+            ["git", "ls-tree", "-r", "--name-only",
+             branch, prefix],
+            text=True,
+        ).splitlines()
+
+        for path in paths:
+            if not path.endswith(".json"):
+                continue
+            relative = path.removeprefix(prefix)
+            if relative in documents:
+                continue
+            raw = subprocess.check_output(
+                ["git", "show", f"{branch}:{path}"],
+                text=True,
+            )
+            documents[relative] = json.loads(raw)
+
+    return documents
+
+
+def select_runs(documents, instance, witness):
+    """Selectionne le temoin et les groupes memetiques."""
+    cpsat = []
+    groups = defaultdict(dict)
+
+    for path, document in sorted(documents.items()):
+        if document.get("instance") != instance:
+            continue
+
+        if "best_objective" in document and "solutions" in document:
+            if witness_kind(document) == witness:
+                cpsat.append(document)
+            continue
+
+        if AnalysisConstants.SETTINGS not in document:
+            continue
+
+        if not document.get("solver_effort"):
+            continue
+
+        if document["solver_effort"].get("solve_time_seconds") is None:
+            continue
+
+        if not isinstance(document.get("strategies"), dict):
+            continue
+        if document.get("best", {}).get("cost", {}).get("total") is None:
+            continue
+        if document["settings"].get("master_seed") is None:
+            continue
+        key = memetic_key(document)
+        seed = document["settings"]["master_seed"]
+        groups[key].setdefault(seed, document)
+
+    return cpsat, {
+        key: MemeticGroup(key, list(runs.values()))
+        for key, runs in groups.items()
+    }
+
+
+def cpu_bound(run: dict[str, Any], budget: float) -> str:
+    """Borne conservatrice du cout atteint dans le budget CPU.
+
+    Le CPU total inclut la compilation. Aucun CPU intermediaire
+    n'est mesure. Un run termine avant le budget garantit que
+    son meilleur cout a ete atteint dans ce budget.
+    """
+    cpu = run.get("cpu_time_seconds")
+    cost = run.get("best_objective")
+
+    if cpu is None:
+        return "CPU non mesure"
+
+    if cpu > budget:
+        return "indetermine"
+
+    if cost is None:
+        return "aucune solution observee"
+
+    if run.get("proven_optimal"):
+        return f"{cost} (prouve)"
+
+    return f"<= {cost} (borne)"
+
+
+def print_cpu_comparison(groups, runs, optimum):
+    """Compare les couts finaux et les bornes CPU du temoin."""
+    print("## Comparaison CPU conservatrice")
+    print()
+    print("CPU CP-SAT : compilation incluse.")
+    print("Memetique : solveTime cumule, approximation CPU.")
+    print("Aucune interpolation du CPU intermediaire.")
+    print()
+    print("| Configuration | N | Cout min | Cout median | "
+          "Effort median (s) | Optimum atteint | "
+          "Temoin au budget median |")
+    print("|---|---:|---:|---:|---:|---:|---|")
+
+    for group in sorted(
+        groups.values(),
+        key=lambda g: (g.median_cost(), g.median_effort(
+            AnalysisConstants.SOLVE_TIME
+        )),
+    ):
+        budget = group.median_effort(AnalysisConstants.SOLVE_TIME)
+        name = group.runs[0].get("experiment", describe(group.key))
+        reached = sum(
+            run["best"]["cost"]["total"] == optimum
+            and run["best"]["cost"].get("is_feasible") is True
+            for run in group.runs
+        )
+
+        cells = []
+        for run in sorted(
+            runs, key=lambda r: (r["model"], r["seed"])
+        ):
+            cells.append(
+                f'{run["model"]}/s{run["seed"]}: '
+                + cpu_bound(run, budget)
+            )
+
+        print(
+            f"| {name} | {len(group.runs)} | "
+            f"{min(group.costs())} | {group.median_cost():g} | "
+            f"{budget:.3f} | {reached} | "
+            + "; ".join(cells) + " |"
+        )
+
+
 def main() -> None:
-    paths = result_files()
-    cpsat_runs = load_cpsat_runs(paths)
-    groups = load_memetic_groups(paths)
-    print_cpsat_summary(cpsat_runs)
-    print_comparison(groups, cpsat_runs, AnalysisConstants.PROPAGATIONS, CpSatAloneResultKeys.PROPAGATIONS,
-                     "propagations (millions, indépendantes de la machine)")
-    print_comparison(groups, cpsat_runs, AnalysisConstants.SOLVE_TIME, CpSatAloneResultKeys.SOLVE_TIME_SECONDS,
-                     "temps de résolution cumulé (s, dépend de la machine)")
-    print_effort_to_reach(groups, cpsat_runs)
+    parser = argparse.ArgumentParser(
+        description="Comparaison du memetique aux temoins CP-SAT."
+    )
+    parser.add_argument("--instance", default="bench_3")
+    parser.add_argument("--optimum", type=int, default=16)
+    parser.add_argument(
+        "--temoin",
+        choices=WitnessChoices.ALL,
+        default=WitnessChoices.CLASSIC,
+    )
+    parser.add_argument(
+        "--branche", action="append", default=[]
+    )
+    args = parser.parse_args()
+
+    documents = load_documents(args.branche)
+    runs, groups = select_runs(
+        documents, args.instance, args.temoin
+    )
+
+    print(f"# {args.instance} : temoin {args.temoin}")
+    print(f"Optimum connu : {args.optimum}")
+    print(f"Nombre de runs CP-SAT : {len(runs)}")
+    print()
+
+    print("| Modele | Graine | Limite DT | Cout | "
+          "Preuve | CPU total (s) |")
+    print("|---|---:|---:|---:|---|---:|")
+
+    for run in sorted(
+        runs, key=lambda r: (r["model"], r["seed"])
+    ):
+        cpu = run.get("cpu_time_seconds")
+        cpu_text = f"{cpu:.3f}" if cpu is not None else "N/D"
+        print(
+            f'| {run["model"]} | {run["seed"]} | '
+            f'{run["deterministic_time_units"]} | '
+            f'{cost_text(run["best_objective"])} | '
+            f'{run["proven_optimal"]} | {cpu_text} |'
+        )
+
+    print()
+    print_cpu_comparison(groups, runs, args.optimum)
+
+    if args.temoin == WitnessChoices.CLASSIC and runs:
+        print()
+        print("## Analyse historique du temoin classique")
+        print_comparison(
+            groups, runs,
+            AnalysisConstants.PROPAGATIONS,
+            CpSatAloneResultKeys.PROPAGATIONS,
+            "propagations (millions)",
+        )
+        print_comparison(
+            groups, runs,
+            AnalysisConstants.SOLVE_TIME,
+            CpSatAloneResultKeys.SOLVE_TIME_SECONDS,
+            "temps de resolution cumule (s)",
+        )
 
 
 if __name__ == "__main__":

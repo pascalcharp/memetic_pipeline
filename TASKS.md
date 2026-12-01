@@ -98,8 +98,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - effort mesuré en **temps CPU total** du processus enfant (`resource.getrusage(RUSAGE_CHILDREN)`, utilisateur + système), à côté des propagations et du `solveTime` ;
   - vérifier d'abord si les propagations rapportées couvrent tous les workers ou un seul ;
   - tests.
-- [~] **Portefeuille monothread :** vérifier s'il en existe un, vraiment monothread et déterministe, par MiniZinc. `interleave_search:true` a encore utilisé environ 4 cœurs, parce que `num_workers:8` l'emporte sur `-p 1`. Si on en trouve un, l'ajouter comme troisième témoin.
-- [~] **Configurations :**
+- [x] **Portefeuille monothread :** vérifier s'il en existe un, vraiment monothread et déterministe, par MiniZinc. `interleave_search:true` a encore utilisé environ 4 cœurs, parce que `num_workers:8` l'emporte sur `-p 1`. Si on en trouve un, l'ajouter comme troisième témoin.
+- [x] **Configurations :**
   - bench_2 et bench_3, modèle de référence, 8 threads ;
   - 5 répétitions, parce que le portefeuille n'est pas déterministe ;
   - limite en temps assez large pour la preuve ;
@@ -107,7 +107,21 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [~] **Analyse :** comparer au mémétique à effort CPU égal.
   - L'effort du mémétique est le `solveTime` cumulé de sous-problèmes monothread, donc environ son temps CPU de solveur. Le temps hors solveur (lancement, compilation) est exclu des deux côtés.
   - Généraliser `analyze_bench3_cpsat_alone.py`, avec l'instance, l'optimum et le témoin en paramètres.
-- [~] **Rapport :** `experiments/analysis/temoin_portefeuille.md`. EXPLOG.md, DEVLOG.
+- [x] **Rapport :** `experiments/analysis/temoin_portefeuille.md`. EXPLOG.md, DEVLOG.
+
+
+**Avancement du 2026-12-01 :**
+- 20 exécutions multithreads : toutes optimales et prouvées.
+- 12 exécutions avec portefeuille monothread.
+- 18 exécutions classiques supplémentaires.
+- Analyse généralisée aux quatre instances et trois témoins.
+- Rapport : experiments/analysis/temoin_portefeuille.md.
+- Restent à valider : portée exacte des propagations,
+  mesure CPU hors compilation, CPU intermédiaire et
+  provenance Git dans Docker.
+- Comparaison CPU conservatrice disponible ; comparaison
+  exacte à effort CPU égal non encore satisfaite.
+
 
 ## Priorité 2 — 10k : recherche locale renforcée sur bench_3 **(C)** — Pascal et Claude ; après 10j
 **Constats :**
