@@ -213,6 +213,12 @@ class SolverOptions:
     (``search_branching: AUTOMATIC_SEARCH``), toujours de façon reproductible sous limite déterministe. Mesuré sur
     bench_3 : même résultat pour les petits sous-problèmes, nettement meilleur pour les gros (3 employés libérés, ou
     une libération partielle de 30 variables).
+
+    Vérifié le 2026-12-01 dans le journal du solveur : avec ``-f`` et un seul thread, ``fzn-cp-sat`` pose de lui-même
+    ``interleave_search: true`` et entrelace un portefeuille de sous-solveurs (``default_lp``, ``max_lp``,
+    ``quick_restart``, ``core_or_no_lp``, des LNS et une recherche locale). Le portefeuille monothread du témoin de 10j
+    (``num_workers:1,interleave_search:true``) n'ajoute donc rien à la recherche libre : trajectoires identiques au bit
+    près sur bench_4.
     """
 
     limit: EffortLimit = field(default_factory=lambda: DeterministicTimeLimit(SolverDefaults.DETERMINISTIC_TIME_UNITS))
