@@ -76,6 +76,10 @@ class NeighborhoodDefaults:
     # le plafond de 5 unités.
     WINDOW_TARGET_VARIABLES: int = 24
     MIN_WINDOW_TARGET_VARIABLES: int = 1
+    # Cible des fenêtres de réparation centrées sur une cellule découverte. Calibration du 2026-11-30 (bench_3 et
+    # bench_4, bench34_calibration_reparation.md) : 16 couvre plus de 80 % des cellules d'une cible de 24, pour 7 à
+    # 15 % de son effort.
+    REPAIR_TARGET_VARIABLES: int = 16
 
     # Choix du centre pondéré par le coût (étape 10k) : chaque période reçoit son coût plus ce plancher, exprimé en
     # part du coût moyen d'une période utile, pour que les périodes sans coût restent possibles.
@@ -376,17 +380,14 @@ class TimeWindowNeighborhood(Neighborhood):
             repair_size: int = NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT,
             repair: str = RepairModes.EMPLOYEES,
             window_choice: str = WindowChoices.UNIFORM,
-            repair_target_variables: int | None = None,
+            repair_target_variables: int = NeighborhoodDefaults.REPAIR_TARGET_VARIABLES,
     ) -> None:
-        """``repair_target_variables`` est la cible des fenêtres de réparation (``repair = "targeted_window"``) ;
-        par défaut, la même que ``target_variables``.
+        """``repair_target_variables`` est la cible des fenêtres de réparation (``repair = "targeted_window"``).
 
         Raises:
             InvalidNeighborhoodError: si ``target_variables`` ou ``repair_target_variables`` est inférieur à 1,
                 ``repair_size`` négatif, ou si ``repair`` ou ``window_choice`` n'est pas une valeur connue.
         """
-        if repair_target_variables is None:
-            repair_target_variables = target_variables
         for target in (target_variables, repair_target_variables):
             if target < NeighborhoodDefaults.MIN_WINDOW_TARGET_VARIABLES:
                 raise InvalidNeighborhoodError(

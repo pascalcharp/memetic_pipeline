@@ -1483,3 +1483,24 @@ Suite complète verte (870 tests).
 - **bench_5**, graine 0, 300 unités : la réparation guidée répare la population à la génération 6 et atteint **290** (optimum 267). Avec la réparation par 1 employé, une cellule sans personne restait pendant 30 générations (1 000 322). 140 appels de réparation sur 144 améliorent, sans aucun repli sur les employés.
 - Mais une fenêtre de réparation coûte 2,3 unités par appel, d'où 7 générations seulement. Une cible propre à la réparation est à calibrer.
 - Le centre pondéré n'a pas encore joué, faute de budget après la réparation.
+
+## 2026-11-30 — Étape 10k : calibration de la cible de réparation (Pascal et Claude)
+
+**But.** Sur bench_5, les fenêtres de réparation centrées sur une cellule découverte coûtaient 2,3 unités par appel avec une cible de 24 variables. Il fallait choisir une cible propre à la réparation.
+
+**Implantation**
+- `TimeWindowNeighborhood(repair_target_variables=...)`, aussi exposé au catalogue. Défaut : 16 (`NeighborhoodDefaults.REPAIR_TARGET_VARIABLES`).
+- `calibrate_window` se généralise : options `--instance` et `--source-glob`, et un mode `--mode repair`. Ce mode prend les mutants et les enfants à réparer, et leur applique des fenêtres ciblées (cibles 6 à 24) et 1, 2 ou 3 employés entiers, autour d'une même cellule pour toutes les cibles. Sans option, le banc refait la calibration de bench_3 à l'identique.
+- `analyze_window_calibration` ajoute, pour le mode repair, `repair_by_label_table` : cellules couvertes par appel et par unité d'effort, horaires réparés, part au plafond.
+
+**Tests** (écrits par Claude)
+- `TestBuildRepairCases` : horaires de départ à réparer, fenêtres dans leur cible et emboîtées pour un même horaire, témoins, reproductibilité.
+- Tableau de réparation et ordre des étiquettes.
+- Cible de réparation dans le voisinage et au catalogue.
+
+**Résultats** (rapport : `experiments/analysis/bench34_calibration_reparation.md`, commit `7c90b44`)
+- Par unité d'effort, les petites fenêtres ciblées l'emportent de loin. Sur bench_4 : 564 cellules couvertes par unité avec une cible de 8, contre 67 pour 1 employé entier et 10 pour 3 employés.
+- Une cible de 16 couvre plus de 80 % des cellules d'une cible de 24, pour 7 % (bench_3) à 15 % (bench_4) de son effort. **Décision : 16 par défaut.**
+- Une réparation complète en un seul appel demande des employés entiers : les cellules d'un enfant sont dispersées (28 en médiane sur bench_3, 49 sur bench_4). 3 employés réparent 78 horaires sur 98 sur bench_3, une fenêtre de 24 seulement 24.
+- Ce compromis revient à l'ALNS, avec un plancher de probabilité par voisinage. Sinon, les petites fenêtres, très rentables par unité d'effort (chaque cellule vaut 10⁶), prendraient toute la place.
+- bench_5 viendra avec les meilleurs horaires de l'essai du serveur.

@@ -994,8 +994,9 @@ class TestCoverageGuidedWindow(unittest.TestCase):
             release = neighborhood.select(self.uncovered, rng)
             with self.subTest(release=release):
                 self.assertEqual(release.employees, frozenset())
-                self.assertLessEqual(release.freed_variable_count, WINDOW_TARGET)
-                self.assertTrue(any(release == neighborhood.window_around(self.uncovered, period)
+                self.assertLessEqual(release.freed_variable_count, neighborhood.repair_target_variables)
+                self.assertTrue(any(release == neighborhood.window_around(self.uncovered, period,
+                                                                          neighborhood.repair_target_variables)
                                     for period in uncovered_periods))
 
     def test_targeted_repair_varies_the_cell(self) -> None:
@@ -1010,7 +1011,7 @@ class TestCoverageGuidedWindow(unittest.TestCase):
 
     def test_targeted_repair_falls_back_to_employees_when_no_window_fits(self) -> None:
         neighborhood = TimeWindowNeighborhood(self.instance, target_variables=TINY_TARGET, repair_size=REPAIR_SIZE,
-                                              repair=RepairModes.TARGETED_WINDOW)
+                                              repair=RepairModes.TARGETED_WINDOW, repair_target_variables=TINY_TARGET)
         rng = random.Random(SEED)
         releases = [neighborhood.select(self.uncovered, rng) for _ in range(WINDOW_DRAWS)]
         self.assertTrue(any(len(release.employees) == REPAIR_SIZE for release in releases))
@@ -1021,8 +1022,8 @@ class TestCoverageGuidedWindow(unittest.TestCase):
         self.assertEqual(self.neighborhood(RepairModes.TARGETED_WINDOW).select(self.feasible, random.Random(SEED)),
                          self.neighborhood(RepairModes.EMPLOYEES).select(self.feasible, random.Random(SEED)))
 
-    def test_repair_target_defaults_to_the_window_target(self) -> None:
-        self.assertEqual(self.neighborhood().repair_target_variables, WINDOW_TARGET)
+    def test_repair_target_defaults_to_the_calibrated_value(self) -> None:
+        self.assertEqual(self.neighborhood().repair_target_variables, NeighborhoodDefaults.REPAIR_TARGET_VARIABLES)
 
     def test_repair_target_bounds_the_repair_windows_only(self) -> None:
         small = TINY_TARGET + 5
