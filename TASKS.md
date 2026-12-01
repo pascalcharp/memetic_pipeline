@@ -145,7 +145,7 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - même résultat pour k = 1 et 2 ;
     - k = 3 : gain moyen de 3,6 contre 1,4 ;
     - libération partielle de 30 variables : 9 réussites sur 10 contre 5, gain moyen de 8,0 contre 3,1.
-  - [ ] **Recherche libre, séries :** k = 3 avec recherche libre contre `bench3_base_budget`, au budget 330 (21 graines). Peut-être aussi k = 2.
+  - [x] **Recherche libre, séries** (faites le 2026-11-30, rapport `experiments/analysis/bench3_fenetre.md`) : seule, avec k = 1, elle aide peu (médiane 29 contre 30 à 330 unités, p = 0,28) ; avec k = 3, médiane 18, mais en 4 générations seulement. Plan d'origine : k = 3 avec recherche libre contre `bench3_base_budget`, au budget 330 (21 graines). Peut-être aussi k = 2.
     - Configurations prêtes, sur le serveur, à comparer avec `compare_at_budget` :
       - `bench3_libre_k1` : recherche libre seule, k = 1 ;
       - `bench3_libre_k3` : recherche libre et k = 3.
@@ -169,7 +169,7 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - [x] **Voisinage** (fait le 2026-11-29) : `TimeWindowNeighborhood`, nom `time_window`, paramètre `target_variables`, réparation par `settings.neighborhood_size` employés entiers.
       - Écart au design : le centre de la fenêtre est tiré uniformément dans la plage utile, et la fenêtre est la plus grande, centrée sur lui, qui respecte la cible. La largeur varie avec le centre, donc le début ne peut plus être tiré dans `[first − w + 1, last]`.
       - Le repli pour les employés infaisables est compris dans la réparation : une violation structurelle déclenche aussi la libération d'employés entiers.
-    - [ ] **Série `bench3_fenetre_k24`** (configurations prêtes, serveur) : 21 graines au budget 330, avec la fenêtre (K = 24), la réparation par 1 employé et la recherche libre. Bases : `bench3_libre_k1` (même chose sans la fenêtre) et `bench3_base_budget`. Si le budget le permet, aussi K = 16 et K = 28.
+    - [x] **Série `bench3_fenetre_k24`** (faite le 2026-11-30, rapport `experiments/analysis/bench3_fenetre.md`) : 21 graines gagnées sur 21 contre `bench3_libre_k1` à 100, 200 et 330 unités (p = 9,5·10⁻⁷) ; médiane 17 à 330 unités, toutes les graines à 16 ou 17, 4 à l'optimum. Fenêtres : 17 % des appels, 42 % de l'effort. Plan d'origine (configurations prêtes, serveur) : 21 graines au budget 330, avec la fenêtre (K = 24), la réparation par 1 employé et la recherche libre. Bases : `bench3_libre_k1` (même chose sans la fenêtre) et `bench3_base_budget`. Si le budget le permet, aussi K = 16 et K = 28.
       - Essai de la graine 0 au Mac, au budget 60 : coût **21** avec la fenêtre, contre 40 pour `bench3_libre_k1` au même budget (l'optimum est 16 ; la base s00 finit à 30 avec 330 unités). Sur 324 appels, seulement 26 sont des fenêtres : les enfants et les mutants ont presque toujours des cellules découvertes, donc on les répare. Une fenêtre améliore presque toujours (24 sur 26), pour 0,2 à 0,6 unité.
   - [ ] **Fenêtre sur bench_4 et bench_5, essai exploratoire** (plan du 2026-11-30, après la série de bench_3) :
     - Intérêt : sur bench_4, l'optimum prouvé est 10, alors que la meilleure exécution de la campagne de Mély atteint 22 (configuration candidate, environ 3 200 unités ; configuration qualité, environ 3 600 unités, médiane 31). bench_5 (optimum 267) n'a encore aucun résultat mémétique.
