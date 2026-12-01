@@ -50,6 +50,7 @@ from minizinc.error import MiniZincWarning
 
 from src.config import ProjectPaths
 from src.ga.registry import RegistryError
+from src.memetic.adaptive import AdaptiveRecordNames
 from src.memetic.assembly import AssemblySettings, build_block_memetic_config
 from src.memetic.catalog import StrategyCatalog, StrategyChoice, StrategyChoices, StrategyError, StrategyKeys
 from src.memetic.engine import Memetic, MemeticResult
@@ -138,6 +139,7 @@ class ResultKeys:
     SOLVER_EFFORT_BY_GENERATION: str = "solver_effort_by_generation"
     FEASIBILITY_RATES: str = "feasibility_rates"
     SUBPROBLEM_SIZES: str = "subproblem_sizes"
+    ADAPTIVE_WEIGHTS: str = "adaptive_weights"
     COST_STATISTICS: str = "cost_statistics"
     DIVERSITY: str = "diversity"
 
@@ -437,7 +439,9 @@ def cost_to_json(cost: CostBreakdown) -> dict[str, Any]:
 def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> dict[str, Any]:
     """Le contenu du fichier de résultats : configuration complète, provenance, meilleur individu, effort cumulé du
     solveur, taux de faisabilité cumulés, effort et réussite par taille de sous-problème (10k), et pour chaque
-    génération les statistiques de coût, la diversité et l'effort du solveur (étape 10d)."""
+    génération les statistiques de coût, la diversité et l'effort du solveur (étape 10d). Avec le voisinage
+    ``adaptive`` (10k, ALNS), ``adaptive_weights`` donne ses poids et ses totaux à chaque génération ; sinon la liste
+    est vide."""
     best = outcome.result.best
     (solver_effort,) = cumulative_record(outcome, RecordNames.SOLVER_EFFORT)
     return {
@@ -464,6 +468,7 @@ def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> di
         ResultKeys.SOLVER_EFFORT_BY_GENERATION: generation_records(outcome, RecordNames.SOLVER_EFFORT),
         ResultKeys.FEASIBILITY_RATES: cumulative_record(outcome, RecordNames.FEASIBILITY_RATES),
         ResultKeys.SUBPROBLEM_SIZES: cumulative_record(outcome, RecordNames.SUBPROBLEM_SIZES),
+        ResultKeys.ADAPTIVE_WEIGHTS: records_of(outcome, AdaptiveRecordNames.WEIGHTS),
         ResultKeys.COST_STATISTICS: records_of(outcome, RecordNames.COST_STATISTICS),
         ResultKeys.DIVERSITY: records_of(outcome, RecordNames.DIVERSITY),
     }

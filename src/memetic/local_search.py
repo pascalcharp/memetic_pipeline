@@ -27,7 +27,7 @@ Les employés sont numérotés à partir de 1, comme dans MiniZinc et dans ``Vio
 
 import random
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -157,6 +157,10 @@ class Release:
     Les employés sont numérotés à partir de 1. Un couple dont l'employé est déjà libéré en entier est permis, et ne
     change rien. Le numéro maximal d'employé n'est pas vérifié ici, faute d'instance.
 
+    ``operator`` (étape 10k, ALNS) nomme le voisinage du portefeuille qui a produit la libération, pour que le choix
+    adaptatif apprenne de son résultat ; ``None`` hors d'un portefeuille. Il n'entre pas dans l'égalité : deux
+    libérations des mêmes variables sont égales.
+
     Raises:
         InvalidReleaseError: si un employé, un jalon ou un bloc est hors de son domaine.
     """
@@ -164,6 +168,7 @@ class Release:
     employees: frozenset[int] = frozenset()
     milestones: frozenset[tuple[int, str]] = frozenset()
     activities: frozenset[tuple[int, int]] = frozenset()
+    operator: str | None = field(default=None, compare=False)
 
     def __post_init__(self) -> None:
         touched = set(self.employees)

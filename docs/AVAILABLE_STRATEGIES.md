@@ -144,6 +144,7 @@ Le coût d'une libération partielle dépend de sa forme et du mode de recherche
 |---|---|---|---|
 | `RandomEmployeesNeighborhood` | `random_employees` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) ; le catalogue passe `AssemblySettings.neighborhood_size`, pas un paramètre du choix | ✅ |
 | `TimeWindowNeighborhood` | `time_window` | `instance`, `target_variables: int = 24` (`NeighborhoodDefaults.WINDOW_TARGET_VARIABLES`, au moins 1) ; `repair: str = "employees"` (`RepairModes` : `employees`, `targeted_window`) ; `window_choice: str = "uniform"` (`WindowChoices` : `uniform`, `cost_weighted`) ; `repair_target_variables: int = 16` (`NeighborhoodDefaults.REPAIR_TARGET_VARIABLES`, cible des fenêtres de réparation) ; ces quatre-là sont des paramètres du choix. `repair_size: int = 1`, que le catalogue prend dans `AssemblySettings.neighborhood_size` | |
+| `AdaptiveNeighborhood` (`src/memetic/adaptive.py`) | `adaptive` | `repair_targets = [8, 16]`, `repair_employee_counts = [1]`, `improve_targets = [16, 24]`, `probability_floor = 0.2`, `reaction = 0.3` (`AdaptiveDefaults`) ; abonné au hub, réparation de repli par `AssemblySettings.neighborhood_size` employés | |
 
 **`RandomEmployeesNeighborhood`**. Libère `size` employés tirés au hasard, **plus** tous les employés structurellement infaisables (ils doivent être réparés). `size = 0` ne libère que les infaisables ; `size ≥` nombre d'employés libère tout l'horaire (résolution complète). Plus `size` est grand, plus le sous-problème est gros et la charge du solveur élevée.
 
@@ -162,6 +163,16 @@ Exemple de configuration :
 "strategies": {"neighborhood": {"name": "time_window", "parameters": {"target_variables": 24, "repair": "targeted_window", "window_choice": "cost_weighted"}}},
 "settings": {"free_search": true, "neighborhood_size": 1}
 ```
+
+**`AdaptiveNeighborhood`** (étape 10k, stratégie hybride, étape 2 : ALNS). Choix adaptatif d'un voisinage dans deux portefeuilles.
+- **Portefeuilles.** Pour réparer : une fenêtre centrée sur une cellule découverte par cible de `repair_targets` (noms `repair_window_<cible>`), et des employés entiers tirés au hasard pour chaque nombre de `repair_employee_counts` (`repair_employees_<nombre>`). Pour améliorer : une fenêtre par cible de `improve_targets` (`improve_window_<cible>`).
+- **Choix.** Le contexte vient du coût de l'horaire (même critère que `TimeWindowNeighborhood`). La probabilité d'un voisinage est `plancher / n + (1 − plancher) × poids / somme des poids`. Le voisinage choisi fait sa propre sélection, et la `Release` porte son nom (`Release.operator`).
+- **Apprentissage, par gain par unité d'effort.** `LocalSearchDone` accumule le gain (baisse du coût, jamais négative) et le temps déterministe de chaque voisinage. À `GenerationEnded`, le score de chaque voisinage appelé est son gain divisé par son effort, puis divisé par le meilleur score de son contexte ; son poids devient `(1 − réaction) × poids + réaction × score`.
+- **Reproductibilité (D7).** Les poids ne changent qu'entre deux générations, à partir des événements émis par le moteur depuis le fil principal. Deux exécutions de même graine sont identiques.
+- **Résultats.** Un enregistrement `adaptive_weights` par génération (poids, probabilité, appels, gain et effort de chaque voisinage), repris dans la clé `adaptive_weights` du fichier de résultats.
+- **Portefeuille de réparation par défaut.** Un seul employé entier, avec les deux fenêtres ciblées. Fumées de la graine 0 : avec aussi 2 et 3 employés, l'exploration coûte cher (1,4 et 3,1 unités par appel sur bench_3) et laisse peu de générations. Avec 1 seul, l'ALNS atteint 16 sur bench_3 à 330 unités (17 avec 2 et 3 employés, 17 pour `fenetre_k24`), et 277 sur bench_5 à 300 unités (contre 284).
+- **Le plancher** garde chaque voisinage dans le jeu. Par unité d'effort, les petites fenêtres de réparation l'emportent de loin (calibration de la réparation), et les réparations complètes par employés entiers disparaîtraient sans lui.
+
 
 ---
 

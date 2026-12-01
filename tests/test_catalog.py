@@ -232,9 +232,9 @@ class TestNeighborhoodCatalog(unittest.TestCase):
     def test_givenCatalog_whenListingRoles_thenNeighborhoodIsARole(self) -> None:
         self.assertIn(StrategyRoles.NEIGHBORHOOD, self.catalog.roles())
 
-    def test_givenCatalog_whenListingNames_thenRandomEmployeesAndTimeWindow(self) -> None:
+    def test_givenCatalog_whenListingNames_thenRandomEmployeesTimeWindowAndAdaptive(self) -> None:
         self.assertEqual(set(self.catalog.names(StrategyRoles.NEIGHBORHOOD)),
-                         {StrategyNames.RANDOM_EMPLOYEES, StrategyNames.TIME_WINDOW})
+                         {StrategyNames.RANDOM_EMPLOYEES, StrategyNames.TIME_WINDOW, StrategyNames.ADAPTIVE})
 
     def test_givenRandomEmployees_whenCreate_thenNeighborhoodWithContextInstanceAndSize(self) -> None:
         neighborhood = self.catalog.create(StrategyRoles.NEIGHBORHOOD, self.choice, self.context)

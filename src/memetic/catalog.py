@@ -14,7 +14,7 @@ autres rôles (sélecteurs, survivants, restart) suivront le même patron : un n
 ``StrategyChoices``.
 """
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -30,6 +30,7 @@ from src.ga.operators import (
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
+from src.memetic.adaptive import AdaptiveDefaults, AdaptiveNeighborhood
 from src.memetic.local_search import (
     Neighborhood,
     NeighborhoodDefaults,
@@ -70,6 +71,7 @@ class StrategyNames:
     # Voisinages de la recherche locale (étape 10k)
     RANDOM_EMPLOYEES: str = "random_employees"
     TIME_WINDOW: str = "time_window"
+    ADAPTIVE: str = "adaptive"
 
 
 class StrategyKeys:
@@ -288,6 +290,61 @@ def time_window_neighborhood(
     )
 
 
+class AdaptiveOperatorNames:
+    """Noms des voisinages des portefeuilles de ``adaptive`` (ils figurent dans les enregistrements)."""
+
+    REPAIR_WINDOW: str = "repair_window_{target}"
+    REPAIR_EMPLOYEES: str = "repair_employees_{count}"
+    IMPROVE_WINDOW: str = "improve_window_{target}"
+
+
+def adaptive_neighborhood(
+        context: BuildContext,
+        repair_targets: Sequence[int] = AdaptiveDefaults.REPAIR_TARGETS,
+        repair_employee_counts: Sequence[int] = AdaptiveDefaults.REPAIR_EMPLOYEE_COUNTS,
+        improve_targets: Sequence[int] = AdaptiveDefaults.IMPROVE_TARGETS,
+        probability_floor: float = AdaptiveDefaults.PROBABILITY_FLOOR,
+        reaction: float = AdaptiveDefaults.REACTION,
+) -> AdaptiveNeighborhood:
+    """``AdaptiveNeighborhood`` (ALNS, étape 10k), abonné au hub du contexte. Portefeuilles :
+        - réparation : une fenêtre centrée sur une cellule découverte par cible de ``repair_targets``
+          (``TimeWindowNeighborhood`` avec ``repair = "targeted_window"``), et des employés entiers tirés au hasard
+          pour chaque nombre de ``repair_employee_counts`` (``RandomEmployeesNeighborhood``) ;
+        - amélioration : une fenêtre par cible de ``improve_targets`` (``TimeWindowNeighborhood``).
+    Les fenêtres se replient sur ``context.neighborhood_size`` employés entiers quand aucune fenêtre ne convient.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de hub ou pas de taille de voisinage.
+        InvalidAdaptiveParameterError: si un portefeuille est vide, ou si le plancher ou la réaction est invalide.
+        InvalidNeighborhoodError: si une cible ou un nombre d'employés est invalide.
+    """
+    for field_name, value in (("dispatcher", context.dispatcher), ("neighborhood_size", context.neighborhood_size)):
+        if value is None:
+            raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
+                name=StrategyNames.ADAPTIVE, field=field_name
+            ))
+    repair_operators: dict[str, Neighborhood] = {}
+    for target in repair_targets:
+        repair_operators[AdaptiveOperatorNames.REPAIR_WINDOW.format(target=target)] = TimeWindowNeighborhood(
+            context.instance, repair_size=context.neighborhood_size, repair=RepairModes.TARGETED_WINDOW,
+            repair_target_variables=target,
+        )
+    for count in repair_employee_counts:
+        repair_operators[AdaptiveOperatorNames.REPAIR_EMPLOYEES.format(count=count)] = RandomEmployeesNeighborhood(
+            context.instance, size=count
+        )
+    improve_operators: dict[str, Neighborhood] = {
+        AdaptiveOperatorNames.IMPROVE_WINDOW.format(target=target): TimeWindowNeighborhood(
+            context.instance, target_variables=target, repair_size=context.neighborhood_size
+        )
+        for target in improve_targets
+    }
+    neighborhood = AdaptiveNeighborhood(context.instance, repair_operators, improve_operators,
+                                        probability_floor=probability_floor, reaction=reaction)
+    context.dispatcher.subscribe(neighborhood)
+    return neighborhood
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
@@ -305,6 +362,7 @@ TERMINATION_FACTORIES: dict[str, Callable[..., TerminationCriterion]] = {
 NEIGHBORHOOD_FACTORIES: dict[str, Callable[..., Neighborhood]] = {
     StrategyNames.RANDOM_EMPLOYEES: random_employees_neighborhood,
     StrategyNames.TIME_WINDOW: time_window_neighborhood,
+    StrategyNames.ADAPTIVE: adaptive_neighborhood,
 }
 
 

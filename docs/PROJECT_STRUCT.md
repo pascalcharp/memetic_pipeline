@@ -66,6 +66,7 @@ memetic_pipeline/
 │   │   └── selection.py        # Sélection : ParentSelector, MutableSelector, TournamentSelector (étape 7a)
 │   ├── memetic/                # Couplage mémétique, recherche locale et moteur
 │   │   ├── __init__.py
+│   │   ├── adaptive.py         # Choix adaptatif des voisinages (ALNS, étape 10k) : AdaptiveNeighborhood, poids appris du gain par unité d'effort
 │   │   ├── assembly.py         # Assemblage de référence avec les vrais composants : AssemblySettings, build_block_memetic_config (9-intégration)
 │   │   ├── catalog.py          # Catalogue des stratégies choisies par leur nom : StrategyCatalog, StrategyChoices, BuildContext (étapes 10c, 10k)
 │   │   ├── config.py           # MemeticConfig : stratégies, paramètres et hub d'observation d'une exécution (étape 9)
@@ -122,6 +123,7 @@ memetic_pipeline/
 │   ├── test_analyze_bench3_cpsat_alone.py # Analyse « CP-SAT seul à effort égal » (étape 10g) sur des données construites
 │   ├── test_analyze_bench3_base_prolongee.py # Analyse de la base prolongée (étape 10k) sur des données construites
 │   ├── test_compare_at_budget.py # Comparaison à budget égal (étape 10k) sur des données construites
+│   ├── test_adaptive.py        # ALNS (étape 10k) : roulette et plancher, contexte, mise à jour des poids, catalogue, deux exécutions identiques sur bench_1
 │   ├── test_analyze_subproblem_sizes.py # Tailles de sous-problèmes d'une série (étape 10k) sur des résultats construits
 │   ├── test_calibrate_window.py # Calibration de la fenêtre (étape 10k) : variables libérées par une fenêtre, placement, cas, tableaux, un appel à CP-SAT
 │   ├── test_run_experiment.py  # Script d'expériences (étapes 10a, 10c) : configuration et stratégies, chemins, résultats, journal, exécution courte sur bench_1
