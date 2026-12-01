@@ -41,26 +41,26 @@ Décision de Pascal (2026-11-26) : Mély prend une pause, on termine son protoco
 Référence : `experiments/analysis/synthese_bench2_bench3.md` (sections 15 et 17).
 
 Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de temps réel (médiane), et le protocole complet de Mély compte environ 460 exécutions par instance. bench_4 (8 × 4 × 44) et bench_5 (8 × 5 × 48) sont plus gros : le protocole complet coûterait plusieurs centaines d'heures de calcul. On le **réduit** aux facteurs qui ont changé d'une instance à l'autre. On ne refait les autres que si les résultats contredisent bench_2 et bench_3.
-- [~] **Lanceur de séries** (`experiments/drivers/`) :
+- [x] **Lanceur de séries** (`experiments/drivers/`) :
   - exécuter un répertoire de configurations en parallèle, avec le nombre de processus en paramètre. Par défaut 4, un par cœur performant, pour ne pas fausser `solveTime` ;
   - une entrée d'EXPLOG.md par exécution, sans écritures concurrentes ;
   - reprise possible : sauter les configurations qui ont déjà un résultat ;
   - générateur des configurations d'une série (instance × réglage × graines) ;
   - tests.
-- [~] **Calibration :**
+- [x] **Calibration :**
   - la configuration économique, graine 0, sur bench_4 et bench_5 : temps réel, `solveTime`, propagations, coût ;
   - les témoins CP-SAT seul sur les deux instances : 1 thread (10g : deux modèles, 3 graines) et portefeuille (10j) ;
   - estimer le coût de chaque série et fixer le nombre de graines : 21 si c'est abordable, sinon 11, noté dans EXPLOG.md.
-- [~] **Configurations recommandées**, sur les deux instances :
+- [x] **Configurations recommandées**, sur les deux instances :
   - économique : population 18, 26 générations, NR/NM 3/12, voisinage 1, budget 5, stagnation 10, `shift_start`, recherche locale initiale ;
   - qualité : NR/NM 6/6, voisinage 2, budget 10 ;
   - la candidate jamais testée : NR/NM 3/12, voisinage 2, budget 10 (section 17).
-- [~] **Facteurs dépendants de l'instance** (section 15) :
+- [x] **Facteurs dépendants de l'instance** (section 15) :
   - voisinage {1, 2} × budget {5, 10} ;
   - recherche locale initiale {vraie, fausse}, avec la configuration économique.
 - [x] **Facteurs stables sur bench_2 et bench_3** (ratio NR/NM, stagnation, mutation, population) : non refaits, sauf contradiction ci-dessus.
-- [ ] **Comparaison avec CP-SAT seul à effort égal :** elle utilise le script d'analyse généralisé en 10j, et compare aux deux témoins (1 thread et portefeuille).
-- [ ] **Rapports :** `experiments/analysis/bench4_*.md` et `bench5_*.md`, et la synthèse mise à jour (bench_2 à bench_5). EXPLOG.md, DEVLOG.
+- [~] **Comparaison avec CP-SAT seul à effort égal :** elle utilise le script d'analyse généralisé en 10j, et compare aux deux témoins (1 thread et portefeuille).
+- [x] **Rapports :** `experiments/analysis/bench4_*.md` et `bench5_*.md`, et la synthèse mise à jour (bench_2 à bench_5). EXPLOG.md, DEVLOG.
 
 ### Avancement bench_4 — Mély (2026-11-29)
 
@@ -78,7 +78,7 @@ Coût : une exécution de bench_3 avec le voisinage 1 prend environ 400 s de tem
 - [x] Analyse de la convergence et de la diversité.
 - [x] Tests unitaires des analyses (27 tests).
 - [x] Cinq rapports bench4 et synthèse bench_2 à bench_4.
-- [ ] Comparaison aux témoins CP-SAT monothread et portefeuille.
+- [~] Comparaison aux témoins CP-SAT monothread et portefeuille.
 
 La campagne mémétique de bench_4 est terminée.
 Le meilleur coût observé est 22, sans preuve d'optimalité.
@@ -93,21 +93,21 @@ La tâche 10h globale reste ouverte pour bench_5 et les témoins.
 
 ## Priorité 1b — 10j : témoin fort, CP-SAT avec son portefeuille **(C)** — Pascal et Claude
 Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible, parce qu'il est privé du portefeuille, dont la recherche à grand voisinage. Il faut mesurer la vraie barre avant de juger une amélioration.
-- [ ] **Driver `run_cpsat_alone.py` :**
+- [~] **Driver `run_cpsat_alone.py` :**
   - clé facultative `threads`, 1 par défaut ;
   - effort mesuré en **temps CPU total** du processus enfant (`resource.getrusage(RUSAGE_CHILDREN)`, utilisateur + système), à côté des propagations et du `solveTime` ;
   - vérifier d'abord si les propagations rapportées couvrent tous les workers ou un seul ;
   - tests.
-- [ ] **Portefeuille monothread :** vérifier s'il en existe un, vraiment monothread et déterministe, par MiniZinc. `interleave_search:true` a encore utilisé environ 4 cœurs, parce que `num_workers:8` l'emporte sur `-p 1`. Si on en trouve un, l'ajouter comme troisième témoin.
-- [ ] **Configurations :**
+- [~] **Portefeuille monothread :** vérifier s'il en existe un, vraiment monothread et déterministe, par MiniZinc. `interleave_search:true` a encore utilisé environ 4 cœurs, parce que `num_workers:8` l'emporte sur `-p 1`. Si on en trouve un, l'ajouter comme troisième témoin.
+- [~] **Configurations :**
   - bench_2 et bench_3, modèle de référence, 8 threads ;
   - 5 répétitions, parce que le portefeuille n'est pas déterministe ;
   - limite en temps assez large pour la preuve ;
   - bench_4 et bench_5 avec 10h.
-- [ ] **Analyse :** comparer au mémétique à effort CPU égal.
+- [~] **Analyse :** comparer au mémétique à effort CPU égal.
   - L'effort du mémétique est le `solveTime` cumulé de sous-problèmes monothread, donc environ son temps CPU de solveur. Le temps hors solveur (lancement, compilation) est exclu des deux côtés.
   - Généraliser `analyze_bench3_cpsat_alone.py`, avec l'instance, l'optimum et le témoin en paramètres.
-- [ ] **Rapport :** `experiments/analysis/temoin_portefeuille.md`. EXPLOG.md, DEVLOG.
+- [~] **Rapport :** `experiments/analysis/temoin_portefeuille.md`. EXPLOG.md, DEVLOG.
 
 ## Priorité 2 — 10k : recherche locale renforcée sur bench_3 **(C)** — Pascal et Claude ; après 10j
 **Constats :**
