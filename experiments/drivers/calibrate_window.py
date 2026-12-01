@@ -1,8 +1,20 @@
-"""Calibration de la fenêtre temporelle sur bench_3 (étape 10k) : effort et réussite selon la taille du sous-problème.
+"""Calibration de la fenêtre temporelle (étape 10k) : effort et réussite selon la taille du sous-problème.
 
 Usage, depuis la racine du dépôt :
 
-    python -m experiments.drivers.calibrate_window [--output CHEMIN] [--limit 5.0] [--workers 8]
+    python -m experiments.drivers.calibrate_window [--mode window|repair] [--instance bench_3]
+        [--source-glob MOTIF] [--output CHEMIN] [--limit 5.0] [--workers 8]
+
+Sans option, c'est la calibration de la fenêtre d'amélioration sur bench_3 (mode ``window``), décrite ci-dessous.
+
+Mode ``repair`` (stratégie hybride) : calibration de la cible des fenêtres de réparation. Les horaires de départ sont
+les mutants et les enfants (``CalibrationDefaults.REPAIR_DRAWS`` de chaque forme par horaire source) qui ont des
+cellules découvertes, sans violation structurelle. Pour chacun, on tire une cellule découverte, puis on libère la
+plus grande fenêtre centrée sur elle pour chaque cible (``CalibrationDefaults.REPAIR_TARGETS``, étiquettes
+``r=<cible>``), comme ``TimeWindowNeighborhood`` avec ``repair = "targeted_window"`` ; témoins : des employés entiers
+(``k=<nombre>``). La même cellule sert à toutes les cibles d'un horaire, pour une comparaison appariée.
+
+Mode ``window`` :
 
 Les horaires de départ sont les meilleurs horaires de la série ``bench3_base_budget`` (21 graines), sous trois formes :
     - ``optimum`` : l'horaire lui-même (un optimum local pour le voisinage d'un employé) ;
@@ -31,12 +43,19 @@ from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from minizinc.error import MiniZincWarning
 
 from src.config import ProjectPaths
 from src.ga.chromosome import BlockEncoding
 from src.ga.operators import ShiftStartMutation, UniformGeneCrossover
-from src.memetic.local_search import MiniZincLocalSolver, Neighborhood, Release, window_release
+from src.memetic.local_search import (
+    MiniZincLocalSolver,
+    Neighborhood,
+    Release,
+    TimeWindowNeighborhood,
+    window_release,
+)
 from src.memetic.solver import CpSatAdapter, DeterministicTimeLimit, ModelVariants, SolverOptions
 from src.model.evaluation import CostEvaluator
 from src.model.horaire import Horaire, HoraireEmploye
@@ -60,8 +79,20 @@ class CalibrationDefaults:
     WORKERS: int = 8
     CHUNK_SIZE: int = 2
     OUTPUT_NAME: str = "bench3_calibration_fenetre.json"
+    # Mode repair (stratégie hybride).
+    REPAIR_TARGETS: tuple[int, ...] = (6, 8, 12, 16, 20, 24)
+    REPAIR_DRAWS: int = 3
+    REPAIR_OUTPUT_TEMPLATE: str = "{instance}_calibration_reparation.json"
     DATE_FORMAT: str = "%Y-%m-%d"
     SCHEMA_VERSION: int = 1
+
+
+class CalibrationModes:
+    """Modes du banc."""
+
+    WINDOW: str = "window"
+    REPAIR: str = "repair"
+    ALL: tuple[str, ...] = (WINDOW, REPAIR)
 
 
 class ScheduleKinds:
@@ -77,7 +108,9 @@ class ReleaseLabels:
 
     WINDOW: str = "w={width}"
     EMPLOYEES: str = "k={count}"
+    TARGETED: str = "r={target}"
     WINDOW_PREFIX: str = "w="
+    TARGETED_PREFIX: str = "r="
     EMPLOYEES_PREFIX: str = "k="
 
 
@@ -85,9 +118,11 @@ class CalibrationKeys:
     """Clés du fichier de résultats et de ses lignes."""
 
     SCHEMA_VERSION: str = "schema_version"
+    MODE: str = "mode"
     INSTANCE: str = "instance"
     SOURCE_GLOB: str = "source_glob"
     WIDTHS: str = "widths"
+    REPAIR_TARGETS: str = "repair_targets"
     EMPLOYEE_COUNTS: str = "employee_counts"
     DETERMINISTIC_TIME_UNITS: str = "deterministic_time_units"
     MASTER_SEED: str = "master_seed"
@@ -201,6 +236,57 @@ def build_cases(
     return cases
 
 
+def repair_starting_schedules(
+        instance: ProblemInstance, optima: Sequence[Horaire], draws: int, rng: random.Random
+) -> list[tuple[str, int, Horaire]]:
+    """Pour chaque optimum, ``draws`` mutants et ``draws`` enfants (avec des partenaires tirés au hasard), gardés
+    seulement s'ils ont des cellules découvertes et aucune violation structurelle."""
+    encoding = BlockEncoding()
+    mutation = ShiftStartMutation(instance)
+    crossover = UniformGeneCrossover()
+    evaluator = CostEvaluator(instance)
+    schedules: list[tuple[str, int, Horaire]] = []
+    for index, optimum in enumerate(optima):
+        genome = encoding.encode(optimum)
+        candidates = []
+        for _ in range(draws):
+            candidates.append((ScheduleKinds.MUTANT, encoding.decode(mutation.mutate(genome, rng))))
+            partner = encoding.encode(optima[rng.randrange(len(optima))])
+            candidates.append((ScheduleKinds.CHILD, encoding.decode(crossover.recombine([genome, partner], rng)[0])))
+        for kind, horaire in candidates:
+            if evaluator.evaluate(horaire).structural_violations == 0 and evaluator.uncovered_cells(horaire).any():
+                schedules.append((kind, index, horaire))
+    return schedules
+
+
+def build_repair_cases(
+        instance: ProblemInstance,
+        optima: Sequence[Horaire],
+        targets: Sequence[int],
+        employee_counts: Sequence[int],
+        draws: int,
+        seed: int,
+) -> list[CalibrationCase]:
+    """Les appels du mode ``repair``, dans un ordre fixé par ``seed``. Une cible dont aucune fenêtre ne convient
+    autour de la cellule tirée ne donne pas de cas."""
+    rng = random.Random(seed)
+    evaluator = CostEvaluator(instance)
+    cases: list[CalibrationCase] = []
+    for kind, index, horaire in repair_starting_schedules(instance, optima, draws, rng):
+        periods, _ = np.nonzero(evaluator.uncovered_cells(horaire))
+        center = int(periods[rng.randrange(len(periods))]) + ModelIndexing.FIRST_INDEX
+        for target in targets:
+            release = TimeWindowNeighborhood(instance, target_variables=target).window_around(horaire, center)
+            if release is not None:
+                cases.append(CalibrationCase(kind, index, ReleaseLabels.TARGETED.format(target=target), horaire,
+                                             release))
+        employees = range(ModelIndexing.FIRST_INDEX, horaire.employee_count + ModelIndexing.FIRST_INDEX)
+        for count in employee_counts:
+            release = Release.of_employees(frozenset(rng.sample(employees, count)))
+            cases.append(CalibrationCase(kind, index, ReleaseLabels.EMPLOYEES.format(count=count), horaire, release))
+    return cases
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Résolution
 # ---------------------------------------------------------------------------------------------------------------------
@@ -255,29 +341,41 @@ def run_cases(runner: CaseRunner, cases: Sequence[CalibrationCase], workers: int
 
 
 def main(argv: Sequence[str] | None = None) -> Path:
-    parser = argparse.ArgumentParser(description="Calibration de la fenêtre temporelle sur bench_3 (étape 10k).")
+    parser = argparse.ArgumentParser(description="Calibration de la fenêtre temporelle (étape 10k).")
+    parser.add_argument("--mode", choices=CalibrationModes.ALL, default=CalibrationModes.WINDOW)
+    parser.add_argument("--instance", default=CalibrationDefaults.INSTANCE)
+    parser.add_argument("--source-glob", default=CalibrationDefaults.SOURCE_GLOB)
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--limit", type=float, default=CalibrationDefaults.DETERMINISTIC_TIME_UNITS)
     parser.add_argument("--workers", type=int, default=CalibrationDefaults.WORKERS)
     arguments = parser.parse_args(argv)
 
     started_at = datetime.now().astimezone()
+    if arguments.mode == CalibrationModes.REPAIR:
+        output_name = CalibrationDefaults.REPAIR_OUTPUT_TEMPLATE.format(instance=arguments.instance.replace("_", ""))
+    else:
+        output_name = CalibrationDefaults.OUTPUT_NAME
     output = arguments.output or (ProjectPaths.EXPERIMENT_RESULTS_DIR
-                                  / started_at.strftime(CalibrationDefaults.DATE_FORMAT)
-                                  / CalibrationDefaults.OUTPUT_NAME)
-    instance = load_instance(ProjectPaths.DATA_DIR / (CalibrationDefaults.INSTANCE
-                                                      + CalibrationDefaults.INSTANCE_EXTENSION))
-    sources = sorted(ProjectPaths.EXPERIMENT_RESULTS_DIR.glob(CalibrationDefaults.SOURCE_GLOB))
+                                  / started_at.strftime(CalibrationDefaults.DATE_FORMAT) / output_name)
+    instance = load_instance(ProjectPaths.DATA_DIR / (arguments.instance + CalibrationDefaults.INSTANCE_EXTENSION))
+    sources = sorted(ProjectPaths.EXPERIMENT_RESULTS_DIR.glob(arguments.source_glob))
     optima = [schedule_from_results(path) for path in sources]
-    cases = build_cases(instance, optima, CalibrationDefaults.WIDTHS, CalibrationDefaults.EMPLOYEE_COUNTS,
-                        CalibrationDefaults.MASTER_SEED)
+    if arguments.mode == CalibrationModes.REPAIR:
+        cases = build_repair_cases(instance, optima, CalibrationDefaults.REPAIR_TARGETS,
+                                   CalibrationDefaults.EMPLOYEE_COUNTS, CalibrationDefaults.REPAIR_DRAWS,
+                                   CalibrationDefaults.MASTER_SEED)
+    else:
+        cases = build_cases(instance, optima, CalibrationDefaults.WIDTHS, CalibrationDefaults.EMPLOYEE_COUNTS,
+                            CalibrationDefaults.MASTER_SEED)
     git_commit = current_git_commit()
     rows = run_cases(CaseRunner(instance, arguments.limit), cases, arguments.workers)
     document = {
         CalibrationKeys.SCHEMA_VERSION: CalibrationDefaults.SCHEMA_VERSION,
-        CalibrationKeys.INSTANCE: CalibrationDefaults.INSTANCE,
-        CalibrationKeys.SOURCE_GLOB: CalibrationDefaults.SOURCE_GLOB,
+        CalibrationKeys.MODE: arguments.mode,
+        CalibrationKeys.INSTANCE: arguments.instance,
+        CalibrationKeys.SOURCE_GLOB: arguments.source_glob,
         CalibrationKeys.WIDTHS: list(CalibrationDefaults.WIDTHS),
+        CalibrationKeys.REPAIR_TARGETS: list(CalibrationDefaults.REPAIR_TARGETS),
         CalibrationKeys.EMPLOYEE_COUNTS: list(CalibrationDefaults.EMPLOYEE_COUNTS),
         CalibrationKeys.DETERMINISTIC_TIME_UNITS: arguments.limit,
         CalibrationKeys.MASTER_SEED: CalibrationDefaults.MASTER_SEED,

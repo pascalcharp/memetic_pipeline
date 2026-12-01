@@ -12,6 +12,8 @@ import unittest
 
 from experiments.analysis.analyze_window_calibration import (
     bin_label,
+    label_order,
+    repair_by_label_table,
     improvement_table,
     repair_table,
     report,
@@ -22,18 +24,21 @@ from experiments.analysis.analyze_window_calibration import (
 from experiments.drivers.calibrate_window import (
     CalibrationDefaults,
     CalibrationKeys,
+    CalibrationModes,
     CaseRunner,
     ReleaseLabels,
     ScheduleKinds,
     build_cases,
+    build_repair_cases,
     random_window,
+    repair_starting_schedules,
     run_cases,
     schedule_from_results,
 )
 from src.config import ProjectPaths
 from src.memetic.local_search import Release, activity_blocks, window_release
 from src.memetic.solver import SolveOutcome
-from src.model.evaluation import EvaluationDefaults
+from src.model.evaluation import CostEvaluator, EvaluationDefaults
 from src.model.horaire import Horaire, HoraireEmploye
 from src.model.shift_rules import ModelVariableNames, ShiftStructure
 from tests.test_local_search import bench
@@ -157,6 +162,58 @@ class TestBuildCases(unittest.TestCase):
         self.assertNotEqual(self.cases(SEED), self.cases(SEED + 1))
 
 
+BENCH_4_SOURCE_FILES = sorted(ProjectPaths.EXPERIMENT_RESULTS_DIR.glob("*/bench4_candidate_s*.json"))
+REPAIR_TARGETS: tuple[int, ...] = (6, 12, 24)
+
+
+@unittest.skipUnless(BENCH_4_SOURCE_FILES, "résultats de bench4_candidate absents")
+class TestBuildRepairCases(unittest.TestCase):
+    """Mode ``repair`` (stratégie hybride ; tests écrits par Claude) : horaires à réparer de bench_4, fenêtres
+    ciblées et employés entiers."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.instance = bench("bench_4")
+        cls.evaluator = CostEvaluator(cls.instance)
+        cls.optima = [schedule_from_results(path) for path in BENCH_4_SOURCE_FILES[:4]]
+
+    def cases(self, seed: int = SEED) -> list:
+        return build_repair_cases(self.instance, self.optima, REPAIR_TARGETS, (1, 2), 2, seed)
+
+    def test_starting_schedules_all_need_repair_without_structural_violation(self) -> None:
+        schedules = repair_starting_schedules(self.instance, self.optima, 2, random.Random(SEED))
+        self.assertTrue(schedules)
+        for kind, _, horaire in schedules:
+            with self.subTest(kind=kind):
+                self.assertIn(kind, (ScheduleKinds.MUTANT, ScheduleKinds.CHILD))
+                self.assertEqual(self.evaluator.evaluate(horaire).structural_violations, 0)
+                self.assertTrue(self.evaluator.uncovered_cells(horaire).any())
+
+    def test_targeted_windows_stay_within_their_target_and_are_nested_for_one_schedule(self) -> None:
+        by_schedule: dict[int, dict[str, Release]] = {}
+        for case in self.cases():
+            if case.label.startswith(ReleaseLabels.TARGETED_PREFIX):
+                target = int(case.label.removeprefix(ReleaseLabels.TARGETED_PREFIX))
+                self.assertLessEqual(case.release.freed_variable_count, target)
+                self.assertEqual(case.release.employees, frozenset())
+                by_schedule.setdefault(id(case.horaire), {})[case.label] = case.release
+        for releases in by_schedule.values():
+            ordered = [releases[label] for label in sorted(releases, key=label_order)]
+            for smaller, larger in zip(ordered, ordered[1:]):
+                self.assertTrue(smaller.milestones <= larger.milestones)
+                self.assertTrue(smaller.activities <= larger.activities)
+
+    def test_every_schedule_gets_the_employee_witnesses(self) -> None:
+        cases = self.cases()
+        schedules = {id(case.horaire) for case in cases}
+        for count in (1, 2):
+            label = ReleaseLabels.EMPLOYEES.format(count=count)
+            self.assertEqual(sum(case.label == label for case in cases), len(schedules))
+
+    def test_same_seed_gives_the_same_cases(self) -> None:
+        self.assertEqual(self.cases(), self.cases())
+
+
 class TestAnalysis(unittest.TestCase):
     """Tableaux de l'analyse, sur des lignes écrites à la main."""
 
@@ -197,6 +254,26 @@ class TestAnalysis(unittest.TestCase):
                 row(freed=19, before=30, after=30)]
         table = repair_table(rows, selector(ReleaseLabels.WINDOW_PREFIX))
         self.assertEqual(table[2:], ["| 17-20 | 2 | 3.0 | 1 | 2.50 |"])
+
+    def test_label_order_sorts_by_prefix_then_number(self) -> None:
+        self.assertEqual(sorted(["r=24", "k=2", "r=6", "r=12", "k=1"], key=label_order),
+                         ["k=1", "k=2", "r=6", "r=12", "r=24"])
+
+    def test_repair_by_label_table_counts_cells_effort_and_repairs(self) -> None:
+        rows = [row(label="r=8", freed=7, before=3 * PENALTY, after=PENALTY, time=1.0),
+                row(label="r=8", freed=9, before=2 * PENALTY, after=30, time=LIMIT),
+                row(label="k=1", freed=9, before=2 * PENALTY, after=2 * PENALTY, time=0.5),
+                row(label="r=8", freed=7, before=30, after=20, time=1.0)]
+        table = repair_by_label_table(rows, LIMIT)
+        self.assertEqual(table[2:], ["| k=1 | 1 | 9.0 | 0 | 0.00 | 0.500 | 0% | 0.00 |",
+                                     "| r=8 | 2 | 8.0 | 1 | 2.00 | 3.000 | 50% | 0.67 |"])
+
+    def test_report_in_repair_mode_has_only_the_repair_table(self) -> None:
+        document = {CalibrationKeys.MODE: CalibrationModes.REPAIR, CalibrationKeys.DETERMINISTIC_TIME_UNITS: LIMIT,
+                    CalibrationKeys.ROWS: [row(label="r=8", before=PENALTY, after=30)]}
+        text = report(document)
+        self.assertIn("Réparation par libération", text)
+        self.assertNotIn("Effort et issue", text)
 
     def test_report_has_every_section(self) -> None:
         document = {CalibrationKeys.DETERMINISTIC_TIME_UNITS: LIMIT,

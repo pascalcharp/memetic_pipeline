@@ -1021,6 +1021,24 @@ class TestCoverageGuidedWindow(unittest.TestCase):
         self.assertEqual(self.neighborhood(RepairModes.TARGETED_WINDOW).select(self.feasible, random.Random(SEED)),
                          self.neighborhood(RepairModes.EMPLOYEES).select(self.feasible, random.Random(SEED)))
 
+    def test_repair_target_defaults_to_the_window_target(self) -> None:
+        self.assertEqual(self.neighborhood().repair_target_variables, WINDOW_TARGET)
+
+    def test_repair_target_bounds_the_repair_windows_only(self) -> None:
+        small = TINY_TARGET + 5
+        neighborhood = TimeWindowNeighborhood(self.instance, target_variables=WINDOW_TARGET, repair_size=REPAIR_SIZE,
+                                              repair=RepairModes.TARGETED_WINDOW, repair_target_variables=small)
+        rng = random.Random(SEED)
+        for _ in range(WINDOW_DRAWS):
+            release = neighborhood.select(self.uncovered, rng)
+            self.assertTrue(release.employees or release.freed_variable_count <= small)
+        covered = [neighborhood.select(self.feasible, rng).freed_variable_count for _ in range(WINDOW_DRAWS)]
+        self.assertGreater(max(covered), small)
+
+    def test_repair_target_below_one_is_rejected(self) -> None:
+        with self.assertRaises(InvalidNeighborhoodError):
+            TimeWindowNeighborhood(self.instance, repair_target_variables=0)
+
     def test_cost_weighted_centers_follow_the_period_costs(self) -> None:
         neighborhood = self.neighborhood(window_choice=WindowChoices.COST_WEIGHTED)
         costs = self.evaluator.period_costs(self.feasible)

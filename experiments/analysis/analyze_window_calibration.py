@@ -4,8 +4,9 @@ Usage, depuis la racine du dépôt :
 
     python -m experiments.analysis.analyze_window_calibration RÉSULTATS
 
-``RÉSULTATS`` est le fichier écrit par ``experiments/drivers/calibrate_window.py``. Les appels sont regroupés par
-tranche de variables libérées (``CalibrationBins.BINS``), séparément pour les fenêtres et les employés entiers, et
+``RÉSULTATS`` est le fichier écrit par ``experiments/drivers/calibrate_window.py``. En mode ``repair`` (champ
+``mode`` du fichier), un seul tableau : la réparation par libération (``repair_by_label_table``). Sinon, les appels
+sont regroupés par tranche de variables libérées (``CalibrationBins.BINS``), séparément pour les fenêtres et les employés entiers, et
 par forme de l'horaire de départ (optimum, mutant, enfant). Trois tableaux :
     - effort et issue : sous-problème prouvé optimal, appels améliorés, appels arrêtés au plafond, temps
       déterministe médian et moyen ;
@@ -28,7 +29,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from experiments.drivers.calibrate_window import CalibrationKeys, ReleaseLabels, ScheduleKinds
+from experiments.drivers.calibrate_window import CalibrationKeys, CalibrationModes, ReleaseLabels, ScheduleKinds
 from src.memetic.solver import SolveOutcome
 from src.model.evaluation import EvaluationDefaults
 
@@ -48,6 +49,8 @@ class AnalysisSettings:
 
     # Un appel est « au plafond » s'il a consommé au moins cette part de la limite par appel.
     CAPPED_FRACTION: float = 0.98
+    # Effort minimal au dénominateur des taux par unité d'effort (évite la division par zéro).
+    MIN_EFFORT: float = 1e-9
     KINDS: tuple[str, ...] = (ScheduleKinds.OPTIMUM, ScheduleKinds.MUTANT, ScheduleKinds.CHILD)
     FAMILIES: tuple[tuple[str, str], ...] = (
         (ReleaseLabels.WINDOW_PREFIX, "fenêtres"), (ReleaseLabels.EMPLOYEES_PREFIX, "employés entiers"),
@@ -151,6 +154,35 @@ def repair_table(rows: Sequence[Row], select: Callable[[Row], bool]) -> list[str
     return lines
 
 
+def label_order(label: str) -> tuple[str, int]:
+    """Clé de tri d'une étiquette ``<préfixe><nombre>`` : par préfixe, puis par nombre croissant."""
+    prefix, _, number = label.partition("=")
+    return prefix, int(number)
+
+
+def repair_by_label_table(rows: Sequence[Row], limit: float) -> list[str]:
+    """Mode ``repair`` : pour chaque étiquette (fenêtre ciblée ``r=<cible>`` ou employés ``k=<nombre>``), sur les
+    horaires de départ avec des cellules découvertes : taille moyenne, horaires réparés, cellules couvertes par appel,
+    temps moyen, part des appels au plafond, et cellules couvertes par unité d'effort."""
+    lines = ["| Libération | Appels | Variables (moyenne) | Réparés | Cellules couvertes par appel | Temps moyen "
+             "| Au plafond | Cellules couvertes par unité |", "|---|---|---|---|---|---|---|---|"]
+    uncovered = [row for row in rows if uncovered_cells(row[CalibrationKeys.COST_BEFORE]) > 0]
+    for label in sorted({row[CalibrationKeys.LABEL] for row in uncovered}, key=label_order):
+        members = [row for row in uncovered if row[CalibrationKeys.LABEL] == label]
+        covered = [uncovered_cells(row[CalibrationKeys.COST_BEFORE]) - uncovered_cells(row[CalibrationKeys.COST_AFTER])
+                   for row in members]
+        summary = summarize(members, limit)
+        total_time = sum(time_of(row) for row in members)
+        lines.append("| {label} | {calls} | {freed:.1f} | {repaired} | {covered:.2f} | {time:.3f} | {capped:.0%} "
+                     "| {per_unit:.2f} |".format(
+                         label=label, calls=summary.calls,
+                         freed=statistics.mean(row[CalibrationKeys.FREED] for row in members),
+                         repaired=sum(uncovered_cells(row[CalibrationKeys.COST_AFTER]) == 0 for row in members),
+                         covered=statistics.mean(covered), time=summary.mean_time, capped=summary.capped_rate,
+                         per_unit=sum(covered) / max(total_time, AnalysisSettings.MIN_EFFORT)))
+    return lines
+
+
 def selector(prefix: str, kind: str | None = None) -> Callable[[Row], bool]:
     """Les appels d'une famille de libérations (``prefix``), et d'une forme d'horaire si ``kind`` est donné."""
     def select(row: Row) -> bool:
@@ -161,6 +193,9 @@ def selector(prefix: str, kind: str | None = None) -> Callable[[Row], bool]:
 def report(document: dict[str, Any]) -> str:
     rows = document[CalibrationKeys.ROWS]
     limit = document[CalibrationKeys.DETERMINISTIC_TIME_UNITS]
+    if document.get(CalibrationKeys.MODE) == CalibrationModes.REPAIR:
+        return "\n".join(["### Réparation par libération (départ avec cellules découvertes)", ""]
+                         + repair_by_label_table(rows, limit)) + "\n"
     lines: list[str] = []
     for kind in AnalysisSettings.KINDS:
         for prefix, family in AnalysisSettings.FAMILIES:
