@@ -159,6 +159,21 @@ class TestLoadConfig(unittest.TestCase):
             with self.subTest(value=value):
                 self.assert_rejected(raw_config(threads=value), "threads")
 
+    def test_default_interleave_search(self) -> None:
+        self.assertFalse(self.load(raw_config()).interleave_search)
+
+    def test_enabled_interleave_search(self) -> None:
+        config = self.load(raw_config(interleave_search=True))
+        self.assertTrue(config.interleave_search)
+
+    def test_invalid_interleave_search(self) -> None:
+        for value in (0, 1, "true", None, 1.5):
+            with self.subTest(value=value):
+                self.assert_rejected(
+                    raw_config(interleave_search=value),
+                    "interleave_search",
+                )
+
     def test_unknown_model(self) -> None:
         self.assert_rejected(raw_config(**{CpSatAloneKeys.MODEL: "souple"}), "souple", ModelChoices.REFERENCE)
 
@@ -259,6 +274,26 @@ class TestCommand(unittest.TestCase):
         index = command.index(MiniZincCliFlags.THREADS)
         self.assertEqual(command[index + 1], "8")
 
+    def test_interleaved_portfolio_command(self) -> None:
+        from dataclasses import replace
+
+        config = replace(
+            config_of(), threads=1, interleave_search=True
+        )
+        command = minizinc_command(config, EXECUTABLE)
+        parameters = command[
+            command.index(
+                MiniZincCliFlags.LONG_OPTION_PREFIX
+                + CpSatFlags.FZN_FLAGS_OPTION
+            ) + 1
+        ]
+        self.assertIn("num_workers:1", parameters)
+        self.assertIn("interleave_search:true", parameters)
+
+    def test_default_command_without_interleave(self) -> None:
+        command = minizinc_command(config_of(), EXECUTABLE)
+        self.assertNotIn("interleave_search:true", " ".join(command))
+
     def test_limit_and_seed_passed_to_cp_sat(self) -> None:
         command = minizinc_command(config_of(), EXECUTABLE)
         parameters = command[command.index(MiniZincCliFlags.LONG_OPTION_PREFIX + CpSatFlags.FZN_FLAGS_OPTION) + 1]
@@ -305,6 +340,23 @@ class TestDocumentAndLog(unittest.TestCase):
         )
         self.assertEqual(document[CpSatAloneResultKeys.THREADS], 8)
         self.assertEqual(document[CpSatAloneResultKeys.CPU_TIME_SECONDS], 25.0)
+
+    def test_interleaved_portfolio_document(self) -> None:
+        from dataclasses import replace
+
+        config = replace(config_of(), interleave_search=True)
+        document = results_document(
+            config, parse_minizinc_output(SAMPLE_OUTPUT),
+            DURATION, VERSION, FIXED_TIME, GIT_COMMIT, False,
+            cpu_time=10.0,
+        )
+        self.assertTrue(document["interleave_search"])
+        self.assertEqual(document["threads"], 1)
+        self.assertEqual(document["cpu_time_seconds"], 10.0)
+        self.assertIn(
+            "recherche entrelacée True",
+            explog_entry(document, Path("r.json"), FIXED_TIME),
+        )
 
     def test_document_without_solution(self) -> None:
         document = self.document("=====UNKNOWN=====\n")

@@ -72,6 +72,7 @@ class CpSatAloneKeys:
     DETERMINISTIC_TIME_UNITS: str = "deterministic_time_units"
 
     THREADS: str = "threads"
+    INTERLEAVE_SEARCH: str = "interleave_search"
 
     REQUIRED: tuple[str, ...] = (DESCRIPTION, INSTANCE, MODEL, SEED, DETERMINISTIC_TIME_UNITS)
 
@@ -93,6 +94,7 @@ class CpSatAloneDefaults:
 
     # Un seul thread : mêmes conditions que les sous-problèmes du mémétique (SolverDefaults.THREADS).
     THREADS: int = 1
+    INTERLEAVE_SEARCH: bool = False
     INSTANCE_EXTENSION: str = ".json"
     RESULTS_SCHEMA_VERSION: int = 1
     # Constante MiniZinc passée par -D au modèle assoupli : « NOM=valeur; ».
@@ -109,6 +111,8 @@ class MiniZincCliFlags:
     STATISTICS: str = "-s"
     DEFINE: str = "-D"
     LONG_OPTION_PREFIX: str = "--"
+    NUM_WORKERS: str = "num_workers"
+    INTERLEAVE_SEARCH: str = "interleave_search"
 
 
 class MiniZincOutput:
@@ -140,6 +144,7 @@ class CpSatAloneResultKeys:
     SEED: str = "seed"
     DETERMINISTIC_TIME_UNITS: str = "deterministic_time_units"
     THREADS: str = "threads"
+    INTERLEAVE_SEARCH: str = "interleave_search"
     STARTED_AT: str = "started_at"
     DURATION_SECONDS: str = "duration_seconds"
     CPU_TIME_SECONDS: str = "cpu_time_seconds"
@@ -168,7 +173,7 @@ class CpSatAloneTexts:
         "- Configuration : `{config_path}`\n"
         "- Résultats : `{results_path}`\n"
         "- Témoin CP-SAT seul : instance {instance} ; modèle `{model}` ; graine {seed} ; {threads} thread ; "
-        "limite déterministe {units}\n"
+        "recherche entrelacée {interleave_search} ; limite déterministe {units}\n"
         "- **Meilleur coût : {best}** ({proof}) ; {solutions} solutions intermédiaires\n"
         "- **Effort du solveur** : propagations {propagations} ; failures {failures} ; "
         "temps de résolution {solve_time} s (non déterministe)\n"
@@ -226,6 +231,7 @@ class CpSatAloneConfig:
     seed: int
     deterministic_time_units: float
     threads: int = CpSatAloneDefaults.THREADS
+    interleave_search: bool = CpSatAloneDefaults.INTERLEAVE_SEARCH
 
     @property
     def name(self) -> str:
@@ -255,7 +261,9 @@ def load_cpsat_alone_config(path: Path) -> CpSatAloneConfig:
         if key not in raw:
             raise InvalidCpSatAloneConfigError(CpSatAloneMessages.MISSING_KEY.format(path=path, key=key))
     for key in raw:
-        if key not in CpSatAloneKeys.REQUIRED and key != CpSatAloneKeys.THREADS:
+        if key not in CpSatAloneKeys.REQUIRED and key not in (
+            CpSatAloneKeys.THREADS, CpSatAloneKeys.INTERLEAVE_SEARCH
+        ):
             raise InvalidCpSatAloneConfigError(CpSatAloneMessages.UNKNOWN_KEY.format(path=path, key=key))
     check_type(path, CpSatAloneKeys.DESCRIPTION, raw[CpSatAloneKeys.DESCRIPTION], (str,))
     check_type(path, CpSatAloneKeys.INSTANCE, raw[CpSatAloneKeys.INSTANCE], (str,))
@@ -277,6 +285,19 @@ def load_cpsat_alone_config(path: Path) -> CpSatAloneConfig:
         raise InvalidCpSatAloneConfigError(
             CpSatAloneMessages.NON_POSITIVE_THREADS.format(path=path, value=threads)
         )
+    interleave_search = raw.get(
+        CpSatAloneKeys.INTERLEAVE_SEARCH,
+        CpSatAloneDefaults.INTERLEAVE_SEARCH,
+    )
+    if not isinstance(interleave_search, bool):
+        raise InvalidCpSatAloneConfigError(
+            CpSatAloneMessages.WRONG_TYPE.format(
+                path=path,
+                key=CpSatAloneKeys.INTERLEAVE_SEARCH,
+                expected=bool.__name__,
+                value=interleave_search,
+            )
+        )
     config = CpSatAloneConfig(
         path=path,
         description=raw[CpSatAloneKeys.DESCRIPTION],
@@ -285,6 +306,7 @@ def load_cpsat_alone_config(path: Path) -> CpSatAloneConfig:
         seed=raw[CpSatAloneKeys.SEED],
         deterministic_time_units=float(units),
         threads=threads,
+        interleave_search=interleave_search,
     )
     if not config.instance_path.exists():
         raise InvalidCpSatAloneConfigError(CpSatAloneMessages.INSTANCE_NOT_FOUND.format(
@@ -370,6 +392,18 @@ def minizinc_command(config: CpSatAloneConfig, executable: Path) -> list[str]:
             name=CpSatFlags.MAX_DETERMINISTIC_TIME, value=config.deterministic_time_units),
         CpSatFlags.PARAMETER_TEMPLATE.format(name=CpSatFlags.RANDOM_SEED, value=config.seed),
     ))
+    if config.interleave_search:
+        parameters = CpSatFlags.PARAMETER_SEPARATOR.join((
+            parameters,
+            CpSatFlags.PARAMETER_TEMPLATE.format(
+                name=MiniZincCliFlags.NUM_WORKERS,
+                value=config.threads,
+            ),
+            CpSatFlags.PARAMETER_TEMPLATE.format(
+                name=MiniZincCliFlags.INTERLEAVE_SEARCH,
+                value=str(config.interleave_search).lower(),
+            ),
+        ))
     command = [
         str(executable),
         MiniZincCliFlags.SOLVER, MiniZincConfig.DEFAULT_SOLVER_ID,
@@ -442,6 +476,7 @@ def results_document(
         keys.SEED: config.seed,
         keys.DETERMINISTIC_TIME_UNITS: config.deterministic_time_units,
         keys.THREADS: config.threads,
+        keys.INTERLEAVE_SEARCH: config.interleave_search,
         keys.CPU_TIME_SECONDS: cpu_time,
         keys.STARTED_AT: started_at.isoformat(),
         keys.DURATION_SECONDS: duration,
@@ -471,6 +506,7 @@ def explog_entry(document: Mapping[str, Any], results_path: Path, started_at: da
         model=document[keys.MODEL],
         seed=document[keys.SEED],
         threads=document[keys.THREADS],
+        interleave_search=document.get(keys.INTERLEAVE_SEARCH, False),
         units=document[keys.DETERMINISTIC_TIME_UNITS],
         best=document[keys.BEST_OBJECTIVE],
         proof=proof_text(document),
