@@ -166,6 +166,22 @@ class CostEvaluator:
         où personne ne travaille (``coverage`` est le résultat de ``coverage_totals``)."""
         return self.useful_period_mask() & (self.instance.demand > 0) & (coverage == 0)
 
+    def quasi_hard_cells_mask(self, coverage: np.ndarray) -> np.ndarray:
+        """Masque booléen de la forme de la demande : vrai pour les cellules de la plage utile sous-couvertes dont le
+        sous-coût unitaire atteint le seuil quasi dur (``EvaluationDefaults.QUASI_HARD_UNDER_COST``)."""
+        return (
+                self.useful_period_mask()
+                & (self.instance.demand > coverage)
+                & (self.instance.under_cost >= EvaluationDefaults.QUASI_HARD_UNDER_COST)
+        )
+
+    def uncovered_cells(self, horaire: Horaire) -> np.ndarray:
+        """Masque booléen de la forme de la demande : vrai pour les **cellules découvertes** de ``horaire``, celles
+        qui valent au moins 10⁶ dans le coût total. C'est une violation de couverture (personne alors que la demande
+        est non nulle) ou une cellule quasi dure (étape 10k, réparation guidée par la couverture)."""
+        coverage = self.coverage_totals(horaire)
+        return self.coverage_violation_cells(coverage) | self.quasi_hard_cells_mask(coverage)
+
     def cell_costs_from(self, coverage: np.ndarray) -> CellCosts:
         """``CellCosts`` pour le tableau ``coverage`` (le résultat de ``coverage_totals``)."""
         useful = self.useful_period_mask()
@@ -214,12 +230,7 @@ class CostEvaluator:
 
         total_coverage_violations = int(np.count_nonzero(self.coverage_violation_cells(coverage)))
 
-        quasi_hard_cases = (
-                self.useful_period_mask()
-                & (self.instance.demand > coverage)
-                & (self.instance.under_cost >= EvaluationDefaults.QUASI_HARD_UNDER_COST)
-        )
-        total_quasi_hard_cells = int(np.count_nonzero(quasi_hard_cases))
+        total_quasi_hard_cells = int(np.count_nonzero(self.quasi_hard_cells_mask(coverage)))
 
         penalty_cost = (
                 total_coverage_violations * self.weights.coverage_violation

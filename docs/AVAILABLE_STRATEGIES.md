@@ -143,7 +143,7 @@ Le coût d'une libération partielle dépend de sa forme et du mode de recherche
 | Classe | Nom | Paramètres | Réf. |
 |---|---|---|---|
 | `RandomEmployeesNeighborhood` | `random_employees` | `instance`, `size: int = 1` (`NeighborhoodDefaults.RANDOM_EMPLOYEE_COUNT`, au moins 0) ; le catalogue passe `AssemblySettings.neighborhood_size`, pas un paramètre du choix | ✅ |
-| `TimeWindowNeighborhood` | `time_window` | `instance`, `target_variables: int = 24` (`NeighborhoodDefaults.WINDOW_TARGET_VARIABLES`, au moins 1), seul paramètre du choix ; `repair_size: int = 1`, que le catalogue prend dans `AssemblySettings.neighborhood_size` | |
+| `TimeWindowNeighborhood` | `time_window` | `instance`, `target_variables: int = 24` (`NeighborhoodDefaults.WINDOW_TARGET_VARIABLES`, au moins 1) ; `repair: str = "employees"` (`RepairModes` : `employees`, `targeted_window`) ; `window_choice: str = "uniform"` (`WindowChoices` : `uniform`, `cost_weighted`) ; ces trois-là sont des paramètres du choix. `repair_size: int = 1`, que le catalogue prend dans `AssemblySettings.neighborhood_size` | |
 
 **`RandomEmployeesNeighborhood`**. Libère `size` employés tirés au hasard, **plus** tous les employés structurellement infaisables (ils doivent être réparés). `size = 0` ne libère que les infaisables ; `size ≥` nombre d'employés libère tout l'horaire (résolution complète). Plus `size` est grand, plus le sous-problème est gros et la charge du solveur élevée.
 
@@ -151,12 +151,15 @@ Le coût d'une libération partielle dépend de sa forme et du mode de recherche
 - **Réparation.** Si l'horaire a une violation structurelle, une violation de couverture ou une cellule quasi dure, le voisinage délègue à `RandomEmployeesNeighborhood(instance, repair_size)`. La calibration montre qu'une fenêtre ne répare presque pas : elle ne couvre que les cellules qui tombent dedans.
 - **Amélioration**, sinon. On tire un centre uniformément dans la plage utile, puis on prend la plus grande fenêtre centrée sur lui, coupée à la plage utile, qui libère au plus `target_variables` variables. Une fenêtre `[début, fin]` libère, chez tous les employés, les jalons qui tombent dedans et les activités des blocs qui la chevauchent (`window_release`). On part de la plage entière et on rétrécit d'une période à la fois.
 - Si aucune fenêtre ne libère entre 1 et `target_variables` variables, on se replie aussi sur les employés entiers.
+- **Variantes guidées par la couverture** (stratégie hybride, étape 1). Les valeurs par défaut gardent le comportement d'origine.
+  - `repair = "targeted_window"` : sans violation structurelle, la réparation libère la plus grande fenêtre, dans la cible, centrée sur une **cellule découverte** tirée au hasard (`CostEvaluator.uncovered_cells` : violation de couverture ou cellule quasi dure). On libère ainsi les variables des employés qui peuvent la couvrir. Repli sur les employés entiers si aucune fenêtre ne convient ; une violation structurelle déclenche toujours la réparation par employés entiers (D11). Sur bench_5 (graine 0, 300 unités), la réparation par 1 employé ne couvre jamais une cellule sans personne ; la réparation guidée répare la population dès la génération 6 et atteint 290 (optimum 267). Ces fenêtres de réparation coûtent cher : 2,3 unités par appel.
+  - `window_choice = "cost_weighted"` : le centre de la fenêtre d'amélioration est tiré avec une probabilité proportionnelle au coût de la période (`CostEvaluator.period_costs`), plus un plancher de 10 % du coût moyen d'une période utile (`NeighborhoodDefaults.WINDOW_WEIGHT_FLOOR_SHARE`).
 - La cible de 24 vient de la calibration en recherche libre : jusqu'à 28 variables, une fenêtre est prouvée optimale avant le plafond de 5 unités. **À utiliser avec `free_search`** : la calibration a été faite en recherche libre, et une fenêtre est bien plus dure en recherche fixe.
 
 Exemple de configuration :
 
 ```json
-"strategies": {"neighborhood": {"name": "time_window", "parameters": {"target_variables": 24}}},
+"strategies": {"neighborhood": {"name": "time_window", "parameters": {"target_variables": 24, "repair": "targeted_window", "window_choice": "cost_weighted"}}},
 "settings": {"free_search": true, "neighborhood_size": 1}
 ```
 

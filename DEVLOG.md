@@ -1453,3 +1453,33 @@ Suite complète verte (870 tests).
   - au budget 300, sur bench_4, la fenêtre atteint 10, l'optimum prouvé, alors que `libre_k1` reste à 44 ;
   - au budget 300, sur bench_5, une cellule sans personne persiste. La réparation par 1 employé ne la couvre pas, et la fenêtre ne s'active jamais.
 - Série de 35 exécutions lancée sur le serveur (commit `45840ed`, 1 000 unités) : `bench4_fenetre_k24`, `bench4_libre_k1`, et `bench5_fenetre_k24_r1`, `_r2`, `_r3` (réparation par 1, 2 ou 3 employés).
+
+## 2026-11-30 — Étape 10k : stratégie hybride, étape 1 : réparation guidée par la couverture (Pascal et Claude)
+
+**Plan.** Il est accepté par Pascal et consigné dans TASKS.md en trois étapes :
+1. réparation guidée par la couverture, sans état ;
+2. choix adaptatif des voisinages (ALNS), récompensé par le gain par unité d'effort, avec des poids mis à jour entre les lots par le hub pour garder D7 ;
+3. séries.
+
+**Implantation**
+- `CostEvaluator.quasi_hard_cells_mask(coverage)` est extrait d'`evaluate`, qui s'en sert. `CostEvaluator.uncovered_cells(horaire)` donne les cellules découvertes : violations de couverture et cellules quasi dures, les mêmes que celles qui déclenchent la réparation.
+- `TimeWindowNeighborhood` reçoit deux paramètres, aussi exposés au catalogue (`time_window`). Les valeurs par défaut gardent le comportement d'origine.
+  - `repair` (`RepairModes`) : `employees`, ou `targeted_window`, une fenêtre centrée sur une cellule découverte tirée au hasard. Le tirage au hasard évite de buter sans fin sur la même cellule. Une violation structurelle garde la réparation par employés entiers (D11). Si aucune fenêtre ne convient, repli sur les employés entiers.
+  - `window_choice` (`WindowChoices`) : `uniform`, ou `cost_weighted`, un centre tiré selon `period_costs` avec un plancher de 10 % du coût moyen (`NeighborhoodDefaults.WINDOW_WEIGHT_FLOOR_SHARE`).
+- Message `UNKNOWN_WINDOW_MODE`.
+
+**Tests** (écrits par Claude)
+- `TestUncoveredCells` (`tests/test_evaluation.py`) : cas écrits à la main, et accord avec `evaluate` sur des horaires aléatoires des cinq instances.
+- `TestCoverageGuidedWindow` (`tests/test_local_search.py`) :
+  - modes invalides, défauts identiques au comportement d'origine ;
+  - fenêtre de réparation centrée sur une cellule découverte, cellule variable d'un tirage à l'autre ;
+  - D11, repli sur les employés ;
+  - centres pondérés qui favorisent les périodes coûteuses, plancher qui garde toutes les périodes possibles.
+- Un appel réel à CP-SAT pour la réparation guidée.
+- Catalogue : modes transmis, défauts, mode inconnu refusé.
+
+**Fumées au Mac**
+- Non-régression : la graine 0 de `bench3_fenetre_k24` au budget 60 refait exactement la même trajectoire, propagations comprises.
+- **bench_5**, graine 0, 300 unités : la réparation guidée répare la population à la génération 6 et atteint **290** (optimum 267). Avec la réparation par 1 employé, une cellule sans personne restait pendant 30 générations (1 000 322). 140 appels de réparation sur 144 améliorent, sans aucun repli sur les employés.
+- Mais une fenêtre de réparation coûte 2,3 unités par appel, d'où 7 générations seulement. Une cible propre à la réparation est à calibrer.
+- Le centre pondéré n'a pas encore joué, faute de budget après la réparation.

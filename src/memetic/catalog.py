@@ -34,7 +34,9 @@ from src.memetic.local_search import (
     Neighborhood,
     NeighborhoodDefaults,
     RandomEmployeesNeighborhood,
+    RepairModes,
     TimeWindowNeighborhood,
+    WindowChoices,
 )
 from src.memetic.termination import EffortBudget, EffortMetrics, GenerationLimit, TerminationCriterion
 from src.observability.hub import ObservationHub
@@ -256,21 +258,30 @@ def random_employees_neighborhood(context: BuildContext) -> RandomEmployeesNeigh
 
 
 def time_window_neighborhood(
-        context: BuildContext, target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES
+        context: BuildContext,
+        target_variables: int = NeighborhoodDefaults.WINDOW_TARGET_VARIABLES,
+        repair: str = RepairModes.EMPLOYEES,
+        window_choice: str = WindowChoices.UNIFORM,
 ) -> TimeWindowNeighborhood:
-    """``TimeWindowNeighborhood`` : fenêtre d'au plus ``target_variables`` variables libérées. Le repli de réparation
-    libère ``context.neighborhood_size`` employés entiers, comme le voisinage de référence.
+    """``TimeWindowNeighborhood`` : fenêtre d'au plus ``target_variables`` variables libérées. La réparation par
+    employés entiers libère ``context.neighborhood_size`` employés, comme le voisinage de référence. ``repair`` et
+    ``window_choice`` choisissent les variantes guidées par la couverture (``RepairModes``, ``WindowChoices``).
 
     Raises:
         MissingBuildContextError: si le contexte n'a pas de taille de voisinage.
-        InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1 ou la taille négative.
+        InvalidNeighborhoodError: si ``target_variables`` est inférieur à 1, la taille négative, ou si ``repair`` ou
+            ``window_choice`` est inconnu.
     """
     if context.neighborhood_size is None:
         raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
             name=StrategyNames.TIME_WINDOW, field="neighborhood_size"
         ))
     return TimeWindowNeighborhood(
-        context.instance, target_variables=target_variables, repair_size=context.neighborhood_size
+        context.instance,
+        target_variables=target_variables,
+        repair_size=context.neighborhood_size,
+        repair=repair,
+        window_choice=window_choice,
     )
 
 
