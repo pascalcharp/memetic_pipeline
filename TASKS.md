@@ -199,13 +199,19 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
       - Le voisinage reste sans état, donc compatible avec D7 (tâches indépendantes, exécution parallèle possible).
       - Test décisif : la fumée de bench_5, où la réparation par employés aléatoires échoue. Puis comparaison à `fenetre_k24` sur bench_3.
       - La calibration ne mesure pas les fenêtres centrées sur une cellule : recalibrer K pour la réparation si les appels plafonnent.
-    - [ ] **Étape 2 : choix adaptatif des voisinages (ALNS).**
+    - [x] **Étape 2 : choix adaptatif des voisinages (ALNS)** (fait le 2026-11-30) : `AdaptiveNeighborhood` (`src/memetic/adaptive.py`), nom `adaptive` au catalogue ; `Release.operator` ; enregistrement `adaptive_weights` par génération. Fumées au Mac, graine 0 :
+      - reproductible : deux exécutions identiques, poids compris ;
+      - bench_3, 330 unités : **16 (l'optimum) dès 100 unités**, en 180 générations, avec le portefeuille par défaut. `fenetre_k24` finit à 17. Avec aussi 2 et 3 employés dans la réparation : 17, en 49 générations, parce que l'exploration coûte cher ;
+      - bench_5, 300 unités : **277** (optimum 267) en 55 générations, contre 290 pour la réparation ciblée seule et 284 avec 2 et 3 employés ;
+      - **portefeuille de réparation par défaut** : fenêtres ciblées 8 et 16, et 1 employé entier. Les poids finissent par favoriser la fenêtre de réparation de cible 8 (probabilité de 0,56 à 0,70).
+      - Plan d'origine :
       - Un portefeuille de voisinages : réparation guidée (cibles 8 et 16), réparation par 1, 2 ou 3 employés, fenêtres d'amélioration de plusieurs tailles. **Plancher de probabilité** par voisinage (calibration de la réparation). Chacun a un poids, mis à jour selon le **gain par unité d'effort** (décision de Pascal), plutôt que le taux de succès. Une fenêtre qui améliore 3 fois sur 10 mais gagne gros doit compter plus qu'une réparation qui réussit presque toujours mais gagne peu.
       - Deux jeux de poids : un pour les horaires à réparer, un pour ceux à améliorer.
       - **Reproductibilité (D7)** : les poids ne changent qu'entre les lots. Le voisinage s'abonne au hub, comme `EffortBudget`, et apprend des événements `LocalSearchDone`, que le moteur émet dans un ordre déterministe. Pendant un lot, les poids sont figés : deux exécutions de même graine restent identiques, et un exécuteur parallèle restera possible.
       - L'événement doit dire quel voisinage du portefeuille a servi : à ajouter à `Release` ou à `LocalSearchResult`.
       - La taille adaptative (ancien item : augmenter k en cas de stagnation, le ramener en cas d'amélioration) devient un cas particulier : des voisinages de plusieurs tailles dans le portefeuille.
-    - [ ] **Étape 3 : séries** sur bench_3 (contre `fenetre_k24`), puis sur bench_4 et bench_5. L'essai en cours sur bench_5 (réparation par 1, 2 ou 3 employés) sert de référence pour la réparation.
+    - [ ] **Étape 3 : séries** sur bench_3 (`adaptive` contre `fenetre_k24`, 21 graines, 330 unités), puis sur bench_4 et bench_5 (contre l'essai exploratoire en cours).
+      - Configurations `bench3_alns` prêtes (serveur) : celles de `bench3_fenetre_k24`, avec `adaptive` par défaut et un plafond de 400 générations. L'ALNS fait environ 180 générations dans 330 unités, alors que `fenetre_k24` n'a jamais dépassé 85 générations sous son plafond de 200. L'essai en cours sur bench_5 (réparation par 1, 2 ou 3 employés) sert de référence pour la réparation.
 - [ ] **Portefeuille dans les sous-problèmes :**
   - `threads` > 1 dans `SolverAdapter`, avec l'effort compté en CPU ;
   - ça rendrait peut-être les voisinages 3 et 4 utilisables ;

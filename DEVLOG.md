@@ -1504,3 +1504,27 @@ Suite complète verte (870 tests).
 - Une réparation complète en un seul appel demande des employés entiers : les cellules d'un enfant sont dispersées (28 en médiane sur bench_3, 49 sur bench_4). 3 employés réparent 78 horaires sur 98 sur bench_3, une fenêtre de 24 seulement 24.
 - Ce compromis revient à l'ALNS, avec un plancher de probabilité par voisinage. Sinon, les petites fenêtres, très rentables par unité d'effort (chaque cellule vaut 10⁶), prendraient toute la place.
 - bench_5 viendra avec les meilleurs horaires de l'essai du serveur.
+
+## 2026-11-30 — Étape 10k : stratégie hybride, étape 2 : ALNS (Pascal et Claude)
+
+**Implantation**
+- `src/memetic/adaptive.py` : `AdaptiveNeighborhood`, à la fois `Neighborhood` et `MetricCollector`. Il est hors de `local_search.py`, parce que les événements dépendent de `local_search`.
+  - Deux portefeuilles, réparation et amélioration. Le contexte vient du coût, avec le même critère que `TimeWindowNeighborhood`.
+  - Roulette : `plancher / n + (1 − plancher) × poids / somme des poids`, plancher de 0,2. Un seul tirage de `rng`, puis le voisinage choisi fait sa propre sélection.
+  - Apprentissage par gain par unité d'effort (décision de Pascal) : `LocalSearchDone` accumule le gain (jamais négatif) et le temps déterministe. À `GenerationEnded`, score normalisé par le meilleur du contexte, et `poids ← 0,7 × poids + 0,3 × score`. `RunStarted` remet tout à zéro.
+  - D7 : les poids ne changent qu'entre les générations, à partir d'événements émis depuis le fil principal.
+  - Enregistrement `adaptive_weights` par génération, repris dans les résultats (`ResultKeys.ADAPTIVE_WEIGHTS`).
+- `Release.operator` : nom du voisinage du portefeuille, exclu de l'égalité.
+- Catalogue : nom `adaptive`, avec les paramètres `repair_targets`, `repair_employee_counts`, `improve_targets`, `probability_floor` et `reaction`. Abonnement au hub de l'assemblage. Noms des voisinages : `AdaptiveOperatorNames`.
+
+**Tests** (écrits par Claude, `tests/test_adaptive.py`, 19 tests)
+- Paramètres invalides, contexte, probabilités et plancher, tirages conformes aux probabilités, délégation et étiquette.
+- Calcul des poids (normalisation par contexte, appels sans gain ou sans effort, voisinages inconnus), enregistrement, remise à zéro.
+- Catalogue (portefeuilles, paramètres, champs manquants du contexte).
+- Deux exécutions identiques sur bench_1 avec CP-SAT.
+
+**Fumées au Mac** (graine 0)
+- Reproductibilité : deux exécutions identiques sur bench_3, poids compris.
+- Premier portefeuille, avec la réparation par 1, 2 et 3 employés : l'exploration coûte cher (1,4 et 3,1 unités par appel pour 2 et 3 employés sur bench_3). Résultats : 35 à 60 unités sur bench_3 (`fenetre_k24` : 21) ; 17 à 330 unités ; 284 sur bench_5 à 300 unités.
+- Portefeuille avec 1 seul employé : **16 sur bench_3 dès 100 unités** (l'optimum, en 180 générations à 330 unités), et **277 sur bench_5** à 300 unités, en 55 générations (optimum 267).
+- **Décision : portefeuille de réparation par défaut = fenêtres ciblées 8 et 16, et 1 employé.** Les poids finissent par favoriser la fenêtre de réparation de cible 8.

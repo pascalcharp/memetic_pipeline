@@ -1,0 +1,33 @@
+{
+  "instance": "bench_3",
+  "description": "10k, ALNS (adaptive, portefeuilles par défaut : réparation par fenêtres ciblées 8 et 16 et 1 employé, amélioration par fenêtres 16 et 24, plancher 0,2, réaction 0,3), recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 400 générations : l'ALNS en fait environ 180 dans ce budget), sur le serveur ; à comparer à bench3_fenetre_k24 ; graine 13.",
+  "settings": {
+    "population_size": 18,
+    "generations": 400,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 13,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 330.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {}
+    }
+  }
+}
