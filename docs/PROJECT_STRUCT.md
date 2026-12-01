@@ -39,6 +39,7 @@ memetic_pipeline/
 │   │   ├── compare_at_budget.py   # 10k : un levier contre sa base, graine par graine, à budget d'effort égal (générique)
 │   │   ├── bench3_modele_dur.md   # 10k : modèle dur sur les individus faisables contre la base à budget égal (bench3_base_budget)
 │   │   ├── analyze_window_calibration.py, bench3_calibration_fenetre.md # 10k : calibration de la fenêtre temporelle, effort et réussite selon la taille du sous-problème
+│   │   ├── analyze_offspring_distances.py # 10i : distance des enfants à leurs parents et réparabilité, par opérateur et par classe de distance (offspring_distances)
 │   │   ├── analyze_subproblem_sizes.py # 10k : appels, améliorations et effort par taille de sous-problème d'une série (subproblem_sizes)
 │   │   ├── bench3_fenetre.md      # 10k : recherche libre et fenêtre temporelle contre la base à budget égal
 │   │   └── bench34_calibration_reparation.md # 10k : calibration de la cible des fenêtres de réparation (bench_3, bench_4)
@@ -78,6 +79,7 @@ memetic_pipeline/
 │   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit (étape 9), EffortBudget (étape 10k)
 │   ├── model/                  # Modèle CP (MiniZinc) et ses règles côté Python
 │   │   ├── __init__.py
+│   │   ├── distance.py         # Distance entre horaires insensible à l'ordre des employés, algorithme hongrois (min_cost_assignment, schedule_distance, étape 10i)
 │   │   ├── evaluation.py       # Coût : couverture (cout_total) et pénalités (CostEvaluator, CostBreakdown, PenaltyWeights) ; coût par cellule et par période (CellCosts, étape 10k)
 │   │   ├── feasibility.py      # Faisabilité structurelle d'un horaire (FeasibilityChecker, Violation, StructuralRule)
 │   │   ├── horaire.mzn         # Modèle MiniZinc fourni, couverture dure : référence, gardé inchangé (D12)
@@ -105,6 +107,7 @@ memetic_pipeline/
 │   ├── test_chromosome.py      # Génotype : allers-retours, génomes infaisables, conditions de D1, solutions MiniZinc
 │   ├── test_collectors.py      # Collecteurs (étape 8b) : événements construits à la main, valeurs attendues calculées à la main
 │   ├── test_engine.py          # Moteur (étape 9) : faux objets, lots NR et NM, graines, événements (initialisation et restart compris), reproductibilité
+│   ├── test_distance.py        # Distance entre horaires : algorithme hongrois contre la force brute, permutations, symétrie, inégalité triangulaire
 │   ├── test_evaluation.py      # Évaluation : cas à la main, totaux de couverture, pénalités, coût comparé à MiniZinc, coût par cellule et par période
 │   ├── test_executor.py        # Exécution des lots : SequentialExecutor
 │   ├── test_feasibility.py     # Faisabilité structurelle : bornes exactes, violations isolées, verdict comparé à MiniZinc
@@ -124,6 +127,8 @@ memetic_pipeline/
 │   ├── test_analyze_bench3_base_prolongee.py # Analyse de la base prolongée (étape 10k) sur des données construites
 │   ├── test_compare_at_budget.py # Comparaison à budget égal (étape 10k) sur des données construites
 │   ├── test_adaptive.py        # ALNS (étape 10k) : roulette et plancher, contexte, mise à jour des poids, catalogue, deux exécutions identiques sur bench_1
+│   ├── test_analyze_offspring_distances.py # Distance des enfants d'une série (étape 10i) sur des résultats construits
+│   ├── test_offspring_distance.py # OffspringDistanceCollector : distances avant et après la recherche locale, classes, remise à zéro
 │   ├── test_analyze_subproblem_sizes.py # Tailles de sous-problèmes d'une série (étape 10k) sur des résultats construits
 │   ├── test_calibrate_window.py # Calibration de la fenêtre (étape 10k) : variables libérées par une fenêtre, placement, cas, tableaux, un appel à CP-SAT
 │   ├── test_run_experiment.py  # Script d'expériences (étapes 10a, 10c) : configuration et stratégies, chemins, résultats, journal, exécution courte sur bench_1

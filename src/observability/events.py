@@ -27,6 +27,7 @@ from typing import Any, ClassVar
 from src.ga.individual import Individu
 from src.memetic.local_search import LocalSearchResult
 from src.model.evaluation import CostBreakdown
+from src.model.horaire import Horaire
 
 type Record = dict[str, Any]
 
@@ -36,6 +37,7 @@ class EventNames:
 
     RUN_STARTED: str = "run_started"
     INDIVIDUAL_CREATED: str = "individual_created"
+    OFFSPRING_CREATED: str = "offspring_created"
     LOCAL_SEARCH_DONE: str = "local_search_done"
     GENERATION_ENDED: str = "generation_ended"
     CONVERGED: str = "converged"
@@ -93,6 +95,25 @@ class RunStarted(Event):
     population_size: int
     crossover_count: int
     mutation_count: int
+
+
+@dataclass(frozen=True)
+class OffspringCreated(Event):
+    """Un enfant vient d'être produit par un opérateur de variation, avant sa recherche locale (étape 10i).
+
+    ``parents`` sont les horaires des parents (deux pour un croisement, un seul pour un mutant), ``child`` l'horaire
+    de l'enfant tel que l'opérateur l'a produit, ``cost_before`` son coût. Émis depuis le fil principal juste avant
+    le ``LocalSearchDone`` du même enfant, ce qui permet de mesurer la distance aux parents avant et après la
+    recherche locale. Les individus de l'initialisation et du restart n'ont pas de parents : pas d'événement.
+    """
+
+    NAME: ClassVar[str] = EventNames.OFFSPRING_CREATED
+    generation: int
+    origin: str
+    operator: str
+    parents: tuple[Horaire, ...]
+    child: Horaire
+    cost_before: CostBreakdown
 
 
 @dataclass(frozen=True)

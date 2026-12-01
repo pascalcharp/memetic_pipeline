@@ -57,6 +57,7 @@ from src.observability.events import (
     GenerationEnded,
     IndividualCreated,
     LocalSearchDone,
+    OffspringCreated,
     Origins,
     Restarted,
     RunEnded,
@@ -379,8 +380,9 @@ class TestMemeticOnBench1(unittest.TestCase):
 
     def test_givenObservedRun_whenListingEvents_thenTheyComeInTheExpectedOrder(self) -> None:
         """Génération 0 : recherches de l'initialiseur, puis individus, puis ``GenerationEnded(0)``. Génération g :
-        paires (``LocalSearchDone``, ``IndividualCreated``) des lots NR et NM, puis ``GenerationEnded(g)``, puis, en
-        cas de restart, ``Converged(g)``, les recherches et les nouveaux individus du restart, ``Restarted(g)``."""
+        triplets (``OffspringCreated``, ``LocalSearchDone``, ``IndividualCreated``) des lots NR et NM, puis
+        ``GenerationEnded(g)``, puis, en cas de restart, ``Converged(g)``, les recherches et les nouveaux individus
+        du restart, ``Restarted(g)``."""
         self.assertIsInstance(self.events[0], RunStarted)
         self.assertIsInstance(self.events[-1], RunEnded)
         population_size = INTEGRATION_SETTINGS.population_size
@@ -397,6 +399,7 @@ class TestMemeticOnBench1(unittest.TestCase):
         generation = 0
         restarting = False
         expecting_search_result = False
+        expecting_search = False
         for event in self.events[2 + 2 * population_size:-1]:
             with self.subTest(event=type(event).__name__, generation=generation):
                 if isinstance(event, Converged):
@@ -410,7 +413,14 @@ class TestMemeticOnBench1(unittest.TestCase):
                     self.assertIsInstance(event, (LocalSearchDone, IndividualCreated))
                     self.assertEqual(event.origin, Origins.RESTART.value)
                     self.assertEqual(event.generation, generation)
+                elif isinstance(event, OffspringCreated):
+                    # Étape 10i : chaque enfant est annoncé, avec ses parents, juste avant sa recherche locale.
+                    self.assertFalse(expecting_search or expecting_search_result, "OffspringCreated mal placé")
+                    self.assertEqual(event.generation, generation + 1)
+                    expecting_search = True
                 elif isinstance(event, LocalSearchDone):
+                    self.assertTrue(expecting_search, "LocalSearchDone sans OffspringCreated avant")
+                    expecting_search = False
                     self.assertFalse(expecting_search_result, "deux LocalSearchDone de suite")
                     self.assertEqual(event.generation, generation + 1)
                     expecting_search_result = True
@@ -420,7 +430,7 @@ class TestMemeticOnBench1(unittest.TestCase):
                     expecting_search_result = False
                 else:
                     self.assertIsInstance(event, GenerationEnded)
-                    self.assertFalse(expecting_search_result)
+                    self.assertFalse(expecting_search or expecting_search_result)
                     generation += 1
                     self.assertEqual(event.generation, generation)
         self.assertEqual(generation, INTEGRATION_SETTINGS.generations)

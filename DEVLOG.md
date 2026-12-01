@@ -1582,3 +1582,38 @@ Aucune modification des algorithmes du moteur mémétique.
 - 113 horaires de départ, tirés des meilleurs horaires de l'essai.
 - La fenêtre ciblée de cible 8 reste la plus rentable : 158 cellules couvertes par unité d'effort, contre 21 pour 1 employé entier.
 - La cible 16 coûte 0,67 unité par appel sur bench_5, plus qu'un employé entier (0,43), pour autant de cellules couvertes : avec 5 activités, le coût d'une fenêtre croît vite avec sa taille.
+
+## 2026-12-01 — Étape 10i : distance entre horaires (Pascal et Claude)
+
+**Plan révisé de 10i** (décisions de Pascal, consignées dans TASKS) : base des comparaisons = l'ALNS de 10k avec le meilleur λ ; instances bench_3 et bench_4, à effort égal (bench_2 est saturé) ; le témoin (1+1) de 10e est reporté à la rédaction du rapport. Première sous-étape : la mesure de la distance des enfants à leurs parents.
+
+**Implantation** (`src/model/distance.py`)
+- Distance de deux horaires = nombre minimal de cellules employé × période qui diffèrent, sur le meilleur appariement des employés (ils sont interchangeables). Version normalisée par le nombre de cellules, dans [0, 1].
+- L'appariement est un problème d'affectation sur la matrice des écarts (`employee_mismatches`). Il est résolu par l'algorithme hongrois (`min_cost_assignment`, potentiels et chemins augmentants, en E³), écrit dans le projet plutôt que d'ajouter scipy : l'image Docker ne change pas. Force brute : E!, soit 40 320 permutations pour bench_5.
+- `nearest_and_farthest` : distances d'un enfant à son parent le plus proche et au plus éloigné, pour le futur collecteur.
+- Coût mesuré : 0,035 ms pour deux grilles 8 × 48.
+
+**Tests** (écrits par Claude, `tests/test_distance.py`, 15 tests) : algorithme hongrois contre la force brute sur 300 matrices aléatoires (tailles 1 à 6), coûts réels et ex æquo, exemple connu, matrices invalides ; distance nulle entre un horaire et une permutation de ses employés, symétrie, inégalité triangulaire, normalisation, formes incompatibles, parent le plus proche et le plus éloigné.
+
+**Événement `OffspringCreated`** (même branche)
+- `src/observability/events.py` : génération, origine, opérateur, horaires des parents (deux pour un croisement, un pour un mutant), horaire de l'enfant avant la recherche locale, coût avant.
+- `engine.py` : `ImprovedChild` garde les parents décodés et l'horaire d'avant la recherche locale. La tâche décode les génomes des parents qu'elle a déjà reçus : rien n'est partagé entre les tâches, et l'événement est émis depuis le fil principal, juste avant le `LocalSearchDone` du même enfant (D7). L'initialisation et le restart n'ont pas de parents : pas d'événement.
+- Aucun collecteur ne l'écoute encore : les trajectoires des exécutions ne changent pas.
+- Tests (écrits par Claude) : trois tests dans `test_engine.py` (un événement par enfant avec le bon nombre de parents ; placé juste avant la recherche locale du même enfant, qui reçoit cet horaire ; parents = génomes reçus par les opérateurs, décodés). Le test d'ordre des événements de `test_integration.py` connaît le nouvel événement.
+
+**Collecteur `OffspringDistanceCollector`** (même branche)
+- `src/observability/collectors.py` : chaque `OffspringCreated` est mis en attente, puis complété par le `LocalSearchDone` qui le suit. Pour chaque enfant : distance au parent le plus proche et au plus éloigné, avant et après la recherche locale ; déplacement de la recherche (enfant avant contre enfant après) ; faisabilité avant et après ; amélioration.
+- Groupes (origine, opérateur, classe de distance au parent le plus proche, largeur 0,05), cumulés et écrits à `RunEnded`. Les classes donnent la courbe « réparabilité selon la distance ».
+- Bug attrapé par les tests : 0,15 / 0,05 vaut 2,9999… en virgule flottante, et la distance tombait dans la classe inférieure. Le quotient est arrondi avant la partie entière.
+- `run_experiment` : sixième collecteur, clé `offspring_distances` des résultats.
+- Script `experiments/analysis/analyze_offspring_distances.py` : moyennes par opérateur et courbe de réparabilité par classe.
+- Tests (écrits par Claude) : `tests/test_offspring_distance.py` (8 tests), `tests/test_analyze_offspring_distances.py` (2), un test dans `test_run_experiment.py` (un enfant compté par recherche locale de croisement ou de mutation).
+- Essai au Mac (bench_3, ALNS, graine 0, 40 unités, 21 générations) : les enfants de croisement sont à 0,105 du parent le plus proche en moyenne, les mutants à 0,033. Faisables après la recherche locale : 88 % des enfants de croisement à moins de 0,05 du parent le plus proche, 19 à 21 % entre 0,10 et 0,20, 0 % au-delà. Une seule graine courte : à confirmer par la série de mesure.
+
+**Deux mesures de plus dans `OffspringDistanceCollector`** (proposées après le premier essai, acceptées par Pascal)
+- Constat de l'essai : la faisabilité après la recherche locale chute avec la distance au parent le plus proche, donc il y a un compromis. Mais être faisable ne suffit pas : une copie réparée d'un parent n'apporte rien. Et la distance d'un enfant de croisement dépend autant de la diversité des parents que de l'opérateur.
+- **Distance entre les parents** et **équilibre** de l'enfant entre eux, `nearest / (nearest + farthest)`, dans [0, 0,5] : 0 pour une copie d'un parent, 0,5 à mi-chemin. Non défini si les deux parents sont identiques à l'enfant (`balance_count`). Croisements seulement.
+- **Survie** : l'`IndividualCreated` qui suit la recherche locale donne l'individu ; au `GenerationEnded` de sa génération, l'enfant a survécu s'il est dans la population gardée. Reconnaissance par identité (les sélecteurs rendent les objets reçus), donc un doublon d'un individu existant ne compte pas.
+- Analyse : colonnes « Gardés », « Distance des parents » et « Équilibre » ; part gardée par classe de distance. Les résultats sans ces champs restent lisibles.
+- Tests (écrits par Claude) : 6 de plus dans `test_offspring_distance.py` (équilibre d'un enfant intermédiaire, copie d'un parent, parents identiques, mutants, survie par identité et non par égalité, survie jugée à la génération de naissance seulement, initialisation ignorée) ; fixtures partagées dans une classe commune ; un test de l'analyse sur d'anciens résultats.
+- Essai au Mac (bench_3, ALNS, graine 0, 40 unités ; même temps réel qu'avant, 148 s) : enfants de croisement à 0,276 de distance entre parents, équilibre 0,313, 32,5 % gardés ; mutants 36,1 % gardés. Par classe, la part gardée des enfants de croisement baisse de 62 % (moins de 0,05) à 8–17 % (0,15 et plus). L'essai ne couvre que le début de la recherche, quand la population a encore des horaires infaisables : des enfants infaisables peuvent y survivre.
