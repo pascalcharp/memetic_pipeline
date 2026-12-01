@@ -1,0 +1,35 @@
+{
+  "instance": "bench_5",
+  "description": "10k, essai exploratoire sur bench_5 : fenêtre temporelle (au plus 24 variables), réparation par 2 employés entiers, recherche libre ; configuration économique de Mély, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 400 générations), sur le serveur ; graine 4.",
+  "settings": {
+    "population_size": 18,
+    "generations": 400,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 2,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 4,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "uniform_gene",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 1000.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "time_window",
+      "parameters": {
+        "target_variables": 24
+      }
+    }
+  }
+}

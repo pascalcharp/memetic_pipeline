@@ -1429,3 +1429,27 @@ Suite complète verte (870 tests).
 **Essai** (graine 0, budget 60, au Mac) : coût 21 avec la fenêtre, contre 40 pour `bench3_libre_k1`. La base s00 finit à 30 avec 330 unités ; l'optimum est 16. Seuls 26 appels sur 324 sont des fenêtres, parce que les enfants et les mutants ont presque toujours des cellules découvertes et partent en réparation. Les fenêtres améliorent 24 fois sur 26, pour 0,2 à 0,6 unité par appel.
 
 **Correction d'une précision de l'entrée précédente** : `is_feasible` compte aussi les violations de couverture ; il n'ignore que les cellules quasi dures. Corrigé dans l'entrée de la calibration et dans `analyze_window_calibration.py`.
+
+## 2026-11-30 — Étape 10k : séries de la recherche libre et de la fenêtre sur bench_3 (Pascal et Claude)
+
+**Exécution.**
+- Sur le serveur de Xavier (`xavier-l.dev`), par SSH avec une clé dédiée, dans l'image Docker du projet reconstruite depuis `main` (`memetic-pipeline-pascal-10k-exp`, avec `git` pour la provenance). C'est l'environnement exact de `bench3_base_budget` : Python 3.13.18, MiniZinc 2.10.0. Le Python et le MiniZinc installés directement sur le serveur (3.14 et 2.11) n'ont pas servi.
+- `bench3_fenetre_k24`, `bench3_libre_k1` et `bench3_libre_k3`, 21 graines chacune, budget 330, commit `d437c39`, copies propres, environ 45 minutes par série sur 8 processus.
+- Les exécutions lancées après minuit UTC sont rangées dans `experiments/results/2026-12-01/`.
+
+**Résultats** (rapport : `experiments/analysis/bench3_fenetre.md`)
+- **Recherche libre seule** (`libre_k1` contre la base) : médiane 32 contre 38 à 100 unités (p = 0,03), 29 contre 30 à 330 unités (p = 0,28). Les appels sont moins chers (129 générations au lieu de 80), mais les horaires ne sont pas meilleurs.
+- **Fenêtre** (`fenetre_k24` contre `libre_k1`) : 21 graines gagnées sur 21 à 100, 200 et 330 unités (p = 9,5·10⁻⁷). Médiane 17 à 330 unités ; toutes les graines finissent à 16 ou 17, et 4 atteignent l'optimum prouvé. Un coût de 20 est atteint en 59 unités médianes, alors que la base n'y arrive jamais.
+- **3 employés entiers** (`libre_k3`) : médiane 18 à 330 unités, mais 4 générations seulement (3,5 unités par appel). C'est presque de la recherche à grand voisinage pure. La fenêtre reste meilleure (17 graines gagnées, 3 égales, 1 perdue, p = 6,1·10⁻⁵).
+- **Division du travail** dans `fenetre_k24` :
+  - les fenêtres font 17 % des appels et prennent 42 % de l'effort, à 0,58 unité par appel, et améliorent l'horaire 30 % du temps ;
+  - les réparations par 1 employé font 83 % des appels, à 0,16 unité par appel.
+
+**Outil.** `experiments/analysis/analyze_subproblem_sizes.py` additionne `subproblem_sizes` d'une série par taille, et sépare employés entiers et libérations partielles. Tests écrits par Claude dans `tests/test_analyze_subproblem_sizes.py` (9 tests).
+
+**Essai exploratoire sur bench_4 et bench_5**
+- Fumée au Mac, graine 0 :
+  - au budget 60, aucune fenêtre ne s'active ;
+  - au budget 300, sur bench_4, la fenêtre atteint 10, l'optimum prouvé, alors que `libre_k1` reste à 44 ;
+  - au budget 300, sur bench_5, une cellule sans personne persiste. La réparation par 1 employé ne la couvre pas, et la fenêtre ne s'active jamais.
+- Série de 35 exécutions lancée sur le serveur (commit `45840ed`, 1 000 unités) : `bench4_fenetre_k24`, `bench4_libre_k1`, et `bench5_fenetre_k24_r1`, `_r2`, `_r3` (réparation par 1, 2 ou 3 employés).

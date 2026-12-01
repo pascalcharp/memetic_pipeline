@@ -20661,3 +20661,759 @@ Rapports :
 Les temoins CP-SAT seul et portefeuille restent
 a integrer. La campagne memetique de bench_4
 est terminee.
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s06
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 6.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s06.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s06_223417.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 59 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1148 appels ; failures 304400 ; propagations 422456342 ; nodes non rapporté ; temps déterministe 330.829 ; temps de résolution 374.4 s (non déterministe)
+- Durée de l'exécution : 861.5 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s00
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 0.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s00.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s00_223417.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 64 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1221 appels ; failures 345358 ; propagations 433841676 ; nodes non rapporté ; temps déterministe 330.894 ; temps de résolution 365.4 s (non déterministe)
+- Durée de l'exécution : 891.5 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s04
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 4.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s04.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s04_223417.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 16** (faisable) ; 68 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1327 appels ; failures 355149 ; propagations 482566683 ; nodes non rapporté ; temps déterministe 338.912 ; temps de résolution 386.6 s (non déterministe)
+- Durée de l'exécution : 932.9 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s05
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 5.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s05.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s05_223417.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 71 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1364 appels ; failures 342849 ; propagations 481266899 ; nodes non rapporté ; temps déterministe 331.65 ; temps de résolution 377.7 s (non déterministe)
+- Durée de l'exécution : 940.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s01
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 1.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s01.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s01_223417.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 73 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1400 appels ; failures 409597 ; propagations 500888455 ; nodes non rapporté ; temps déterministe 331.053 ; temps de résolution 383.9 s (non déterministe)
+- Durée de l'exécution : 952.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s07
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 7.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s07.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s07_223417.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 16** (faisable) ; 77 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1455 appels ; failures 359044 ; propagations 494513704 ; nodes non rapporté ; temps déterministe 331.021 ; temps de résolution 379.0 s (non déterministe)
+- Durée de l'exécution : 969.9 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s02
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 2.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s02.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s02_223417.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 76 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1471 appels ; failures 346363 ; propagations 492012684 ; nodes non rapporté ; temps déterministe 332.136 ; temps de résolution 376.0 s (non déterministe)
+- Durée de l'exécution : 973.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:34 — bench3_fenetre_k24_s03
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 3.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s03.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s03_223417.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 78 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1490 appels ; failures 349574 ; propagations 505483905 ; nodes non rapporté ; temps déterministe 332.93 ; temps de résolution 378.2 s (non déterministe)
+- Durée de l'exécution : 974.7 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:49 — bench3_fenetre_k24_s09
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 9.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s09.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s09_224908.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 383940 ; propagations 489237193 ; nodes non rapporté ; temps déterministe 332.772 ; temps de résolution 288.8 s (non déterministe)
+- Durée de l'exécution : 759.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:48 — bench3_fenetre_k24_s08
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 8.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s08.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s08_224838.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 86 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1651 appels ; failures 328968 ; propagations 503222658 ; nodes non rapporté ; temps déterministe 333.503 ; temps de résolution 290.9 s (non déterministe)
+- Durée de l'exécution : 793.5 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:50 — bench3_fenetre_k24_s12
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 12.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s12.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s12_225009.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 76 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1471 appels ; failures 343088 ; propagations 503594275 ; nodes non rapporté ; temps déterministe 331.519 ; temps de résolution 287.8 s (non déterministe)
+- Durée de l'exécution : 736.6 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:49 — bench3_fenetre_k24_s11
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 11.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s11.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s11_224957.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 80 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1543 appels ; failures 363024 ; propagations 505734216 ; nodes non rapporté ; temps déterministe 330.65 ; temps de résolution 289.4 s (non déterministe)
+- Durée de l'exécution : 759.7 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:50 — bench3_fenetre_k24_s13
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 13.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s13.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s13_225026.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 76 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1471 appels ; failures 347299 ; propagations 496251949 ; nodes non rapporté ; temps déterministe 330.924 ; temps de résolution 286.3 s (non déterministe)
+- Durée de l'exécution : 734.3 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:50 — bench3_fenetre_k24_s14
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 14.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s14.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s14_225030.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 16** (faisable) ; 79 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1474 appels ; failures 313002 ; propagations 480904123 ; nodes non rapporté ; temps déterministe 333.007 ; temps de résolution 285.7 s (non déterministe)
+- Durée de l'exécution : 735.0 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:49 — bench3_fenetre_k24_s10
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 10.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s10.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s10_224949.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 82 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1579 appels ; failures 370668 ; propagations 514335501 ; nodes non rapporté ; temps déterministe 334.15 ; temps de résolution 298.0 s (non déterministe)
+- Durée de l'exécution : 779.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 22:50 — bench3_fenetre_k24_s15
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 15.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s15.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s15_225031.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 76 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1471 appels ; failures 351144 ; propagations 501983809 ; nodes non rapporté ; temps déterministe 330.567 ; temps de résolution 289.1 s (non déterministe)
+- Durée de l'exécution : 737.6 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:01 — bench3_fenetre_k24_s16
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 16.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s16.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s16_230147.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 71 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1347 appels ; failures 369429 ; propagations 471466183 ; nodes non rapporté ; temps déterministe 331.791 ; temps de résolution 375.6 s (non déterministe)
+- Durée de l'exécution : 928.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:01 — bench3_fenetre_k24_s17
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 17.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s17.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s17_230152.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 16** (faisable) ; 71 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1364 appels ; failures 360407 ; propagations 492792374 ; nodes non rapporté ; temps déterministe 334.49 ; temps de résolution 376.9 s (non déterministe)
+- Durée de l'exécution : 938.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:02 — bench3_fenetre_k24_s19
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 19.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s19.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s19_230236.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 76 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1454 appels ; failures 341575 ; propagations 482539157 ; nodes non rapporté ; temps déterministe 330.133 ; temps de résolution 376.1 s (non déterministe)
+- Durée de l'exécution : 986.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:02 — bench3_fenetre_k24_s18
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 18.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s18.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s18_230226.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 78 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1473 appels ; failures 363149 ; propagations 468658771 ; nodes non rapporté ; temps déterministe 337.601 ; temps de résolution 384.9 s (non déterministe)
+- Durée de l'exécution : 1000.7 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:02 — bench3_fenetre_k24_s20
+
+10k, fenêtre temporelle à taille contrôlée (time_window, au plus 24 variables libérées), repli sur 1 employé entier pour réparer, recherche libre : configuration économique de Mély sur bench_3, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_libre_k1 (même chose sans la fenêtre) et à bench3_base_budget ; graine 20.
+
+- Configuration : `experiments/config/bench3_fenetre_k24/bench3_fenetre_k24_s20.json`
+- Résultats : `experiments/results/2026-11-30/bench3_fenetre_k24_s20_230241.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `time_window` {"target_variables": 24}
+- **Coût obtenu : 17** (faisable) ; 78 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1507 appels ; failures 373984 ; propagations 510732414 ; nodes non rapporté ; temps déterministe 338.739 ; temps de résolution 390.5 s (non déterministe)
+- Durée de l'exécution : 1020.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s00
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 0.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s00.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s00_231942.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 43** (faisable) ; 121 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2332 appels ; failures 299087 ; propagations 566298598 ; nodes non rapporté ; temps déterministe 330.09 ; temps de résolution 392.4 s (non déterministe)
+- Durée de l'exécution : 1382.4 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s06
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 6.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s06.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s06_231942.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 24** (faisable) ; 122 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2367 appels ; failures 316163 ; propagations 564844633 ; nodes non rapporté ; temps déterministe 332.912 ; temps de résolution 399.7 s (non déterministe)
+- Durée de l'exécution : 1395.6 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s03
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 3.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s03.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s03_231942.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 25** (faisable) ; 127 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2440 appels ; failures 286056 ; propagations 542130026 ; nodes non rapporté ; temps déterministe 330.133 ; temps de résolution 389.1 s (non déterministe)
+- Durée de l'exécution : 1416.0 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s02
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 2.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s02.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s02_231942.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 32** (faisable) ; 130 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2494 appels ; failures 308498 ; propagations 565536461 ; nodes non rapporté ; temps déterministe 330.846 ; temps de résolution 394.6 s (non déterministe)
+- Durée de l'exécution : 1434.3 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s07
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 7.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s07.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s07_231942.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 25** (faisable) ; 134 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2566 appels ; failures 289196 ; propagations 557044523 ; nodes non rapporté ; temps déterministe 330.852 ; temps de résolution 394.9 s (non déterministe)
+- Durée de l'exécution : 1459.6 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s04
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 4.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s04.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s04_231942.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 23** (faisable) ; 135 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2584 appels ; failures 294989 ; propagations 570150153 ; nodes non rapporté ; temps déterministe 332.13 ; temps de résolution 393.7 s (non déterministe)
+- Durée de l'exécution : 1468.9 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s01
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 1.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s01.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s01_231942.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 24** (faisable) ; 137 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2620 appels ; failures 298066 ; propagations 548918722 ; nodes non rapporté ; temps déterministe 331.631 ; temps de résolution 386.0 s (non déterministe)
+- Durée de l'exécution : 1475.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:19 — bench3_libre_k1_s05
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 5.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s05.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s05_231942.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 25** (faisable) ; 146 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2782 appels ; failures 292357 ; propagations 541454094 ; nodes non rapporté ; temps déterministe 332.774 ; temps de résolution 392.8 s (non déterministe)
+- Durée de l'exécution : 1528.7 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:43 — bench3_libre_k1_s10
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 10.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s10.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s10_234318.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 25** (faisable) ; 115 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2224 appels ; failures 306053 ; propagations 582670164 ; nodes non rapporté ; temps déterministe 331.603 ; temps de résolution 291.2 s (non déterministe)
+- Durée de l'exécution : 973.0 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:42 — bench3_libre_k1_s08
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 8.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s08.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s08_234244.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 29** (faisable) ; 132 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2530 appels ; failures 306323 ; propagations 553831498 ; nodes non rapporté ; temps déterministe 330.156 ; temps de résolution 290.0 s (non déterministe)
+- Durée de l'exécution : 1066.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:44 — bench3_libre_k1_s14
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 14.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s14.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s14_234417.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 29** (faisable) ; 117 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2260 appels ; failures 300282 ; propagations 574314048 ; nodes non rapporté ; temps déterministe 330.255 ; temps de résolution 288.6 s (non déterministe)
+- Durée de l'exécution : 980.4 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:42 — bench3_libre_k1_s09
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 9.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s09.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s09_234257.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 27** (faisable) ; 133 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2548 appels ; failures 296712 ; propagations 563527477 ; nodes non rapporté ; temps déterministe 330.951 ; temps de résolution 291.4 s (non déterministe)
+- Durée de l'exécution : 1073.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:44 — bench3_libre_k1_s13
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 13.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s13.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s13_234410.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 28** (faisable) ; 124 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 2369 appels ; failures 308843 ; propagations 559069788 ; nodes non rapporté ; temps déterministe 332.585 ; temps de résolution 289.9 s (non déterministe)
+- Durée de l'exécution : 1015.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:43 — bench3_libre_k1_s11
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 11.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s11.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s11_234336.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 35** (faisable) ; 133 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 2531 appels ; failures 305466 ; propagations 567412793 ; nodes non rapporté ; temps déterministe 332.445 ; temps de résolution 293.3 s (non déterministe)
+- Durée de l'exécution : 1068.6 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:44 — bench3_libre_k1_s12
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 12.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s12.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s12_234401.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 29** (faisable) ; 131 générations, 10 restart(s)
+- **Effort cumulé du solveur** : 2546 appels ; failures 307482 ; propagations 577975675 ; nodes non rapporté ; temps déterministe 331.497 ; temps de résolution 295.2 s (non déterministe)
+- Durée de l'exécution : 1073.9 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:45 — bench3_libre_k1_s15
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 15.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s15.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s15_234510.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 33** (faisable) ; 132 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 2513 appels ; failures 286926 ; propagations 556667834 ; nodes non rapporté ; temps déterministe 330.579 ; temps de résolution 295.9 s (non déterministe)
+- Durée de l'exécution : 1077.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:00 — bench3_libre_k1_s17
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 17.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s17.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k1_s17_000030.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 39** (faisable) ; 121 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2332 appels ; failures 296884 ; propagations 570486003 ; nodes non rapporté ; temps déterministe 332.094 ; temps de résolution 381.9 s (non déterministe)
+- Durée de l'exécution : 1347.4 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:01 — bench3_libre_k1_s20
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 20.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s20.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k1_s20_000106.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 31** (faisable) ; 118 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2278 appels ; failures 303197 ; propagations 586065525 ; nodes non rapporté ; temps déterministe 330.041 ; temps de résolution 385.8 s (non déterministe)
+- Durée de l'exécution : 1337.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:00 — bench3_libre_k1_s18
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 18.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s18.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k1_s18_000038.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 32** (faisable) ; 130 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2494 appels ; failures 293656 ; propagations 554631650 ; nodes non rapporté ; temps déterministe 331.698 ; temps de résolution 382.1 s (non déterministe)
+- Durée de l'exécution : 1417.3 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-11-30 23:59 — bench3_libre_k1_s16
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 16.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s16.json`
+- Résultats : `experiments/results/2026-11-30/bench3_libre_k1_s16_235931.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 27** (faisable) ; 144 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 2729 appels ; failures 298777 ; propagations 546816878 ; nodes non rapporté ; temps déterministe 331.662 ; temps de résolution 380.1 s (non déterministe)
+- Durée de l'exécution : 1492.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:00 — bench3_libre_k1_s19
+
+10k, recherche libre de CP-SAT, k = 1 : configuration économique de Mély sur bench_3 avec free_search, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; isole l'effet de la recherche libre ; à comparer à bench3_base_budget ; graine 19.
+
+- Configuration : `experiments/config/bench3_libre_k1/bench3_libre_k1_s19.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k1_s19_000050.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 29** (faisable) ; 128 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2475 appels ; failures 298789 ; propagations 567850112 ; nodes non rapporté ; temps déterministe 330.401 ; temps de résolution 386.1 s (non déterministe)
+- Durée de l'exécution : 1415.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s06
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 6.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s06.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s06_002426.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 503335 ; propagations 508538370 ; nodes non rapporté ; temps déterministe 330.951 ; temps de résolution 420.5 s (non déterministe)
+- Durée de l'exécution : 465.4 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s00
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 0.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s00.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s00_002426.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 19** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 490798 ; propagations 497347488 ; nodes non rapporté ; temps déterministe 332.351 ; temps de résolution 424.3 s (non déterministe)
+- Durée de l'exécution : 468.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s02
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 2.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s02.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s02_002426.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 562306 ; propagations 575395720 ; nodes non rapporté ; temps déterministe 363.822 ; temps de résolution 461.6 s (non déterministe)
+- Durée de l'exécution : 515.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s03
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 3.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s03.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s03_002426.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 17** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 572161 ; propagations 568413904 ; nodes non rapporté ; temps déterministe 368.879 ; temps de résolution 471.5 s (non déterministe)
+- Durée de l'exécution : 525.3 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s07
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 7.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s07.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s07_002426.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 17** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 583848 ; propagations 593647224 ; nodes non rapporté ; temps déterministe 376.177 ; temps de résolution 475.7 s (non déterministe)
+- Durée de l'exécution : 529.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s04
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 4.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s04.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s04_002426.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 570833 ; propagations 587170676 ; nodes non rapporté ; temps déterministe 377.248 ; temps de résolution 477.8 s (non déterministe)
+- Durée de l'exécution : 531.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s01
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 1.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s01.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s01_002426.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 23** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 563932 ; propagations 585604393 ; nodes non rapporté ; temps déterministe 374.347 ; temps de résolution 481.6 s (non déterministe)
+- Durée de l'exécution : 535.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:24 — bench3_libre_k3_s05
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 5.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s05.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s05_002426.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 588599 ; propagations 590091671 ; nodes non rapporté ; temps déterministe 395.3 ; temps de résolution 510.7 s (non déterministe)
+- Durée de l'exécution : 564.0 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:32 — bench3_libre_k3_s09
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 9.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s09.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s09_003215.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 17** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 516585 ; propagations 523818655 ; nodes non rapporté ; temps déterministe 359.795 ; temps de résolution 458.4 s (non déterministe)
+- Durée de l'exécution : 503.3 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:32 — bench3_libre_k3_s08
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 8.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s08.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s08_003211.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 17** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 570240 ; propagations 585557859 ; nodes non rapporté ; temps déterministe 371.271 ; temps de résolution 477.6 s (non déterministe)
+- Durée de l'exécution : 531.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:33 — bench3_libre_k3_s13
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 13.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s13.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s13_003317.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 516552 ; propagations 523276621 ; nodes non rapporté ; temps déterministe 340.938 ; temps de résolution 437.3 s (non déterministe)
+- Durée de l'exécution : 482.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:33 — bench3_libre_k3_s14
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 14.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s14.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s14_003321.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 22** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 509880 ; propagations 524135134 ; nodes non rapporté ; temps déterministe 345.799 ; temps de résolution 448.0 s (non déterministe)
+- Durée de l'exécution : 492.9 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:33 — bench3_libre_k3_s10
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 10.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s10.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s10_003301.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 566433 ; propagations 581259191 ; nodes non rapporté ; temps déterministe 376.323 ; temps de résolution 489.4 s (non déterministe)
+- Durée de l'exécution : 543.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:33 — bench3_libre_k3_s11
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 11.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s11.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s11_003311.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 16** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 576296 ; propagations 586345588 ; nodes non rapporté ; temps déterministe 381.185 ; temps de résolution 485.6 s (non déterministe)
+- Durée de l'exécution : 539.2 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:33 — bench3_libre_k3_s12
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 12.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s12.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s12_003315.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 17** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 599692 ; propagations 605155116 ; nodes non rapporté ; temps déterministe 377.785 ; temps de résolution 492.0 s (non déterministe)
+- Durée de l'exécution : 546.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:33 — bench3_libre_k3_s15
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 15.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s15.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s15_003350.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 559842 ; propagations 576909623 ; nodes non rapporté ; temps déterministe 371.609 ; temps de résolution 476.2 s (non déterministe)
+- Durée de l'exécution : 529.1 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:40 — bench3_libre_k3_s16
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 16.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s16.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s16_004038.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 17** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 553459 ; propagations 560898164 ; nodes non rapporté ; temps déterministe 332.878 ; temps de résolution 401.2 s (non déterministe)
+- Durée de l'exécution : 452.4 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:41 — bench3_libre_k3_s18
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 18.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s18.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s18_004119.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 508084 ; propagations 510325072 ; nodes non rapporté ; temps déterministe 339.822 ; temps de résolution 401.5 s (non déterministe)
+- Durée de l'exécution : 444.0 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:41 — bench3_libre_k3_s19
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 19.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s19.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s19_004134.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 24** (faisable) ; 4 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 90 appels ; failures 484601 ; propagations 504370305 ; nodes non rapporté ; temps déterministe 335.586 ; temps de résolution 387.3 s (non déterministe)
+- Durée de l'exécution : 429.8 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:41 — bench3_libre_k3_s17
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 17.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s17.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s17_004103.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 557514 ; propagations 572337795 ; nodes non rapporté ; temps déterministe 350.219 ; temps de résolution 418.3 s (non déterministe)
+- Durée de l'exécution : 468.6 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
+
+## 2026-12-01 00:42 — bench3_libre_k3_s20
+
+10k, recherche libre de CP-SAT, k = 3 : configuration économique de Mély sur bench_3 avec free_search et 3 employés libérés, arrêtée à 330 unités de temps déterministe cumulé (plafond 200 générations), sur le serveur ; à comparer à bench3_base_budget et à bench3_libre_k1 ; graine 20.
+
+- Configuration : `experiments/config/bench3_libre_k3/bench3_libre_k3_s20.json`
+- Résultats : `experiments/results/2026-12-01/bench3_libre_k3_s20_004204.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 200 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 330.0, "metric": "deterministic_time"} ; neighborhood `random_employees`
+- **Coût obtenu : 18** (faisable) ; 5 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 108 appels ; failures 563435 ; propagations 588043759 ; nodes non rapporté ; temps déterministe 377.622 ; temps de résolution 424.9 s (non déterministe)
+- Durée de l'exécution : 474.7 s ; commit `d437c393cb094e0de99ab7318ee7ad40fb449b2d`
