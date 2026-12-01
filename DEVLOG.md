@@ -1528,3 +1528,25 @@ Suite complète verte (870 tests).
 - Premier portefeuille, avec la réparation par 1, 2 et 3 employés : l'exploration coûte cher (1,4 et 3,1 unités par appel pour 2 et 3 employés sur bench_3). Résultats : 35 à 60 unités sur bench_3 (`fenetre_k24` : 21) ; 17 à 330 unités ; 284 sur bench_5 à 300 unités.
 - Portefeuille avec 1 seul employé : **16 sur bench_3 dès 100 unités** (l'optimum, en 180 générations à 330 unités), et **277 sur bench_5** à 300 unités, en 55 générations (optimum 267).
 - **Décision : portefeuille de réparation par défaut = fenêtres ciblées 8 et 16, et 1 employé.** Les poids finissent par favoriser la fenêtre de réparation de cible 8.
+
+## 2026-12-01 — Étape 10k : résultats de l'essai bench_4 et bench_5, et de l'ALNS sur bench_3 (Pascal et Claude)
+
+**Exécution**
+- Serveur, image Docker `memetic-pipeline-pascal-10k-exp`. Essai bench_4/5 au commit `45840ed` (35 exécutions), puis `bench3_alns` au commit `2b1839d` (21 exécutions).
+- L'enchaînement automatique des deux séries a échoué au `git checkout` : les résultats de bench_3, commités dans `main` depuis le Mac, étaient restés non suivis sur le serveur. Ils ont été vérifiés identiques par empreinte, mis de côté, puis `bench3_alns` a été lancé à la main.
+- Résultats rapatriés dans `experiments/results/2026-12-01/`, entrées ajoutées à `EXPLOG.md`.
+- `compare_at_budget` gagne l'option `--seeds`, pour les séries exploratoires de 7 graines (test ajouté, écrit par Claude).
+
+**bench_4 et bench_5** (rapport `experiments/analysis/bench45_fenetre.md`, 7 graines, 1 000 unités)
+- bench_4 : la fenêtre gagne les 7 graines contre `libre_k1` à chaque budget. Médiane 11 à 1 000 unités contre 36 ; 2 graines à l'optimum 10. Les séries de Mély, sans fenêtre, plafonnaient à 22 avec trois fois plus d'effort.
+- bench_5 : réparer par 1 employé l'emporte sur 2 ou 3 (médiane 271 contre 277 ; meilleure exécution 269, optimum 267). Les gros voisinages réparent mieux à chaque appel, mais coûtent 5 à 10 fois plus et ne laissent que 11 à 22 générations.
+
+**ALNS sur bench_3** (rapport `experiments/analysis/bench3_alns.md`, 21 graines, 330 unités)
+- Convergence environ 2,5 fois plus rapide que `fenetre_k24` (21 graines gagnées sur 21 à 50 unités), pour le même coût final (17 ; 5 graines à l'optimum contre 4).
+- Le gain vient de la fenêtre de réparation de cible 8, à 0,014 unité par appel.
+- **Défaut** : en amélioration, la récompense est normalisée génération par génération avec très peu d'appels (2 en médiane). Elle désigne qui a amélioré dans la génération, pas le meilleur gain par unité d'effort : la fenêtre de 24 garde la plus grande probabilité et la moitié de l'effort, alors qu'elle rapporte 6 fois moins par unité que la fenêtre de 16. Piste notée dans TASKS.
+
+**Calibration de la réparation sur bench_5** (même méthode que bench_3 et bench_4, au Mac, commit `2b1839d` ; section de `bench45_fenetre.md`)
+- 113 horaires de départ, tirés des meilleurs horaires de l'essai.
+- La fenêtre ciblée de cible 8 reste la plus rentable : 158 cellules couvertes par unité d'effort, contre 21 pour 1 employé entier.
+- La cible 16 coûte 0,67 unité par appel sur bench_5, plus qu'un employé entier (0,43), pour autant de cellules couvertes : avec 5 activités, le coût d'une fenêtre croît vite avec sa taille.
