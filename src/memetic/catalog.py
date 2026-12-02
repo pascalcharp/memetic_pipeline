@@ -26,6 +26,7 @@ from src.ga.operators import (
     Crossover,
     CutBreakCrossover,
     GreedyCoverageCrossover,
+    JunctionModes,
     LinearInterpolationCrossover,
     Mutation,
     OperatorDefaults,
@@ -218,13 +219,15 @@ def greedy_coverage_crossover(
 def temporal_cut_crossover(
         context: BuildContext,
         cut_count: int = OperatorDefaults.CUT_COUNT,
+        junction: str = JunctionModes.FREE,
 ) -> TemporalCutCrossover:
-    """``TemporalCutCrossover`` : une coupe (défaut), ou deux pour le croisement à deux points.
+    """``TemporalCutCrossover`` : une coupe (défaut), ou deux pour le croisement à deux points ; raccord libre
+    (défaut) ou propre (``junction = "clean"``).
 
     Raises:
-        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2.
+        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2, ou si ``junction`` est inconnu.
     """
-    return TemporalCutCrossover(context.instance, cut_count=cut_count)
+    return TemporalCutCrossover(context.instance, cut_count=cut_count, junction=junction)
 
 
 def linear_interpolation_crossover(

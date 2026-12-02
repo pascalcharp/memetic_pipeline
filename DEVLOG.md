@@ -1859,3 +1859,20 @@ Aucune modification des algorithmes du moteur mémétique.
 - Explication : après la recherche locale, l'enfant du témoin est revenu presque à son parent (distance 0,026) ; l'enfant temporel reste dans une région nouvelle (0,117).
 
 **Conclusion** : le gain du croisement temporel vient de la recombinaison et du grand sous-problème réunis. Le grand sous-problème seul reconstruit le parent (témoin = mutation) ; la recombinaison seule, avec un sous-problème de mutant, ne se répare pas (interpolation = croisement uniforme). Forme finale de la thèse du rapport : un croisement utile apporte l'information d'un autre parent et donne à la recherche locale un sous-problème à la mesure de la jonction.
+
+## 2026-12-02 — Étape 10i : croisement temporel à raccord propre (Pascal et Claude)
+
+**But** (demande de Pascal) : attaquer le départ lent de `temporal_cut`, dont chaque enfant coûte cher en réparation, pour tenter de craquer bench_5.
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-raccord-propre`)
+- Paramètre `junction` de `TemporalCutCrossover` : `free` (défaut, le raccord d'avant) ou `clean`. Nouvelle classe de constantes `JunctionModes`, nouveau message `INVALID_JUNCTION`.
+- Raccord propre : si le quart du raccord libre est structurellement infaisable, on cherche parmi tous les découpages (suites croissantes de numéros de segment, une par jalon) celui dont le quart est faisable et qui change de parent le moins de jalons. À égalité, le premier dans l'ordre lexicographique. Le quart entier d'un parent est un découpage : si les parents sont faisables, il en existe toujours un. Sinon, le raccord libre est gardé. Fonctionne avec une ou deux coupes ; pas d'aléa de plus.
+- Refonte de `cut_shift` en `free_segments`, `shift_from_segments` et `closest_feasible_shift`. Raccord libre vérifié identique à main : 600 paires sur bench_3 à bench_5, une et deux coupes.
+
+**Mesures**
+- Parents aléatoires : 100 % des enfants structurellement faisables (bench_3 à bench_5, une et deux coupes) ; enfant à 0,08 à 0,12 de son parent le plus proche.
+- Essai au Mac (bench_3, graine 0, 60 unités) : 26 générations (3 à 5 avec le raccord libre), coût 17. Un enfant libère 14 variables et coûte 0,15 unité, presque comme un mutant (11 variables, 0,11 unité). 62 % faisables avant la recherche locale, 76 % après.
+
+**Prédiction** (avant la série) : d'après le témoin `cut_break` (le grand sous-problème seul = la mutation) et l'interpolation (les enfants faisables reçoivent un sous-problème de mutant), le raccord propre devrait démarrer plus vite mais perdre l'essentiel de l'avantage du croisement temporel.
+
+**Tests** (écrits par Claude, 7 de plus dans `tests/test_temporal_crossover.py`, 35 au total) : enfants faisables sur bench_3 à bench_5, une et deux coupes ; raccord libre faisable gardé ; raccord libre infaisable remplacé par un découpage faisable, sans découpage faisable plus proche (recherche exhaustive) ; parents sans découpage faisable → raccord libre ; mêmes tirages que le raccord libre ; fabrique du catalogue avec `junction` ; `junction` inconnu rejeté. Suite complète verte (1 134 tests).
