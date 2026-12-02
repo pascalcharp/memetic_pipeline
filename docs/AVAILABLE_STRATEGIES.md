@@ -79,6 +79,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `cut_count` (1 par défaut, ou 2) | 🧪 étape 10i |
 | `LinearInterpolationCrossover` | `linear_interpolation` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `max_weight` (défaut 0,5) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
+| `CutBreakCrossover` | `cut_break` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `break_count` (défaut 1) | ➖ témoin de `temporal_cut` |
 
 **`UniformGeneCrossover`** (croisement uniforme, Syswerda 1989). Pour chaque employé, un tirage décide si les deux enfants échangent le gène de cet employé. Rend deux enfants complémentaires.
 - Échange des **gènes entiers** : chaque quart reste faisable, seule la couverture change.
@@ -118,6 +119,13 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`max_weight` hors de `]0, 0,5]`).
 
 **`RandomGenomeCrossover`** (témoin, étape 10d). Ignore les gènes des parents et rend deux génomes tirés au hasard, selon la loi de l'initialisation (`RandomBlockInitializer.random_genome`, deux tirages successifs avec le `rng` de la tâche). Garde 2 parents et 2 enfants, pour que le témoin soumette au solveur autant d'individus par génération que le mémétique. Lève `WrongParentCountError` si le nombre de parents n'est pas 2.
+
+**`CutBreakCrossover`** (témoin de `TemporalCutCrossover`, étape 10i). La coupe et la casse, sans la recombinaison.
+- Une période `t` est tirée comme dans `TemporalCutCrossover`. Chaque enfant est une copie de son parent, dont `break_count` quarts tirés parmi ceux qui chevauchent `t` (`début < t ≤ fin`) sont cassés. Rien ne vient de l'autre parent.
+- Casser un quart : le premier jalon à `t` ou après prend la valeur du précédent. L'écart devient nul, le quart est structurellement infaisable, et la recherche locale le libère en entier (D11). Ses autres jalons et ses activités ne changent pas.
+- Calibration (`break_count` = 1) : un enfant temporel libère en moyenne environ un employé de plus qu'un mutant (7 variables de plus sur bench_4, 10 sur bench_5).
+- Sert à séparer les deux effets du croisement temporel : s'il fait aussi bien, le gain vient du grand sous-problème autour de la coupe ; s'il fait moins bien, la recombinaison compte.
+- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`break_count < 1`).
 
 ---
 

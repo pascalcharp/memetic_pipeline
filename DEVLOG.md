@@ -1820,3 +1820,20 @@ Aucune modification des algorithmes du moteur mémétique.
 **Suite suggérée** : `temporal_cut` à une coupe et témoin sans croisement sur bench_5 à 1 000 unités.
 
 **Divers** : résultats et journaux rapatriés du serveur, sha256 vérifiés ; les trois journaux par série fusionnés dans l'EXPLOG.
+
+## 2026-12-02 — Étape 10i : témoin du croisement temporel, la coupe sans la recombinaison (Pascal et Claude)
+
+**But** : le croisement temporel fait deux choses à la fois. Il recombine deux moitiés de journée, et il casse des quarts à la coupe, ce qui donne à la recherche locale un grand sous-problème (D11). Le témoin ne garde que la seconde.
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-temoin-coupe-cassante`)
+- `CutBreakCrossover`, nom `cut_break` au catalogue, paramètre `break_count` (défaut 1).
+- Choix : un croisement témoin (2 parents → 2 enfants), comme `RandomGenomeCrossover`, plutôt qu'une mutation. Il prend la place du croisement à NR = 3 sans changer la sélection des parents ni le nombre d'appels au solveur par génération.
+- Une coupe `t` est tirée par `TemporalCutCrossover.draw_cut` (même loi). Chaque enfant copie son parent ; `break_count` quarts tirés parmi ceux qui chevauchent `t` sont cassés. Casser : le premier jalon à `t` ou après prend la valeur du précédent ; l'écart nul rend le quart infaisable, et la recherche locale le libère en entier.
+- Calibration de `break_count` = 1 : dans les séries temporelles, un enfant du croisement libère en moyenne 7 (bench_4) à 10 (bench_5) variables de plus qu'un mutant, soit environ un employé.
+- Nouveau message `INVALID_BREAK_COUNT` dans `OperatorMessages`.
+
+**Mesures**
+- Sur des parents aléatoires : 0,92 à 0,96 quart cassé par enfant (bench_3 à bench_5) ; 4 à 8 % de copies exactes (coupe qui ne chevauche aucun quart).
+- Essai au Mac (bench_3, graine 0, 60 unités) : 13 générations, coût 18. Un enfant libère 18 variables et coûte 0,54 unité (enfant temporel aux mêmes essais : 21 à 27 variables, 1,3 à 3,2 unités) ; 95 % réparés.
+
+**Tests** (écrits par Claude, `tests/test_cut_break_crossover.py`, 16 tests ; plus `test_catalog`) : casse d'un quart écrit à la main (milieu et fin) ; quart cassé infaisable ; chaque enfant = son parent avec un quart cassé parmi ceux qui chevauchent la coupe ; `break_count` grand → tous ; deux casses ; coupe sans quart → copie exacte ; même loi de coupe que `temporal_cut` ; ordre des tirages ; parents non modifiés ; erreurs ; fabrique du catalogue avec son paramètre. Suite complète verte (1 127 tests).
