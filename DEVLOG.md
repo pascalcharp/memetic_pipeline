@@ -1876,3 +1876,19 @@ Aucune modification des algorithmes du moteur mémétique.
 **Prédiction** (avant la série) : d'après le témoin `cut_break` (le grand sous-problème seul = la mutation) et l'interpolation (les enfants faisables reçoivent un sous-problème de mutant), le raccord propre devrait démarrer plus vite mais perdre l'essentiel de l'avantage du croisement temporel.
 
 **Tests** (écrits par Claude, 7 de plus dans `tests/test_temporal_crossover.py`, 35 au total) : enfants faisables sur bench_3 à bench_5, une et deux coupes ; raccord libre faisable gardé ; raccord libre infaisable remplacé par un découpage faisable, sans découpage faisable plus proche (recherche exhaustive) ; parents sans découpage faisable → raccord libre ; mêmes tirages que le raccord libre ; fabrique du catalogue avec `junction` ; `junction` inconnu rejeté. Suite complète verte (1 134 tests).
+
+## 2026-12-02 — Étape 10i : séries du croisement temporel à raccord propre (Pascal et Claude)
+
+**Séries** (serveur, commit `b8ffeb3`, deux conteneurs en même temps, environ une heure) : `bench4_croisement_raccord_propre` (21 graines, 400 unités) et `bench5_croisement_raccord_propre_1000` (7 graines, 1 000 unités). Réglages des séries à raccord libre, sauf `junction` = `clean`. Rapport : `experiments/analysis/croisement_raccord_propre.md`.
+
+**Résultats**
+- Les enfants sont bon marché : 13 variables libérées et 0,08 unité par enfant sur bench_4 (19,8 et 1,06 avec le raccord libre) ; 272 générations en 400 unités au lieu de 51.
+- Départ plus rapide : bench_4, 15 contre 18 à 100 unités (p = 0,041) ; bench_5, 277 contre 285 à 200 unités (7 graines sur 7, p = 0,016).
+- Mais l'avantage du croisement temporel disparaît. bench_4 : médiane 12 à 400 unités, comme la mutation seule (p = 0,69) et le témoin `cut_break` (p = 0,71), derrière le raccord libre (10, 14 graines perdues sur 21, p = 0,005) ; 5 graines à l'optimum contre 16. bench_5 : 272 à 1 000 unités, comme `uniform_gene` (273), derrière le raccord libre (270, 5 graines sur 7, p = 0,25) ; meilleure graine 270, bench_5 n'est pas craqué.
+- Les enfants restent plus près de leurs parents après la recherche locale (0,087 contre 0,117 sur bench_4) et sont moins souvent réparés (62 % contre 78 %).
+
+**Interprétation** : la prédiction est confirmée. La réparation coûteuse du raccord libre est le mécanisme du gain. Le grand sous-problème autour de la coupe laisse la recherche locale raccorder les deux moitiés de journée en tenant compte de la couverture. Le raccord propre choisit le découpage faisable le plus proche, sans regarder la couverture, puis ne laisse qu'un sous-problème de mutant. La thèse du rapport a maintenant ses deux contre-exemples : sans recombinaison (témoin `cut_break`) et sans grand sous-problème (raccord propre, interpolation), le croisement ne fait pas mieux que la mutation ou le croisement uniforme.
+
+**Suites possibles, non décidées** : passer du raccord propre au raccord libre en cours d'exécution ; garder le raccord libre avec moins de croisements par génération.
+
+**Données** : 28 résultats dans `experiments/results/2026-12-02/` (sha256 vérifiés contre le serveur) ; les deux journaux séparés des conteneurs sont fusionnés dans l'EXPLOG.
