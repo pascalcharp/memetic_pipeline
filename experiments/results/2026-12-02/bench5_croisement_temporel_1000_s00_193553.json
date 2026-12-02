@@ -1,0 +1,7074 @@
+{
+  "schema_version": 1,
+  "experiment": "bench5_croisement_temporel_1000_s00",
+  "description": "10i, bench_5, complément à 1 000 unités : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_alns_m09 (uniform_gene, mêmes réglages) et à l'autre série du complément ; graine 0.",
+  "config_path": "experiments/config/bench5_croisement_temporel_1000/bench5_croisement_temporel_1000_s00.json",
+  "instance": "bench_5",
+  "settings": {
+    "population_size": 18,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "generations": 800,
+    "master_seed": 0,
+    "tournament_size": 2,
+    "stagnation_generations": 10,
+    "elite_count": 1,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "initial_local_search": true,
+    "hard_model_when_feasible": false,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": {
+      "name": "temporal_cut",
+      "parameters": {}
+    },
+    "mutation": {
+      "name": "shift_start",
+      "parameters": {}
+    },
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 1000.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {
+        "reward_memory": 0.9
+      }
+    }
+  },
+  "started_at": "2026-12-02T19:35:53.082853+00:00",
+  "duration_seconds": 1685.3269980350742,
+  "git_commit": "e9162733d7e058c52621a00bd173a838db6012a7",
+  "git_dirty": false,
+  "python_version": "3.13.18",
+  "packages": {
+    "minizinc": "0.10.0",
+    "numpy": "2.5.5"
+  },
+  "best": {
+    "cost": {
+      "under_coverage_cost": 274,
+      "over_coverage_cost": 0,
+      "quasi_hard_cells": 0,
+      "coverage_violations": 0,
+      "structural_violations": 0,
+      "penalty_cost": 0,
+      "total": 274,
+      "is_feasible": true
+    },
+    "schedule": [
+      {
+        "start": 1,
+        "break1": 7,
+        "lunch": 13,
+        "break2": 32,
+        "end": 36,
+        "activities": [
+          4,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "start": 7,
+        "break1": 13,
+        "lunch": 25,
+        "break2": 33,
+        "end": 42,
+        "activities": [
+          4,
+          5,
+          5,
+          3
+        ]
+      },
+      {
+        "start": 4,
+        "break1": 8,
+        "lunch": 13,
+        "break2": 35,
+        "end": 39,
+        "activities": [
+          3,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "start": 5,
+        "break1": 11,
+        "lunch": 28,
+        "break2": 36,
+        "end": 40,
+        "activities": [
+          3,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "start": 11,
+        "break1": 16,
+        "lunch": 33,
+        "break2": 42,
+        "end": 46,
+        "activities": [
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "start": 13,
+        "break1": 17,
+        "lunch": 33,
+        "break2": 41,
+        "end": 48,
+        "activities": [
+          3,
+          5,
+          1,
+          2
+        ]
+      },
+      {
+        "start": 6,
+        "break1": 12,
+        "lunch": 23,
+        "break2": 34,
+        "end": 41,
+        "activities": [
+          4,
+          5,
+          1,
+          2
+        ]
+      },
+      {
+        "start": 13,
+        "break1": 27,
+        "lunch": 33,
+        "break2": 41,
+        "end": 48,
+        "activities": [
+          1,
+          4,
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  "generations": 66,
+  "restarts": 4,
+  "solver_effort": {
+    "schema_version": 1,
+    "event": "solver_effort",
+    "generation": 66,
+    "scope": "cumulative",
+    "calls": 1274,
+    "nodes": null,
+    "failures": 925799,
+    "propagations": 1474747834,
+    "solve_time_seconds": 1164.0184930000005,
+    "deterministic_time": 1008.7091880870014
+  },
+  "solver_effort_by_generation": [
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 0,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 21900,
+      "propagations": 16922130,
+      "solve_time_seconds": 8.332488,
+      "deterministic_time": 8.40284524
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 1,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 36400,
+      "propagations": 50106400,
+      "solve_time_seconds": 42.014911999999995,
+      "deterministic_time": 36.64082942999999
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 2,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 28808,
+      "propagations": 34504494,
+      "solve_time_seconds": 32.990959000000004,
+      "deterministic_time": 27.14320909
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 3,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 14079,
+      "propagations": 43925178,
+      "solve_time_seconds": 26.105453,
+      "deterministic_time": 23.817808700000008
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 4,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 14900,
+      "propagations": 20481883,
+      "solve_time_seconds": 18.285850999999997,
+      "deterministic_time": 11.985460213999998
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 5,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 6640,
+      "propagations": 11557487,
+      "solve_time_seconds": 6.6839129999999995,
+      "deterministic_time": 5.3649770960000005
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 6,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 19001,
+      "propagations": 38924621,
+      "solve_time_seconds": 31.303845000000003,
+      "deterministic_time": 26.054426609999997
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 7,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 10813,
+      "propagations": 24968015,
+      "solve_time_seconds": 19.583163,
+      "deterministic_time": 17.148599650000005
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 8,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 17292,
+      "propagations": 27558547,
+      "solve_time_seconds": 22.971486000000002,
+      "deterministic_time": 17.676363186
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 9,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 17233,
+      "propagations": 34194865,
+      "solve_time_seconds": 28.634961,
+      "deterministic_time": 25.334255271999996
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 10,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 13353,
+      "propagations": 32311722,
+      "solve_time_seconds": 23.099403000000002,
+      "deterministic_time": 20.999609656
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 11,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 16539,
+      "propagations": 28219319,
+      "solve_time_seconds": 25.271049000000005,
+      "deterministic_time": 22.822977899999998
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 12,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 10025,
+      "propagations": 17934340,
+      "solve_time_seconds": 9.633714,
+      "deterministic_time": 7.453266134
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 13,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 11931,
+      "propagations": 21459605,
+      "solve_time_seconds": 15.297623,
+      "deterministic_time": 11.829689580999998
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 14,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3494,
+      "propagations": 8310875,
+      "solve_time_seconds": 9.669231,
+      "deterministic_time": 9.665423158
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 15,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3562,
+      "propagations": 6341939,
+      "solve_time_seconds": 4.057219000000001,
+      "deterministic_time": 2.898452644
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 16,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 8793,
+      "propagations": 11837370,
+      "solve_time_seconds": 7.588416000000001,
+      "deterministic_time": 6.116401843
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 17,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 10522,
+      "propagations": 15854996,
+      "solve_time_seconds": 17.836106,
+      "deterministic_time": 15.993383236000001
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 18,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 7113,
+      "propagations": 7512084,
+      "solve_time_seconds": 8.468405999999998,
+      "deterministic_time": 6.559151104000001
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 19,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 15675,
+      "propagations": 22980280,
+      "solve_time_seconds": 19.511754,
+      "deterministic_time": 15.084471981000002
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 20,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 4903,
+      "propagations": 12278245,
+      "solve_time_seconds": 12.341556999999998,
+      "deterministic_time": 11.91128889
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 21,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 1169,
+      "propagations": 3921228,
+      "solve_time_seconds": 2.3963900000000002,
+      "deterministic_time": 2.6792094269999995
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 22,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 8183,
+      "propagations": 16635465,
+      "solve_time_seconds": 13.790514000000002,
+      "deterministic_time": 12.733918052999996
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 23,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3848,
+      "propagations": 5695038,
+      "solve_time_seconds": 4.157688,
+      "deterministic_time": 3.2236046199999997
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 24,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 9587,
+      "propagations": 11788351,
+      "solve_time_seconds": 10.431648999999998,
+      "deterministic_time": 8.578751372
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 25,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 22738,
+      "propagations": 24604373,
+      "solve_time_seconds": 16.789843,
+      "deterministic_time": 11.3806491
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 26,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 7018,
+      "propagations": 12547106,
+      "solve_time_seconds": 8.625732000000001,
+      "deterministic_time": 7.474333100000001
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 27,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 13183,
+      "propagations": 19953424,
+      "solve_time_seconds": 18.636932,
+      "deterministic_time": 15.138525313
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 28,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 14791,
+      "propagations": 18866667,
+      "solve_time_seconds": 14.866215,
+      "deterministic_time": 11.483876389000002
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 29,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 4133,
+      "propagations": 9131114,
+      "solve_time_seconds": 5.9801649999999995,
+      "deterministic_time": 5.242973553
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 30,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 1980,
+      "propagations": 6366805,
+      "solve_time_seconds": 3.575739,
+      "deterministic_time": 3.328331344
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 31,
+      "scope": "generation",
+      "calls": 35,
+      "nodes": null,
+      "failures": 32155,
+      "propagations": 37237268,
+      "solve_time_seconds": 30.625573000000003,
+      "deterministic_time": 26.534877804999997
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 32,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 21682,
+      "propagations": 28397173,
+      "solve_time_seconds": 20.02408,
+      "deterministic_time": 15.830467749999997
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 33,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 13818,
+      "propagations": 51411360,
+      "solve_time_seconds": 29.919507000000007,
+      "deterministic_time": 30.042035862000002
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 34,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 16583,
+      "propagations": 37570696,
+      "solve_time_seconds": 27.12190200000001,
+      "deterministic_time": 24.735422460000002
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 35,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 17499,
+      "propagations": 26892017,
+      "solve_time_seconds": 25.22728,
+      "deterministic_time": 20.099841154999996
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 36,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 17571,
+      "propagations": 27178100,
+      "solve_time_seconds": 21.243773,
+      "deterministic_time": 16.109121203
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 37,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 2721,
+      "propagations": 5453914,
+      "solve_time_seconds": 3.7830099999999995,
+      "deterministic_time": 3.216412872
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 38,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 406,
+      "propagations": 2012716,
+      "solve_time_seconds": 1.5469549999999999,
+      "deterministic_time": 1.5013629870000003
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 39,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 4002,
+      "propagations": 10479504,
+      "solve_time_seconds": 8.234138,
+      "deterministic_time": 8.281287299999999
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 40,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 12932,
+      "propagations": 18969518,
+      "solve_time_seconds": 13.902923000000003,
+      "deterministic_time": 11.249514872
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 41,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 4153,
+      "propagations": 6039112,
+      "solve_time_seconds": 4.527506000000001,
+      "deterministic_time": 3.6578777490000003
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 42,
+      "scope": "generation",
+      "calls": 35,
+      "nodes": null,
+      "failures": 60202,
+      "propagations": 65148812,
+      "solve_time_seconds": 46.47646000000001,
+      "deterministic_time": 44.76639125
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 43,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 32822,
+      "propagations": 45181698,
+      "solve_time_seconds": 41.931439999999995,
+      "deterministic_time": 34.905971050000005
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 44,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 20122,
+      "propagations": 45010239,
+      "solve_time_seconds": 34.157979,
+      "deterministic_time": 30.081455062000003
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 45,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 8203,
+      "propagations": 11653551,
+      "solve_time_seconds": 10.049374000000002,
+      "deterministic_time": 7.924993427000001
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 46,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 5414,
+      "propagations": 10399913,
+      "solve_time_seconds": 5.562381,
+      "deterministic_time": 4.554746389999999
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 47,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 18993,
+      "propagations": 39692438,
+      "solve_time_seconds": 34.28582900000001,
+      "deterministic_time": 30.259654273999995
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 48,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 14122,
+      "propagations": 22733175,
+      "solve_time_seconds": 24.966068000000007,
+      "deterministic_time": 22.100496947000003
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 49,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 6195,
+      "propagations": 7919306,
+      "solve_time_seconds": 11.635869,
+      "deterministic_time": 11.390937993000001
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 50,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 17178,
+      "propagations": 25866916,
+      "solve_time_seconds": 22.466852000000003,
+      "deterministic_time": 19.154138579
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 51,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 984,
+      "propagations": 3803230,
+      "solve_time_seconds": 2.946707,
+      "deterministic_time": 2.962005012
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 52,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3779,
+      "propagations": 4862692,
+      "solve_time_seconds": 4.961568999999999,
+      "deterministic_time": 4.291913493
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 53,
+      "scope": "generation",
+      "calls": 35,
+      "nodes": null,
+      "failures": 55227,
+      "propagations": 62245641,
+      "solve_time_seconds": 42.720739999999985,
+      "deterministic_time": 38.898609089999994
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 54,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 22001,
+      "propagations": 48402764,
+      "solve_time_seconds": 32.565307,
+      "deterministic_time": 29.385345885000003
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 55,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 12936,
+      "propagations": 27710848,
+      "solve_time_seconds": 19.431837,
+      "deterministic_time": 16.08053908
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 56,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 5506,
+      "propagations": 14152925,
+      "solve_time_seconds": 11.772254000000002,
+      "deterministic_time": 11.582046298000002
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 57,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3905,
+      "propagations": 9714823,
+      "solve_time_seconds": 10.486080999999997,
+      "deterministic_time": 12.14418632
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 58,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 18378,
+      "propagations": 35074352,
+      "solve_time_seconds": 31.056928999999997,
+      "deterministic_time": 25.776746982000006
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 59,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3005,
+      "propagations": 4283964,
+      "solve_time_seconds": 3.4111659999999997,
+      "deterministic_time": 2.943524942
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 60,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 1496,
+      "propagations": 3766760,
+      "solve_time_seconds": 2.5647159999999998,
+      "deterministic_time": 2.3116991979999995
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 61,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 7270,
+      "propagations": 11092116,
+      "solve_time_seconds": 7.522182,
+      "deterministic_time": 6.283417245999999
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 62,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 3551,
+      "propagations": 10187888,
+      "solve_time_seconds": 10.893832000000003,
+      "deterministic_time": 11.268660957
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 63,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 6994,
+      "propagations": 10614208,
+      "solve_time_seconds": 9.471744999999999,
+      "deterministic_time": 7.829801545
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 64,
+      "scope": "generation",
+      "calls": 35,
+      "nodes": null,
+      "failures": 45287,
+      "propagations": 42842585,
+      "solve_time_seconds": 33.47535099999999,
+      "deterministic_time": 29.14252666
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 65,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 15139,
+      "propagations": 26310338,
+      "solve_time_seconds": 21.355418000000004,
+      "deterministic_time": 18.006360851999997
+    },
+    {
+      "schema_version": 1,
+      "event": "solver_effort",
+      "generation": 66,
+      "scope": "generation",
+      "calls": 18,
+      "nodes": null,
+      "failures": 13962,
+      "propagations": 16741308,
+      "solve_time_seconds": 12.761383999999998,
+      "deterministic_time": 11.237734654000002
+    }
+  ],
+  "feasibility_rates": [
+    {
+      "schema_version": 1,
+      "event": "feasibility_rates",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "operator": null,
+      "count": 18,
+      "feasible_before": 0,
+      "feasible_after": 0,
+      "rate_before": 0.0,
+      "rate_after": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "feasibility_rates",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "count": 396,
+      "feasible_before": 195,
+      "feasible_after": 318,
+      "rate_before": 0.49242424242424243,
+      "rate_after": 0.803030303030303
+    },
+    {
+      "schema_version": 1,
+      "event": "feasibility_rates",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "operator": "ShiftStartMutation",
+      "count": 792,
+      "feasible_before": 216,
+      "feasible_after": 323,
+      "rate_before": 0.2727272727272727,
+      "rate_after": 0.4078282828282828
+    },
+    {
+      "schema_version": 1,
+      "event": "feasibility_rates",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "operator": null,
+      "count": 68,
+      "feasible_before": 0,
+      "feasible_after": 0,
+      "rate_before": 0.0,
+      "rate_after": 0.0
+    }
+  ],
+  "subproblem_sizes": [
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 6,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 1,
+      "nodes": null,
+      "failures": 0,
+      "propagations": 0,
+      "solve_time_seconds": 0.006287,
+      "deterministic_time": 0.000271264
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 7,
+      "calls": 5,
+      "solutions": 5,
+      "improved": 4,
+      "feasible_after": 3,
+      "nodes": null,
+      "failures": 97,
+      "propagations": 100622,
+      "solve_time_seconds": 0.334494,
+      "deterministic_time": 0.246230115
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 8,
+      "calls": 7,
+      "solutions": 7,
+      "improved": 7,
+      "feasible_after": 3,
+      "nodes": null,
+      "failures": 264,
+      "propagations": 379677,
+      "solve_time_seconds": 0.7103560000000001,
+      "deterministic_time": 0.6095203
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 9,
+      "calls": 11,
+      "solutions": 11,
+      "improved": 8,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 11810,
+      "propagations": 14309426,
+      "solve_time_seconds": 6.1207139999999995,
+      "deterministic_time": 7.03739701
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 10,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 0,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 0,
+      "propagations": 0,
+      "solve_time_seconds": 0.017664,
+      "deterministic_time": 0.0006310459999999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 11,
+      "calls": 3,
+      "solutions": 3,
+      "improved": 0,
+      "feasible_after": 3,
+      "nodes": null,
+      "failures": 0,
+      "propagations": 5310,
+      "solve_time_seconds": 0.072053,
+      "deterministic_time": 0.01399789
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 12,
+      "calls": 5,
+      "solutions": 5,
+      "improved": 2,
+      "feasible_after": 4,
+      "nodes": null,
+      "failures": 240,
+      "propagations": 232984,
+      "solve_time_seconds": 0.32279100000000005,
+      "deterministic_time": 0.221162763
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 13,
+      "calls": 3,
+      "solutions": 3,
+      "improved": 2,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 188,
+      "propagations": 364394,
+      "solve_time_seconds": 0.326253,
+      "deterministic_time": 0.29440471999999995
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 14,
+      "calls": 27,
+      "solutions": 27,
+      "improved": 5,
+      "feasible_after": 27,
+      "nodes": null,
+      "failures": 3705,
+      "propagations": 5687695,
+      "solve_time_seconds": 4.404834999999999,
+      "deterministic_time": 3.2739329250000004
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 15,
+      "calls": 36,
+      "solutions": 36,
+      "improved": 9,
+      "feasible_after": 35,
+      "nodes": null,
+      "failures": 11379,
+      "propagations": 16251285,
+      "solve_time_seconds": 12.229829,
+      "deterministic_time": 10.073039050999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 16,
+      "calls": 55,
+      "solutions": 55,
+      "improved": 14,
+      "feasible_after": 54,
+      "nodes": null,
+      "failures": 15236,
+      "propagations": 21657150,
+      "solve_time_seconds": 19.232355000000005,
+      "deterministic_time": 15.635127051
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 18,
+      "calls": 77,
+      "solutions": 77,
+      "improved": 75,
+      "feasible_after": 53,
+      "nodes": null,
+      "failures": 266869,
+      "propagations": 332675930,
+      "solve_time_seconds": 240.46417499999995,
+      "deterministic_time": 170.38376706
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 19,
+      "calls": 4,
+      "solutions": 4,
+      "improved": 0,
+      "feasible_after": 4,
+      "nodes": null,
+      "failures": 0,
+      "propagations": 21992,
+      "solve_time_seconds": 0.18586000000000003,
+      "deterministic_time": 0.10072658999999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 20,
+      "calls": 6,
+      "solutions": 6,
+      "improved": 1,
+      "feasible_after": 6,
+      "nodes": null,
+      "failures": 838,
+      "propagations": 2386280,
+      "solve_time_seconds": 4.612947999999999,
+      "deterministic_time": 4.0312451
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 21,
+      "calls": 6,
+      "solutions": 6,
+      "improved": 1,
+      "feasible_after": 6,
+      "nodes": null,
+      "failures": 234,
+      "propagations": 517092,
+      "solve_time_seconds": 0.70309,
+      "deterministic_time": 0.64236844
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 22,
+      "calls": 10,
+      "solutions": 10,
+      "improved": 3,
+      "feasible_after": 10,
+      "nodes": null,
+      "failures": 3507,
+      "propagations": 6314660,
+      "solve_time_seconds": 5.2447729999999995,
+      "deterministic_time": 4.502243399999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 23,
+      "calls": 22,
+      "solutions": 22,
+      "improved": 3,
+      "feasible_after": 22,
+      "nodes": null,
+      "failures": 4147,
+      "propagations": 10595483,
+      "solve_time_seconds": 16.724682,
+      "deterministic_time": 18.68917758
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 24,
+      "calls": 21,
+      "solutions": 21,
+      "improved": 7,
+      "feasible_after": 21,
+      "nodes": null,
+      "failures": 11684,
+      "propagations": 22730749,
+      "solve_time_seconds": 35.60305,
+      "deterministic_time": 38.198342589999996
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 27,
+      "calls": 39,
+      "solutions": 39,
+      "improved": 39,
+      "feasible_after": 21,
+      "nodes": null,
+      "failures": 183059,
+      "propagations": 223352507,
+      "solve_time_seconds": 241.01886999999996,
+      "deterministic_time": 185.72911999999997
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 36,
+      "calls": 31,
+      "solutions": 31,
+      "improved": 31,
+      "feasible_after": 18,
+      "nodes": null,
+      "failures": 101309,
+      "propagations": 213098779,
+      "solve_time_seconds": 184.55481000000003,
+      "deterministic_time": 155.45392999999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 45,
+      "calls": 15,
+      "solutions": 15,
+      "improved": 14,
+      "feasible_after": 11,
+      "nodes": null,
+      "failures": 20677,
+      "propagations": 133733633,
+      "solve_time_seconds": 73.56674999999998,
+      "deterministic_time": 75.00128
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 54,
+      "calls": 7,
+      "solutions": 7,
+      "improved": 7,
+      "feasible_after": 7,
+      "nodes": null,
+      "failures": 3621,
+      "propagations": 66147589,
+      "solve_time_seconds": 30.155920000000002,
+      "deterministic_time": 35.00572
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "freed_variables": 63,
+      "calls": 3,
+      "solutions": 3,
+      "improved": 3,
+      "feasible_after": 3,
+      "nodes": null,
+      "failures": 597,
+      "propagations": 18651714,
+      "solve_time_seconds": 12.54887,
+      "deterministic_time": 15.000319999999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 6,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 0,
+      "propagations": 1723,
+      "solve_time_seconds": 0.012568,
+      "deterministic_time": 0.00229085
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 7,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 2,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 961,
+      "propagations": 292242,
+      "solve_time_seconds": 0.15514499999999998,
+      "deterministic_time": 0.0886722
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 8,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 613,
+      "propagations": 233141,
+      "solve_time_seconds": 0.130924,
+      "deterministic_time": 0.080684
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 9,
+      "calls": 8,
+      "solutions": 8,
+      "improved": 8,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 19560,
+      "propagations": 14833614,
+      "solve_time_seconds": 6.712681000000001,
+      "deterministic_time": 7.371793
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 12,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 11,
+      "propagations": 13507,
+      "solve_time_seconds": 0.02335,
+      "deterministic_time": 0.00717789
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 15,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 2,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 124,
+      "propagations": 321372,
+      "solve_time_seconds": 0.356456,
+      "deterministic_time": 0.1821653
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "initialization",
+      "freed_variables": 16,
+      "calls": 3,
+      "solutions": 3,
+      "improved": 3,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 631,
+      "propagations": 1226531,
+      "solve_time_seconds": 0.9413640000000001,
+      "deterministic_time": 0.6700619999999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 3,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 0,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 0,
+      "propagations": 0,
+      "solve_time_seconds": 0.003171,
+      "deterministic_time": 0.00011412
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 4,
+      "calls": 9,
+      "solutions": 9,
+      "improved": 9,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 1,
+      "propagations": 152,
+      "solve_time_seconds": 0.10298900000000001,
+      "deterministic_time": 0.10198180399999998
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 5,
+      "calls": 8,
+      "solutions": 8,
+      "improved": 8,
+      "feasible_after": 3,
+      "nodes": null,
+      "failures": 3,
+      "propagations": 2384,
+      "solve_time_seconds": 0.060732999999999995,
+      "deterministic_time": 0.004798062
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 6,
+      "calls": 43,
+      "solutions": 43,
+      "improved": 32,
+      "feasible_after": 7,
+      "nodes": null,
+      "failures": 155,
+      "propagations": 81018,
+      "solve_time_seconds": 0.7544970000000002,
+      "deterministic_time": 0.3694591669999999
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 7,
+      "calls": 87,
+      "solutions": 87,
+      "improved": 79,
+      "feasible_after": 24,
+      "nodes": null,
+      "failures": 1760,
+      "propagations": 854276,
+      "solve_time_seconds": 3.6212920000000013,
+      "deterministic_time": 2.8049215990000005
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 8,
+      "calls": 114,
+      "solutions": 114,
+      "improved": 94,
+      "feasible_after": 30,
+      "nodes": null,
+      "failures": 3118,
+      "propagations": 2484458,
+      "solve_time_seconds": 6.110771999999999,
+      "deterministic_time": 4.735006244
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 9,
+      "calls": 207,
+      "solutions": 207,
+      "improved": 155,
+      "feasible_after": 53,
+      "nodes": null,
+      "failures": 80432,
+      "propagations": 153515983,
+      "solve_time_seconds": 77.573818,
+      "deterministic_time": 91.09094328399998
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 10,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 1,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 7,
+      "propagations": 4772,
+      "solve_time_seconds": 0.051295,
+      "deterministic_time": 0.01812846
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 11,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 1,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 56,
+      "propagations": 88573,
+      "solve_time_seconds": 0.072701,
+      "deterministic_time": 0.034676905
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 12,
+      "calls": 5,
+      "solutions": 5,
+      "improved": 2,
+      "feasible_after": 4,
+      "nodes": null,
+      "failures": 366,
+      "propagations": 696730,
+      "solve_time_seconds": 0.829113,
+      "deterministic_time": 0.8004984
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 13,
+      "calls": 25,
+      "solutions": 25,
+      "improved": 20,
+      "feasible_after": 14,
+      "nodes": null,
+      "failures": 2191,
+      "propagations": 4773665,
+      "solve_time_seconds": 4.2165479999999995,
+      "deterministic_time": 3.509264322000001
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 14,
+      "calls": 43,
+      "solutions": 43,
+      "improved": 27,
+      "feasible_after": 24,
+      "nodes": null,
+      "failures": 3120,
+      "propagations": 6617006,
+      "solve_time_seconds": 5.743837000000004,
+      "deterministic_time": 4.640813286
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 15,
+      "calls": 70,
+      "solutions": 70,
+      "improved": 54,
+      "feasible_after": 30,
+      "nodes": null,
+      "failures": 20164,
+      "propagations": 28981759,
+      "solve_time_seconds": 24.098050000000004,
+      "deterministic_time": 19.930649715000005
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 16,
+      "calls": 133,
+      "solutions": 133,
+      "improved": 104,
+      "feasible_after": 85,
+      "nodes": null,
+      "failures": 48677,
+      "propagations": 79222698,
+      "solve_time_seconds": 67.58448400000002,
+      "deterministic_time": 58.405266554999976
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 18,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 1,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 5,
+      "propagations": 43144,
+      "solve_time_seconds": 0.105946,
+      "deterministic_time": 0.0327271
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 19,
+      "calls": 5,
+      "solutions": 5,
+      "improved": 3,
+      "feasible_after": 5,
+      "nodes": null,
+      "failures": 13,
+      "propagations": 22748,
+      "solve_time_seconds": 0.259873,
+      "deterministic_time": 0.12563608
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 20,
+      "calls": 4,
+      "solutions": 4,
+      "improved": 1,
+      "feasible_after": 4,
+      "nodes": null,
+      "failures": 2607,
+      "propagations": 1957070,
+      "solve_time_seconds": 3.1812190000000005,
+      "deterministic_time": 2.4836415
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 21,
+      "calls": 4,
+      "solutions": 4,
+      "improved": 0,
+      "feasible_after": 4,
+      "nodes": null,
+      "failures": 828,
+      "propagations": 2974755,
+      "solve_time_seconds": 1.9318250000000001,
+      "deterministic_time": 1.9962700000000002
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 22,
+      "calls": 2,
+      "solutions": 2,
+      "improved": 1,
+      "feasible_after": 2,
+      "nodes": null,
+      "failures": 3710,
+      "propagations": 4351851,
+      "solve_time_seconds": 4.89006,
+      "deterministic_time": 4.704753
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 23,
+      "calls": 16,
+      "solutions": 16,
+      "improved": 10,
+      "feasible_after": 16,
+      "nodes": null,
+      "failures": 10459,
+      "propagations": 14407785,
+      "solve_time_seconds": 20.922862,
+      "deterministic_time": 19.978795039
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "freed_variables": 24,
+      "calls": 10,
+      "solutions": 10,
+      "improved": 6,
+      "feasible_after": 10,
+      "nodes": null,
+      "failures": 7378,
+      "propagations": 9901995,
+      "solve_time_seconds": 14.123574999999997,
+      "deterministic_time": 14.769958200000001
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 4,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 5,
+      "propagations": 7187,
+      "solve_time_seconds": 0.011825,
+      "deterministic_time": 0.00283948
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 5,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 11,
+      "propagations": 6575,
+      "solve_time_seconds": 0.028977,
+      "deterministic_time": 0.017167
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 6,
+      "calls": 4,
+      "solutions": 4,
+      "improved": 4,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 116,
+      "propagations": 31627,
+      "solve_time_seconds": 0.075301,
+      "deterministic_time": 0.02036384
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 7,
+      "calls": 9,
+      "solutions": 9,
+      "improved": 9,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 1331,
+      "propagations": 436074,
+      "solve_time_seconds": 0.424444,
+      "deterministic_time": 0.20567262000000003
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 8,
+      "calls": 14,
+      "solutions": 14,
+      "improved": 14,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 384,
+      "propagations": 297505,
+      "solve_time_seconds": 0.44562700000000005,
+      "deterministic_time": 0.18851657
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 9,
+      "calls": 20,
+      "solutions": 20,
+      "improved": 20,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 63558,
+      "propagations": 46479325,
+      "solve_time_seconds": 21.719701,
+      "deterministic_time": 23.703210000000002
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 10,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 24,
+      "propagations": 43462,
+      "solve_time_seconds": 0.062537,
+      "deterministic_time": 0.0309796
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 13,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 720,
+      "propagations": 308578,
+      "solve_time_seconds": 0.197719,
+      "deterministic_time": 0.125935
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 14,
+      "calls": 1,
+      "solutions": 1,
+      "improved": 1,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 3,
+      "propagations": 44316,
+      "solve_time_seconds": 0.073252,
+      "deterministic_time": 0.0243528
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 15,
+      "calls": 4,
+      "solutions": 4,
+      "improved": 4,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 3705,
+      "propagations": 2312624,
+      "solve_time_seconds": 1.3586840000000002,
+      "deterministic_time": 0.9245124
+    },
+    {
+      "schema_version": 1,
+      "event": "subproblem_sizes",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "restart",
+      "freed_variables": 16,
+      "calls": 12,
+      "solutions": 12,
+      "improved": 12,
+      "feasible_after": 0,
+      "nodes": null,
+      "failures": 9531,
+      "propagations": 7660658,
+      "solve_time_seconds": 5.887849,
+      "deterministic_time": 4.3805358000000005
+    }
+  ],
+  "offspring_distances": [
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.0,
+      "bin_width": 0.05,
+      "count": 263,
+      "feasible_before": 189,
+      "feasible_after": 237,
+      "improved": 112,
+      "nearest_before_sum": 2.111979166666668,
+      "farthest_before_sum": 41.63281249999999,
+      "nearest_after_sum": 13.89583333333333,
+      "farthest_after_sum": 48.29687499999997,
+      "search_move_sum": 13.828124999999996,
+      "survived": 149,
+      "parents_distance_sum": 43.539062499999986,
+      "balance_sum": 16.0965080639585,
+      "balance_count": 217
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.05,
+      "bin_width": 0.05,
+      "count": 54,
+      "feasible_before": 5,
+      "feasible_after": 40,
+      "improved": 46,
+      "nearest_before_sum": 3.9817708333333335,
+      "farthest_before_sum": 13.822916666666668,
+      "nearest_after_sum": 7.690104166666665,
+      "farthest_after_sum": 15.692708333333332,
+      "search_move_sum": 6.3125,
+      "survived": 28,
+      "parents_distance_sum": 17.291666666666664,
+      "balance_sum": 15.092702996624439,
+      "balance_count": 54
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.1,
+      "bin_width": 0.05,
+      "count": 27,
+      "feasible_before": 0,
+      "feasible_after": 13,
+      "improved": 27,
+      "nearest_before_sum": 3.2890625,
+      "farthest_before_sum": 8.119791666666668,
+      "nearest_after_sum": 5.677083333333333,
+      "farthest_after_sum": 9.033854166666666,
+      "search_move_sum": 4.630208333333333,
+      "survived": 12,
+      "parents_distance_sum": 10.549479166666666,
+      "balance_sum": 8.476029611096418,
+      "balance_count": 27
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.15,
+      "bin_width": 0.05,
+      "count": 23,
+      "feasible_before": 1,
+      "feasible_after": 12,
+      "improved": 23,
+      "nearest_before_sum": 3.966145833333333,
+      "farthest_before_sum": 7.080729166666667,
+      "nearest_after_sum": 6.825520833333332,
+      "farthest_after_sum": 8.770833333333334,
+      "search_move_sum": 5.281250000000001,
+      "survived": 17,
+      "parents_distance_sum": 10.502604166666668,
+      "balance_sum": 8.446520142535114,
+      "balance_count": 23
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.2,
+      "bin_width": 0.05,
+      "count": 23,
+      "feasible_before": 0,
+      "feasible_after": 13,
+      "improved": 22,
+      "nearest_before_sum": 5.135416666666665,
+      "farthest_before_sum": 6.867187499999999,
+      "nearest_after_sum": 7.822916666666666,
+      "farthest_after_sum": 9.119791666666664,
+      "search_move_sum": 5.776041666666667,
+      "survived": 16,
+      "parents_distance_sum": 11.278645833333332,
+      "balance_sum": 9.88274728140208,
+      "balance_count": 23
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.25,
+      "bin_width": 0.05,
+      "count": 4,
+      "feasible_before": 0,
+      "feasible_after": 2,
+      "improved": 4,
+      "nearest_before_sum": 1.046875,
+      "farthest_before_sum": 1.1458333333333335,
+      "nearest_after_sum": 1.453125,
+      "farthest_after_sum": 1.6901041666666665,
+      "search_move_sum": 1.1119791666666667,
+      "survived": 4,
+      "parents_distance_sum": 2.096354166666667,
+      "balance_sum": 1.9090463829418858,
+      "balance_count": 4
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "crossover",
+      "operator": "TemporalCutCrossover",
+      "nearest_bin": 0.3,
+      "bin_width": 0.05,
+      "count": 2,
+      "feasible_before": 0,
+      "feasible_after": 1,
+      "improved": 2,
+      "nearest_before_sum": 0.6328125,
+      "farthest_before_sum": 0.6796875,
+      "nearest_after_sum": 0.8645833333333333,
+      "farthest_after_sum": 0.9322916666666666,
+      "search_move_sum": 0.7239583333333333,
+      "survived": 2,
+      "parents_distance_sum": 1.0807291666666667,
+      "balance_sum": 0.963835685483871,
+      "balance_count": 2
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "operator": "ShiftStartMutation",
+      "nearest_bin": 0.0,
+      "bin_width": 0.05,
+      "count": 638,
+      "feasible_before": 208,
+      "feasible_after": 289,
+      "improved": 462,
+      "nearest_before_sum": 14.463541666666735,
+      "farthest_before_sum": 14.463541666666735,
+      "nearest_after_sum": 44.104166666666636,
+      "farthest_after_sum": 44.104166666666636,
+      "search_move_sum": 32.48958333333331,
+      "survived": 165,
+      "parents_distance_sum": 0.0,
+      "balance_sum": 0.0,
+      "balance_count": 0
+    },
+    {
+      "schema_version": 1,
+      "event": "offspring_distances",
+      "generation": 66,
+      "scope": "cumulative",
+      "origin": "mutation",
+      "operator": "ShiftStartMutation",
+      "nearest_bin": 0.05,
+      "bin_width": 0.05,
+      "count": 154,
+      "feasible_before": 8,
+      "feasible_after": 34,
+      "improved": 146,
+      "nearest_before_sum": 8.020833333333316,
+      "farthest_before_sum": 8.020833333333316,
+      "nearest_after_sum": 13.765624999999998,
+      "farthest_after_sum": 13.765624999999998,
+      "search_move_sum": 7.463541666666664,
+      "survived": 21,
+      "parents_distance_sum": 0.0,
+      "balance_sum": 0.0,
+      "balance_count": 0
+    }
+  ],
+  "adaptive_weights": [
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 0,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9405062943013112,
+          "probability": 0.3462097292281484,
+          "calls": 5,
+          "gain": 126999978.0,
+          "effort": 0.8403900499999999
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 1.0,
+          "probability": 0.36389281417389874,
+          "calls": 6,
+          "gain": 162000190.0,
+          "effort": 0.8594051899999999
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7510469445688812,
+          "probability": 0.2898974565979529,
+          "calls": 7,
+          "gain": 215000024.0,
+          "effort": 6.703050000000001
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 1,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9273579531757028,
+          "probability": 0.34609084247355454,
+          "calls": 11,
+          "gain": 265000008.0,
+          "effort": 15.409823430000003
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 1.0,
+          "probability": 0.367978770423377,
+          "calls": 3,
+          "gain": 137000059.0,
+          "effort": 10.034426000000002
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7276963577057056,
+          "probability": 0.28593038710306845,
+          "calls": 4,
+          "gain": 109999985.0,
+          "effort": 11.19658
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 2,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9491505672229918,
+          "probability": 0.36201737404393164,
+          "calls": 4,
+          "gain": 31000001.0,
+          "effort": 3.36181959
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9292929175224935,
+          "probability": 0.35583819543051975,
+          "calls": 6,
+          "gain": 72000035.0,
+          "effort": 10.822103
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6924677567450545,
+          "probability": 0.28214443052554866,
+          "calls": 8,
+          "gain": 88000004.0,
+          "effort": 12.959286500000001
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 3,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9644053970560942,
+          "probability": 0.36501267771647733,
+          "calls": 4,
+          "gain": 50999988.0,
+          "effort": 10.1414937
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.904706804183778,
+          "probability": 0.3465444722262231,
+          "calls": 9,
+          "gain": 33000074.0,
+          "effort": 7.741978609999999
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7168929373241048,
+          "probability": 0.2884428500572997,
+          "calls": 5,
+          "gain": 33999985.0,
+          "effort": 5.93433639
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 4,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9750837779392658,
+          "probability": 0.3667259087579403,
+          "calls": 5,
+          "gain": 4999991.0,
+          "effort": 3.2916350039999998
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8907500956703813,
+          "probability": 0.3407741891653455,
+          "calls": 5,
+          "gain": 17999994.0,
+          "effort": 4.173887000000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7338761600314021,
+          "probability": 0.2924999020767142,
+          "calls": 3,
+          "gain": 4999994.0,
+          "effort": 4.005498
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.7333961549239995,
+          "probability": 0.4384782654977818,
+          "calls": 4,
+          "gain": 36.0,
+          "effort": 0.48447781
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.5615217345022183,
+          "calls": 1,
+          "gain": 20.0,
+          "effort": 0.0299624
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 5,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9825586445574861,
+          "probability": 0.3672537043406277,
+          "calls": 9,
+          "gain": 16000028.0,
+          "effort": 2.086934896
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8812013041459473,
+          "probability": 0.3362461885352612,
+          "calls": 5,
+          "gain": 19000039.0,
+          "effort": 2.5744595
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7512793481626996,
+          "probability": 0.2965001071241111,
+          "calls": 1,
+          "gain": 3000004.0,
+          "effort": 0.589895
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.5725369658994678,
+          "probability": 0.39126792097862584,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.6087320790213742,
+          "calls": 3,
+          "gain": 35.0,
+          "effort": 0.11368769999999999
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 6,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9877910511902401,
+          "probability": 0.37567876972160236,
+          "calls": 7,
+          "gain": 41000073.0,
+          "effort": 4.853673499999999
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8516872190818742,
+          "probability": 0.3331012110942342,
+          "calls": 4,
+          "gain": 10000036.0,
+          "effort": 5.116737700000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7178093994982369,
+          "probability": 0.2912200191841634,
+          "calls": 6,
+          "gain": 59000093.0,
+          "effort": 16.079785999999995
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.49944798470457596,
+          "probability": 0.36647032230489973,
+          "calls": 1,
+          "gain": 20.0,
+          "effort": 0.00422941
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.6335296776951002,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 7,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9914537358331681,
+          "probability": 0.3823444860530769,
+          "calls": 8,
+          "gain": 28000005.0,
+          "effort": 5.17590329
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8182761992556471,
+          "probability": 0.32720494182859367,
+          "calls": 3,
+          "gain": 15000014.0,
+          "effort": 6.293084600000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7028412370265471,
+          "probability": 0.2904505721183294,
+          "calls": 1,
+          "gain": 21000038.0,
+          "effort": 5.0013
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.4468242040927119,
+          "probability": 0.34706482118767734,
+          "calls": 3,
+          "gain": 25.0,
+          "effort": 0.47655846
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 1.0,
+          "probability": 0.6529351788123227,
+          "calls": 3,
+          "gain": 38.0,
+          "effort": 0.2017533
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 8,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9940176150832176,
+          "probability": 0.38501253058642176,
+          "calls": 6,
+          "gain": 8000035.0,
+          "effort": 4.297270186
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8009905064803504,
+          "probability": 0.32319332264113027,
+          "calls": 5,
+          "gain": 10000042.0,
+          "effort": 4.1979327
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7029482906077628,
+          "probability": 0.291794146772448,
+          "calls": 4,
+          "gain": 23000068.0,
+          "effort": 6.07364
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.6127769428648984,
+          "probability": 0.4515782623830661,
+          "calls": 1,
+          "gain": 13.0,
+          "effort": 0.0117861
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.7815685179980725,
+          "probability": 0.5484217376169339,
+          "calls": 2,
+          "gain": 18.0,
+          "effort": 3.0957342
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 9,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9958123305582522,
+          "probability": 0.3752034210107612,
+          "calls": 8,
+          "gain": 39999982.0,
+          "effort": 15.022296202000001
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8415527813254351,
+          "probability": 0.3274085311642026,
+          "calls": 5,
+          "gain": 7000039.0,
+          "effort": 3.4907253
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7446607026425807,
+          "probability": 0.29738804782503614,
+          "calls": 3,
+          "gain": 6000001.0,
+          "effort": 5.4764846
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.7289438600054288,
+          "probability": 0.4888369677645261,
+          "calls": 1,
+          "gain": 5.0,
+          "effort": 1.3381
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.7707980275958888,
+          "probability": 0.511163032235474,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.00664917
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 10,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9565949779962251,
+          "probability": 0.3604031011129538,
+          "calls": 5,
+          "gain": 12999972.0,
+          "effort": 10.087768469999999
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8890869469278044,
+          "probability": 0.33967377595585974,
+          "calls": 3,
+          "gain": 7000002.0,
+          "effort": 0.159297316
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7596332238064181,
+          "probability": 0.29992312293118645,
+          "calls": 6,
+          "gain": 30999935.0,
+          "effort": 9.785038
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.8102607020038002,
+          "probability": 0.5140434992450559,
+          "calls": 3,
+          "gain": 15.0,
+          "effort": 0.49171087
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.7552959672470105,
+          "probability": 0.48595650075494423,
+          "calls": 1,
+          "gain": 7.0,
+          "effort": 0.475795
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 11,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9140529601330996,
+          "probability": 0.3426140910592656,
+          "calls": 5,
+          "gain": 12999979.0,
+          "effort": 10.274501939999999
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9223608628494631,
+          "probability": 0.34512219995084553,
+          "calls": 5,
+          "gain": 26000017.0,
+          "effort": 7.0494520000000005
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8135198363587129,
+          "probability": 0.31226370898988887,
+          "calls": 3,
+          "gain": 27000013.0,
+          "effort": 1.5484594
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.86718249140266,
+          "probability": 0.5567316821668172,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.07155847
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.6517530679412251,
+          "probability": 0.4432683178331829,
+          "calls": 3,
+          "gain": 21.0,
+          "effort": 3.87900609
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 12,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.8948869922553935,
+          "probability": 0.3338754545673782,
+          "calls": 3,
+          "gain": 4999997.0,
+          "effort": 0.041516743999999994
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.945652603994624,
+          "probability": 0.34903381277045126,
+          "calls": 5,
+          "gain": 13000002.0,
+          "effort": 2.8662210000000004
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8386746594964283,
+          "probability": 0.3170907326621705,
+          "calls": 7,
+          "gain": 6000023.0,
+          "effort": 4.18047405
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9070277439818619,
+          "probability": 0.589845685755778,
+          "calls": 1,
+          "gain": 5.0,
+          "effort": 0.0162511
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5743003891136339,
+          "probability": 0.410154314244222,
+          "calls": 2,
+          "gain": 7.0,
+          "effort": 0.34880324
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 13,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9132379951398941,
+          "probability": 0.33229082032221263,
+          "calls": 4,
+          "gain": 7999985.0,
+          "effort": 2.3183613210000003
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.950156468687145,
+          "probability": 0.3430289174474214,
+          "calls": 4,
+          "gain": 7999997.0,
+          "effort": 7.427300000000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8870722616474997,
+          "probability": 0.3246802622303659,
+          "calls": 7,
+          "gain": 4999962.0,
+          "effort": 2.05395537
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9349194207873033,
+          "probability": 0.615709766938642,
+          "calls": 2,
+          "gain": 3.0,
+          "effort": 0.01482019
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5153838012550868,
+          "probability": 0.3842902330613579,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.0152527
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 14,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.936847542398827,
+          "probability": 0.33217747055883245,
+          "calls": 2,
+          "gain": 1999998.0,
+          "effort": 0.011770634
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9649797913249089,
+          "probability": 0.3401503964508435,
+          "calls": 3,
+          "gain": 9000009.0,
+          "effort": 1.31514
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.9209505831532498,
+          "probability": 0.32767213299032405,
+          "calls": 5,
+          "gain": 2000002.0,
+          "effort": 1.5179530700000001
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9544435945511123,
+          "probability": 0.6489956033067981,
+          "calls": 5,
+          "gain": 0.0,
+          "effort": 0.172920454
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.4363778820540262,
+          "probability": 0.3510043966932018,
+          "calls": 3,
+          "gain": 27.0,
+          "effort": 6.647639
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 15,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9549017416937662,
+          "probability": 0.3325554902338694,
+          "calls": 3,
+          "gain": 2999990.0,
+          "effort": 0.019231414
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9754858539274363,
+          "probability": 0.3382870594069215,
+          "calls": 2,
+          "gain": 5000005.0,
+          "effort": 0.627754
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.9426981667140988,
+          "probability": 0.3291574503592091,
+          "calls": 4,
+          "gain": 10999978.0,
+          "effort": 1.9839482
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9681105161857786,
+          "probability": 0.6792988964889802,
+          "calls": 7,
+          "gain": 18.0,
+          "effort": 0.20123172999999997
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.3688304268104,
+          "probability": 0.32070110351101977,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.0662873
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 16,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9684312191856363,
+          "probability": 0.3347803869989871,
+          "calls": 4,
+          "gain": 1999994.0,
+          "effort": 0.468037173
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9730641663332193,
+          "probability": 0.33606303533914084,
+          "calls": 5,
+          "gain": 10999999.0,
+          "effort": 3.3244298999999997
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.9481179262811948,
+          "probability": 0.32915657766187206,
+          "calls": 3,
+          "gain": 3999995.0,
+          "effort": 2.20209
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9776773613300449,
+          "probability": 0.7040385336212887,
+          "calls": 6,
+          "gain": 10.0,
+          "effort": 0.12184476999999999
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.31717693277433084,
+          "probability": 0.2959614663787114,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 17,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9779018534299453,
+          "probability": 0.3466117243350138,
+          "calls": 4,
+          "gain": 2999999.0,
+          "effort": 0.113283044
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9114032927523588,
+          "probability": 0.3275751069705467,
+          "calls": 3,
+          "gain": 3000003.0,
+          "effort": 7.895592
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.9052485039513517,
+          "probability": 0.3258131686944395,
+          "calls": 6,
+          "gain": 4999996.0,
+          "effort": 7.132348
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9843741529310315,
+          "probability": 0.708705647075948,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 0.675511992
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.3093534905165891,
+          "probability": 0.29129435292405204,
+          "calls": 2,
+          "gain": 4.0,
+          "effort": 0.17664819999999998
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 18,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9845312974009617,
+          "probability": 0.3579251967516069,
+          "calls": 6,
+          "gain": 4999939.0,
+          "effort": 0.369959424
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8408262142523174,
+          "probability": 0.3154122452648426,
+          "calls": 3,
+          "gain": 3999983.0,
+          "effort": 4.8978904000000005
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8788552634749647,
+          "probability": 0.3266625579835505,
+          "calls": 3,
+          "gain": 9000000.0,
+          "effort": 0.7684324
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9890619070517219,
+          "probability": 0.7085239018600838,
+          "calls": 4,
+          "gain": 6.0,
+          "effort": 0.41794038
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.31121491563799264,
+          "probability": 0.29147609813991615,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.1049285
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 19,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9891719081806731,
+          "probability": 0.35935750416385664,
+          "calls": 5,
+          "gain": 6999984.0,
+          "effort": 6.322182891
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8355497714865663,
+          "probability": 0.3139015106451919,
+          "calls": 1,
+          "gain": 3999998.0,
+          "effort": 0.182774
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8789417944315556,
+          "probability": 0.32674098519095146,
+          "calls": 5,
+          "gain": 14999996.0,
+          "effort": 7.2247590000000015
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9923433349362052,
+          "probability": 0.6926208291376359,
+          "calls": 7,
+          "gain": 11.0,
+          "effort": 1.35475609
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.34725633641552045,
+          "probability": 0.30737917086236416,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 20,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9924203357264711,
+          "probability": 0.3635718190650362,
+          "calls": 6,
+          "gain": 19999950.0,
+          "effort": 2.57162832
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8210956793268817,
+          "probability": 0.31231614504593963,
+          "calls": 1,
+          "gain": 2999997.0,
+          "effort": 0.446746
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8605240350025007,
+          "probability": 0.3241120358890242,
+          "calls": 3,
+          "gain": 2000005.0,
+          "effort": 1.149292
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9946403344553436,
+          "probability": 0.7135337655473781,
+          "calls": 4,
+          "gain": 2.0,
+          "effort": 0.027287060000000002
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.3022927966077237,
+          "probability": 0.286466234452622,
+          "calls": 4,
+          "gain": 1.0,
+          "effort": 7.71633551
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 21,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9946942350085297,
+          "probability": 0.36767345475545515,
+          "calls": 6,
+          "gain": 6999990.0,
+          "effort": 0.49301531400000004
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8040384388313173,
+          "probability": 0.3099786508468738,
+          "calls": 2,
+          "gain": 2000011.0,
+          "effort": 0.444210726
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8449133152070791,
+          "probability": 0.322347894397671,
+          "calls": 4,
+          "gain": 8999939.0,
+          "effort": 1.493569
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9962482341187404,
+          "probability": 0.7295375793824945,
+          "calls": 4,
+          "gain": 0.0,
+          "effort": 0.002541087
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.2697581384901166,
+          "probability": 0.2704624206175054,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.24587330000000002
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 22,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9962859645059707,
+          "probability": 0.3739538537216037,
+          "calls": 6,
+          "gain": 5999992.0,
+          "effort": 0.04885230300000001
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.780624952576427,
+          "probability": 0.3074369418366591,
+          "calls": 4,
+          "gain": 14999978.0,
+          "effort": 4.157218
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8168476422755723,
+          "probability": 0.3186092044417372,
+          "calls": 4,
+          "gain": 1000012.0,
+          "effort": 1.2340127
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9973737638831182,
+          "probability": 0.7546747976217859,
+          "calls": 2,
+          "gain": 6.0,
+          "effort": 0.02006505
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.22139777582635914,
+          "probability": 0.24532520237821404,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 7.27377
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 23,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9974001751541794,
+          "probability": 0.3787546292898092,
+          "calls": 3,
+          "gain": 3999983.0,
+          "effort": 0.31023437
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7616085102316053,
+          "probability": 0.3049750750624104,
+          "calls": 4,
+          "gain": 8999985.0,
+          "effort": 2.1641685
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7977068425593314,
+          "probability": 0.3162702956477804,
+          "calls": 4,
+          "gain": 3999986.0,
+          "effort": 0.36060121
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9981616347181828,
+          "probability": 0.7704367711387995,
+          "calls": 7,
+          "gain": 0.0,
+          "effort": 0.38860054
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.19289670538176362,
+          "probability": 0.22956322886120048,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 24,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9981801226079257,
+          "probability": 0.3795624317753359,
+          "calls": 4,
+          "gain": 3000013.0,
+          "effort": 1.575116749
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7619076079466416,
+          "probability": 0.305498976117714,
+          "calls": 3,
+          "gain": 4999977.0,
+          "effort": 0.8654221
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7920212690958586,
+          "probability": 0.3149385921069501,
+          "calls": 2,
+          "gain": 1999994.0,
+          "effort": 0.82981
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.998713144302728,
+          "probability": 0.7771832170914578,
+          "calls": 7,
+          "gain": 2.0,
+          "effort": 1.445837123
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.181130796416607,
+          "probability": 0.22281678290854232,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 3.8625654
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 25,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.998726085825548,
+          "probability": 0.38598057595391744,
+          "calls": 4,
+          "gain": 3999975.0,
+          "effort": 0.00476532
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7383974039535139,
+          "probability": 0.3027479756564658,
+          "calls": 4,
+          "gain": 12000032.0,
+          "effort": 5.16643089
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7650564824115178,
+          "probability": 0.31127144838961684,
+          "calls": 5,
+          "gain": 8999994.0,
+          "effort": 4.16947
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9990992010119095,
+          "probability": 0.7819779572761002,
+          "calls": 4,
+          "gain": 6.0,
+          "effort": 0.76604289
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.17290255107102132,
+          "probability": 0.21802204272389977,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 1.27394
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 26,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9991082600778836,
+          "probability": 0.39189100776401475,
+          "calls": 2,
+          "gain": 2999997.0,
+          "effort": 0.2691128
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7283123739619307,
+          "probability": 0.30374298902271435,
+          "calls": 3,
+          "gain": 9999965.0,
+          "effort": 1.423023
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7302263101139128,
+          "probability": 0.3043660032132709,
+          "calls": 5,
+          "gain": 2999994.0,
+          "effort": 2.59551073
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9993694407083367,
+          "probability": 0.7710154569791675,
+          "calls": 6,
+          "gain": 0.0,
+          "effort": 1.70710957
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.19210170090426348,
+          "probability": 0.22898454302083246,
+          "calls": 2,
+          "gain": 5.0,
+          "effort": 1.4795770000000001
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 27,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9993757820545184,
+          "probability": 0.40380539505812346,
+          "calls": 5,
+          "gain": 21999985.0,
+          "effort": 3.6049513230000003
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.670583697512582,
+          "probability": 0.2928876129003828,
+          "calls": 6,
+          "gain": 6000022.0,
+          "effort": 9.279987400000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7014697224654312,
+          "probability": 0.3033069920414938,
+          "calls": 3,
+          "gain": 6999987.0,
+          "effort": 1.984061
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9995586084958357,
+          "probability": 0.7614570377588369,
+          "calls": 4,
+          "gain": 0.0,
+          "effort": 0.26952559
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.2093587378310693,
+          "probability": 0.2385429622411631,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 28,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9995630474381627,
+          "probability": 0.41560076020212877,
+          "calls": 2,
+          "gain": 3999994.0,
+          "effort": 0.1574287
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6063403030541578,
+          "probability": 0.27833195837835206,
+          "calls": 5,
+          "gain": 6000009.0,
+          "effort": 6.669410300000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6857914215728854,
+          "probability": 0.3060672814195191,
+          "calls": 6,
+          "gain": 13999991.0,
+          "effort": 2.4795401189999997
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9996910259470848,
+          "probability": 0.7370505547619,
+          "calls": 5,
+          "gain": 0.0,
+          "effort": 2.17749727
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.25570827443744826,
+          "probability": 0.2629494452381001,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 29,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9996941332067137,
+          "probability": 0.4226337319092307,
+          "calls": 1,
+          "gain": 2000000.0,
+          "effort": 0.00113157
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5664575880344029,
+          "probability": 0.26836860578897337,
+          "calls": 5,
+          "gain": 7999992.0,
+          "effort": 1.0185164
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6805597997261379,
+          "probability": 0.3089976623017959,
+          "calls": 5,
+          "gain": 14999929.0,
+          "effort": 2.65168
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9997837181629594,
+          "probability": 0.7251236887506266,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 0.136487503
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.2796862314223829,
+          "probability": 0.27487631124937334,
+          "calls": 4,
+          "gain": 0.0,
+          "effort": 1.43515808
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 30,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9997858932446995,
+          "probability": 0.4315781518663397,
+          "calls": 6,
+          "gain": 15999926.0,
+          "effort": 0.384567501
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5205156015484416,
+          "probability": 0.25664946449771625,
+          "calls": 2,
+          "gain": 1000001.0,
+          "effort": 0.12781389999999998
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6715415878056641,
+          "probability": 0.31177238363594406,
+          "calls": 2,
+          "gain": 17999997.0,
+          "effort": 1.39615
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9998486027140716,
+          "probability": 0.7167894401700174,
+          "calls": 7,
+          "gain": 0.0,
+          "effort": 0.45099494300000004
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.29699409606944116,
+          "probability": 0.28321055982998267,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.968805
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 31,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9998501252712895,
+          "probability": 0.44105004114039104,
+          "calls": 19,
+          "gain": 338000105.0,
+          "effort": 10.412530024999997
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5022698451587742,
+          "probability": 0.2547363330838365,
+          "calls": 7,
+          "gain": 164000102.0,
+          "effort": 1.23602949
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6344067953255834,
+          "probability": 0.30421362577577243,
+          "calls": 8,
+          "gain": 272000015.0,
+          "effort": 14.884288999999999
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.99989402189985,
+          "probability": 0.7110698864540121,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.00202929
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.309146458169822,
+          "probability": 0.28893011354598785,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 32,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9998950876899027,
+          "probability": 0.4479970010529204,
+          "calls": 8,
+          "gain": 62000054.0,
+          "effort": 3.29760439
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.4856610894999921,
+          "probability": 0.25188340383985647,
+          "calls": 2,
+          "gain": 19999986.0,
+          "effort": 3.05468
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6121423220374926,
+          "probability": 0.30011959510722325,
+          "calls": 5,
+          "gain": 91000078.0,
+          "effort": 8.052349
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999258153298949,
+          "probability": 0.6942000577500148,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 1.422497
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.3463222064103823,
+          "probability": 0.3057999422499852,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.00333736
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 33,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999265613829318,
+          "probability": 0.45686622195915555,
+          "calls": 5,
+          "gain": 14999985.0,
+          "effort": 2.711694662
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.45796685278664456,
+          "probability": 0.24537825329449214,
+          "calls": 11,
+          "gain": 103000041.0,
+          "effort": 21.928061200000002
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.5921890071358993,
+          "probability": 0.29775552474635236,
+          "calls": 2,
+          "gain": 11000008.0,
+          "effort": 5.402279999999999
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999480707309263,
+          "probability": 0.6829354818350015,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.3723452301787745,
+          "probability": 0.3170645181649986,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 34,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999485929680523,
+          "probability": 0.4473656308116454,
+          "calls": 4,
+          "gain": 20999956.0,
+          "effort": 10.224587999999999
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.48249493972516794,
+          "probability": 0.25036143362798585,
+          "calls": 2,
+          "gain": 1000012.0,
+          "effort": 0.1300178
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6188463307323069,
+          "probability": 0.3022729355603689,
+          "calls": 6,
+          "gain": 62000033.0,
+          "effort": 11.45493105
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999636495116484,
+          "probability": 0.6841458357700386,
+          "calls": 5,
+          "gain": 17.0,
+          "effort": 2.92361924
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.36950758630529973,
+          "probability": 0.3158541642299615,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.00226637
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 35,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999640150776365,
+          "probability": 0.42937938268037895,
+          "calls": 8,
+          "gain": 27000000.0,
+          "effort": 9.612850411999997
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5361938565791546,
+          "probability": 0.26115799545172547,
+          "calls": 4,
+          "gain": 7000139.0,
+          "effort": 1.2368835999999999
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6693650580434909,
+          "probability": 0.3094626218678955,
+          "calls": 3,
+          "gain": 18000040.0,
+          "effort": 5.294405
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999745546581538,
+          "probability": 0.7002742487692775,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.000355343
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.33271570378070975,
+          "probability": 0.29972575123072254,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 3.9553468
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 36,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999748105543456,
+          "probability": 0.42289044038744017,
+          "calls": 4,
+          "gain": 5000005.0,
+          "effort": 0.18282085299999998
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5416130930099283,
+          "probability": 0.2596069866149475,
+          "calls": 7,
+          "gain": 35000062.0,
+          "effort": 13.10694431
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7041348905312761,
+          "probability": 0.3175025729976123,
+          "calls": 6,
+          "gain": 24000011.0,
+          "effort": 2.78457314
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999821882607076,
+          "probability": 0.7193970592754962,
+          "calls": 1,
+          "gain": 8.0,
+          "effort": 0.0347829
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.29157342800957786,
+          "probability": 0.28060294072450376,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 37,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999823673880419,
+          "probability": 0.4209049856202051,
+          "calls": 8,
+          "gain": 17999992.0,
+          "effort": 0.19358989
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5374264433353643,
+          "probability": 0.25704706341862554,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7209180023488942,
+          "probability": 0.32204795096116934,
+          "calls": 3,
+          "gain": 12999984.0,
+          "effort": 0.9220798
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999875317824953,
+          "probability": 0.7257803317843802,
+          "calls": 5,
+          "gain": 0.0,
+          "effort": 1.8088766630000002
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.2784004021189526,
+          "probability": 0.27421966821561994,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.291866519
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 38,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999876571716293,
+          "probability": 0.4207268310617707,
+          "calls": 5,
+          "gain": 6999988.0,
+          "effort": 0.128586997
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5342859548123406,
+          "probability": 0.25583837457544245,
+          "calls": 2,
+          "gain": 4000008.0,
+          "effort": 0.02755854
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7252014891024534,
+          "probability": 0.3234347943627868,
+          "calls": 2,
+          "gain": 3999964.0,
+          "effort": 1.115268
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999912722477466,
+          "probability": 0.6684271619710002,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 0.19645961
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.40738872526020364,
+          "probability": 0.33157283802899995,
+          "calls": 6,
+          "gain": 18.0,
+          "effort": 0.03348984
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 39,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999913600201404,
+          "probability": 0.41844067543472085,
+          "calls": 3,
+          "gain": 2999971.0,
+          "effort": 1.54763792
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.536421664960332,
+          "probability": 0.255367496511166,
+          "calls": 3,
+          "gain": 2999989.0,
+          "effort": 1.2663765000000002
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7377546738150237,
+          "probability": 0.3261918280541132,
+          "calls": 6,
+          "gain": 3999979.0,
+          "effort": 0.6719113649999999
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999938905734227,
+          "probability": 0.6527327461222446,
+          "calls": 4,
+          "gain": 0.0,
+          "effort": 0.46750251500000006
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.4473513555173669,
+          "probability": 0.3472672538777553,
+          "calls": 2,
+          "gain": 2.0,
+          "effort": 4.327859
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 40,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999939520140984,
+          "probability": 0.421184712545049,
+          "calls": 3,
+          "gain": 1999994.0,
+          "effort": 0.08397529
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5303385124780176,
+          "probability": 0.2546823768807862,
+          "calls": 3,
+          "gain": 3000015.0,
+          "effort": 2.0718706
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7262385927840984,
+          "probability": 0.3241329105741648,
+          "calls": 4,
+          "gain": 1000000.0,
+          "effort": 3.2862020000000003
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999957234013959,
+          "probability": 0.6469446599623774,
+          "calls": 6,
+          "gain": 0.0,
+          "effort": 1.620575982
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.46266885179739314,
+          "probability": 0.35305534003762273,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 4.186891
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 41,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999957664098689,
+          "probability": 0.4238680650483437,
+          "calls": 2,
+          "gain": 1000018.0,
+          "effort": 0.00303477
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.523174615579041,
+          "probability": 0.2535461621204841,
+          "calls": 4,
+          "gain": 4000004.0,
+          "effort": 1.2553246
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.716453025848599,
+          "probability": 0.32258577283117223,
+          "calls": 1,
+          "gain": 999993.0,
+          "effort": 0.278006
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999970063809771,
+          "probability": 0.6270430546312941,
+          "calls": 9,
+          "gain": 0.0,
+          "effort": 2.113295619
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5179010060773025,
+          "probability": 0.37295694536870605,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.00821676
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 42,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999970364869082,
+          "probability": 0.4361934712312243,
+          "calls": 12,
+          "gain": 200000093.0,
+          "effort": 0.20012355
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5128510033509606,
+          "probability": 0.2561794207762022,
+          "calls": 5,
+          "gain": 191000161.0,
+          "effort": 5.540171699999999
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6520764509097685,
+          "probability": 0.30762710799257353,
+          "calls": 18,
+          "gain": 477000107.0,
+          "effort": 39.026096
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.999997904466684,
+          "probability": 0.6139523015569519,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.556563514073239,
+          "probability": 0.3860476984430482,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 43,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999979255408358,
+          "probability": 0.4175118045611843,
+          "calls": 5,
+          "gain": 35000040.0,
+          "effort": 15.010857450000001
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.5851234899131782,
+          "probability": 0.27195482403247645,
+          "calls": 8,
+          "gain": 92000066.0,
+          "effort": 12.5284936
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6950821673392292,
+          "probability": 0.31053337140633924,
+          "calls": 5,
+          "gain": 44000029.0,
+          "effort": 7.366619999999999
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9999985331266787,
+          "probability": 0.605169103135569,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5836272696703946,
+          "probability": 0.39483089686443107,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 44,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999985478785849,
+          "probability": 0.402550738769036,
+          "calls": 6,
+          "gain": 32999982.0,
+          "effort": 8.765069712
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6164842779592116,
+          "probability": 0.27373421702191986,
+          "calls": 8,
+          "gain": 51000006.0,
+          "effort": 19.091340350000003
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7652878645539993,
+          "probability": 0.3237150442090442,
+          "calls": 3,
+          "gain": 5000003.0,
+          "effort": 1.328476
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9187623313004183,
+          "probability": 0.5516740758505917,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.7085390887692762,
+          "probability": 0.4483259241494084,
+          "calls": 1,
+          "gain": 21.0,
+          "effort": 0.896569
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 45,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999989835150094,
+          "probability": 0.3972351527896177,
+          "calls": 6,
+          "gain": 8000009.0,
+          "effort": 0.123087467
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6326856316871357,
+          "probability": 0.2758128107191424,
+          "calls": 4,
+          "gain": 8999991.0,
+          "effort": 1.8048198000000002
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7873863243926758,
+          "probability": 0.32695203649124005,
+          "calls": 4,
+          "gain": 6000016.0,
+          "effort": 5.72677609
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.8347374692049013,
+          "probability": 0.5095075132258353,
+          "calls": 2,
+          "gain": 5.0,
+          "effort": 0.00991887
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.7959773621384933,
+          "probability": 0.4904924867741647,
+          "calls": 2,
+          "gain": 19.0,
+          "effort": 0.2603912
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 46,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999992884605065,
+          "probability": 0.393642929798395,
+          "calls": 7,
+          "gain": 7000020.0,
+          "effort": 1.2898819499999998
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6478389631823174,
+          "probability": 0.27849478068322314,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7988207905339191,
+          "probability": 0.32786228951838187,
+          "calls": 4,
+          "gain": 3999969.0,
+          "effort": 2.515998
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.8621546318545398,
+          "probability": 0.5011563697393305,
+          "calls": 4,
+          "gain": 24.0,
+          "effort": 0.44830504000000004
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.8571841534969453,
+          "probability": 0.49884363026066947,
+          "calls": 3,
+          "gain": 26.0,
+          "effort": 0.3005614
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 47,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999995019223544,
+          "probability": 0.38534620230864247,
+          "calls": 8,
+          "gain": 23000016.0,
+          "effort": 10.407176094
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6662165810911006,
+          "probability": 0.2789763631124771,
+          "calls": 7,
+          "gain": 29000031.0,
+          "effort": 14.43356987
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8441415398137986,
+          "probability": 0.3356774345788804,
+          "calls": 2,
+          "gain": 3999995.0,
+          "effort": 5.413333
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.881054563036123,
+          "probability": 0.4957386961978638,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.00557531
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.9000289074478616,
+          "probability": 0.5042613038021363,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 48,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999996513456479,
+          "probability": 0.38561835296599734,
+          "calls": 3,
+          "gain": 8999986.0,
+          "effort": 0.210921347
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6760031488604558,
+          "probability": 0.2822790861135749,
+          "calls": 2,
+          "gain": 8999998.0,
+          "effort": 1.0229650000000001
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8322131943810278,
+          "probability": 0.33210256092042784,
+          "calls": 6,
+          "gain": 19999987.0,
+          "effort": 11.120702600000001
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9167381941252861,
+          "probability": 0.5175970112647904,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 0.186449
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.8394778120165771,
+          "probability": 0.4824029887352096,
+          "calls": 4,
+          "gain": 23.0,
+          "effort": 9.559459
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 49,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999997559419536,
+          "probability": 0.38605500752370436,
+          "calls": 3,
+          "gain": 4999976.0,
+          "effort": 0.15076662300000002
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.6799271436337027,
+          "probability": 0.2838275219753539,
+          "calls": 4,
+          "gain": 6000008.0,
+          "effort": 1.053073
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8248602276152295,
+          "probability": 0.3301174705009418,
+          "calls": 2,
+          "gain": 9999984.0,
+          "effort": 0.4481906
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9417167358877003,
+          "probability": 0.5486115206092074,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 0.00522247
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.7376279846560145,
+          "probability": 0.45138847939079263,
+          "calls": 6,
+          "gain": 12.0,
+          "effort": 9.733685300000001
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 50,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999998291593675,
+          "probability": 0.3752348053267587,
+          "calls": 6,
+          "gain": 37000006.0,
+          "effort": 11.393573346999998
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7293333292134669,
+          "probability": 0.29171573297235914,
+          "calls": 3,
+          "gain": 6000029.0,
+          "effort": 0.30080901000000004
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.863286633162889,
+          "probability": 0.33304946170088223,
+          "calls": 2,
+          "gain": 3999978.0,
+          "effort": 1.773231
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9592017151213901,
+          "probability": 0.5672787986604003,
+          "calls": 4,
+          "gain": 6.0,
+          "effort": 1.450912872
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.6829900006101852,
+          "probability": 0.4327212013395997,
+          "calls": 3,
+          "gain": 14.0,
+          "effort": 4.235612349999999
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 51,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999998804115571,
+          "probability": 0.36825670495094753,
+          "calls": 2,
+          "gain": 1999999.0,
+          "effort": 0.000512922
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7631802624215756,
+          "probability": 0.2968342587535811,
+          "calls": 2,
+          "gain": 2999997.0,
+          "effort": 0.31092780000000003
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8894270483074451,
+          "probability": 0.3349090362954713,
+          "calls": 6,
+          "gain": 12999994.0,
+          "effort": 1.7009656999999998
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9714412005849731,
+          "probability": 0.5835644545274675,
+          "calls": 5,
+          "gain": 5.0,
+          "effort": 0.58933534
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.6356929739634882,
+          "probability": 0.4164355454725325,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 0.36026325000000003
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 52,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999999162880899,
+          "probability": 0.3644940741811401,
+          "calls": 7,
+          "gain": 6999981.0,
+          "effort": 0.143912976
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.7815194667461243,
+          "probability": 0.29942460285437,
+          "calls": 1,
+          "gain": 2000001.0,
+          "effort": 0.191946
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.9045998687394647,
+          "probability": 0.3360813229644899,
+          "calls": 2,
+          "gain": 9000007.0,
+          "effort": 0.682031
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9800088404094811,
+          "probability": 0.592980463262287,
+          "calls": 5,
+          "gain": 0.0,
+          "effort": 0.819499957
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.610332219232996,
+          "probability": 0.40701953673771285,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 2.45452356
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 53,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9999999414016629,
+          "probability": 0.36317194105317113,
+          "calls": 16,
+          "gain": 241000037.0,
+          "effort": 11.08080369
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8413717223521845,
+          "probability": 0.3161378346823426,
+          "calls": 11,
+          "gain": 305000281.0,
+          "effort": 12.691194400000002
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8567252074623586,
+          "probability": 0.32069022426448635,
+          "calls": 8,
+          "gain": 189000035.0,
+          "effort": 15.126610999999999
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9860061882866367,
+          "probability": 0.5996908695426318,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5925796909216513,
+          "probability": 0.40030913045736827,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 54,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9385916463506117,
+          "probability": 0.352115493650747,
+          "calls": 8,
+          "gain": 65000011.0,
+          "effort": 15.091314184999998
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.8889602056465291,
+          "probability": 0.3370213506487347,
+          "calls": 4,
+          "gain": 42000028.0,
+          "effort": 1.5366317
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.8029487705272811,
+          "probability": 0.3108631557005183,
+          "calls": 6,
+          "gain": 73999894.0,
+          "effort": 12.7574
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9902043318006457,
+          "probability": 0.6044479299060264,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5801529211037101,
+          "probability": 0.39555207009397375,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 55,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.8954664059587237,
+          "probability": 0.34413314664643513,
+          "calls": 3,
+          "gain": 23000013.0,
+          "effort": 5.1274513
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9222721439525703,
+          "probability": 0.35243909058237705,
+          "calls": 6,
+          "gain": 15000012.0,
+          "effort": 3.3997221300000002
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7640980914704452,
+          "probability": 0.3034277627711879,
+          "calls": 5,
+          "gain": 21000067.0,
+          "effort": 6.2238972100000005
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.993143032260452,
+          "probability": 0.5993682908512425,
+          "calls": 3,
+          "gain": 4.0,
+          "effort": 1.3228265
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5978959671401739,
+          "probability": 0.40063170914875756,
+          "calls": 1,
+          "gain": 2.0,
+          "effort": 0.00664194
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 56,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.8966634121091572,
+          "probability": 0.34234391786177537,
+          "calls": 5,
+          "gain": 6000001.0,
+          "effort": 0.244020839
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9455905007667991,
+          "probability": 0.35738644678396153,
+          "calls": 5,
+          "gain": 24000058.0,
+          "effort": 7.04609052
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7598132746687997,
+          "probability": 0.3002696353542631,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.38918639
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9952001225823164,
+          "probability": 0.6093155985278523,
+          "calls": 5,
+          "gain": 9.0,
+          "effort": 0.346678549
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5679958611399737,
+          "probability": 0.39068440147214767,
+          "calls": 1,
+          "gain": 11.0,
+          "effort": 3.55607
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 57,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.911813958701156,
+          "probability": 0.3434885239635947,
+          "calls": 5,
+          "gain": 11999962.0,
+          "effort": 0.24178296
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9619133505367592,
+          "probability": 0.3586984322623594,
+          "calls": 3,
+          "gain": 5000007.0,
+          "effort": 1.5722802
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7613650714135587,
+          "probability": 0.29781304377404577,
+          "calls": 4,
+          "gain": 6000005.0,
+          "effort": 1.11190061
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9966400858076214,
+          "probability": 0.6341581803549412,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.4960115255863922,
+          "probability": 0.3658418196450588,
+          "calls": 6,
+          "gain": 0.0,
+          "effort": 9.21822255
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 58,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9106281484612058,
+          "probability": 0.3465962383068628,
+          "calls": 6,
+          "gain": 26999960.0,
+          "effort": 5.127117882
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9733393453757313,
+          "probability": 0.3658738309433209,
+          "calls": 5,
+          "gain": 12000023.0,
+          "effort": 1.57206376
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.718481809751952,
+          "probability": 0.28752993074981625,
+          "calls": 4,
+          "gain": 21000009.0,
+          "effort": 15.384408
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.997648060065335,
+          "probability": 0.6552684005842727,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.00818804
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.43970808556164465,
+          "probability": 0.3447315994157273,
+          "calls": 2,
+          "gain": 4.0,
+          "effort": 3.6849692999999997
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 59,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.916823010101491,
+          "probability": 0.3504661773289521,
+          "calls": 8,
+          "gain": 12999982.0,
+          "effort": 0.30054682
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9813375417630119,
+          "probability": 0.37043643583513786,
+          "calls": 1,
+          "gain": 1999999.0,
+          "effort": 0.0337535
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6862639468584376,
+          "probability": 0.27909738683591007,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.394152
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9983536420457344,
+          "probability": 0.6587856910803486,
+          "calls": 3,
+          "gain": 0.0,
+          "effort": 1.448879842
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.430965194112051,
+          "probability": 0.34121430891965154,
+          "calls": 5,
+          "gain": 0.0,
+          "effort": 0.7661927799999999
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 60,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9197039850820963,
+          "probability": 0.3533128367428408,
+          "calls": 5,
+          "gain": 4999963.0,
+          "effort": 0.03246212
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9869362792341083,
+          "probability": 0.3742672741886987,
+          "calls": 2,
+          "gain": 7999990.0,
+          "effort": 0.18945469
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.660159033473657,
+          "probability": 0.2724198890684605,
+          "calls": 2,
+          "gain": 5999972.0,
+          "effort": 1.0042499999999999
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9988475494320139,
+          "probability": 0.6505194251241686,
+          "calls": 9,
+          "gain": 0.0,
+          "effort": 1.085532388
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.4526508048093112,
+          "probability": 0.3494805748758314,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 61,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9172104974968545,
+          "probability": 0.3527381004735488,
+          "calls": 1,
+          "gain": 1000007.0,
+          "effort": 0.00318917
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9908553954638757,
+          "probability": 0.3757074206148717,
+          "calls": 8,
+          "gain": 20999974.0,
+          "effort": 1.5637492660000003
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.65691722413312,
+          "probability": 0.2715544789115795,
+          "calls": 4,
+          "gain": 39999964.0,
+          "effort": 1.747752
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9991932846024096,
+          "probability": 0.6300116364388437,
+          "calls": 4,
+          "gain": 5.0,
+          "effort": 2.95784381
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5089898810593932,
+          "probability": 0.3699883635611564,
+          "calls": 1,
+          "gain": 1.0,
+          "effort": 0.010883
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 62,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9185881764188173,
+          "probability": 0.35286077963697826,
+          "calls": 2,
+          "gain": 3999995.0,
+          "effort": 0.01232518
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.993598776824713,
+          "probability": 0.37623098273520317,
+          "calls": 3,
+          "gain": 2000012.0,
+          "effort": 0.103815512
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6555476989758386,
+          "probability": 0.27090823762781857,
+          "calls": 4,
+          "gain": 14999985.0,
+          "effort": 1.9632109999999998
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9994352992216866,
+          "probability": 0.6319493916017348,
+          "calls": 7,
+          "gain": 4.0,
+          "effort": 1.8902292649999999
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5036179084713548,
+          "probability": 0.3680506083982652,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 7.29908
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 63,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9428339792202496,
+          "probability": 0.3557026616302745,
+          "calls": 3,
+          "gain": 1999971.0,
+          "effort": 0.241058827
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.995519143777299,
+          "probability": 0.3718538709557615,
+          "calls": 4,
+          "gain": 8000002.0,
+          "effort": 2.985886
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6712429014393684,
+          "probability": 0.27244346741396397,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9996047094551805,
+          "probability": 0.6149857431926523,
+          "calls": 6,
+          "gain": 0.0,
+          "effort": 3.550398768
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5532222923303596,
+          "probability": 0.3850142568073477,
+          "calls": 5,
+          "gain": 0.0,
+          "effort": 1.05245795
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 64,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9542957435051015,
+          "probability": 0.3553351758124364,
+          "calls": 10,
+          "gain": 128000104.0,
+          "effort": 0.15679902
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9968634006441093,
+          "probability": 0.3682116265435404,
+          "calls": 10,
+          "gain": 247000156.0,
+          "effort": 7.2142004
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6935234956830632,
+          "probability": 0.27645319764402326,
+          "calls": 13,
+          "gain": 371000088.0,
+          "effort": 18.346397999999997
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9997232966186262,
+          "probability": 0.6124061432989448,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5611062284643685,
+          "probability": 0.3875938567010552,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 3.42512924
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 65,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9680070204535709,
+          "probability": 0.3661856871535486,
+          "calls": 6,
+          "gain": 29999978.0,
+          "effort": 0.15978702
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9312763337087947,
+          "probability": 0.35482054301394206,
+          "calls": 5,
+          "gain": 37000054.0,
+          "effort": 8.88535619
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.6862139378093591,
+          "probability": 0.27899376983250934,
+          "calls": 6,
+          "gain": 72000062.0,
+          "effort": 8.960742
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9998063076330383,
+          "probability": 0.61061331977807,
+          "calls": 1,
+          "gain": 0.0,
+          "effort": 0.000475642
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.566633530744211,
+          "probability": 0.38938668022193,
+          "calls": 0,
+          "gain": 0.0,
+          "effort": 0.0
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "event": "adaptive_weights",
+      "generation": 66,
+      "operators": {
+        "repair_window_8": {
+          "context": "repair",
+          "weight": 0.9776049143174996,
+          "probability": 0.3633901220442197,
+          "calls": 4,
+          "gain": 14000023.0,
+          "effort": 5.002292401999999
+        },
+        "repair_window_16": {
+          "context": "repair",
+          "weight": 0.9406263999453224,
+          "probability": 0.35216637265574496,
+          "calls": 3,
+          "gain": 26000050.0,
+          "effort": 1.156572
+        },
+        "repair_employees_1": {
+          "context": "repair",
+          "weight": 0.7175021179286795,
+          "probability": 0.28444350530003537,
+          "calls": 7,
+          "gain": 18999998.0,
+          "effort": 2.845274
+        },
+        "improve_window_16": {
+          "context": "improve",
+          "weight": 0.9998644153431269,
+          "probability": 0.6065254627295652,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 0.989656132
+        },
+        "improve_window_24": {
+          "context": "improve",
+          "weight": 0.5793089750014468,
+          "probability": 0.3934745372704348,
+          "calls": 2,
+          "gain": 0.0,
+          "effort": 1.24394012
+        }
+      }
+    }
+  ],
+  "cost_statistics": [
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 0,
+      "size": 18,
+      "feasible_count": 0,
+      "total_min": 43000382,
+      "total_mean": 65000361.44444445,
+      "total_median": 64000368.0,
+      "total_max": 83000347,
+      "total_stdev": 11215060.538826674,
+      "under_coverage_mean": 30722579.333333332,
+      "over_coverage_mean": 4.333333333333333,
+      "coverage_violations_mean": 34.27777777777778,
+      "quasi_hard_cells_mean": 24.055555555555557
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 1,
+      "size": 18,
+      "feasible_count": 1,
+      "total_min": 339,
+      "total_mean": 29444798.611111112,
+      "total_median": 32500332.0,
+      "total_max": 53000362,
+      "total_stdev": 15305138.457729284,
+      "under_coverage_mean": 14167017.722222222,
+      "over_coverage_mean": 3.111111111111111,
+      "coverage_violations_mean": 15.277777777777779,
+      "quasi_hard_cells_mean": 12.944444444444445
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 2,
+      "size": 18,
+      "feasible_count": 1,
+      "total_min": 339,
+      "total_mean": 11833674.333333334,
+      "total_median": 13000328.0,
+      "total_max": 21000330,
+      "total_stdev": 6344287.684396063,
+      "under_coverage_mean": 5944782.666666667,
+      "over_coverage_mean": 2.7777777777777777,
+      "coverage_violations_mean": 5.888888888888889,
+      "quasi_hard_cells_mean": 5.833333333333333
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 3,
+      "size": 18,
+      "feasible_count": 5,
+      "total_min": 333,
+      "total_mean": 3778117.777777778,
+      "total_median": 4500346.5,
+      "total_max": 7000349,
+      "total_stdev": 2346524.180244274,
+      "under_coverage_mean": 833669.6111111111,
+      "over_coverage_mean": 3.7222222222222223,
+      "coverage_violations_mean": 2.9444444444444446,
+      "quasi_hard_cells_mean": 0.8333333333333334
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 4,
+      "size": 18,
+      "feasible_count": 12,
+      "total_min": 317,
+      "total_mean": 1611446.888888889,
+      "total_median": 1000338.5,
+      "total_max": 4000335,
+      "total_stdev": 1704206.082147634,
+      "under_coverage_mean": 833664.3888888889,
+      "over_coverage_mean": 4.722222222222222,
+      "coverage_violations_mean": 0.7777777777777778,
+      "quasi_hard_cells_mean": 0.8333333333333334
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 5,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 317,
+      "total_mean": 278109.44444444444,
+      "total_median": 333.5,
+      "total_max": 2000333,
+      "total_stdev": 650260.6505482775,
+      "under_coverage_mean": 278108.05555555556,
+      "over_coverage_mean": 1.3888888888888888,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.2777777777777778
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 6,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 302,
+      "total_mean": 327.6666666666667,
+      "total_median": 332.0,
+      "total_max": 345,
+      "total_stdev": 11.254628677422755,
+      "under_coverage_mean": 327.1111111111111,
+      "over_coverage_mean": 0.5555555555555556,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 7,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 294,
+      "total_mean": 316.55555555555554,
+      "total_median": 317.5,
+      "total_max": 332,
+      "total_stdev": 10.122703976827,
+      "under_coverage_mean": 316.55555555555554,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 8,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 294,
+      "total_mean": 309.94444444444446,
+      "total_median": 310.0,
+      "total_max": 318,
+      "total_stdev": 5.976548820386991,
+      "under_coverage_mean": 309.94444444444446,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 9,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 289,
+      "total_mean": 305.8888888888889,
+      "total_median": 308.5,
+      "total_max": 316,
+      "total_stdev": 7.563721077830004,
+      "under_coverage_mean": 305.55555555555554,
+      "over_coverage_mean": 0.3333333333333333,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 10,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 289,
+      "total_mean": 303.22222222222223,
+      "total_median": 305.0,
+      "total_max": 312,
+      "total_stdev": 6.6879290562720835,
+      "under_coverage_mean": 303.22222222222223,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 11,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 278,
+      "total_mean": 299.22222222222223,
+      "total_median": 302.0,
+      "total_max": 309,
+      "total_stdev": 8.209449538695944,
+      "under_coverage_mean": 299.0,
+      "over_coverage_mean": 0.2222222222222222,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 12,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 278,
+      "total_mean": 294.72222222222223,
+      "total_median": 295.5,
+      "total_max": 305,
+      "total_stdev": 7.9638457736305295,
+      "under_coverage_mean": 294.72222222222223,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 13,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 278,
+      "total_mean": 292.6666666666667,
+      "total_median": 294.0,
+      "total_max": 302,
+      "total_stdev": 6.574360974438673,
+      "under_coverage_mean": 292.6666666666667,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 14,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 278,
+      "total_mean": 287.6111111111111,
+      "total_median": 290.0,
+      "total_max": 294,
+      "total_stdev": 5.98274267176378,
+      "under_coverage_mean": 287.6111111111111,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 15,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 278,
+      "total_mean": 282.6666666666667,
+      "total_median": 280.5,
+      "total_max": 289,
+      "total_stdev": 4.8876260995383936,
+      "under_coverage_mean": 282.6666666666667,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 16,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 278,
+      "total_mean": 280.44444444444446,
+      "total_median": 278.0,
+      "total_max": 288,
+      "total_stdev": 3.5311663515712675,
+      "under_coverage_mean": 280.1666666666667,
+      "over_coverage_mean": 0.2777777777777778,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 17,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 276,
+      "total_mean": 278.1666666666667,
+      "total_median": 278.0,
+      "total_max": 280,
+      "total_stdev": 0.8333333333333334,
+      "under_coverage_mean": 278.1666666666667,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 18,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 276,
+      "total_mean": 277.8333333333333,
+      "total_median": 278.0,
+      "total_max": 278,
+      "total_stdev": 0.5,
+      "under_coverage_mean": 277.8333333333333,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 19,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 276,
+      "total_mean": 277.6111111111111,
+      "total_median": 278.0,
+      "total_max": 278,
+      "total_stdev": 0.6781419786518724,
+      "under_coverage_mean": 277.6111111111111,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 20,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 277.27777777777777,
+      "total_median": 278.0,
+      "total_max": 278,
+      "total_stdev": 1.0957268290731121,
+      "under_coverage_mean": 277.27777777777777,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 21,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 276.6666666666667,
+      "total_median": 277.0,
+      "total_max": 278,
+      "total_stdev": 1.4142135623730951,
+      "under_coverage_mean": 276.6666666666667,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 22,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 276.0,
+      "total_median": 276.0,
+      "total_max": 278,
+      "total_stdev": 1.563471919941143,
+      "under_coverage_mean": 276.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 23,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 275.5,
+      "total_median": 276.0,
+      "total_max": 277,
+      "total_stdev": 1.2583057392117916,
+      "under_coverage_mean": 275.5,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 24,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.8888888888889,
+      "total_median": 274.0,
+      "total_max": 277,
+      "total_stdev": 1.048220125784067,
+      "under_coverage_mean": 274.8888888888889,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 25,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.3888888888889,
+      "total_median": 274.0,
+      "total_max": 276,
+      "total_stdev": 0.7556372504853024,
+      "under_coverage_mean": 274.3888888888889,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 26,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.05555555555554,
+      "total_median": 274.0,
+      "total_max": 275,
+      "total_stdev": 0.2290614236454256,
+      "under_coverage_mean": 274.05555555555554,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 27,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 28,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 29,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 30,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 31,
+      "size": 18,
+      "feasible_count": 3,
+      "total_min": 274,
+      "total_mean": 29000352.0,
+      "total_median": 32500380.5,
+      "total_max": 58000391,
+      "total_stdev": 22437596.462222673,
+      "under_coverage_mean": 12055899.166666666,
+      "over_coverage_mean": 8.38888888888889,
+      "coverage_violations_mean": 16.944444444444443,
+      "quasi_hard_cells_mean": 10.444444444444445
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 32,
+      "size": 18,
+      "feasible_count": 6,
+      "total_min": 274,
+      "total_mean": 6611428.277777778,
+      "total_median": 5500306.5,
+      "total_max": 18000371,
+      "total_stdev": 6404352.40951628,
+      "under_coverage_mean": 3166980.277777778,
+      "over_coverage_mean": 3.5555555555555554,
+      "coverage_violations_mean": 3.4444444444444446,
+      "quasi_hard_cells_mean": 3.111111111111111
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 33,
+      "size": 18,
+      "feasible_count": 11,
+      "total_min": 274,
+      "total_mean": 1555859.2777777778,
+      "total_median": 500318.5,
+      "total_max": 6000292,
+      "total_stdev": 1949996.4674323502,
+      "under_coverage_mean": 833632.7777777778,
+      "over_coverage_mean": 4.277777777777778,
+      "coverage_violations_mean": 0.7222222222222222,
+      "quasi_hard_cells_mean": 0.8333333333333334
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 34,
+      "size": 18,
+      "feasible_count": 17,
+      "total_min": 274,
+      "total_mean": 222527.72222222222,
+      "total_median": 312.5,
+      "total_max": 2000280,
+      "total_stdev": 532869.4404095836,
+      "under_coverage_mean": 166968.11111111112,
+      "over_coverage_mean": 4.055555555555555,
+      "coverage_violations_mean": 0.05555555555555555,
+      "quasi_hard_cells_mean": 0.16666666666666666
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 35,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 293.05555555555554,
+      "total_median": 277.0,
+      "total_max": 330,
+      "total_stdev": 21.18561415002124,
+      "under_coverage_mean": 291.72222222222223,
+      "over_coverage_mean": 1.3333333333333333,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 36,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 285.44444444444446,
+      "total_median": 274.0,
+      "total_max": 314,
+      "total_stdev": 16.320478690631536,
+      "under_coverage_mean": 284.77777777777777,
+      "over_coverage_mean": 0.6666666666666666,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 37,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 277.6666666666667,
+      "total_median": 274.0,
+      "total_max": 309,
+      "total_stdev": 8.406346808612328,
+      "under_coverage_mean": 277.3888888888889,
+      "over_coverage_mean": 0.2777777777777778,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 38,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 39,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 40,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 41,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 42,
+      "size": 18,
+      "feasible_count": 3,
+      "total_min": 274,
+      "total_mean": 30889247.111111112,
+      "total_median": 36000366.0,
+      "total_max": 50000355,
+      "total_stdev": 15426869.183858596,
+      "under_coverage_mean": 12889242.222222222,
+      "over_coverage_mean": 4.888888888888889,
+      "coverage_violations_mean": 18.0,
+      "quasi_hard_cells_mean": 11.833333333333334
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 43,
+      "size": 18,
+      "feasible_count": 7,
+      "total_min": 274,
+      "total_mean": 7944774.333333333,
+      "total_median": 6500338.5,
+      "total_max": 17000376,
+      "total_stdev": 6867600.665620668,
+      "under_coverage_mean": 3555881.8333333335,
+      "over_coverage_mean": 3.611111111111111,
+      "coverage_violations_mean": 4.388888888888889,
+      "quasi_hard_cells_mean": 3.5555555555555554
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 44,
+      "size": 18,
+      "feasible_count": 11,
+      "total_min": 274,
+      "total_mean": 1555868.611111111,
+      "total_median": 1000277.0,
+      "total_max": 8000276,
+      "total_stdev": 2087588.3926218187,
+      "under_coverage_mean": 722533.6666666666,
+      "over_coverage_mean": 1.6111111111111112,
+      "coverage_violations_mean": 0.8333333333333334,
+      "quasi_hard_cells_mean": 0.7222222222222222
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 45,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 278082.3333333333,
+      "total_median": 316.5,
+      "total_max": 1000319,
+      "total_stdev": 447893.3133495322,
+      "under_coverage_mean": 278081.3888888889,
+      "over_coverage_mean": 0.9444444444444444,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.2777777777777778
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 46,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 303.3888888888889,
+      "total_median": 307.5,
+      "total_max": 317,
+      "total_stdev": 10.9754214745134,
+      "under_coverage_mean": 303.0,
+      "over_coverage_mean": 0.3888888888888889,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 47,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 299.3888888888889,
+      "total_median": 302.0,
+      "total_max": 309,
+      "total_stdev": 9.105180996973884,
+      "under_coverage_mean": 298.72222222222223,
+      "over_coverage_mean": 0.6666666666666666,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 48,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 290.6666666666667,
+      "total_median": 293.0,
+      "total_max": 306,
+      "total_stdev": 10.862780491200215,
+      "under_coverage_mean": 290.0,
+      "over_coverage_mean": 0.6666666666666666,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 49,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 283.6111111111111,
+      "total_median": 285.0,
+      "total_max": 296,
+      "total_stdev": 8.354233051366428,
+      "under_coverage_mean": 283.5,
+      "over_coverage_mean": 0.1111111111111111,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 50,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 279.55555555555554,
+      "total_median": 282.0,
+      "total_max": 289,
+      "total_stdev": 5.262257882762053,
+      "under_coverage_mean": 279.55555555555554,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 51,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 277.6666666666667,
+      "total_median": 274.0,
+      "total_max": 283,
+      "total_stdev": 4.109609335312651,
+      "under_coverage_mean": 277.6111111111111,
+      "over_coverage_mean": 0.05555555555555555,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 52,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 276.05555555555554,
+      "total_median": 274.0,
+      "total_max": 282,
+      "total_stdev": 3.3742854753467144,
+      "under_coverage_mean": 276.05555555555554,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 53,
+      "size": 18,
+      "feasible_count": 3,
+      "total_min": 274,
+      "total_mean": 25889229.0,
+      "total_median": 27500353.0,
+      "total_max": 53000340,
+      "total_stdev": 17738522.536871113,
+      "under_coverage_mean": 12444781.444444444,
+      "over_coverage_mean": 3.111111111111111,
+      "coverage_violations_mean": 13.444444444444445,
+      "quasi_hard_cells_mean": 11.88888888888889
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 54,
+      "size": 18,
+      "feasible_count": 6,
+      "total_min": 274,
+      "total_mean": 2889209.888888889,
+      "total_median": 2000321.0,
+      "total_max": 12000330,
+      "total_stdev": 3348124.564461306,
+      "under_coverage_mean": 1444759.111111111,
+      "over_coverage_mean": 6.333333333333333,
+      "coverage_violations_mean": 1.4444444444444444,
+      "quasi_hard_cells_mean": 1.4444444444444444
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 55,
+      "size": 18,
+      "feasible_count": 13,
+      "total_min": 274,
+      "total_mean": 333639.05555555556,
+      "total_median": 312.5,
+      "total_max": 1000331,
+      "total_stdev": 471412.9671451646,
+      "under_coverage_mean": 55858.666666666664,
+      "over_coverage_mean": 2.611111111111111,
+      "coverage_violations_mean": 0.2777777777777778,
+      "quasi_hard_cells_mean": 0.05555555555555555
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 56,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 296.6666666666667,
+      "total_median": 294.0,
+      "total_max": 332,
+      "total_stdev": 15.641824275533422,
+      "under_coverage_mean": 294.6666666666667,
+      "over_coverage_mean": 2.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 57,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 283.27777777777777,
+      "total_median": 285.0,
+      "total_max": 294,
+      "total_stdev": 8.109017994770154,
+      "under_coverage_mean": 282.55555555555554,
+      "over_coverage_mean": 0.7222222222222222,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 58,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 281.1666666666667,
+      "total_median": 283.0,
+      "total_max": 291,
+      "total_stdev": 6.002314368456369,
+      "under_coverage_mean": 280.72222222222223,
+      "over_coverage_mean": 0.4444444444444444,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 59,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 277.8888888888889,
+      "total_median": 274.0,
+      "total_max": 283,
+      "total_stdev": 4.370213430954919,
+      "under_coverage_mean": 277.5,
+      "over_coverage_mean": 0.3888888888888889,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 60,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 275.8888888888889,
+      "total_median": 274.0,
+      "total_max": 283,
+      "total_stdev": 3.5572912430182493,
+      "under_coverage_mean": 275.8333333333333,
+      "over_coverage_mean": 0.05555555555555555,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 61,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.44444444444446,
+      "total_median": 274.0,
+      "total_max": 281,
+      "total_stdev": 1.606314699422329,
+      "under_coverage_mean": 274.3888888888889,
+      "over_coverage_mean": 0.05555555555555555,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 62,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 63,
+      "size": 18,
+      "feasible_count": 18,
+      "total_min": 274,
+      "total_mean": 274.0,
+      "total_median": 274.0,
+      "total_max": 274,
+      "total_stdev": 0.0,
+      "under_coverage_mean": 274.0,
+      "over_coverage_mean": 0.0,
+      "coverage_violations_mean": 0.0,
+      "quasi_hard_cells_mean": 0.0
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 64,
+      "size": 18,
+      "feasible_count": 2,
+      "total_min": 274,
+      "total_mean": 31389241.111111112,
+      "total_median": 32500371.5,
+      "total_max": 51000374,
+      "total_stdev": 15312104.700902686,
+      "under_coverage_mean": 16167015.777777778,
+      "over_coverage_mean": 3.111111111111111,
+      "coverage_violations_mean": 15.222222222222221,
+      "quasi_hard_cells_mean": 13.777777777777779
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 65,
+      "size": 18,
+      "feasible_count": 4,
+      "total_min": 274,
+      "total_mean": 11666998.277777778,
+      "total_median": 11500350.5,
+      "total_max": 25000374,
+      "total_stdev": 9434018.724705245,
+      "under_coverage_mean": 5778105.166666667,
+      "over_coverage_mean": 4.222222222222222,
+      "coverage_violations_mean": 5.888888888888889,
+      "quasi_hard_cells_mean": 5.388888888888889
+    },
+    {
+      "schema_version": 1,
+      "event": "cost_statistics",
+      "generation": 66,
+      "size": 18,
+      "feasible_count": 8,
+      "total_min": 274,
+      "total_mean": 2389183.8333333335,
+      "total_median": 2000321.5,
+      "total_max": 8000335,
+      "total_stdev": 2584986.6598100923,
+      "under_coverage_mean": 1055848.5,
+      "over_coverage_mean": 2.0,
+      "coverage_violations_mean": 1.3333333333333333,
+      "quasi_hard_cells_mean": 1.0555555555555556
+    }
+  ],
+  "diversity": [
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 0,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 18
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 1,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 18
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 2,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 16
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 3,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 15
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 4,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 17
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 5,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 15
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 6,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 14
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 7,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 14
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 8,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 11
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 9,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 12
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 10,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 11
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 11,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 12
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 12,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 12
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 13,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 12
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 14,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 8
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 15,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 6
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 16,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 6
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 17,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 4
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 18,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 19,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 20,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 4
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 21,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 4
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 22,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 4
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 23,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 24,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 4
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 25,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 26,
+      "genotypic_diversity": 0.8333333333333334,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 2
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 27,
+      "genotypic_diversity": 0.8333333333333334,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 28,
+      "genotypic_diversity": 0.8333333333333334,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 29,
+      "genotypic_diversity": 0.8333333333333334,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 30,
+      "genotypic_diversity": 0.8333333333333334,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 31,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 17
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 32,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 14
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 33,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 14
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 34,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 12
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 35,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 9
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 36,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 8
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 37,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 6
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 38,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 39,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 40,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 41,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 42,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 18
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 43,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 16
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 44,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 16
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 45,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 13
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 46,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 14
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 47,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 13
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 48,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 13
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 49,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 9
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 50,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 6
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 51,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 52,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 53,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 18
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 54,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 18
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 55,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 13
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 56,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 12
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 57,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 7
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 58,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 7
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 59,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 60,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 61,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 3
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 62,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 63,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 1
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 64,
+      "genotypic_diversity": 1.0,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 17
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 65,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 15
+    },
+    {
+      "schema_version": 1,
+      "event": "diversity",
+      "generation": 66,
+      "genotypic_diversity": 0.9444444444444444,
+      "phenotypic_diversity": 1.0,
+      "distinct_costs": 13
+    }
+  ]
+}

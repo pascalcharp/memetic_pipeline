@@ -1837,3 +1837,14 @@ Aucune modification des algorithmes du moteur mémétique.
 - Essai au Mac (bench_3, graine 0, 60 unités) : 13 générations, coût 18. Un enfant libère 18 variables et coûte 0,54 unité (enfant temporel aux mêmes essais : 21 à 27 variables, 1,3 à 3,2 unités) ; 95 % réparés.
 
 **Tests** (écrits par Claude, `tests/test_cut_break_crossover.py`, 16 tests ; plus `test_catalog`) : casse d'un quart écrit à la main (milieu et fin) ; quart cassé infaisable ; chaque enfant = son parent avec un quart cassé parmi ceux qui chevauchent la coupe ; `break_count` grand → tous ; deux casses ; coupe sans quart → copie exacte ; même loi de coupe que `temporal_cut` ; ordre des tirages ; parents non modifiés ; erreurs ; fabrique du catalogue avec son paramètre. Suite complète verte (1 127 tests).
+
+## 2026-12-02 — Étape 10i : croisement temporel sur bench_5 à 1 000 unités (Pascal et Claude)
+
+**Séries** (serveur, commit `e916273`, rapport `experiments/analysis/bench5_croisement_temporel_1000.md`) : `bench5_croisement_temporel_1000` et `bench5_sans_croisement_1000`, 7 graines, 1 000 unités, plafond 800 générations ; mêmes réglages que `bench5_alns_m09` (`uniform_gene`), la référence. Deux conteneurs de 7, journaux séparés fusionnés dans l'EXPLOG. Vérification : jusqu'à 400 unités, les trajectoires reproduisent exactement celles des séries à 400 unités.
+
+**Résultats** (médianes, optimum prouvé 267)
+- À 1 000 unités : `temporal_cut` 270, `uniform_gene` 273, sans croisement 274. Aucune graine à 267 ; la meilleure finit à 268 (comme la meilleure de `uniform_gene`).
+- `temporal_cut` bat la série sans croisement sur les 7 graines à 800 et 1 000 unités (p = 0,016), et passe devant `uniform_gene` en médiane à partir de 600 unités (p = 0,25 à 1 000 unités, 4 graines gagnées, 1 égale, 2 perdues).
+- Départ lent : derrière les deux autres jusqu'à 400 unités ; 66 générations en 1 000 unités contre 268 à 270.
+
+**Conclusion** : le croisement temporel ne craque pas bench_5 dans ce budget, mais c'est le meilleur des trois en fin de budget. Pistes pour le départ lent : un croisement temporel moins coûteux par enfant (raccord propre des quarts, ou moins de croisements par génération), ou plus de budget.
