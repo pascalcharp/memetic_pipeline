@@ -1713,3 +1713,16 @@ Aucune modification des algorithmes du moteur mémétique.
 **Interprétation** : la cause principale est la distance entre les parents (0,30) face au rayon de réparation (environ 0,05). Un enfant qui prend ses quarts à parts comparables dans chaque parent sort de ce rayon, aligné ou non. Leviers qui en découlent : croisement déséquilibré (interpolation), ou parents proches.
 
 **Divers** : `main` intégrée dans la branche (sans conflit) ; résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés ; les originaux sont mis de côté dans `~/pascal/sauvegarde_bench4_croisement_aligne/` sur le serveur.
+
+## 2026-12-02 — Étape 10i : série allégée du croisement glouton (Pascal et Claude)
+
+**Série** (serveur, commit `e7409ed`, rapport `experiments/analysis/bench4_croisement_glouton.md`) : `bench4_croisement_glouton`, 21 graines, 400 unités, `candidate_count` = 2 ; 45 minutes par exécution (médiane).
+
+**Résultats**
+- Premier croisement qui égale la série sans croisement : médiane 12 à 300 et 400 unités, aucun écart significatif (p ≥ 0,18). Nettement meilleur que `aligned_uniform` (p = 0,004) ; meilleur que `uniform_gene` en tendance (p = 0,14). Optimum à 400 unités : 3 graines, contre 6 sans croisement et 2 pour les autres croisements.
+- Descente plus rapide : coût 20 en 33 unités contre 42 sans croisement ; meilleur coût médian à la fin de la première époque 15, contre 16 à 19. L'avance se perd après les restarts (45 améliorations, contre 62 sans croisement).
+- À distance égale, les enfants gloutons se réparent deux à dix fois plus souvent : 83 % sous 0,05 (contre 70 %), 52 % de 0,05 à 0,10 (33 %), 30 % de 0,10 à 0,15 (8 à 10 %). 54 % faisables après la recherche locale, contre 31 % pour les croisements uniformes. Autant de générations que sans croisement.
+
+**Interprétation** : la réparabilité ne dépend pas seulement de la distance, mais aussi de la qualité de départ de l'enfant. Le rayon de réparation s'élargit quand l'enfant est construit avec l'information du coût. C'est une précision de la thèse du rapport.
+
+**Divers** : résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés ; analyse faite dans un worktree, pour ne pas toucher au travail en cours sur le croisement temporel.

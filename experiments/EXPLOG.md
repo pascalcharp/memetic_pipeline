@@ -24285,3 +24285,255 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 18** (faisable) ; 305 générations, 24 restart(s)
 - **Effort cumulé du solveur** : 5916 appels ; failures 371957 ; propagations 674161822 ; nodes non rapporté ; temps déterministe 400.476 ; temps de résolution 545.1 s (non déterministe)
 - Durée de l'exécution : 2952.9 s ; commit `4de2ba3e9b991d4185930fc9b6cd4a1777575c12`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s11
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 11.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s11.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s11_142857.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 251 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 4842 appels ; failures 387735 ; propagations 591792065 ; nodes non rapporté ; temps déterministe 401.8 ; temps de résolution 521.1 s (non déterministe)
+- Durée de l'exécution : 2552.4 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s14
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 14.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s14.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s14_142857.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 256 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 4983 appels ; failures 334737 ; propagations 579460755 ; nodes non rapporté ; temps déterministe 402.094 ; temps de résolution 511.7 s (non déterministe)
+- Durée de l'exécution : 2587.6 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s10
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 10.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s10.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s10_142857.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 259 générations, 16 restart(s)
+- **Effort cumulé du solveur** : 4952 appels ; failures 354133 ; propagations 567122093 ; nodes non rapporté ; temps déterministe 400.596 ; temps de résolution 515.7 s (non déterministe)
+- Durée de l'exécution : 2589.5 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s05
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s05_142857.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 14** (faisable) ; 258 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5019 appels ; failures 376321 ; propagations 606500329 ; nodes non rapporté ; temps déterministe 400.777 ; temps de résolution 524.4 s (non déterministe)
+- Durée de l'exécution : 2618.6 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s07
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 7.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s07.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s07_142857.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 264 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 5076 appels ; failures 338086 ; propagations 585765039 ; nodes non rapporté ; temps déterministe 401.325 ; temps de résolution 515.8 s (non déterministe)
+- Durée de l'exécution : 2629.3 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s18
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 18.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s18.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s18_142857.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 263 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5075 appels ; failures 376257 ; propagations 568332665 ; nodes non rapporté ; temps déterministe 400.642 ; temps de résolution 519.8 s (non déterministe)
+- Durée de l'exécution : 2638.4 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s03
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s03_142857.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 264 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 5076 appels ; failures 369859 ; propagations 600011667 ; nodes non rapporté ; temps déterministe 400.213 ; temps de résolution 523.2 s (non déterministe)
+- Durée de l'exécution : 2646.1 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s20
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 20.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s20.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s20_142857.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 267 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5147 appels ; failures 362625 ; propagations 592303505 ; nodes non rapporté ; temps déterministe 400.502 ; temps de résolution 518.5 s (non déterministe)
+- Durée de l'exécution : 2664.6 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s13
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 13.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s13.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s13_142857.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 14** (faisable) ; 266 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5129 appels ; failures 351328 ; propagations 590022814 ; nodes non rapporté ; temps déterministe 401.896 ; temps de résolution 523.2 s (non déterministe)
+- Durée de l'exécution : 2668.6 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s00
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s00_142857.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 270 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 5184 appels ; failures 333463 ; propagations 586694782 ; nodes non rapporté ; temps déterministe 400.463 ; temps de résolution 517.4 s (non déterministe)
+- Durée de l'exécution : 2681.0 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s02
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s02_142857.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 273 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5272 appels ; failures 349452 ; propagations 580767404 ; nodes non rapporté ; temps déterministe 401.846 ; temps de résolution 523.4 s (non déterministe)
+- Durée de l'exécution : 2718.9 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s12
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 12.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s12.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s12_142857.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 274 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5341 appels ; failures 396278 ; propagations 586199359 ; nodes non rapporté ; temps déterministe 400.577 ; temps de résolution 529.6 s (non déterministe)
+- Durée de l'exécution : 2748.0 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s09
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 9.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s09.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s09_142857.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 18** (faisable) ; 275 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5359 appels ; failures 370598 ; propagations 599011726 ; nodes non rapporté ; temps déterministe 404.466 ; temps de résolution 532.3 s (non déterministe)
+- Durée de l'exécution : 2761.7 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s19
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 19.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s19.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s19_142857.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 277 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5395 appels ; failures 331624 ; propagations 579001152 ; nodes non rapporté ; temps déterministe 400.541 ; temps de résolution 523.8 s (non déterministe)
+- Durée de l'exécution : 2763.0 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s08
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 8.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s08.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s08_142857.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 279 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5414 appels ; failures 370301 ; propagations 583210292 ; nodes non rapporté ; temps déterministe 400.482 ; temps de résolution 522.9 s (non déterministe)
+- Durée de l'exécution : 2768.7 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s06
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s06_142857.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 287 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5558 appels ; failures 361544 ; propagations 581434643 ; nodes non rapporté ; temps déterministe 400.433 ; temps de résolution 531.1 s (non déterministe)
+- Durée de l'exécution : 2823.1 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s15
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 15.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s15.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s15_142857.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 14** (faisable) ; 288 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5593 appels ; failures 363917 ; propagations 588674316 ; nodes non rapporté ; temps déterministe 401.05 ; temps de résolution 530.5 s (non déterministe)
+- Durée de l'exécution : 2835.5 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s17
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 17.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s17.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s17_142857.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 294 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5667 appels ; failures 323239 ; propagations 565853588 ; nodes non rapporté ; temps déterministe 400.436 ; temps de résolution 517.8 s (non déterministe)
+- Durée de l'exécution : 2847.2 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s01
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s01_142857.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 18** (faisable) ; 293 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5666 appels ; failures 377811 ; propagations 579587764 ; nodes non rapporté ; temps déterministe 400.172 ; temps de résolution 527.5 s (non déterministe)
+- Durée de l'exécution : 2857.8 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s04
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s04_142857.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 296 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5737 appels ; failures 342877 ; propagations 600650430 ; nodes non rapporté ; temps déterministe 400.095 ; temps de résolution 529.6 s (non déterministe)
+- Durée de l'exécution : 2877.8 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
+
+## 2026-12-02 14:28 — bench4_croisement_glouton_s16
+
+10i, série allégée : croisement greedy_coverage, candidate_count 2 par défaut (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 16.
+
+- Configuration : `experiments/config/bench4_croisement_glouton/bench4_croisement_glouton_s16.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_glouton_s16_142857.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `greedy_coverage` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 297 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5755 appels ; failures 374869 ; propagations 598956254 ; nodes non rapporté ; temps déterministe 400.471 ; temps de résolution 533.2 s (non déterministe)
+- Durée de l'exécution : 2894.3 s ; commit `e7409edb8ddb6180d85f7775a74ddf5b0c99d9af`
