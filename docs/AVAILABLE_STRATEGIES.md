@@ -75,6 +75,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 |---|---|---|---|---|---|
 | `UniformGeneCrossover` | `uniform_gene` | `BlockEncoding` | 2 → 2 | aucun | ✅ |
 | `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
+| `GreedyCoverageCrossover` | `greedy_coverage` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `candidate_count` (défaut 2) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 
 **`UniformGeneCrossover`** (croisement uniforme, Syswerda 1989). Pour chaque employé, un tirage décide si les deux enfants échangent le gène de cet employé. Rend deux enfants complémentaires.
@@ -88,6 +89,14 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - Deux parents identiques à l'ordre des employés près donnent deux copies du premier parent.
 - Même aléa que `UniformGeneCrossover` (un tirage par gène) ; l'appariement est déterministe. Environ 0,1 ms par croisement.
 - Lève `WrongParentCountError` et `ParentLengthMismatchError`, comme `UniformGeneCrossover`.
+
+**`GreedyCoverageCrossover`** (étape 10i). Croisement glouton guidé par la couverture : il exploite le fait que le coût ne dépend que du nombre d'employés par cellule.
+- Les deux parents fournissent une réserve de 2E quarts ; l'enfant en garde E, choisis un à un. À chaque étape, le croisement ajoute le quart qui rend le plus bas le coût de l'horaire partiel : couverture (sous-couverture, surcouverture, pénalité « au moins 1 ») plus la pénalité structurelle du quart s'il en a une. C'est le coût total de `CostEvaluator`, calculé sur l'horaire partiel.
+- Chaque quart de la réserve sert au plus une fois. Le quart ajouté est tiré parmi les `candidate_count` meilleurs de l'étape (égalités départagées au hasard). Avec `candidate_count = 1`, c'est le glouton pur, mais ses deux enfants sont alors presque toujours identiques ; le défaut 2 les rend différents.
+- Rend deux enfants construits indépendamment, comme les croisements uniformes (2 × NR enfants par génération).
+- Un enfant n'est pas forcément « entre » ses parents : il peut garder deux quarts semblables, un de chaque parent.
+- Sur des parents aléatoires (bench_3 à bench_5), le coût de couverture des enfants est 28 à 37 % plus bas que celui des parents ; environ 2 ms par croisement.
+- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`candidate_count < 1`).
 
 **`RandomGenomeCrossover`** (témoin, étape 10d). Ignore les gènes des parents et rend deux génomes tirés au hasard, selon la loi de l'initialisation (`RandomBlockInitializer.random_genome`, deux tirages successifs avec le `rng` de la tâche). Garde 2 parents et 2 enfants, pour que le témoin soumette au solveur autant d'individus par génération que le mémétique. Lève `WrongParentCountError` si le nombre de parents n'est pas 2.
 

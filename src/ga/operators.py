@@ -10,6 +10,8 @@ du ``random.Random`` passé à chaque appel : même état ⇒ même résultat.
 Opérateurs pour l'encodage par blocs (D1) ; un gène est le quart complet d'un employé :
     - ``UniformGeneCrossover`` : échange de gènes entiers entre deux parents ;
     - ``AlignedUniformCrossover`` : le même échange, après appariement des employés des deux parents (étape 10i) ;
+    - ``GreedyCoverageCrossover`` : choisit, un à un, les quarts des deux parents qui couvrent le mieux la demande
+      (étape 10i) ;
     - ``ShiftStartMutation`` : décale un quart entier ;
     - ``BlockBoundaryMutation`` : déplace la frontière entre deux blocs voisins (Σd conservée) ;
     - ``ActivityMutation`` : change l'activité d'un bloc.
@@ -26,9 +28,13 @@ from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from typing import Generator, Literal
 
+import numpy as np
+
 from src.ga.chromosome import ActivityBlock, BlockEncoding, BlockGene, BlockGenome, Encoding
 from src.ga.initialization import RandomBlockInitializer
 from src.model.distance import employee_mismatches, min_cost_assignment
+from src.model.evaluation import CostEvaluator
+from src.model.horaire import Horaire
 from src.model.shift_rules import ModelIndexing, ShiftStructure
 from src.utils.io import ProblemInstance
 
@@ -57,6 +63,13 @@ class OperatorDefaults:
     # ActivityMutation : il faut au moins deux activités pour qu'un bloc puisse en changer.
     MIN_ACTIVITY_COUNT_TO_MUTATE: int = 2
 
+    # GreedyCoverageCrossover : deux enfants, comme UniformGeneCrossover, pour garder 2 × NR enfants par génération.
+    GREEDY_CHILD_COUNT: int = 2
+    # À chaque étape, le quart est tiré parmi les GREEDY_CANDIDATE_COUNT meilleurs. Avec 1, le glouton est pur et ses
+    # deux enfants sont presque toujours identiques ; avec 2, ils diffèrent tout en restant proches du glouton.
+    GREEDY_CANDIDATE_COUNT: int = 2
+    MIN_GREEDY_CANDIDATE_COUNT: int = 1
+
 
 class OperatorMessages:
     """Gabarits des messages d'erreur des opérateurs de variation."""
@@ -65,6 +78,7 @@ class OperatorMessages:
     PARENT_LENGTH_MISMATCH: str = "Les parents du croisement {operator} n'ont pas le même nombre de gènes : {lengths}."
     EMPTY_GENOME: str = "La mutation {operator} a reçu un génome sans aucun gène."
     GENE_CANNOT_GIVE: str = "Aucun bloc du gène ne peut céder {transfer} périodes à un voisin sans descendre sous {minimum}."
+    INVALID_CANDIDATE_COUNT: str = "Le croisement {operator} attend candidate_count ≥ {minimum} ; reçu {value}."
 
 
 class OperatorError(Exception):
@@ -83,6 +97,10 @@ class EmptyGenomeError(OperatorError):
 
 class GeneCannotMutateBoundaryError(OperatorError):
     """Le gène n'a aucun bloc valide permettant une mutation qui respecte Σd."""
+
+
+class InvalidOperatorParameterError(OperatorError):
+    """Un paramètre d'opérateur est hors de son domaine (par exemple, ``candidate_count < 1``)."""
 
 
 class VariationOperator[G](ABC):
@@ -252,6 +270,128 @@ class AlignedUniformCrossover(Crossover[BlockGenome]):
     def aligned(self, first: BlockGenome, second: BlockGenome) -> BlockGenome:
         """Les gènes de ``second``, remis dans l'ordre des employés de ``first`` qui leur sont appariés."""
         return tuple(second[column] for column in self.matching(first, second))
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
+
+
+class GreedyCoverageCrossover(Crossover[BlockGenome]):
+    """Croisement glouton guidé par la couverture (étape 10i).
+
+    Les employés sont interchangeables : le coût ne dépend que du nombre d'employés présents dans chaque cellule
+    (période, activité). Les deux parents fournissent donc une réserve de 2E quarts, dont l'enfant en garde E. Le
+    croisement les choisit un à un : à chaque étape, il ajoute le quart de la réserve qui rend le coût de l'horaire
+    partiel le plus bas. Ce coût est celui de la couverture (``CellCosts.total`` : sous-couverture, surcouverture et
+    pénalité « au moins 1 »), plus la pénalité structurelle du quart lui-même s'il en a une.
+
+    Chaque quart de la réserve sert au plus une fois ; deux parents qui ont le même quart le fournissent deux fois. Le
+    quart ajouté est tiré au hasard parmi les ``candidate_count`` meilleurs de l'étape, et les égalités sont départagées
+    au hasard. Avec ``candidate_count = 1``, c'est le glouton pur.
+
+    Contrairement aux croisements uniformes, un enfant n'est pas forcément « entre » ses parents : il peut prendre
+    deux quarts semblables, un de chaque parent. L'ordre de ses employés est celui du choix ; il est sans importance.
+
+    Rend ``OperatorDefaults.GREEDY_CHILD_COUNT`` enfants, construits indépendamment.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: si ``candidate_count < OperatorDefaults.MIN_GREEDY_CANDIDATE_COUNT``.
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(
+            self,
+            instance: ProblemInstance,
+            candidate_count: int = OperatorDefaults.GREEDY_CANDIDATE_COUNT,
+    ) -> None:
+        if candidate_count < OperatorDefaults.MIN_GREEDY_CANDIDATE_COUNT:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_CANDIDATE_COUNT.format(
+                operator=type(self).__name__, minimum=OperatorDefaults.MIN_GREEDY_CANDIDATE_COUNT,
+                value=candidate_count
+            ))
+        self.instance = instance
+        self.candidate_count = candidate_count
+        self.encoding = BlockEncoding()
+        self.evaluator = CostEvaluator(instance)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        pool: BlockGenome = first + second
+        contributions: list[np.ndarray] = [self.gene_coverage(gene) for gene in pool]
+        structural_costs: list[int] = [self.gene_structural_cost(gene) for gene in pool]
+        return tuple(
+            self.build_child(pool, contributions, structural_costs, len(first), rng)
+            for _ in range(OperatorDefaults.GREEDY_CHILD_COUNT)
+        )
+
+    def gene_coverage(self, gene: BlockGene) -> np.ndarray:
+        """Contribution du quart ``gene`` à la couverture : le tableau ``coverage_totals`` d'un horaire d'un seul
+        employé, de forme (period_count, activity_count)."""
+        horaire = Horaire(employees=(self.encoding.decode_gene(gene),))
+        return self.evaluator.coverage_totals(horaire)
+
+    def gene_structural_cost(self, gene: BlockGene) -> int:
+        """Pénalité structurelle du quart ``gene`` seul : nombre de ses violations fois leur poids."""
+        violations = self.evaluator.feasibility_checker.employee_violations(
+            ModelIndexing.FIRST_INDEX, self.encoding.decode_gene(gene)
+        )
+        return len(violations) * self.evaluator.weights.structural_violation
+
+    def partial_cost(self, coverage: np.ndarray) -> int:
+        """Coût de couverture d'un horaire partiel dont la couverture est ``coverage``, pénalités de couverture
+        comprises."""
+        return int(self.evaluator.cell_costs_from(coverage).total.sum())
+
+    def build_child(
+            self,
+            pool: BlockGenome,
+            contributions: Sequence[np.ndarray],
+            structural_costs: Sequence[int],
+            gene_count: int,
+            rng: random.Random,
+    ) -> BlockGenome:
+        """Un enfant de ``gene_count`` quarts choisis un à un dans ``pool`` (voir la classe)."""
+        coverage = np.zeros((self.instance.period_count, self.instance.activity_count), dtype=int)
+        remaining: list[int] = list(range(len(pool)))
+        child: list[BlockGene] = []
+        for _ in range(gene_count):
+            chosen: int = self.choose(remaining, coverage, contributions, structural_costs, rng)
+            remaining.remove(chosen)
+            coverage = coverage + contributions[chosen]
+            child.append(pool[chosen])
+        return tuple(child)
+
+    def choose(
+            self,
+            remaining: Sequence[int],
+            coverage: np.ndarray,
+            contributions: Sequence[np.ndarray],
+            structural_costs: Sequence[int],
+            rng: random.Random,
+    ) -> int:
+        """Indice du quart ajouté : tiré parmi les ``candidate_count`` quarts de ``remaining`` qui rendent le coût de
+        l'horaire partiel le plus bas. Le mélange préalable départage les égalités au hasard (le tri est stable)."""
+        candidates: list[int] = list(remaining)
+        rng.shuffle(candidates)
+        candidates.sort(key=lambda index: self.partial_cost(coverage + contributions[index]) + structural_costs[index])
+        return rng.choice(candidates[:self.candidate_count])
 
     def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
         if len(parents) != self.parent_count():
