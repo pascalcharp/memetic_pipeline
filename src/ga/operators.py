@@ -12,6 +12,8 @@ Opérateurs pour l'encodage par blocs (D1) ; un gène est le quart complet d'un 
     - ``AlignedUniformCrossover`` : le même échange, après appariement des employés des deux parents (étape 10i) ;
     - ``GreedyCoverageCrossover`` : choisit, un à un, les quarts des deux parents qui couvrent le mieux la demande
       (étape 10i) ;
+    - ``TemporalCutCrossover`` : coupe l'horaire à une période ; avant elle, les quarts viennent d'un parent, après,
+      de l'autre (étape 10i) ;
     - ``ShiftStartMutation`` : décale un quart entier ;
     - ``BlockBoundaryMutation`` : déplace la frontière entre deux blocs voisins (Σd conservée) ;
     - ``ActivityMutation`` : change l'activité d'un bloc.
@@ -34,7 +36,7 @@ from src.ga.chromosome import ActivityBlock, BlockEncoding, BlockGene, BlockGeno
 from src.ga.initialization import RandomBlockInitializer
 from src.model.distance import employee_mismatches, min_cost_assignment
 from src.model.evaluation import CostEvaluator
-from src.model.horaire import Horaire
+from src.model.horaire import Horaire, HoraireEmploye
 from src.model.shift_rules import ModelIndexing, ShiftStructure
 from src.utils.io import ProblemInstance
 
@@ -69,6 +71,10 @@ class OperatorDefaults:
     # deux enfants sont presque toujours identiques ; avec 2, ils diffèrent tout en restant proches du glouton.
     GREEDY_CANDIDATE_COUNT: int = 2
     MIN_GREEDY_CANDIDATE_COUNT: int = 1
+
+    # TemporalCutCrossover : la période de coupe t est tirée dans [début de la plage utile + CUT_MARGIN,
+    # fin de la plage utile] ; chaque côté de la coupe garde ainsi au moins une période utile.
+    CUT_MARGIN: int = 1
 
 
 class OperatorMessages:
@@ -392,6 +398,91 @@ class GreedyCoverageCrossover(Crossover[BlockGenome]):
         rng.shuffle(candidates)
         candidates.sort(key=lambda index: self.partial_cost(coverage + contributions[index]) + structural_costs[index])
         return rng.choice(candidates[:self.candidate_count])
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
+
+
+class TemporalCutCrossover(Crossover[BlockGenome]):
+    """Croisement temporel : une coupe dans le temps, commune à tout l'horaire (étape 10i).
+
+    Les employés du second parent sont d'abord appariés à ceux du premier, comme dans ``AlignedUniformCrossover`` :
+    couper le quart d'un employé n'a de sens qu'entre deux quarts semblables. Puis une période de coupe ``t`` est
+    tirée dans la plage utile. Pour chaque paire appariée, le quart du premier enfant prend son début au premier
+    parent et sa fin au second ; le second enfant fait l'inverse.
+
+    Règle de coupe d'un quart (jalons dans l'ordre : début, pause 1, dîner, pause 2, fin) : chaque jalon vient du
+    parent « d'avant » s'il tombe avant ``t``, sinon du parent « d'après ». Les jalons pris au parent d'avant forment
+    donc un préfixe. L'activité de chaque bloc vient du parent qui a fourni le jalon où le bloc commence. Un quart qui
+    finit avant ``t`` est copié du parent d'avant ; un quart qui commence à ``t`` ou après, du parent d'après.
+
+    Sur les périodes loin de la coupe, la couverture de l'enfant est celle d'un parent. Près de la coupe, les deux
+    moitiés d'un quart peuvent ne pas se raccorder (bloc trop court, jalons dans le désordre) : l'enfant est alors
+    structurellement infaisable (D6), et la recherche locale répare.
+
+    Rend deux enfants. L'appariement est déterministe ; le seul aléa est le tirage de ``t``.
+
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(self, instance: ProblemInstance) -> None:
+        self.instance = instance
+        self.encoding = BlockEncoding()
+        self.alignment = AlignedUniformCrossover(instance)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        second = self.alignment.aligned(first, second)
+        cut = self.draw_cut(rng)
+        return self.cut_genomes(first, second, cut), self.cut_genomes(second, first, cut)
+
+    def draw_cut(self, rng: random.Random) -> int:
+        """Période de coupe : la première période qui vient du parent d'après."""
+        return rng.randint(self.instance.first_useful_period + OperatorDefaults.CUT_MARGIN,
+                           self.instance.last_useful_period)
+
+    def cut_genomes(self, before: BlockGenome, after: BlockGenome, cut: int) -> BlockGenome:
+        """Génome dont chaque quart prend son début à ``before`` et sa fin à ``after`` (gènes de même rang)."""
+        return tuple(
+            self.encoding.encode_shift(self.cut_shift(
+                self.encoding.decode_gene(gene_before), self.encoding.decode_gene(gene_after), cut
+            ))
+            for gene_before, gene_after in zip(before, after)
+        )
+
+    def cut_shift(self, before: HoraireEmploye, after: HoraireEmploye, cut: int) -> HoraireEmploye:
+        """Quart coupé à la période ``cut`` : les jalons de ``before`` antérieurs à ``cut``, puis ceux de ``after``."""
+        milestones_before = (before.start, before.break1, before.lunch, before.break2, before.end)
+        milestones_after = (after.start, after.break1, after.lunch, after.break2, after.end)
+        from_before: list[bool] = [milestone < cut for milestone in milestones_before]
+        start, break1, lunch, break2, end = (
+            milestone_before if taken_before else milestone_after
+            for milestone_before, milestone_after, taken_before in zip(milestones_before, milestones_after, from_before)
+        )
+        # Le bloc i commence au jalon i (début, pause 1, dîner, pause 2).
+        activities = tuple(
+            activity_before if taken_before else activity_after
+            for activity_before, activity_after, taken_before in zip(before.activities, after.activities, from_before)
+        )
+        return HoraireEmploye(start=start, break1=break1, lunch=lunch, break2=break2, end=end, activities=activities)
 
     def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
         if len(parents) != self.parent_count():

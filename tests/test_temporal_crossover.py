@@ -1,0 +1,190 @@
+"""Tests du croisement temporel (``TemporalCutCrossover``, étape 10i).
+
+Tests écrits par Claude. Sans MiniZinc. Les parents sont des génomes tirés selon la loi de l'initialisation
+(``RandomBlockInitializer.random_genome``) sur les vraies instances, ou des permutations de ceux-ci.
+"""
+
+import random
+import unittest
+
+from src.config import ProjectPaths
+from src.ga.chromosome import BlockEncoding, BlockGenome
+from src.ga.initialization import RandomBlockInitializer
+from src.ga.operators import (
+    AlignedUniformCrossover,
+    OperatorDefaults,
+    ParentLengthMismatchError,
+    TemporalCutCrossover,
+    WrongParentCountError,
+)
+from src.memetic.catalog import CROSSOVER_FACTORIES, BuildContext, StrategyNames
+from src.model.horaire import HoraireEmploye
+from src.utils.io import ProblemInstance, load_instance
+
+SEED: int = 2026
+PAIR_COUNT: int = 60
+DRAW_COUNT: int = 500
+INSTANCE_EXTENSION: str = ".json"
+THREE_PARENTS: int = 3
+SHORTER_BY: int = 1
+BEFORE_EVERY_PERIOD: int = 0
+ACTIVITIES_BEFORE: tuple[int, ...] = (1, 1, 1, 1)
+ACTIVITIES_AFTER: tuple[int, ...] = (2, 2, 2, 2)
+# Deux quarts faisables de bench_4 (jalons début, pause 1, dîner, pause 2, fin) et des coupes choisies à la main.
+SHIFT_BEFORE: tuple[int, ...] = (5, 11, 18, 27, 36)
+SHIFT_AFTER: tuple[int, ...] = (9, 14, 22, 31, 40)
+CUT_AFTER_LUNCH_BEFORE: int = 20
+CUT_BEFORE_START: int = 3
+CUT_AFTER_END: int = 37
+
+
+def bench(name: str) -> ProblemInstance:
+    return load_instance(ProjectPaths.DATA_DIR / (name + INSTANCE_EXTENSION))
+
+
+def shift(milestones: tuple[int, ...], activities: tuple[int, ...]) -> HoraireEmploye:
+    start, break1, lunch, break2, end = milestones
+    return HoraireEmploye(start=start, break1=break1, lunch=lunch, break2=break2, end=end, activities=activities)
+
+
+def shuffled(genome: BlockGenome, rng: random.Random) -> BlockGenome:
+    order = list(range(len(genome)))
+    rng.shuffle(order)
+    return tuple(genome[index] for index in order)
+
+
+class TemporalCrossoverFixture:
+    """Instance, encodage et tirage des parents, communs aux classes de tests."""
+
+    BENCH: str = "bench_4"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.instance = bench(cls.BENCH)
+        cls.encoding = BlockEncoding()
+        cls.generator = RandomBlockInitializer(cls.instance, cls.encoding)
+        cls.crossover = TemporalCutCrossover(cls.instance)
+        cls.alignment = AlignedUniformCrossover(cls.instance)
+
+    def parents(self, rng: random.Random) -> tuple[BlockGenome, BlockGenome]:
+        return self.generator.random_genome(rng), self.generator.random_genome(rng)
+
+    def grid(self, genome: BlockGenome) -> list:
+        return self.encoding.decode(genome).to_grid(self.instance.period_count).tolist()
+
+
+class TestShiftCut(TemporalCrossoverFixture, unittest.TestCase):
+
+    def setUp(self) -> None:
+        self.before = shift(SHIFT_BEFORE, ACTIVITIES_BEFORE)
+        self.after = shift(SHIFT_AFTER, ACTIVITIES_AFTER)
+
+    def test_milestones_before_the_cut_come_from_the_first_shift(self) -> None:
+        child = self.crossover.cut_shift(self.before, self.after, CUT_AFTER_LUNCH_BEFORE)
+        # Début, pause 1 et dîner du premier quart tombent avant la coupe ; pause 2 et fin viennent du second.
+        self.assertEqual((child.start, child.break1, child.lunch), SHIFT_BEFORE[:3])
+        self.assertEqual((child.break2, child.end), SHIFT_AFTER[3:])
+
+    def test_each_block_takes_the_activity_of_the_shift_that_gives_its_first_milestone(self) -> None:
+        child = self.crossover.cut_shift(self.before, self.after, CUT_AFTER_LUNCH_BEFORE)
+        self.assertEqual(child.activities, ACTIVITIES_BEFORE[:3] + ACTIVITIES_AFTER[3:])
+
+    def test_a_cut_before_the_shift_copies_the_second_shift(self) -> None:
+        self.assertEqual(self.crossover.cut_shift(self.before, self.after, CUT_BEFORE_START), self.after)
+
+    def test_a_cut_after_the_shift_copies_the_first_shift(self) -> None:
+        self.assertEqual(self.crossover.cut_shift(self.before, self.after, CUT_AFTER_END), self.before)
+
+
+class TestTemporalRecombination(TemporalCrossoverFixture, unittest.TestCase):
+
+    def test_the_cut_lies_in_the_useful_range_with_both_sides_non_empty(self) -> None:
+        rng = random.Random(SEED)
+        cuts = {self.crossover.draw_cut(rng) for _ in range(DRAW_COUNT)}
+        self.assertEqual(min(cuts), self.instance.first_useful_period + OperatorDefaults.CUT_MARGIN)
+        self.assertEqual(max(cuts), self.instance.last_useful_period)
+
+    def test_a_cut_before_every_period_gives_the_second_parent(self) -> None:
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            self.assertEqual(self.crossover.cut_genomes(first, second, BEFORE_EVERY_PERIOD), second)
+
+    def test_a_cut_after_every_period_gives_the_first_parent(self) -> None:
+        rng = random.Random(SEED)
+        after_every_period = self.instance.period_count + 1
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            self.assertEqual(self.crossover.cut_genomes(first, second, after_every_period), first)
+
+    def test_children_are_the_two_cuts_of_the_aligned_parents(self) -> None:
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            seed = rng.random()
+            children = self.crossover.recombine((first, second), random.Random(seed))
+            cut = self.crossover.draw_cut(random.Random(seed))
+            aligned = self.alignment.aligned(first, second)
+            self.assertEqual(children, (self.crossover.cut_genomes(first, aligned, cut),
+                                        self.crossover.cut_genomes(aligned, first, cut)))
+
+    def test_parents_equal_up_to_the_order_of_employees_give_copies(self) -> None:
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            genome = self.generator.random_genome(rng)
+            for child in self.crossover.recombine((genome, shuffled(genome, rng)), rng):
+                self.assertEqual(self.grid(child), self.grid(genome))
+
+    def test_only_one_random_draw_per_recombination(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        used = random.Random(SEED)
+        self.crossover.recombine((first, second), used)
+        reference = random.Random(SEED)
+        self.crossover.draw_cut(reference)
+        self.assertEqual(used.random(), reference.random())
+
+    def test_the_same_random_state_gives_the_same_children(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        self.assertEqual(self.crossover.recombine((first, second), random.Random(SEED)),
+                         self.crossover.recombine((first, second), random.Random(SEED)))
+
+    def test_parents_are_not_modified(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        first_copy, second_copy = tuple(first), tuple(second)
+        self.crossover.recombine((first, second), random.Random(SEED))
+        self.assertEqual(first, first_copy)
+        self.assertEqual(second, second_copy)
+
+
+class TestTemporalCrossoverContract(TemporalCrossoverFixture, unittest.TestCase):
+
+    def test_returns_two_children_of_the_parents_length(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        children = self.crossover.recombine((first, second), random.Random(SEED))
+        self.assertEqual(len(children), OperatorDefaults.CROSSOVER_PARENT_COUNT)
+        for child in children:
+            self.assertEqual(len(child), len(first))
+
+    def test_takes_two_parents_and_the_block_encoding(self) -> None:
+        self.assertEqual(self.crossover.parent_count(), OperatorDefaults.CROSSOVER_PARENT_COUNT)
+        self.assertTrue(TemporalCutCrossover.is_compatible_with(self.encoding))
+
+    def test_wrong_parent_count_is_rejected(self) -> None:
+        genome = self.generator.random_genome(random.Random(SEED))
+        with self.assertRaises(WrongParentCountError) as context:
+            self.crossover.recombine((genome,) * THREE_PARENTS, random.Random(SEED))
+        self.assertIn(TemporalCutCrossover.__name__, str(context.exception))
+
+    def test_parents_of_different_lengths_are_rejected(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        with self.assertRaises(ParentLengthMismatchError) as context:
+            self.crossover.recombine((first, second[:-SHORTER_BY]), random.Random(SEED))
+        self.assertIn(TemporalCutCrossover.__name__, str(context.exception))
+
+    def test_catalog_builds_the_crossover(self) -> None:
+        context = BuildContext(instance=self.instance, encoding=self.encoding)
+        self.assertIsInstance(CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context), TemporalCutCrossover)
+
+
+if __name__ == "__main__":
+    unittest.main()

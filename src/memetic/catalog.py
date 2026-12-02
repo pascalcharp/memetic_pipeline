@@ -30,6 +30,7 @@ from src.ga.operators import (
     RandomGenomeCrossover,
     RandomGenomeMutation,
     ShiftStartMutation,
+    TemporalCutCrossover,
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
@@ -65,6 +66,7 @@ class StrategyNames:
     # Étape 10i : croisement uniforme après appariement des employés des deux parents
     ALIGNED_UNIFORM: str = "aligned_uniform"
     GREEDY_COVERAGE: str = "greedy_coverage"
+    TEMPORAL_CUT: str = "temporal_cut"
     # Témoin de l'étape 10d, même nom pour le croisement et pour la mutation : des génomes tirés au hasard
     RANDOM_GENOME: str = "random_genome"
     # Mutations
@@ -207,6 +209,10 @@ def greedy_coverage_crossover(
         InvalidOperatorParameterError: si ``candidate_count < 1``.
     """
     return GreedyCoverageCrossover(context.instance, candidate_count=candidate_count)
+
+
+def temporal_cut_crossover(context: BuildContext) -> TemporalCutCrossover:
+    return TemporalCutCrossover(context.instance)
 
 
 def random_genome_crossover(context: BuildContext) -> RandomGenomeCrossover:
@@ -374,6 +380,7 @@ CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
     StrategyNames.GREEDY_COVERAGE: greedy_coverage_crossover,
+    StrategyNames.TEMPORAL_CUT: temporal_cut_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
 }
 MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {

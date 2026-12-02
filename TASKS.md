@@ -296,6 +296,9 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - pour chaque employé, une coupe dans le temps : le début du quart vient d'un parent, la fin de l'autre ;
   - la recherche locale répare ensuite ;
   - c'est plus fin que l'échange de gènes entiers.
+  - [x] **Implantation** (branche `etape-10i-croisement-temporel`, 2026-12-02) : `TemporalCutCrossover`, nom `temporal_cut` au catalogue. Parents alignés, une coupe commune à tout l'horaire. Tests écrits par Claude.
+    - Constat au premier essai : un enfant coûte 3,2 unités de recherche locale (27 variables libérées), contre 0,07 pour un mutant, parce que les quarts cassés à la coupe sont tous libérés (D11). Réparation réussie pour 14 enfants sur 18.
+  - [ ] **Série** : `bench4_croisement_temporel`, protocole allégé (21 graines, 400 unités).
 - [ ] **Recombinaison optimale par CP :**
   - fixer ce que les parents alignés ont en commun, et laisser CP-SAT choisir le reste parmi les valeurs des parents ;
   - le croisement et la recherche locale fusionnent : comparer à effort cumulé égal, pas par appel ;
