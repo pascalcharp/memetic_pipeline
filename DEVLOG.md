@@ -1650,3 +1650,18 @@ Aucune modification des algorithmes du moteur mémétique.
 **Tests** (écrits par Claude) : les tests de la règle de base de `AdaptiveNeighborhood` fixent λ = 0 explicitement (`NO_MEMORY`), pour ne plus dépendre du défaut ; suite complète verte.
 
 **Divers** : `main` fusionnée dans la branche (conflit du DEVLOG : les deux entrées gardées) ; résultats et entrées de l'EXPLOG rapatriés du serveur.
+
+## 2026-12-01 — Étape 10i : croisement avec alignement des employés (Pascal et Claude)
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-alignement`)
+- `AlignedUniformCrossover`, nom `aligned_uniform` au catalogue (reçoit l'instance pour le nombre de périodes).
+- Avant l'échange uniforme, les employés du second parent sont appariés à ceux du premier : affectation de coût minimal sur la matrice des écarts entre les lignes des grilles « employé × période » (`employee_mismatches`, `min_cost_assignment` de `src/model/distance.py`). Les gènes du second parent sont remis dans cet ordre, puis `UniformGeneCrossover` fait l'échange (composition).
+- Choix : déléguer l'échange plutôt que le réécrire. L'aléa est exactement celui de `uniform_gene` (un tirage par gène), l'appariement est déterministe : à parents déjà alignés, les deux croisements donnent les mêmes enfants avec le même `rng`. La comparaison des séries isole donc l'effet de l'alignement.
+
+**Propriété vérifiée** : chaque enfant est « entre » ses parents, `d(enfant, p1) + d(enfant, p2) = d(p1, p2)`. Sur 100 paires de génomes aléatoires par instance, 0 violation ; sans alignement, 84 % (bench_3) à 97 % (bench_4) des enfants dépassent la distance de leurs parents, de 13 à 18 cellules en moyenne. Explication : sans alignement, un enfant peut recevoir deux fois le même quart et perdre celui qui couvrait d'autres périodes. Coût : environ 0,1 ms par croisement.
+
+**Tests** (écrits par Claude, `tests/test_aligned_crossover.py`, 15 tests ; plus `test_catalog`) : appariement = permutation ; copie permutée réalignée sur l'original ; coût de l'appariement = distance ; enfants « entre » leurs parents sur bench_3, bench_4 et bench_5 ; témoin uniforme qui ne l'est pas ; parents égaux à une permutation près → copies du premier ; mêmes enfants que `uniform_gene` à parents alignés ; même consommation du `rng` ; enfants complémentaires par paire appariée ; déterminisme ; erreurs avec le nom de l'opérateur et les longueurs.
+
+**Fumée au Mac** (bench_3, graine 0, 15 unités, ALNS à λ = 0,9) : exécution complète, clé `offspring_distances` remplie ; plus proche + plus éloigné = distance des parents pour les enfants alignés (0,104 + 0,262 = 0,366), mais pas pour les enfants uniformes (0,333 contre 0,303). Une graine et 11 générations : aucune conclusion sur la réparabilité.
+
+**Suite** : série `croisement_aligne` sur bench_3 et bench_4, après le rapatriement de la série de mesure.
