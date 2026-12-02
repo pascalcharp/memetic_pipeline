@@ -104,7 +104,7 @@ Paramètres de `settings` et valeurs par défaut (`AssemblyDefaults`, `src/memet
 
 | Rôle | Noms | Défaut (assemblage de référence) |
 |---|---|---|
-| `crossover` | `uniform_gene`, `aligned_uniform` (étape 10i : après appariement des employés), `greedy_coverage` (étape 10i : glouton guidé par la couverture, paramètre `candidate_count`), `temporal_cut` (étape 10i : coupe dans le temps) | `uniform_gene` |
+| `crossover` | `uniform_gene`, `aligned_uniform` (étape 10i : après appariement des employés), `greedy_coverage` (étape 10i : glouton guidé par la couverture, paramètre `candidate_count`), `temporal_cut` (étape 10i : coupe dans le temps), `linear_interpolation` (étape 10i : interpolation des jalons, paramètre `max_weight`) | `uniform_gene` |
 | `mutation` | `shift_start`, `block_boundary`, `activity` | `shift_start` |
 | `termination` | `generation_limit`, `effort_budget` (paramètres `budget`, `metric`) | `generation_limit` |
 | `neighborhood` | `random_employees` (taille : `settings.neighborhood_size`), `time_window` (paramètres `target_variables`, `repair` = `employees` ou `targeted_window`, `window_choice` = `uniform` ou `cost_weighted`, `repair_target_variables` ; réparation par employés entiers : `settings.neighborhood_size` ; avec `free_search`), `adaptive` (ALNS : portefeuilles, `probability_floor`, `reaction`, `reward_memory`) | `random_employees` |
