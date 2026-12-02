@@ -24789,3 +24789,255 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 10** (faisable) ; 66 générations, 5 restart(s)
 - **Effort cumulé du solveur** : 1291 appels ; failures 594632 ; propagations 746197819 ; nodes non rapporté ; temps déterministe 409.814 ; temps de résolution 558.4 s (non déterministe)
 - Durée de l'exécution : 1107.1 s ; commit `2d52c75fb20e92cf7d9efadb6994c633e9dfe23f`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s20
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 20.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s20.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s20_174125.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 248 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 4788 appels ; failures 362285 ; propagations 612616753 ; nodes non rapporté ; temps déterministe 400.048 ; temps de résolution 518.1 s (non déterministe)
+- Durée de l'exécution : 2519.4 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s08
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 8.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s08.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s08_174125.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 248 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 4822 appels ; failures 401069 ; propagations 647025624 ; nodes non rapporté ; temps déterministe 400.083 ; temps de résolution 520.2 s (non déterministe)
+- Durée de l'exécution : 2529.1 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s11
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 11.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s11.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s11_174125.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 254 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 4913 appels ; failures 392680 ; propagations 626608249 ; nodes non rapporté ; temps déterministe 400.2 ; temps de résolution 526.4 s (non déterministe)
+- Durée de l'exécution : 2569.8 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s01
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s01_174125.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 257 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 4950 appels ; failures 385003 ; propagations 630455168 ; nodes non rapporté ; temps déterministe 400.625 ; temps de résolution 516.9 s (non déterministe)
+- Durée de l'exécution : 2580.1 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s10
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 10.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s10.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s10_174125.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 18** (faisable) ; 255 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 4948 appels ; failures 412027 ; propagations 655917653 ; nodes non rapporté ; temps déterministe 400.544 ; temps de résolution 525.3 s (non déterministe)
+- Durée de l'exécution : 2586.4 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s13
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 13.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s13.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s13_174125.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 263 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 5058 appels ; failures 363202 ; propagations 635313518 ; nodes non rapporté ; temps déterministe 400.755 ; temps de résolution 520.7 s (non déterministe)
+- Durée de l'exécution : 2624.4 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s02
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s02_174125.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 261 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5073 appels ; failures 365270 ; propagations 615765374 ; nodes non rapporté ; temps déterministe 400.598 ; temps de résolution 522.1 s (non déterministe)
+- Durée de l'exécution : 2625.1 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s03
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s03_174125.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 262 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5074 appels ; failures 414109 ; propagations 633325888 ; nodes non rapporté ; temps déterministe 400.234 ; temps de résolution 532.8 s (non déterministe)
+- Durée de l'exécution : 2639.3 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s09
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 9.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s09.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s09_174125.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 264 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5110 appels ; failures 389337 ; propagations 629756578 ; nodes non rapporté ; temps déterministe 400.294 ; temps de résolution 524.5 s (non déterministe)
+- Durée de l'exécution : 2653.1 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s15
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 15.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s15.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s15_174125.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 266 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5146 appels ; failures 379447 ; propagations 632657477 ; nodes non rapporté ; temps déterministe 401.314 ; temps de résolution 529.9 s (non déterministe)
+- Durée de l'exécution : 2668.4 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s16
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 16.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s16.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s16_174125.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 272 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5271 appels ; failures 373973 ; propagations 613692220 ; nodes non rapporté ; temps déterministe 400.512 ; temps de résolution 528.4 s (non déterministe)
+- Durée de l'exécution : 2713.4 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s06
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s06_174125.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 272 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5271 appels ; failures 373198 ; propagations 629464105 ; nodes non rapporté ; temps déterministe 400.348 ; temps de résolution 530.2 s (non déterministe)
+- Durée de l'exécution : 2714.9 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s07
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 7.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s07.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s07_174125.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 276 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 5292 appels ; failures 403907 ; propagations 603117080 ; nodes non rapporté ; temps déterministe 400.393 ; temps de résolution 529.7 s (non déterministe)
+- Durée de l'exécution : 2721.9 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s14
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 14.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s14.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s14_174125.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 276 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5309 appels ; failures 378750 ; propagations 635164771 ; nodes non rapporté ; temps déterministe 400.538 ; temps de résolution 523.8 s (non déterministe)
+- Durée de l'exécution : 2725.3 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s12
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 12.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s12.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s12_174125.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 274 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5324 appels ; failures 388825 ; propagations 642313599 ; nodes non rapporté ; temps déterministe 402.081 ; temps de résolution 537.7 s (non déterministe)
+- Durée de l'exécution : 2742.9 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s18
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 18.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s18.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s18_174125.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 280 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5381 appels ; failures 362460 ; propagations 612635950 ; nodes non rapporté ; temps déterministe 400.06 ; temps de résolution 524.1 s (non déterministe)
+- Durée de l'exécution : 2753.3 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s04
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s04_174125.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 288 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5576 appels ; failures 349382 ; propagations 608086736 ; nodes non rapporté ; temps déterministe 400.842 ; temps de résolution 534.3 s (non déterministe)
+- Durée de l'exécution : 2822.8 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s00
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s00_174125.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 18** (faisable) ; 293 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 5717 appels ; failures 388094 ; propagations 661676453 ; nodes non rapporté ; temps déterministe 400.913 ; temps de résolution 535.8 s (non déterministe)
+- Durée de l'exécution : 2864.4 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s17
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 17.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s17.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s17_174125.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 296 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5737 appels ; failures 414677 ; propagations 650862410 ; nodes non rapporté ; temps déterministe 401.353 ; temps de résolution 539.6 s (non déterministe)
+- Durée de l'exécution : 2878.0 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s05
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s05_174125.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 301 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5827 appels ; failures 420737 ; propagations 629977269 ; nodes non rapporté ; temps déterministe 400.82 ; temps de résolution 540.7 s (non déterministe)
+- Durée de l'exécution : 2903.3 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 17:41 — bench4_croisement_interpolation_s19
+
+10i, série allégée : croisement linear_interpolation, parents alignés, max_weight 0,5 par défaut, activités interpolées de façon probabiliste (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel, bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 19.
+
+- Configuration : `experiments/config/bench4_croisement_interpolation/bench4_croisement_interpolation_s19.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_interpolation_s19_174125.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_interpolation` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 306 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5900 appels ; failures 376481 ; propagations 625009932 ; nodes non rapporté ; temps déterministe 402.916 ; temps de résolution 532.7 s (non déterministe)
+- Durée de l'exécution : 2925.1 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`

@@ -317,7 +317,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - c'est un bouton de réglage de la distance ;
   - le design est dans l'archive (7c) et dans 10f.
   - [x] **Implantation** (branche `etape-10i-croisement-interpolation`, 2026-12-02) : `LinearInterpolationCrossover`, nom `linear_interpolation` au catalogue, paramètre `max_weight` (défaut 0,5). Parents alignés, un poids `d` commun, jalons arrondis par `floor(x + 1/2)`, activités interpolées de façon probabiliste (celle du second parent avec la probabilité de son poids). Enfants toujours structurellement faisables. Tests écrits par Claude. La variante à `d` biaisé par les coûts (7c) reste à faire.
-  - [ ] **Série** : `bench4_croisement_interpolation`, protocole allégé (21 graines, 400 unités).
+  - [x] **Série** : `bench4_croisement_interpolation`, protocole allégé (21 graines, 400 unités, plafond 600 générations, `max_weight` = 0,5) ; configurations prêtes (branche `etape-10i-serie-interpolation`, 2026-12-02). Lancée avant la fusion de la PR #48 (décision de Pascal, panne de GitHub Actions) : la branche part du commit de la PR.
+    - Exécutée (rapport `experiments/analysis/bench4_croisement_interpolation.md`) : prédiction confirmée. Médiane 15 à 400 unités, moins bonne que la série sans croisement (p = 0,033), comme `uniform_gene` (p = 0,82). Ses enfants faisables reçoivent un sous-problème de mutant (11,5 variables) : à distance égale, réparabilité des croisements uniformes (1,6 % entre 0,15 et 0,20, contre 57 % pour `temporal_cut`).
 - [ ] Pour chaque croisement : tests, catalogue, AVAILABLE_STRATEGIES.md, série, rapport.
 
 ---
