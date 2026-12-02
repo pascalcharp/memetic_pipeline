@@ -24,7 +24,9 @@ from src.ga.operators import (
     AlignedUniformCrossover,
     BlockBoundaryMutation,
     Crossover,
+    GreedyCoverageCrossover,
     Mutation,
+    OperatorDefaults,
     RandomGenomeCrossover,
     RandomGenomeMutation,
     ShiftStartMutation,
@@ -62,6 +64,7 @@ class StrategyNames:
     UNIFORM_GENE: str = "uniform_gene"
     # Étape 10i : croisement uniforme après appariement des employés des deux parents
     ALIGNED_UNIFORM: str = "aligned_uniform"
+    GREEDY_COVERAGE: str = "greedy_coverage"
     # Témoin de l'étape 10d, même nom pour le croisement et pour la mutation : des génomes tirés au hasard
     RANDOM_GENOME: str = "random_genome"
     # Mutations
@@ -192,6 +195,18 @@ def uniform_gene_crossover(context: BuildContext) -> UniformGeneCrossover:
 
 def aligned_uniform_crossover(context: BuildContext) -> AlignedUniformCrossover:
     return AlignedUniformCrossover(context.instance)
+
+
+def greedy_coverage_crossover(
+        context: BuildContext,
+        candidate_count: int = OperatorDefaults.GREEDY_CANDIDATE_COUNT,
+) -> GreedyCoverageCrossover:
+    """``GreedyCoverageCrossover`` : le quart ajouté est tiré parmi les ``candidate_count`` meilleurs.
+
+    Raises:
+        InvalidOperatorParameterError: si ``candidate_count < 1``.
+    """
+    return GreedyCoverageCrossover(context.instance, candidate_count=candidate_count)
 
 
 def random_genome_crossover(context: BuildContext) -> RandomGenomeCrossover:
@@ -358,6 +373,7 @@ def adaptive_neighborhood(
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
+    StrategyNames.GREEDY_COVERAGE: greedy_coverage_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
 }
 MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {

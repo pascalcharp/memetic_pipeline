@@ -14,6 +14,7 @@ from src.ga.chromosome import BlockEncoding
 from src.ga.operators import (
     ActivityMutation,
     AlignedUniformCrossover,
+    GreedyCoverageCrossover,
     BlockBoundaryMutation,
     RandomGenomeCrossover,
     RandomGenomeMutation,
@@ -69,6 +70,7 @@ EXPECTED_CLASSES: dict[str, dict[str, type]] = {
     StrategyRoles.CROSSOVER: {
         StrategyNames.UNIFORM_GENE: UniformGeneCrossover,
         StrategyNames.ALIGNED_UNIFORM: AlignedUniformCrossover,
+        StrategyNames.GREEDY_COVERAGE: GreedyCoverageCrossover,
         StrategyNames.RANDOM_GENOME: RandomGenomeCrossover,
     },
     StrategyRoles.MUTATION: {

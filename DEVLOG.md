@@ -1665,3 +1665,22 @@ Aucune modification des algorithmes du moteur mémétique.
 **Fumée au Mac** (bench_3, graine 0, 15 unités, ALNS à λ = 0,9) : exécution complète, clé `offspring_distances` remplie ; plus proche + plus éloigné = distance des parents pour les enfants alignés (0,104 + 0,262 = 0,366), mais pas pour les enfants uniformes (0,333 contre 0,303). Une graine et 11 générations : aucune conclusion sur la réparabilité.
 
 **Suite** : série `croisement_aligne` sur bench_3 et bench_4, après le rapatriement de la série de mesure.
+
+## 2026-12-02 — Étape 10i : croisement glouton guidé par la couverture (Pascal et Claude)
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-glouton`)
+- `GreedyCoverageCrossover`, nom `greedy_coverage` au catalogue ; paramètre `candidate_count` (défaut 2).
+- Les deux parents fournissent une réserve de 2E quarts ; l'enfant en garde E, choisis un à un. À chaque étape, le quart ajouté est celui qui rend le plus bas le coût de l'horaire partiel. Ce coût est le coût total de `CostEvaluator` : couverture et pénalité « au moins 1 » (`cell_costs_from`), plus la pénalité structurelle du quart. La contribution de chaque quart à la couverture est calculée une fois, puis additionnée.
+- Chaque quart de la réserve sert au plus une fois. Le quart est tiré parmi les `candidate_count` meilleurs de l'étape ; un mélange avant le tri stable départage les égalités au hasard.
+- Choix : deux enfants, comme les croisements uniformes, pour garder 18 enfants par génération et comparer à `uniform_gene` et `aligned_uniform` à réglages égaux. Avec le glouton pur (`candidate_count = 1`), les deux enfants seraient presque toujours identiques ; le défaut 2 les rend différents tout en restant proches du glouton.
+- Nouvelle exception `InvalidOperatorParameterError` (`candidate_count < 1`), message dans `OperatorMessages`.
+
+**Mesures au Mac** (40 à 50 paires de parents aléatoires par instance) : le coût de couverture moyen des enfants est 28 à 37 % plus bas que celui des parents (bench_4 : 32 M contre 50 M ; `aligned_uniform` : 47 M). Environ 2 ms par croisement. Sur des parents aléatoires, l'enfant est à 0,20 à 0,23 de son parent le plus proche.
+
+**Comportement à connaître** : un quart structurellement cassé peut être choisi. S'il couvre encore des cellules sans personne, il évite plus de pénalités de couverture (10⁶ chacune) que sa pénalité structurelle (10⁶). Le choix suit le coût total de l'évaluateur, donc c'est voulu. Une copie intacte du même quart passe toujours avant.
+
+**Tests** (écrits par Claude, `tests/test_greedy_crossover.py`, 17 tests ; plus `test_catalog`) : les contributions des quarts s'additionnent en la couverture du génome ; coût partiel d'une couverture complète = coût du génome ; pénalité structurelle d'un quart cassé ; enfants tirés de la réserve, chaque quart au plus une fois ; glouton pur minimal à chaque étape ; enfants meilleurs que les parents en moyenne sur bench_3 à bench_5 ; copie intacte avant la copie cassée ; déterminisme ; deux enfants le plus souvent différents ; parents non modifiés ; erreurs avec le nom de l'opérateur ou la valeur fautive ; fabrique du catalogue avec son paramètre.
+
+**Fumée au Mac** (bench_3, graine 0, 15 unités, ALNS à λ = 0,9) : exécution complète, coût 24 en 11 générations, clé `offspring_distances` remplie pour `GreedyCoverageCrossover`. Une graine : aucune conclusion.
+
+**Suite** : série `bench4_croisement_glouton` sur le protocole allégé, après celle de `aligned_uniform`.

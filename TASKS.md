@@ -285,6 +285,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - les employés sont interchangeables, donc on dispose de 2E gènes chez les deux parents ;
   - on en choisit E, un à un, en minimisant le coût de couverture ;
   - ce croisement exploite la structure du problème.
+  - [x] **Implantation** (branche `etape-10i-croisement-glouton`, 2026-12-02) : `GreedyCoverageCrossover`, nom `greedy_coverage` au catalogue. Le quart ajouté est tiré parmi les `candidate_count` meilleurs (défaut 2, pour que les deux enfants diffèrent). Environ 2 ms par croisement. Tests écrits par Claude.
+  - [ ] **Série** : `bench4_croisement_glouton`, sur le protocole allégé de `aligned_uniform` (21 graines, 400 unités).
 - [ ] **Croisement temporel :**
   - pour chaque employé, une coupe dans le temps : le début du quart vient d'un parent, la fin de l'autre ;
   - la recherche locale répare ensuite ;
