@@ -280,7 +280,10 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - les enfants restent plus près de leurs deux parents ;
   - c'est le croisement le plus simple qui corrige un défaut connu.
   - [x] **Implantation** (branche `etape-10i-croisement-alignement`, 2026-12-01) : `AlignedUniformCrossover`, nom `aligned_uniform` au catalogue. Chaque enfant est « entre » ses parents (`d(enfant, p1) + d(enfant, p2) = d(p1, p2)`) ; sans alignement, 84 à 97 % des enfants de génomes aléatoires dépassent la distance des parents. Même aléa que `uniform_gene` ; 0,1 ms par croisement. Tests écrits par Claude.
-  - [ ] **Série** : `bench3_croisement_aligne` et `bench4_croisement_aligne`, comme la série de mesure (21 graines, ALNS à λ = 0,9), à comparer à `croisement_uniforme` et `sans_croisement` ; configurations à préparer quand la série de mesure sera rapatriée.
+  - [ ] **Série allégée** (branche `etape-10i-serie-alignement`, 2026-12-02) : `bench4_croisement_aligne`, 21 graines, ALNS à λ = 0,9, arrêtée à 400 unités (plafond 600 générations).
+    - Le but est de tenir en une heure environ ; une exécution de bench_4 à 1 000 unités prend environ 2 h sur le serveur.
+    - Comparaison à 300 et 400 unités avec `bench4_sans_croisement` et `bench4_croisement_uniforme` tronqués, sur les mêmes graines ; à 300 unités, l'écart entre ces deux séries était déjà significatif (p = 0,046).
+    - bench_3 est reporté : le croisement y était neutre. À compléter (bench_3, 1 000 unités) si le résultat le justifie.
 - [ ] **Croisement glouton guidé par la couverture :**
   - les employés sont interchangeables, donc on dispose de 2E gènes chez les deux parents ;
   - on en choisit E, un à un, en minimisant le coût de couverture ;
