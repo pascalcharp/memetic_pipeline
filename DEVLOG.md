@@ -1650,3 +1650,17 @@ Aucune modification des algorithmes du moteur mémétique.
 **Tests** (écrits par Claude) : les tests de la règle de base de `AdaptiveNeighborhood` fixent λ = 0 explicitement (`NO_MEMORY`), pour ne plus dépendre du défaut ; suite complète verte.
 
 **Divers** : `main` fusionnée dans la branche (conflit du DEVLOG : les deux entrées gardées) ; résultats et entrées de l'EXPLOG rapatriés du serveur.
+
+## 2026-12-02 — Étape 10i : série de mesure du croisement (Pascal et Claude)
+
+**Série** (serveur, commit `30d89db`, du 2026-12-01 22:52 UTC au 2026-12-02 04:18 UTC, 21 exécutions en parallèle ; rapport `experiments/analysis/bench34_croisement_mesure.md`) : `uniform_gene` (NR = 3, NM = 12) contre sans croisement (NR = 0, NM = 18), bench_3 (330 unités) et bench_4 (1 000 unités), 21 graines, ALNS à λ = 0,9 ; 84 exécutions, aucune au plafond.
+
+**Résultats**
+- bench_3 : le croisement est neutre (mêmes coûts à tous les budgets, p ≥ 0,42).
+- bench_4 : **la série sans croisement fait mieux** (médiane 11 contre 13 à 600 unités, p = 0,035 ; 10 graines à l'optimum contre 4, p = 0,10). Même vitesse au début : l'écart apparaît après 100 unités.
+- Mécanisme mesuré par `OffspringDistanceCollector` : la réparabilité s'effondre avec la distance au parent le plus proche (bench_4 : 70 %, 33 %, 10 %, 1,3 %, puis ~0 % de faisables après la recherche locale, par classe de 0,05). La moitié des enfants de `uniform_gene` sont à 0,10 ou plus de leurs deux parents et ne sont presque jamais réparés, pour le même effort par appel que les mutants ; un tiers sont des quasi-copies d'un parent. La classe de compromis (0,05 à 0,10) ne reçoit que 16 % des enfants. C'est la thèse du rapport, mesurée.
+- Le défaut d'alignement (D3) se voit dans les vraies exécutions : plus proche + plus éloigné dépasse la distance des parents (0,330 contre 0,302 sur bench_4), et 38 % des enfants sont plus loin que ne pourrait l'être un enfant « entre » ses parents.
+
+**Décision proposée** : `bench4_sans_croisement` devient la référence des croisements de 10i ; prochaine série : `aligned_uniform` (PR #41) sur bench_3 et bench_4, avec la prédiction écrite dans le rapport (masse reportée sous 0,15, plus d'enfants réparés, coût au moins égal à la série sans croisement).
+
+**Divers** : résultats et entrées de l'EXPLOG rapatriés (`2026-12-01` pour bench_3, `2026-12-02` pour bench_4).

@@ -274,8 +274,12 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - totaux et histogrammes cumulés par génération, comme `SubproblemSizeCollector` ;
     - script d'analyse et tests.
   - [x] **Témoin sans croisement** (configurations prêtes le 2026-12-01) : NR = 0, NM = 18, soit 18 enfants par génération comme NR = 3 (2 enfants par croisement) plus NM = 12 ; base ALNS à λ = 0,9 : il situe les mutants sur l'axe distance–réparabilité.
-  - [ ] **Série de mesure** (branche `etape-10i-serie-croisement`) : `bench3_croisement_uniforme`, `bench3_sans_croisement` (330 unités, plafond 800 générations), `bench4_croisement_uniforme`, `bench4_sans_croisement` (1 000 unités, plafond 1 500 générations) ; 21 graines, ALNS à λ = 0,9, recherche libre, configuration économique de Mély. Fumée au Mac (bench_3, 15 unités) : 18 enfants par génération dans les deux séries, clé `offspring_distances` remplie. Elle devient la référence de chaque nouveau croisement.
-    - Analyse prévue : `compare_at_budget` (coût et effort, croisement contre sans croisement) ; `analyze_offspring_distances` (distance, réparabilité et survie par opérateur et par classe de distance) ; question : le croisement apporte-t-il quelque chose à la LNS adaptative, et où se situent ses enfants sur l'axe distance–réparabilité par rapport aux mutants ?
+  - [x] **Série de mesure** (faite le 2026-12-02, rapport `experiments/analysis/bench34_croisement_mesure.md`) : `bench3_croisement_uniforme`, `bench3_sans_croisement` (330 unités), `bench4_croisement_uniforme`, `bench4_sans_croisement` (1 000 unités) ; 21 graines, ALNS à λ = 0,9.
+    - bench_3 : le croisement n'apporte rien (p ≥ 0,42 à tous les budgets ; optimum 4 graines contre 5).
+    - **bench_4 : sans croisement fait mieux** : médiane 12 contre 14 à 300 unités (p = 0,046), 11 contre 13 à 600 (p = 0,035), 11 contre 12 à 1 000 (p = 0,082) ; optimum 10 graines sur 21 contre 4 (Fisher p = 0,10).
+    - Courbe distance–réparabilité (bench_4) : 35 % des enfants du croisement à moins de 0,05 d'un parent (70 % faisables après la recherche locale), 16 % entre 0,05 et 0,10 (33 %), **49 % à 0,10 et plus (2,5 %)** ; ces derniers coûtent autant par appel, soit environ 15 % de l'effort de la série.
+    - Défaut d'alignement visible : plus proche + plus éloigné = 0,330 > distance des parents 0,302 ; 38 % des enfants à plus de 0,15, hors d'atteinte d'un enfant « entre » ses parents. Prédiction : `aligned_uniform` reporte cette masse sous 0,15.
+    - **Référence de 10i : `bench4_sans_croisement`**, la barre à franchir.
 - [ ] **Croisement avec alignement des employés (D3) :**
   - apparier les employés des deux parents avant l'échange uniforme, par une affectation de coût minimal sur la distance des grilles employé × période (l'algorithme hongrois de la mesure) ;
   - les enfants restent plus près de leurs deux parents ;
