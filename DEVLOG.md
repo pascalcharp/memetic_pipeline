@@ -1651,6 +1651,19 @@ Aucune modification des algorithmes du moteur mémétique.
 
 **Divers** : `main` fusionnée dans la branche (conflit du DEVLOG : les deux entrées gardées) ; résultats et entrées de l'EXPLOG rapatriés du serveur.
 
+## 2026-12-02 — Étape 10i : série de mesure du croisement (Pascal et Claude)
+
+**Série** (serveur, commit `30d89db`, du 2026-12-01 22:52 UTC au 2026-12-02 04:18 UTC, 21 exécutions en parallèle ; rapport `experiments/analysis/bench34_croisement_mesure.md`) : `uniform_gene` (NR = 3, NM = 12) contre sans croisement (NR = 0, NM = 18), bench_3 (330 unités) et bench_4 (1 000 unités), 21 graines, ALNS à λ = 0,9 ; 84 exécutions, aucune au plafond.
+
+**Résultats**
+- bench_3 : le croisement est neutre (mêmes coûts à tous les budgets, p ≥ 0,42).
+- bench_4 : **la série sans croisement fait mieux** (médiane 11 contre 13 à 600 unités, p = 0,035 ; 10 graines à l'optimum contre 4, p = 0,10). Même vitesse au début : l'écart apparaît après 100 unités.
+- Mécanisme mesuré par `OffspringDistanceCollector` : la réparabilité s'effondre avec la distance au parent le plus proche (bench_4 : 70 %, 33 %, 10 %, 1,3 %, puis ~0 % de faisables après la recherche locale, par classe de 0,05). La moitié des enfants de `uniform_gene` sont à 0,10 ou plus de leurs deux parents et ne sont presque jamais réparés, pour le même effort par appel que les mutants ; un tiers sont des quasi-copies d'un parent. La classe de compromis (0,05 à 0,10) ne reçoit que 16 % des enfants. C'est la thèse du rapport, mesurée.
+- Le défaut d'alignement (D3) se voit dans les vraies exécutions : plus proche + plus éloigné dépasse la distance des parents (0,330 contre 0,302 sur bench_4), et 38 % des enfants sont plus loin que ne pourrait l'être un enfant « entre » ses parents.
+
+**Décision proposée** : `bench4_sans_croisement` devient la référence des croisements de 10i ; prochaine série : `aligned_uniform` (PR #41) sur bench_3 et bench_4, avec la prédiction écrite dans le rapport (masse reportée sous 0,15, plus d'enfants réparés, coût au moins égal à la série sans croisement).
+
+**Divers** : résultats et entrées de l'EXPLOG rapatriés (`2026-12-01` pour bench_3, `2026-12-02` pour bench_4).
 ## 2026-12-01 — Étape 10i : croisement avec alignement des employés (Pascal et Claude)
 
 **Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-alignement`)
@@ -1665,3 +1678,38 @@ Aucune modification des algorithmes du moteur mémétique.
 **Fumée au Mac** (bench_3, graine 0, 15 unités, ALNS à λ = 0,9) : exécution complète, clé `offspring_distances` remplie ; plus proche + plus éloigné = distance des parents pour les enfants alignés (0,104 + 0,262 = 0,366), mais pas pour les enfants uniformes (0,333 contre 0,303). Une graine et 11 générations : aucune conclusion sur la réparabilité.
 
 **Suite** : série `croisement_aligne` sur bench_3 et bench_4, après le rapatriement de la série de mesure.
+
+## 2026-12-02 — Étape 10i : croisement glouton guidé par la couverture (Pascal et Claude)
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-glouton`)
+- `GreedyCoverageCrossover`, nom `greedy_coverage` au catalogue ; paramètre `candidate_count` (défaut 2).
+- Les deux parents fournissent une réserve de 2E quarts ; l'enfant en garde E, choisis un à un. À chaque étape, le quart ajouté est celui qui rend le plus bas le coût de l'horaire partiel. Ce coût est le coût total de `CostEvaluator` : couverture et pénalité « au moins 1 » (`cell_costs_from`), plus la pénalité structurelle du quart. La contribution de chaque quart à la couverture est calculée une fois, puis additionnée.
+- Chaque quart de la réserve sert au plus une fois. Le quart est tiré parmi les `candidate_count` meilleurs de l'étape ; un mélange avant le tri stable départage les égalités au hasard.
+- Choix : deux enfants, comme les croisements uniformes, pour garder 18 enfants par génération et comparer à `uniform_gene` et `aligned_uniform` à réglages égaux. Avec le glouton pur (`candidate_count = 1`), les deux enfants seraient presque toujours identiques ; le défaut 2 les rend différents tout en restant proches du glouton.
+- Nouvelle exception `InvalidOperatorParameterError` (`candidate_count < 1`), message dans `OperatorMessages`.
+
+**Mesures au Mac** (40 à 50 paires de parents aléatoires par instance) : le coût de couverture moyen des enfants est 28 à 37 % plus bas que celui des parents (bench_4 : 32 M contre 50 M ; `aligned_uniform` : 47 M). Environ 2 ms par croisement. Sur des parents aléatoires, l'enfant est à 0,20 à 0,23 de son parent le plus proche.
+
+**Comportement à connaître** : un quart structurellement cassé peut être choisi. S'il couvre encore des cellules sans personne, il évite plus de pénalités de couverture (10⁶ chacune) que sa pénalité structurelle (10⁶). Le choix suit le coût total de l'évaluateur, donc c'est voulu. Une copie intacte du même quart passe toujours avant.
+
+**Tests** (écrits par Claude, `tests/test_greedy_crossover.py`, 17 tests ; plus `test_catalog`) : les contributions des quarts s'additionnent en la couverture du génome ; coût partiel d'une couverture complète = coût du génome ; pénalité structurelle d'un quart cassé ; enfants tirés de la réserve, chaque quart au plus une fois ; glouton pur minimal à chaque étape ; enfants meilleurs que les parents en moyenne sur bench_3 à bench_5 ; copie intacte avant la copie cassée ; déterminisme ; deux enfants le plus souvent différents ; parents non modifiés ; erreurs avec le nom de l'opérateur ou la valeur fautive ; fabrique du catalogue avec son paramètre.
+
+**Fumée au Mac** (bench_3, graine 0, 15 unités, ALNS à λ = 0,9) : exécution complète, coût 24 en 11 générations, clé `offspring_distances` remplie pour `GreedyCoverageCrossover`. Une graine : aucune conclusion.
+
+**Suite** : série `bench4_croisement_glouton` sur le protocole allégé, après celle de `aligned_uniform`.
+
+## 2026-12-02 — Étape 10i : série allégée du croisement aligné (Pascal et Claude)
+
+**Protocole allégé** (décision de Pascal : gérer le temps, s'orienter d'abord vers un croisement performant) : bench_4 seulement, 21 graines, 400 unités au lieu de 1 000, environ 50 minutes sur le serveur. Les témoins `bench4_sans_croisement` et `bench4_croisement_uniforme` sont tronqués au même budget ; pas de nouveau témoin. bench_3, où le croisement était neutre, est reporté.
+
+**Série** (serveur, commit `4de2ba3`, rapport `experiments/analysis/bench4_croisement_aligne.md`) : `bench4_croisement_aligne`, 21 exécutions en 49 minutes.
+
+**Résultats**
+- Prédiction réfutée. Médiane 17 à 300 et 400 unités, contre 12 sans croisement (p = 0,0011) et 14 avec `uniform_gene` (p = 0,066, non significatif). Optimum à 400 unités : 2 graines, comme `uniform_gene`, contre 6 sans croisement.
+- L'alignement corrige bien le défaut (plus proche + plus éloigné = 0,296, égal à la distance des parents), mais les enfants au-delà de 0,15 ne passent que de 38 % à 31 %, et les enfants réparés restent à 31 %.
+- La réparabilité par classe de distance est la même pour les deux croisements (71 % sous 0,05, 30 % de 0,05 à 0,10, 8 % de 0,10 à 0,15). Elle dépend de la distance, pas de l'alignement.
+- Le retard se forme dans la première époque (meilleur coût médian 19 contre 16 et 17, même durée) ; ensuite, les deux croisements améliorent autant (41 et 42 améliorations), contre 62 sans croisement.
+
+**Interprétation** : la cause principale est la distance entre les parents (0,30) face au rayon de réparation (environ 0,05). Un enfant qui prend ses quarts à parts comparables dans chaque parent sort de ce rayon, aligné ou non. Leviers qui en découlent : croisement déséquilibré (interpolation), ou parents proches.
+
+**Divers** : `main` intégrée dans la branche (sans conflit) ; résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés ; les originaux sont mis de côté dans `~/pascal/sauvegarde_bench4_croisement_aligne/` sur le serveur.

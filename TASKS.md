@@ -273,8 +273,13 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - croisée avec la faisabilité avant et après la recherche locale ;
     - totaux et histogrammes cumulés par génération, comme `SubproblemSizeCollector` ;
     - script d'analyse et tests.
-  - [ ] **Témoin sans croisement** (NR = 0, NM augmenté pour garder le même nombre d'enfants par génération), sur la base ALNS : il situe les mutants sur l'axe distance–réparabilité.
-  - [ ] **Série de mesure** : `uniform_gene` et le témoin sans croisement, sur bench_3 et bench_4, base ALNS, 21 graines. Elle devient la référence de chaque nouveau croisement.
+  - [x] **Témoin sans croisement** (configurations prêtes le 2026-12-01) : NR = 0, NM = 18, soit 18 enfants par génération comme NR = 3 (2 enfants par croisement) plus NM = 12 ; base ALNS à λ = 0,9 : il situe les mutants sur l'axe distance–réparabilité.
+  - [x] **Série de mesure** (faite le 2026-12-02, rapport `experiments/analysis/bench34_croisement_mesure.md`) : `bench3_croisement_uniforme`, `bench3_sans_croisement` (330 unités), `bench4_croisement_uniforme`, `bench4_sans_croisement` (1 000 unités) ; 21 graines, ALNS à λ = 0,9.
+    - bench_3 : le croisement n'apporte rien (p ≥ 0,42 à tous les budgets ; optimum 4 graines contre 5).
+    - **bench_4 : sans croisement fait mieux** : médiane 12 contre 14 à 300 unités (p = 0,046), 11 contre 13 à 600 (p = 0,035), 11 contre 12 à 1 000 (p = 0,082) ; optimum 10 graines sur 21 contre 4 (Fisher p = 0,10).
+    - Courbe distance–réparabilité (bench_4) : 35 % des enfants du croisement à moins de 0,05 d'un parent (70 % faisables après la recherche locale), 16 % entre 0,05 et 0,10 (33 %), **49 % à 0,10 et plus (2,5 %)** ; ces derniers coûtent autant par appel, soit environ 15 % de l'effort de la série.
+    - Défaut d'alignement visible : plus proche + plus éloigné = 0,330 > distance des parents 0,302 ; 38 % des enfants à plus de 0,15, hors d'atteinte d'un enfant « entre » ses parents. Prédiction : `aligned_uniform` reporte cette masse sous 0,15.
+    - **Référence de 10i : `bench4_sans_croisement`**, la barre à franchir.
 - [ ] **Croisement avec alignement des employés (D3) :**
   - apparier les employés des deux parents avant l'échange uniforme, par une affectation de coût minimal sur la distance des grilles employé × période (l'algorithme hongrois de la mesure) ;
   - les enfants restent plus près de leurs deux parents ;
@@ -284,10 +289,13 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - Le but est de tenir en une heure environ ; une exécution de bench_4 à 1 000 unités prend environ 2 h sur le serveur.
     - Comparaison à 300 et 400 unités avec `bench4_sans_croisement` et `bench4_croisement_uniforme` tronqués, sur les mêmes graines ; à 300 unités, l'écart entre ces deux séries était déjà significatif (p = 0,046).
     - bench_3 est reporté : le croisement y était neutre. À compléter (bench_3, 1 000 unités) si le résultat le justifie.
+    - [x] **Exécutée** (rapport `experiments/analysis/bench4_croisement_aligne.md`) : prédiction réfutée. Médiane 17 à 400 unités, contre 12 sans croisement (p = 0,0011) et 14 avec `uniform_gene` (p = 0,066). L'alignement corrige le défaut, mais la masse au-delà de 0,15 ne passe que de 38 % à 31 %, et la réparabilité par classe de distance ne change pas. La cause principale est la distance des parents (0,30) face au rayon de réparation (environ 0,05). Pas de complément sur bench_3.
 - [ ] **Croisement glouton guidé par la couverture :**
   - les employés sont interchangeables, donc on dispose de 2E gènes chez les deux parents ;
   - on en choisit E, un à un, en minimisant le coût de couverture ;
   - ce croisement exploite la structure du problème.
+  - [x] **Implantation** (branche `etape-10i-croisement-glouton`, 2026-12-02) : `GreedyCoverageCrossover`, nom `greedy_coverage` au catalogue. Le quart ajouté est tiré parmi les `candidate_count` meilleurs (défaut 2, pour que les deux enfants diffèrent). Environ 2 ms par croisement. Tests écrits par Claude.
+  - [ ] **Série** : `bench4_croisement_glouton`, sur le protocole allégé de `aligned_uniform` (21 graines, 400 unités).
 - [ ] **Croisement temporel :**
   - pour chaque employé, une coupe dans le temps : le début du quart vient d'un parent, la fin de l'autre ;
   - la recherche locale répare ensuite ;
