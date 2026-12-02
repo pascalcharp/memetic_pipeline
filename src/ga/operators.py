@@ -22,6 +22,9 @@ Opérateurs témoins (étape 10d) : ils ignorent leurs entrées et rendent des g
 l'initialisation, pour mesurer ce que les vrais opérateurs apportent :
     - ``RandomGenomeCrossover`` : deux génomes aléatoires, quels que soient les parents ;
     - ``RandomGenomeMutation`` : un génome aléatoire, quel que soit le génome reçu.
+Témoin du croisement temporel (étape 10i) :
+    - ``CutBreakCrossover`` : copie chaque parent et casse les quarts qui chevauchent une période tirée au hasard, sans
+      rien prendre à l'autre parent.
 Un opérateur peut produire un génome infaisable (D6) ; la première expérience de l'étape 10 mesurera le taux
 de faisabilité des enfants par opérateur.
 """
@@ -83,6 +86,12 @@ class OperatorDefaults:
     MIN_CUT_COUNT: int = 1
     MAX_CUT_COUNT: int = 2
 
+    # CutBreakCrossover (témoin de temporal_cut) : nombre de quarts cassés par enfant parmi ceux qui chevauchent la
+    # coupe. Calibration du 2026-12-02 : un enfant temporel libère en moyenne 7 (bench_4) à 10 (bench_5) variables de
+    # plus qu'un mutant, soit environ un employé (9 variables).
+    BREAK_COUNT: int = 1
+    MIN_BREAK_COUNT: int = 1
+
     # LinearInterpolationCrossover : le poids d du second parent est tiré dans [0, max_weight]. max_weight règle la
     # distance des enfants à leurs parents : 0,5 couvre tout, du parent au mi-chemin.
     INTERPOLATION_MAX_WEIGHT: float = 0.5
@@ -101,6 +110,7 @@ class OperatorMessages:
     GENE_CANNOT_GIVE: str = "Aucun bloc du gène ne peut céder {transfer} périodes à un voisin sans descendre sous {minimum}."
     INVALID_CANDIDATE_COUNT: str = "Le croisement {operator} attend candidate_count ≥ {minimum} ; reçu {value}."
     INVALID_CUT_COUNT: str = "Le croisement {operator} attend {minimum} ≤ cut_count ≤ {maximum} ; reçu {value}."
+    INVALID_BREAK_COUNT: str = "Le croisement {operator} attend break_count ≥ {minimum} ; reçu {value}."
     INVALID_MAX_WEIGHT: str = "Le croisement {operator} attend {minimum} < max_weight ≤ {maximum} ; reçu {value}."
 
 
@@ -870,6 +880,103 @@ class RandomGenomeCrossover(Crossover[BlockGenome]):
         for _ in range(OperatorDefaults.RANDOM_CROSSOVER_CHILD_COUNT):
             children.append(self.generator.random_genome(rng))
         return tuple(children)
+
+
+class CutBreakCrossover(Crossover[BlockGenome]):
+    """Témoin du croisement temporel (étape 10i) : la coupe et la casse, sans la recombinaison.
+
+    ``TemporalCutCrossover`` fait deux choses à la fois : il recombine deux moitiés de journée, et il casse des quarts
+    à la coupe, ce qui donne à la recherche locale un grand sous-problème autour de la coupe (D11). Ce témoin ne garde
+    que la seconde : une période de coupe ``t`` est tirée comme dans ``TemporalCutCrossover`` ; chaque enfant est une
+    copie de son parent (le premier enfant du premier parent, le second du second), dont ``break_count`` quarts tirés
+    parmi ceux qui chevauchent ``t`` sont cassés. Rien ne vient de l'autre parent. Si ce témoin fait aussi bien que
+    ``temporal_cut``, le gain vient du grand sous-problème ; s'il fait moins bien, la recombinaison compte.
+
+    Un quart chevauche ``t`` si ``début < t ≤ fin``. Casser un quart : le premier jalon qui tombe à ``t`` ou après
+    prend la valeur du jalon qui le précède. L'écart entre ces deux jalons devient nul, sous l'écart minimal d'une
+    activité : le quart est structurellement infaisable, et la recherche locale le libère en entier (D11). Ses autres
+    jalons et ses activités ne changent pas. S'il y a moins de ``break_count`` quarts qui chevauchent ``t``, ils sont
+    tous cassés ; s'il n'y en a aucun, l'enfant est une copie exacte.
+
+    Calibration de ``break_count`` (défaut 1) : un enfant temporel libère en moyenne environ un employé de plus qu'un
+    mutant (``OperatorDefaults.BREAK_COUNT``).
+
+    Garde le nombre de parents et d'enfants des croisements (2 → 2) : le remplacer ne change ni la sélection des
+    parents ni le nombre d'appels au solveur par génération. Aléa, dans l'ordre : le tirage de ``t``, puis le choix des
+    quarts cassés du premier enfant, puis du second.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: si ``break_count < 1``.
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(self, instance: ProblemInstance, break_count: int = OperatorDefaults.BREAK_COUNT) -> None:
+        if break_count < OperatorDefaults.MIN_BREAK_COUNT:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_BREAK_COUNT.format(
+                operator=type(self).__name__, minimum=OperatorDefaults.MIN_BREAK_COUNT, value=break_count
+            ))
+        self.instance = instance
+        self.break_count = break_count
+        self.encoding = BlockEncoding()
+        self.cutter = TemporalCutCrossover(instance)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        cut = self.cutter.draw_cut(rng)
+        return self.broken_copy(first, cut, rng), self.broken_copy(second, cut, rng)
+
+    def spanning_employees(self, genome: BlockGenome, cut: int) -> list[int]:
+        """Indices (à partir de 0) des gènes dont le quart chevauche ``cut`` : ``début < cut ≤ fin``."""
+        spanning: list[int] = []
+        for index, gene in enumerate(genome):
+            shift = self.encoding.decode_gene(gene)
+            if shift.start < cut <= shift.end:
+                spanning.append(index)
+        return spanning
+
+    def broken_copy(self, genome: BlockGenome, cut: int, rng: random.Random) -> BlockGenome:
+        """Copie de ``genome`` dont au plus ``break_count`` quarts qui chevauchent ``cut`` sont cassés."""
+        spanning = self.spanning_employees(genome, cut)
+        chosen = set(rng.sample(spanning, min(self.break_count, len(spanning))))
+        return tuple(
+            self.encoding.encode_shift(self.break_shift(self.encoding.decode_gene(gene), cut)) if index in chosen
+            else gene
+            for index, gene in enumerate(genome)
+        )
+
+    @staticmethod
+    def break_shift(shift: HoraireEmploye, cut: int) -> HoraireEmploye:
+        """Quart cassé à ``cut`` : le premier jalon qui tombe à ``cut`` ou après prend la valeur du précédent.
+
+        Suppose que le quart chevauche ``cut`` (``début < cut ≤ fin``) : ce jalon existe et n'est pas le début.
+        """
+        milestones = [shift.start, shift.break1, shift.lunch, shift.break2, shift.end]
+        first_after = next(position for position, milestone in enumerate(milestones) if milestone >= cut)
+        milestones[first_after] = milestones[first_after - 1]
+        start, break1, lunch, break2, end = milestones
+        return HoraireEmploye(start=start, break1=break1, lunch=lunch, break2=break2, end=end,
+                              activities=shift.activities)
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
 
 
 class RandomGenomeMutation(Mutation[BlockGenome]):
