@@ -25461,3 +25461,255 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 274** (faisable) ; 282 générations, 21 restart(s)
 - **Effort cumulé du solveur** : 5451 appels ; failures 1205985 ; propagations 1440979205 ; nodes non rapporté ; temps déterministe 1002.285 ; temps de résolution 1002.7 s (non déterministe)
 - Durée de l'exécution : 3037.9 s ; commit `e9162733d7e058c52621a00bd173a838db6012a7`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s07
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 7.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s07.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s07_202659.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 63 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1203 appels ; failures 385923 ; propagations 955811598 ; nodes non rapporté ; temps déterministe 402.095 ; temps de résolution 490.1 s (non déterministe)
+- Durée de l'exécution : 1016.2 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s11
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 11.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s11.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s11_202659.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 66 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1257 appels ; failures 427840 ; propagations 967898279 ; nodes non rapporté ; temps déterministe 400.184 ; temps de résolution 496.8 s (non déterministe)
+- Durée de l'exécution : 1050.6 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s18
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 18.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s18.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s18_202659.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 19** (faisable) ; 66 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1257 appels ; failures 407645 ; propagations 980441613 ; nodes non rapporté ; temps déterministe 403.453 ; temps de résolution 499.5 s (non déterministe)
+- Durée de l'exécution : 1053.2 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s03
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 3.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s03_202659.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 65 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1239 appels ; failures 440293 ; propagations 970141018 ; nodes non rapporté ; temps déterministe 404.027 ; temps de résolution 508.9 s (non déterministe)
+- Durée de l'exécution : 1054.3 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s20
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 20.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s20.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s20_202659.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 65 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1256 appels ; failures 446659 ; propagations 1001846905 ; nodes non rapporté ; temps déterministe 404.216 ; temps de résolution 507.6 s (non déterministe)
+- Durée de l'exécution : 1056.5 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s13
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 13.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s13.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s13_202659.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 70 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1295 appels ; failures 385753 ; propagations 1007057904 ; nodes non rapporté ; temps déterministe 402.97 ; temps de résolution 498.3 s (non déterministe)
+- Durée de l'exécution : 1066.2 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s14
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 14.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s14.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s14_202659.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 70 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1312 appels ; failures 395747 ; propagations 973839496 ; nodes non rapporté ; temps déterministe 404.596 ; temps de résolution 492.3 s (non déterministe)
+- Durée de l'exécution : 1067.6 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s06
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 6.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s06_202659.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 66 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1274 appels ; failures 466844 ; propagations 992486942 ; nodes non rapporté ; temps déterministe 400.086 ; temps de résolution 507.2 s (non déterministe)
+- Durée de l'exécution : 1068.5 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s00
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 0.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s00_202659.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 70 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1312 appels ; failures 392384 ; propagations 1010886822 ; nodes non rapporté ; temps déterministe 403.17 ; temps de résolution 498.4 s (non déterministe)
+- Durée de l'exécution : 1070.8 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s01
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 1.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s01_202659.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 66 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1274 appels ; failures 466766 ; propagations 966837381 ; nodes non rapporté ; temps déterministe 402.366 ; temps de résolution 509.7 s (non déterministe)
+- Durée de l'exécution : 1071.0 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s05
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 5.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s05_202659.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 69 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1311 appels ; failures 423356 ; propagations 971324058 ; nodes non rapporté ; temps déterministe 400.136 ; temps de résolution 501.8 s (non déterministe)
+- Durée de l'exécution : 1074.7 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s02
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 2.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s02_202659.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 68 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1293 appels ; failures 434284 ; propagations 1014578398 ; nodes non rapporté ; temps déterministe 403.085 ; temps de résolution 510.3 s (non déterministe)
+- Durée de l'exécution : 1075.5 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s19
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 19.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s19.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s19_202659.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 68 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1293 appels ; failures 449872 ; propagations 1016466551 ; nodes non rapporté ; temps déterministe 404.473 ; temps de résolution 513.2 s (non déterministe)
+- Durée de l'exécution : 1075.8 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s15
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 15.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s15.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s15_202659.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 73 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1349 appels ; failures 379451 ; propagations 1002986750 ; nodes non rapporté ; temps déterministe 402.704 ; temps de résolution 488.4 s (non déterministe)
+- Durée de l'exécution : 1078.1 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s17
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 17.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s17.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s17_202659.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 68 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1293 appels ; failures 430127 ; propagations 1013494620 ; nodes non rapporté ; temps déterministe 409.282 ; temps de résolution 511.0 s (non déterministe)
+- Durée de l'exécution : 1079.1 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s09
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 9.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s09.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s09_202659.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 70 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1329 appels ; failures 403775 ; propagations 1008169615 ; nodes non rapporté ; temps déterministe 400.288 ; temps de résolution 501.3 s (non déterministe)
+- Durée de l'exécution : 1080.3 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s04
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 4.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s04_202659.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 71 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1330 appels ; failures 390429 ; propagations 975351289 ; nodes non rapporté ; temps déterministe 404.228 ; temps de résolution 499.3 s (non déterministe)
+- Durée de l'exécution : 1080.3 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s12
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 12.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s12.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s12_202659.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 14** (faisable) ; 66 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1274 appels ; failures 470697 ; propagations 969536531 ; nodes non rapporté ; temps déterministe 417.997 ; temps de résolution 523.3 s (non déterministe)
+- Durée de l'exécution : 1080.9 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s16
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 16.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s16.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s16_202659.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 71 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1347 appels ; failures 416305 ; propagations 979909253 ; nodes non rapporté ; temps déterministe 403.957 ; temps de résolution 498.7 s (non déterministe)
+- Durée de l'exécution : 1084.2 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s10
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 10.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s10.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s10_202659.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 70 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1329 appels ; failures 429121 ; propagations 1008307850 ; nodes non rapporté ; temps déterministe 406.162 ; temps de résolution 508.4 s (non déterministe)
+- Durée de l'exécution : 1087.0 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 20:26 — bench4_temoin_coupe_cassante_s08
+
+10i, témoin du croisement temporel : cut_break (break_count 1 par défaut ; chaque enfant copie son parent et casse un quart qui chevauche une coupe tirée comme dans temporal_cut ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et bench4_sans_croisement ; graine 8.
+
+- Configuration : `experiments/config/bench4_temoin_coupe_cassante/bench4_temoin_coupe_cassante_s08.json`
+- Résultats : `experiments/results/2026-12-02/bench4_temoin_coupe_cassante_s08_202659.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `cut_break` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 72 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1365 appels ; failures 417595 ; propagations 1002681288 ; nodes non rapporté ; temps déterministe 400.073 ; temps de résolution 495.5 s (non déterministe)
+- Durée de l'exécution : 1088.9 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`

@@ -1848,3 +1848,14 @@ Aucune modification des algorithmes du moteur mémétique.
 - Départ lent : derrière les deux autres jusqu'à 400 unités ; 66 générations en 1 000 unités contre 268 à 270.
 
 **Conclusion** : le croisement temporel ne craque pas bench_5 dans ce budget, mais c'est le meilleur des trois en fin de budget. Pistes pour le départ lent : un croisement temporel moins coûteux par enfant (raccord propre des quarts, ou moins de croisements par génération), ou plus de budget.
+
+## 2026-12-02 — Étape 10i : série du témoin cut_break sur bench_4 (Pascal et Claude)
+
+**Série** (serveur, commit `c875bd1`, rapport `experiments/analysis/bench4_temoin_coupe_cassante.md`) : `bench4_temoin_coupe_cassante`, 21 graines, 400 unités, réglages de `bench4_croisement_temporel` sauf le croisement (`cut_break`, `break_count` = 1) ; 18 minutes par exécution (médiane).
+
+**Résultats**
+- Calibration tenue : un enfant du témoin libère 18 variables (temporel : 19,6), coûte 0,76 unité (1,05), et 83 % sont réparés (78 %).
+- Mais le témoin = la mutation seule : médiane 12 à 400 unités, comme la série sans croisement (p = 0,99), 6 graines à l'optimum. `temporal_cut` le bat nettement (10, 16 graines à l'optimum ; p = 0,00043 à 200 unités, 0,019 à 400).
+- Explication : après la recherche locale, l'enfant du témoin est revenu presque à son parent (distance 0,026) ; l'enfant temporel reste dans une région nouvelle (0,117).
+
+**Conclusion** : le gain du croisement temporel vient de la recombinaison et du grand sous-problème réunis. Le grand sous-problème seul reconstruit le parent (témoin = mutation) ; la recombinaison seule, avec un sous-problème de mutant, ne se répare pas (interpolation = croisement uniforme). Forme finale de la thèse du rapport : un croisement utile apporte l'information d'un autre parent et donne à la recherche locale un sous-problème à la mesure de la jonction.
