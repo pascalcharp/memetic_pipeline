@@ -13,12 +13,14 @@ from src.ga.initialization import RandomBlockInitializer
 from src.ga.operators import (
     AlignedUniformCrossover,
     InvalidOperatorParameterError,
+    JunctionModes,
     OperatorDefaults,
     ParentLengthMismatchError,
     TemporalCutCrossover,
     WrongParentCountError,
 )
 from src.memetic.catalog import CROSSOVER_FACTORIES, BuildContext, StrategyNames
+from src.model.feasibility import FeasibilityChecker
 from src.model.horaire import HoraireEmploye
 from src.utils.io import ProblemInstance, load_instance
 
@@ -46,6 +48,11 @@ SHIFT_TWO_CUTS: tuple[int, ...] = (5, 11, 22, 27, 36)
 ACTIVITIES_TWO_CUTS: tuple[int, ...] = (1, 1, 2, 1)
 TWO_CUTS: int = 2
 INVALID_CUT_COUNTS: tuple[int, ...] = (0, 3)
+UNKNOWN_JUNCTION: str = "soudure"
+CUT_COUNTS: tuple[int, ...] = (1, 2)
+BENCHES: tuple[str, ...] = ("bench_3", "bench_4", "bench_5")
+# Une activité hors du domaine rend un quart structurellement infaisable, quel que soit son découpage.
+OUT_OF_DOMAIN_ACTIVITIES: tuple[int, ...] = (99, 99, 99, 99)
 
 
 def bench(name: str) -> ProblemInstance:
@@ -181,6 +188,104 @@ class TestTwoCutRecombination(TemporalCrossoverFixture, unittest.TestCase):
                          self.two_cuts.recombine((first, second), random.Random(SEED)))
 
 
+class TestCleanJunction(TemporalCrossoverFixture, unittest.TestCase):
+    """Raccord propre (``junction = "clean"``)."""
+
+    def clean(self, instance: ProblemInstance, cut_count: int) -> TemporalCutCrossover:
+        return TemporalCutCrossover(instance, cut_count=cut_count, junction=JunctionModes.CLEAN)
+
+    def test_children_of_feasible_parents_are_structurally_feasible(self) -> None:
+        for name in BENCHES:
+            instance = bench(name)
+            generator = RandomBlockInitializer(instance, self.encoding)
+            checker = FeasibilityChecker(instance)
+            for cut_count in CUT_COUNTS:
+                with self.subTest(bench=name, cut_count=cut_count):
+                    crossover = self.clean(instance, cut_count)
+                    rng = random.Random(SEED)
+                    for _ in range(PAIR_COUNT):
+                        parents = generator.random_genome(rng), generator.random_genome(rng)
+                        for child in crossover.recombine(parents, rng):
+                            self.assertTrue(checker.is_feasible(self.encoding.decode(child)))
+
+    def test_a_feasible_free_junction_is_kept(self) -> None:
+        free = TemporalCutCrossover(self.instance)
+        clean = self.clean(self.instance, OperatorDefaults.MIN_CUT_COUNT)
+        rng = random.Random(SEED)
+        kept = 0
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            cut = free.draw_cut(rng)
+            for gene_first, gene_second in zip(first, second):
+                before, after = self.encoding.decode_gene(gene_first), self.encoding.decode_gene(gene_second)
+                free_shift = free.cut_shift(before, after, cut)
+                if free.is_feasible_shift(free_shift):
+                    kept += 1
+                    self.assertEqual(clean.cut_shift(before, after, cut), free_shift)
+        self.assertGreater(kept, 0)
+
+    def test_an_infeasible_free_junction_becomes_the_closest_feasible_one(self) -> None:
+        clean = self.clean(self.instance, OperatorDefaults.MIN_CUT_COUNT)
+        rng = random.Random(SEED)
+        repaired = 0
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            cut = clean.draw_cut(rng)
+            for gene_first, gene_second in zip(first, second):
+                before, after = self.encoding.decode_gene(gene_first), self.encoding.decode_gene(gene_second)
+                free_segments = clean.free_segments(before, after, cut)
+                if clean.is_feasible_shift(clean.shift_from_segments(before, after, free_segments)):
+                    continue
+                repaired += 1
+                chosen = clean.cut_shift(before, after, cut)
+                self.assertTrue(clean.is_feasible_shift(chosen))
+                # Aucun découpage faisable ne change de parent moins de jalons que celui choisi.
+                changes = self.changes_of(clean, before, after, free_segments, chosen)
+                for segments in self.all_segmentations(len(free_segments), OperatorDefaults.MIN_CUT_COUNT):
+                    candidate = clean.shift_from_segments(before, after, segments)
+                    if clean.is_feasible_shift(candidate):
+                        self.assertGreaterEqual(self.source_changes(segments, free_segments), changes)
+        self.assertGreater(repaired, 0)
+
+    def test_parents_with_no_feasible_segmentation_keep_the_free_junction(self) -> None:
+        clean = self.clean(self.instance, OperatorDefaults.MIN_CUT_COUNT)
+        before = shift(SHIFT_BEFORE, OUT_OF_DOMAIN_ACTIVITIES)
+        after = shift(SHIFT_AFTER, OUT_OF_DOMAIN_ACTIVITIES)
+        free = TemporalCutCrossover(self.instance)
+        self.assertEqual(clean.cut_shift(before, after, CUT_AFTER_LUNCH_BEFORE),
+                         free.cut_shift(before, after, CUT_AFTER_LUNCH_BEFORE))
+
+    def test_the_clean_junction_uses_the_same_random_draws(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        free_rng = random.Random(SEED)
+        clean_rng = random.Random(SEED)
+        TemporalCutCrossover(self.instance).recombine((first, second), free_rng)
+        self.clean(self.instance, OperatorDefaults.MIN_CUT_COUNT).recombine((first, second), clean_rng)
+        self.assertEqual(free_rng.random(), clean_rng.random())
+
+    @staticmethod
+    def all_segmentations(length: int, cut_count: int) -> list[tuple[int, ...]]:
+        """Toutes les suites croissantes de numéros de segment, une par jalon."""
+        segmentations: list[tuple[int, ...]] = [()]
+        for _ in range(length):
+            segmentations = [prefix + (segment,) for prefix in segmentations
+                             for segment in range(cut_count + 1) if not prefix or segment >= prefix[-1]]
+        return segmentations
+
+    @staticmethod
+    def source_changes(segments: tuple[int, ...], free_segments: tuple[int, ...]) -> int:
+        parent_count = OperatorDefaults.CROSSOVER_PARENT_COUNT
+        return sum(segment % parent_count != free % parent_count for segment, free in zip(segments, free_segments))
+
+    def changes_of(self, crossover: TemporalCutCrossover, before: HoraireEmploye, after: HoraireEmploye,
+                   free_segments: tuple[int, ...], chosen: HoraireEmploye) -> int:
+        """Nombre de jalons changés de parent par le découpage qui donne ``chosen`` (le moins coûteux s'il y en a
+        plusieurs)."""
+        return min(self.source_changes(segments, free_segments)
+                   for segments in self.all_segmentations(len(free_segments), OperatorDefaults.MIN_CUT_COUNT)
+                   if crossover.shift_from_segments(before, after, segments) == chosen)
+
+
 class TestTemporalRecombination(TemporalCrossoverFixture, unittest.TestCase):
 
     def test_the_cut_lies_in_the_useful_range_with_both_sides_non_empty(self) -> None:
@@ -276,6 +381,17 @@ class TestTemporalCrossoverContract(TemporalCrossoverFixture, unittest.TestCase)
         context = BuildContext(instance=self.instance, encoding=self.encoding)
         crossover = CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context, cut_count=TWO_CUTS)
         self.assertEqual(crossover.cut_count, TWO_CUTS)
+
+    def test_catalog_builds_the_clean_junction(self) -> None:
+        context = BuildContext(instance=self.instance, encoding=self.encoding)
+        crossover = CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context, junction=JunctionModes.CLEAN)
+        self.assertEqual(crossover.junction, JunctionModes.CLEAN)
+        self.assertEqual(CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context).junction, JunctionModes.FREE)
+
+    def test_an_unknown_junction_is_rejected(self) -> None:
+        with self.assertRaises(InvalidOperatorParameterError) as context:
+            TemporalCutCrossover(self.instance, junction=UNKNOWN_JUNCTION)
+        self.assertIn(UNKNOWN_JUNCTION, str(context.exception))
 
     def test_a_cut_count_other_than_one_or_two_is_rejected(self) -> None:
         for value in INVALID_CUT_COUNTS:

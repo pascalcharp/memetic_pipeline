@@ -29,6 +29,7 @@ Un opérateur peut produire un génome infaisable (D6) ; la première expérienc
 de faisabilité des enfants par opérateur.
 """
 
+import itertools
 import math
 import random
 from abc import ABC, abstractmethod
@@ -41,6 +42,7 @@ from src.ga.chromosome import ActivityBlock, BlockEncoding, BlockGene, BlockGeno
 from src.ga.initialization import RandomBlockInitializer
 from src.model.distance import employee_mismatches, min_cost_assignment
 from src.model.evaluation import CostEvaluator
+from src.model.feasibility import FeasibilityChecker
 from src.model.horaire import Horaire, HoraireEmploye
 from src.model.shift_rules import ModelIndexing, ShiftStructure
 from src.utils.io import ProblemInstance
@@ -101,6 +103,20 @@ class OperatorDefaults:
     ROUNDING_OFFSET: float = 0.5
 
 
+class JunctionModes:
+    """Raccord des morceaux d'un quart dans ``TemporalCutCrossover`` (paramètre ``junction``).
+
+    - ``FREE`` : chaque jalon vient du parent de son segment, même si les morceaux se raccordent mal ; le quart peut
+      être structurellement infaisable, et la recherche locale le libère en entier (D11).
+    - ``CLEAN`` : si le raccord libre est infaisable, on prend le découpage faisable le plus proche (le moins de jalons
+      changés de parent) ; deux parents faisables donnent des enfants faisables.
+    """
+
+    FREE: str = "free"
+    CLEAN: str = "clean"
+    ALL: tuple[str, ...] = (FREE, CLEAN)
+
+
 class OperatorMessages:
     """Gabarits des messages d'erreur des opérateurs de variation."""
 
@@ -110,6 +126,7 @@ class OperatorMessages:
     GENE_CANNOT_GIVE: str = "Aucun bloc du gène ne peut céder {transfer} périodes à un voisin sans descendre sous {minimum}."
     INVALID_CANDIDATE_COUNT: str = "Le croisement {operator} attend candidate_count ≥ {minimum} ; reçu {value}."
     INVALID_CUT_COUNT: str = "Le croisement {operator} attend {minimum} ≤ cut_count ≤ {maximum} ; reçu {value}."
+    INVALID_JUNCTION: str = "Le croisement {operator} attend junction parmi {known} ; reçu {value}."
     INVALID_BREAK_COUNT: str = "Le croisement {operator} attend break_count ≥ {minimum} ; reçu {value}."
     INVALID_MAX_WEIGHT: str = "Le croisement {operator} attend {minimum} < max_weight ≤ {maximum} ; reçu {value}."
 
@@ -465,26 +482,45 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
     recherche locale reçoit un grand sous-problème autour des coupes (``bench4_croisement_temporel.md``). Deux coupes
     font deux jonctions, donc en principe plus de quarts cassés.
 
+    Raccord propre (``junction = "clean"``, étape 10i) : un quart dont le raccord libre est structurellement infaisable
+    prend le découpage faisable le plus proche. Un découpage dit, pour chaque jalon, de quel segment il vient ; les
+    segments se suivent dans l'ordre des jalons. Parmi les découpages dont le quart est faisable, on garde celui qui
+    change de parent le moins de jalons par rapport au raccord libre (à égalité, le premier dans l'ordre
+    lexicographique des segments). Le quart entier d'un parent est un découpage : si les parents sont faisables, il
+    en existe toujours un. Si aucun ne l'est (parents infaisables), le raccord libre est gardé. Un raccord libre
+    faisable n'est jamais changé ; le raccord propre ne consomme pas d'aléa de plus.
+
     Rend deux enfants. L'appariement est déterministe ; le seul aléa est le tirage des coupes (un tirage pour une
     coupe, ``rng.sample`` pour deux coupes distinctes).
 
     Raises (``__init__``):
-        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2.
+        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2, ou si ``junction`` est inconnu.
     Raises (``recombine``):
         WrongParentCountError: si le nombre de parents n'est pas 2.
         ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
     """
 
-    def __init__(self, instance: ProblemInstance, cut_count: int = OperatorDefaults.CUT_COUNT) -> None:
+    def __init__(
+            self,
+            instance: ProblemInstance,
+            cut_count: int = OperatorDefaults.CUT_COUNT,
+            junction: str = JunctionModes.FREE,
+    ) -> None:
         if not OperatorDefaults.MIN_CUT_COUNT <= cut_count <= OperatorDefaults.MAX_CUT_COUNT:
             raise InvalidOperatorParameterError(OperatorMessages.INVALID_CUT_COUNT.format(
                 operator=type(self).__name__, minimum=OperatorDefaults.MIN_CUT_COUNT,
                 maximum=OperatorDefaults.MAX_CUT_COUNT, value=cut_count
             ))
+        if junction not in JunctionModes.ALL:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_JUNCTION.format(
+                operator=type(self).__name__, known=", ".join(JunctionModes.ALL), value=junction
+            ))
         self.instance = instance
         self.cut_count = cut_count
+        self.junction = junction
         self.encoding = BlockEncoding()
         self.alignment = AlignedUniformCrossover(instance)
+        self.checker = FeasibilityChecker(instance)
 
     @classmethod
     def encoding_type(cls) -> type[Encoding[BlockGenome]]:
@@ -524,26 +560,70 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
         )
 
     def cut_shift(self, before: HoraireEmploye, after: HoraireEmploye, *cuts: int) -> HoraireEmploye:
-        """Quart coupé aux périodes ``cuts`` (croissantes) : segments alternés, en commençant par ``before``."""
-        sources = (before, after)
-        milestones_by_source = tuple(
-            (shift.start, shift.break1, shift.lunch, shift.break2, shift.end) for shift in sources
-        )
+        """Quart coupé aux périodes ``cuts`` (croissantes) : segments alternés, en commençant par ``before``. Avec le
+        raccord propre, un raccord libre infaisable est remplacé par le découpage faisable le plus proche."""
+        free_segments = self.free_segments(before, after, *cuts)
+        free_shift = self.shift_from_segments(before, after, free_segments)
+        if self.junction == JunctionModes.FREE or self.is_feasible_shift(free_shift):
+            return free_shift
+        clean_shift = self.closest_feasible_shift(before, after, free_segments, len(cuts))
+        return free_shift if clean_shift is None else clean_shift
+
+    def free_segments(self, before: HoraireEmploye, after: HoraireEmploye, *cuts: int) -> tuple[int, ...]:
+        """Raccord libre : pour chaque jalon, le numéro de son segment (0 pour le premier)."""
+        milestones_by_source = (self.milestones_of(before), self.milestones_of(after))
         segment = 0
-        chosen_sources: list[int] = []
+        segments: list[int] = []
         for position in range(len(milestones_by_source[0])):
             # Passer aux segments suivants tant que le jalon du parent courant tombe après la fin de son segment.
-            while segment < len(cuts) and milestones_by_source[segment % len(sources)][position] >= cuts[segment]:
+            while segment < len(cuts) and milestones_by_source[segment % len(milestones_by_source)][position] >= cuts[segment]:
                 segment += 1
-            chosen_sources.append(segment % len(sources))
+            segments.append(segment)
+        return tuple(segments)
+
+    def closest_feasible_shift(
+            self, before: HoraireEmploye, after: HoraireEmploye, free_segments: tuple[int, ...], cut_count: int
+    ) -> HoraireEmploye | None:
+        """Le quart faisable du découpage le plus proche de ``free_segments`` (moins de jalons changés de parent ;
+        à égalité, le premier dans l'ordre lexicographique), ou ``None`` si aucun découpage n'est faisable."""
+        source_count = OperatorDefaults.CROSSOVER_PARENT_COUNT
+        best_shift: HoraireEmploye | None = None
+        best_changes: int | None = None
+        # Découpages : suites croissantes de numéros de segment, une par jalon, ordre lexicographique.
+        for segments in itertools.combinations_with_replacement(range(cut_count + 1), len(free_segments)):
+            changes = sum(segment % source_count != free % source_count
+                          for segment, free in zip(segments, free_segments))
+            if best_changes is not None and changes >= best_changes:
+                continue
+            candidate = self.shift_from_segments(before, after, segments)
+            if self.is_feasible_shift(candidate):
+                best_shift, best_changes = candidate, changes
+        return best_shift
+
+    def shift_from_segments(
+            self, before: HoraireEmploye, after: HoraireEmploye, segments: Sequence[int]
+    ) -> HoraireEmploye:
+        """Quart dont chaque jalon vient du parent de son segment (pairs : ``before``, impairs : ``after``) ; le bloc i
+        prend l'activité du parent qui fournit le jalon i (début, pause 1, dîner, pause 2)."""
+        sources = (before, after)
+        milestones_by_source = (self.milestones_of(before), self.milestones_of(after))
+        chosen_sources = [segment % len(sources) for segment in segments]
         start, break1, lunch, break2, end = (
             milestones_by_source[source][position] for position, source in enumerate(chosen_sources)
         )
-        # Le bloc i commence au jalon i (début, pause 1, dîner, pause 2).
         activities = tuple(
             sources[source].activities[block] for block, source in enumerate(chosen_sources[:len(before.activities)])
         )
         return HoraireEmploye(start=start, break1=break1, lunch=lunch, break2=break2, end=end, activities=activities)
+
+    def is_feasible_shift(self, shift: HoraireEmploye) -> bool:
+        """Vrai si ``shift`` ne viole aucune règle structurelle d'un quart."""
+        return not self.checker.employee_violations(ModelIndexing.FIRST_INDEX, shift)
+
+    @staticmethod
+    def milestones_of(shift: HoraireEmploye) -> tuple[int, ...]:
+        """Les cinq jalons de ``shift`` : début, pause 1, dîner, pause 2, fin."""
+        return shift.start, shift.break1, shift.lunch, shift.break2, shift.end
 
     def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
         if len(parents) != self.parent_count():
