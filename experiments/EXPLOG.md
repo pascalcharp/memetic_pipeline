@@ -25713,3 +25713,339 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 10** (faisable) ; 72 générations, 3 restart(s)
 - **Effort cumulé du solveur** : 1365 appels ; failures 417595 ; propagations 1002681288 ; nodes non rapporté ; temps déterministe 400.073 ; temps de résolution 495.5 s (non déterministe)
 - Durée de l'exécution : 1088.9 s ; commit `c875bd17575c0f3737044c62ad1cb426c8c1993a`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s17
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 17.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s17.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s17_221051.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 257 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 4950 appels ; failures 347760 ; propagations 535905051 ; nodes non rapporté ; temps déterministe 401.185 ; temps de résolution 627.7 s (non déterministe)
+- Durée de l'exécution : 3138.4 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s13
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 13.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s13.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s13_221051.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 256 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 4966 appels ; failures 378457 ; propagations 571362219 ; nodes non rapporté ; temps déterministe 401.578 ; temps de résolution 640.7 s (non déterministe)
+- Durée de l'exécution : 3154.0 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s20
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 20.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s20.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s20_221051.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 259 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 4986 appels ; failures 415526 ; propagations 596680664 ; nodes non rapporté ; temps déterministe 401.123 ; temps de résolution 643.2 s (non déterministe)
+- Durée de l'exécution : 3170.9 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s10
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 10.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s10.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s10_221051.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 260 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5021 appels ; failures 350592 ; propagations 569543586 ; nodes non rapporté ; temps déterministe 400.047 ; temps de résolution 631.4 s (non déterministe)
+- Durée de l'exécution : 3171.2 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s01
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s01_221051.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 260 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5038 appels ; failures 340481 ; propagations 560331413 ; nodes non rapporté ; temps déterministe 401.096 ; temps de résolution 625.9 s (non déterministe)
+- Durée de l'exécution : 3174.0 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s11
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 11.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s11.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s11_221051.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 259 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5037 appels ; failures 399817 ; propagations 562771948 ; nodes non rapporté ; temps déterministe 400.246 ; temps de résolution 639.1 s (non déterministe)
+- Durée de l'exécution : 3186.4 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s14
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 14.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s14.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s14_221051.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 15** (faisable) ; 264 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5110 appels ; failures 340249 ; propagations 573522669 ; nodes non rapporté ; temps déterministe 400.171 ; temps de résolution 628.2 s (non déterministe)
+- Durée de l'exécution : 3211.3 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s07
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 7.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s07.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s07_221051.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 268 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5199 appels ; failures 355974 ; propagations 566972286 ; nodes non rapporté ; temps déterministe 403.429 ; temps de résolution 636.8 s (non déterministe)
+- Durée de l'exécution : 3251.8 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s09
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 9.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s09.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s09_221051.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 274 générations, 17 restart(s)
+- **Effort cumulé du solveur** : 5239 appels ; failures 307720 ; propagations 539987463 ; nodes non rapporté ; temps déterministe 401.504 ; temps de résolution 622.5 s (non déterministe)
+- Durée de l'exécution : 3268.0 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s15
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 15.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s15.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s15_221051.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 273 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5255 appels ; failures 382209 ; propagations 557752652 ; nodes non rapporté ; temps déterministe 400.776 ; temps de résolution 635.8 s (non déterministe)
+- Durée de l'exécution : 3275.2 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s16
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 16.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s16.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s16_221051.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 272 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5254 appels ; failures 370136 ; propagations 570832110 ; nodes non rapporté ; temps déterministe 401.548 ; temps de résolution 640.4 s (non déterministe)
+- Durée de l'exécution : 3282.1 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s05
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s05_221051.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 273 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5289 appels ; failures 351640 ; propagations 572318529 ; nodes non rapporté ; temps déterministe 402.364 ; temps de résolution 637.6 s (non déterministe)
+- Durée de l'exécution : 3290.8 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s02
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s02_221051.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 274 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5341 appels ; failures 359894 ; propagations 601950244 ; nodes non rapporté ; temps déterministe 400.609 ; temps de résolution 634.1 s (non déterministe)
+- Durée de l'exécution : 3309.4 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s18
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 18.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s18.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s18_221051.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 13** (faisable) ; 279 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5363 appels ; failures 328712 ; propagations 552639703 ; nodes non rapporté ; temps déterministe 400.068 ; temps de résolution 629.5 s (non déterministe)
+- Durée de l'exécution : 3313.4 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s08
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 8.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s08.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s08_221051.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 277 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5361 appels ; failures 361943 ; propagations 559621430 ; nodes non rapporté ; temps déterministe 400.48 ; temps de résolution 634.4 s (non déterministe)
+- Durée de l'exécution : 3316.0 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s06
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s06_221051.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 279 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5414 appels ; failures 336535 ; propagations 569951499 ; nodes non rapporté ; temps déterministe 400.699 ; temps de résolution 631.5 s (non déterministe)
+- Durée de l'exécution : 3338.8 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s19
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 19.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s19.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s19_221051.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 285 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5539 appels ; failures 364171 ; propagations 571614433 ; nodes non rapporté ; temps déterministe 400.827 ; temps de résolution 641.7 s (non déterministe)
+- Durée de l'exécution : 3389.6 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s04
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s04_221051.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 290 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5561 appels ; failures 314962 ; propagations 540367010 ; nodes non rapporté ; temps déterministe 400.686 ; temps de résolution 625.7 s (non déterministe)
+- Durée de l'exécution : 3396.5 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s03
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s03_221051.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 288 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5576 appels ; failures 336459 ; propagations 571115080 ; nodes non rapporté ; temps déterministe 400.382 ; temps de résolution 633.5 s (non déterministe)
+- Durée de l'exécution : 3399.7 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s12
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 12.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s12.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s12_221051.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 287 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5575 appels ; failures 366482 ; propagations 591225603 ; nodes non rapporté ; temps déterministe 400.29 ; temps de résolution 638.6 s (non déterministe)
+- Durée de l'exécution : 3404.5 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench4_croisement_raccord_propre_s00
+
+10i, croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel (raccord libre), bench4_temoin_coupe_cassante et bench4_sans_croisement ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_raccord_propre/bench4_croisement_raccord_propre_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench4_croisement_raccord_propre_s00_221051.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 302 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 5879 appels ; failures 378766 ; propagations 593454339 ; nodes non rapporté ; temps déterministe 400.938 ; temps de résolution 638.1 s (non déterministe)
+- Durée de l'exécution : 3513.1 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s04
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 4.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s04_221051.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 272** (faisable) ; 167 générations, 10 restart(s)
+- **Effort cumulé du solveur** : 3194 appels ; failures 737312 ; propagations 1090655489 ; nodes non rapporté ; temps déterministe 1003.092 ; temps de résolution 1399.4 s (non déterministe)
+- Durée de l'exécution : 3217.7 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s00
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 0.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s00_221051.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 271** (faisable) ; 209 générations, 11 restart(s)
+- **Effort cumulé du solveur** : 3967 appels ; failures 794822 ; propagations 1200197782 ; nodes non rapporté ; temps déterministe 1000.206 ; temps de résolution 1358.1 s (non déterministe)
+- Durée de l'exécution : 3536.2 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s03
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 3.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s03_221051.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 271** (faisable) ; 218 générations, 14 restart(s)
+- **Effort cumulé du solveur** : 4180 appels ; failures 850771 ; propagations 1214147238 ; nodes non rapporté ; temps déterministe 1000.31 ; temps de résolution 1351.7 s (non déterministe)
+- Durée de l'exécution : 3604.6 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s05
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 5.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s05_221051.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 272** (faisable) ; 227 générations, 16 restart(s)
+- **Effort cumulé du solveur** : 4376 appels ; failures 993566 ; propagations 1291574644 ; nodes non rapporté ; temps déterministe 1001.543 ; temps de résolution 1337.2 s (non déterministe)
+- Durée de l'exécution : 3673.2 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s06
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 6.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s06_221051.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 270** (faisable) ; 229 générations, 16 restart(s)
+- **Effort cumulé du solveur** : 4412 appels ; failures 935241 ; propagations 1210174855 ; nodes non rapporté ; temps déterministe 1001.197 ; temps de résolution 1359.7 s (non déterministe)
+- Durée de l'exécution : 3698.9 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s02
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 2.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s02_221051.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 273** (faisable) ; 260 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5038 appels ; failures 1004461 ; propagations 1296087006 ; nodes non rapporté ; temps déterministe 1004.366 ; temps de résolution 1337.8 s (non déterministe)
+- Durée de l'exécution : 3921.3 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
+
+## 2026-12-02 22:10 — bench5_croisement_raccord_propre_1000_s01
+
+10i, bench_5 : croisement temporel à raccord propre (temporal_cut, junction clean, une coupe, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 (raccord libre), bench5_alns_m09 (uniform_gene) et bench5_sans_croisement_1000 ; graine 1.
+
+- Configuration : `experiments/config/bench5_croisement_raccord_propre_1000/bench5_croisement_raccord_propre_1000_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_raccord_propre_1000_s01_221051.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"junction": "clean"} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 270 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 5201 appels ; failures 976936 ; propagations 1313358678 ; nodes non rapporté ; temps déterministe 1000.477 ; temps de résolution 1310.9 s (non déterministe)
+- Durée de l'exécution : 3960.8 s ; commit `b8ffeb3e636293da4aee91315593cbd167e41e7c`
