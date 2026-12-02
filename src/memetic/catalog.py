@@ -213,8 +213,16 @@ def greedy_coverage_crossover(
     return GreedyCoverageCrossover(context.instance, candidate_count=candidate_count)
 
 
-def temporal_cut_crossover(context: BuildContext) -> TemporalCutCrossover:
-    return TemporalCutCrossover(context.instance)
+def temporal_cut_crossover(
+        context: BuildContext,
+        cut_count: int = OperatorDefaults.CUT_COUNT,
+) -> TemporalCutCrossover:
+    """``TemporalCutCrossover`` : une coupe (défaut), ou deux pour le croisement à deux points.
+
+    Raises:
+        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2.
+    """
+    return TemporalCutCrossover(context.instance, cut_count=cut_count)
 
 
 def linear_interpolation_crossover(
