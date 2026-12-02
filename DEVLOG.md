@@ -1772,3 +1772,18 @@ Aucune modification des algorithmes du moteur mémétique.
 - Essai au Mac (bench_3, graine 0, 60 unités, activités probabilistes) : 30 générations, coût 18. Un enfant libère 12 variables et coûte 0,11 unité, comme un mutant (11 variables, 0,11 unité). Enfants faisables : 31 % avant la recherche locale, 48 % après (des cellules restent découvertes, puisque la faisabilité compte aussi la couverture). Comme prévu, ses enfants structurellement faisables donnent à la recherche locale de petits sous-problèmes, contrairement au croisement temporel. Avec les activités du parent le plus proche, le premier essai donnait 49 % et 64 %.
 
 **Tests** (écrits par Claude, `tests/test_interpolation_crossover.py`, 19 tests ; plus `test_catalog`) : jalons à mi-chemin et arrondi des demis ; poids nul → copie ; poids 1 → toutes les activités du second quart ; part des activités du second quart proche du poids (2 000 tirages) ; arrondi différent de `round()` ; enfants faisables sur bench_3 à bench_5 ; enfants = interpolations `d` et `1 − d` des parents alignés ; poids dans son intervalle ; `max_weight` petit → enfants plus proches ; parents permutés → copies ; ordre des tirages (poids, puis un par bloc) ; déterminisme ; parents non modifiés ; erreurs ; fabrique du catalogue avec son paramètre. Suite complète verte (1 100 tests).
+
+## 2026-12-02 — Étape 10i : série allégée du croisement par interpolation (Pascal et Claude)
+
+**Lancement** (décision de Pascal) : avant la fusion de la PR #48, pendant la panne de GitHub Actions. Branche `etape-10i-serie-interpolation` partie du commit de la PR, `main` intégrée (conflit du DEVLOG : les deux entrées gardées). En remplacement de la CI, suite complète lancée dans l'image Docker du serveur avant la série : 1 100 tests OK (1 sauté).
+
+**Série** (serveur, commit `59152d0`, rapport `experiments/analysis/bench4_croisement_interpolation.md`) : `bench4_croisement_interpolation`, 21 graines, 400 unités, `max_weight` = 0,5 ; 45 minutes par exécution (médiane).
+
+**Résultats** (prédiction confirmée, et pronostic de Pascal aussi)
+- Médiane 15 à 300 et 400 unités. Moins bonne que la série sans croisement (p = 0,009 à 0,033), comme `uniform_gene` (p ≥ 0,41) ; nettement moins bonne que `temporal_cut` (p ≤ 0,001). 4 graines à l'optimum à 400 unités, contre 6 sans croisement et 16 avec `temporal_cut`.
+- Un enfant libère 11,5 variables et coûte 0,076 unité : exactement un mutant. 41 % faisables après la recherche locale.
+- À distance égale, réparabilité des croisements uniformes : 69 % sous 0,05, 7 % de 0,10 à 0,15, 1,6 % de 0,15 à 0,20 (`temporal_cut` : 87 %, 69 %, 57 %). Pourtant, ses enfants sont aussi loin de leurs parents que ceux du croisement temporel (parent le plus éloigné : 0,238 contre 0,235).
+
+**Interprétation** : c'est l'expérience qui manquait pour expliquer le croisement temporel. À distance comparable, seul change le sous-problème de réparation : grand et placé autour de la coupe pour le temporel, ordinaire pour l'interpolation, dont les enfants sont structurellement faisables. La garantie de faisabilité, un atout sur le papier, devient un handicap. Le témoin « mutation qui casse les quarts autour d'une période » reste le test direct de la recombinaison.
+
+**Divers** : résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés.
