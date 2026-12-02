@@ -13,6 +13,7 @@ from src.config import ProjectPaths
 from src.ga.chromosome import BlockEncoding
 from src.ga.operators import (
     ActivityMutation,
+    AlignedUniformCrossover,
     BlockBoundaryMutation,
     RandomGenomeCrossover,
     RandomGenomeMutation,
@@ -67,6 +68,7 @@ FEASIBLE_BENCH_3: dict[str, list] = {
 EXPECTED_CLASSES: dict[str, dict[str, type]] = {
     StrategyRoles.CROSSOVER: {
         StrategyNames.UNIFORM_GENE: UniformGeneCrossover,
+        StrategyNames.ALIGNED_UNIFORM: AlignedUniformCrossover,
         StrategyNames.RANDOM_GENOME: RandomGenomeCrossover,
     },
     StrategyRoles.MUTATION: {

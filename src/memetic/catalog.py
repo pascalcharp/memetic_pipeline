@@ -21,6 +21,7 @@ from typing import Any
 from src.ga.chromosome import Encoding
 from src.ga.operators import (
     ActivityMutation,
+    AlignedUniformCrossover,
     BlockBoundaryMutation,
     Crossover,
     Mutation,
@@ -59,6 +60,8 @@ class StrategyNames:
 
     # Croisements
     UNIFORM_GENE: str = "uniform_gene"
+    # Étape 10i : croisement uniforme après appariement des employés des deux parents
+    ALIGNED_UNIFORM: str = "aligned_uniform"
     # Témoin de l'étape 10d, même nom pour le croisement et pour la mutation : des génomes tirés au hasard
     RANDOM_GENOME: str = "random_genome"
     # Mutations
@@ -185,6 +188,10 @@ class StrategyChoices:
 
 def uniform_gene_crossover(context: BuildContext) -> UniformGeneCrossover:
     return UniformGeneCrossover()
+
+
+def aligned_uniform_crossover(context: BuildContext) -> AlignedUniformCrossover:
+    return AlignedUniformCrossover(context.instance)
 
 
 def random_genome_crossover(context: BuildContext) -> RandomGenomeCrossover:
@@ -350,6 +357,7 @@ def adaptive_neighborhood(
 
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
+    StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
 }
 MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {

@@ -279,6 +279,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - apparier les employés des deux parents avant l'échange uniforme, par une affectation de coût minimal sur la distance des grilles employé × période (l'algorithme hongrois de la mesure) ;
   - les enfants restent plus près de leurs deux parents ;
   - c'est le croisement le plus simple qui corrige un défaut connu.
+  - [x] **Implantation** (branche `etape-10i-croisement-alignement`, 2026-12-01) : `AlignedUniformCrossover`, nom `aligned_uniform` au catalogue. Chaque enfant est « entre » ses parents (`d(enfant, p1) + d(enfant, p2) = d(p1, p2)`) ; sans alignement, 84 à 97 % des enfants de génomes aléatoires dépassent la distance des parents. Même aléa que `uniform_gene` ; 0,1 ms par croisement. Tests écrits par Claude.
+  - [ ] **Série** : `bench3_croisement_aligne` et `bench4_croisement_aligne`, comme la série de mesure (21 graines, ALNS à λ = 0,9), à comparer à `croisement_uniforme` et `sans_croisement` ; configurations à préparer quand la série de mesure sera rapatriée.
 - [ ] **Croisement glouton guidé par la couverture :**
   - les employés sont interchangeables, donc on dispose de 2E gènes chez les deux parents ;
   - on en choisit E, un à un, en minimisant le coût de couverture ;
