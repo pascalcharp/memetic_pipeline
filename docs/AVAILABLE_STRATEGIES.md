@@ -74,12 +74,20 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | Classe | Nom | Encodage | Parents → enfants | Paramètres | Réf. |
 |---|---|---|---|---|---|
 | `UniformGeneCrossover` | `uniform_gene` | `BlockEncoding` | 2 → 2 | aucun | ✅ |
+| `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 
 **`UniformGeneCrossover`** (croisement uniforme, Syswerda 1989). Pour chaque employé, un tirage décide si les deux enfants échangent le gène de cet employé. Rend deux enfants complémentaires.
 - Échange des **gènes entiers** : chaque quart reste faisable, seule la couverture change.
 - Lève `WrongParentCountError` (pas exactement 2 parents) et `ParentLengthMismatchError` (parents de longueurs différentes).
-- Limite connue (D3) : les employés sont interchangeables, et deux parents peuvent décrire presque le même horaire avec les employés permutés ; le croisement ne les aligne pas.
+- Limite connue (D3) : les employés sont interchangeables, et deux parents peuvent décrire presque le même horaire avec les employés permutés ; le croisement ne les aligne pas (voir `AlignedUniformCrossover`).
+
+**`AlignedUniformCrossover`** (étape 10i). Le croisement uniforme, après appariement des employés des deux parents.
+- Appariement : l'employé `i` du premier parent reçoit l'employé du second dont la ligne de la grille « employé × période » lui ressemble le plus, par une affectation de coût minimal sur la matrice des écarts (algorithme hongrois, `src/model/distance.py`, le même que la mesure de distance). Les gènes du second parent sont remis dans cet ordre, puis `UniformGeneCrossover` fait l'échange.
+- Chaque enfant est « entre » ses parents : `d(enfant, parent 1) + d(enfant, parent 2) = d(parent 1, parent 2)`. Sans alignement, la somme dépasse la distance des parents pour 84 à 97 % des enfants de génomes aléatoires (13 à 18 cellules de trop en moyenne sur bench_3 à bench_5) : un enfant peut recevoir deux fois le même quart et perdre celui qui couvrait d'autres périodes.
+- Deux parents identiques à l'ordre des employés près donnent deux copies du premier parent.
+- Même aléa que `UniformGeneCrossover` (un tirage par gène) ; l'appariement est déterministe. Environ 0,1 ms par croisement.
+- Lève `WrongParentCountError` et `ParentLengthMismatchError`, comme `UniformGeneCrossover`.
 
 **`RandomGenomeCrossover`** (témoin, étape 10d). Ignore les gènes des parents et rend deux génomes tirés au hasard, selon la loi de l'initialisation (`RandomBlockInitializer.random_genome`, deux tirages successifs avec le `rng` de la tâche). Garde 2 parents et 2 enfants, pour que le témoin soumette au solveur autant d'individus par génération que le mémétique. Lève `WrongParentCountError` si le nombre de parents n'est pas 2.
 

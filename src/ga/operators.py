@@ -9,6 +9,7 @@ du ``random.Random`` passé à chaque appel : même état ⇒ même résultat.
 
 Opérateurs pour l'encodage par blocs (D1) ; un gène est le quart complet d'un employé :
     - ``UniformGeneCrossover`` : échange de gènes entiers entre deux parents ;
+    - ``AlignedUniformCrossover`` : le même échange, après appariement des employés des deux parents (étape 10i) ;
     - ``ShiftStartMutation`` : décale un quart entier ;
     - ``BlockBoundaryMutation`` : déplace la frontière entre deux blocs voisins (Σd conservée) ;
     - ``ActivityMutation`` : change l'activité d'un bloc.
@@ -27,6 +28,7 @@ from typing import Generator, Literal
 
 from src.ga.chromosome import ActivityBlock, BlockEncoding, BlockGene, BlockGenome, Encoding
 from src.ga.initialization import RandomBlockInitializer
+from src.model.distance import employee_mismatches, min_cost_assignment
 from src.model.shift_rules import ModelIndexing, ShiftStructure
 from src.utils.io import ProblemInstance
 
@@ -196,6 +198,72 @@ class UniformGeneCrossover(Crossover[BlockGenome]):
 
         return progenitors
 
+
+class AlignedUniformCrossover(Crossover[BlockGenome]):
+    """Croisement uniforme après alignement des employés (étape 10i, limite D3).
+
+    Les employés sont interchangeables : deux horaires qui ne diffèrent que par l'ordre des employés sont le même
+    horaire. Le croisement uniforme échange pourtant les gènes par position : si l'employé 1 du premier parent fait
+    le quart de l'employé 3 du second, l'échange mélange des quarts sans rapport, et un enfant peut recevoir deux fois
+    le même quart et perdre celui qui couvrait d'autres périodes.
+
+    Ce croisement apparie d'abord les employés : l'employé ``i`` du premier parent reçoit l'employé du second parent
+    dont la ligne de la grille « employé × période » lui ressemble le plus, par une affectation de coût minimal sur la
+    matrice des écarts (algorithme hongrois, ``src/model/distance.py``). Les gènes du second parent sont remis dans
+    cet ordre, puis ``UniformGeneCrossover`` fait l'échange.
+
+    Propriétés :
+        - chaque enfant prend, pour chaque paire appariée, le quart de l'un des deux parents : il est « entre » ses
+          parents, au sens où ``d(enfant, parent 1) + d(enfant, parent 2) = d(parent 1, parent 2)`` (distance de
+          ``schedule_distance``) ;
+        - deux parents identiques à l'ordre des employés près donnent deux copies du premier parent ;
+        - l'aléa est celui de ``UniformGeneCrossover`` : un tirage par gène, rien d'autre. L'appariement est
+          déterministe ; à parents déjà alignés, les enfants sont ceux de ``UniformGeneCrossover`` avec le même ``rng``.
+
+    Rend deux enfants complémentaires.
+
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(self, instance: ProblemInstance) -> None:
+        self.instance = instance
+        self.encoding = BlockEncoding()
+        self.uniform = UniformGeneCrossover()
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        return self.uniform.recombine((first, self.aligned(first, second)), rng)
+
+    def matching(self, first: BlockGenome, second: BlockGenome) -> tuple[int, ...]:
+        """Pour chaque employé ``i`` de ``first``, l'indice de l'employé de ``second`` qui lui est apparié."""
+        first_grid = self.encoding.decode(first).to_grid(self.instance.period_count)
+        second_grid = self.encoding.decode(second).to_grid(self.instance.period_count)
+        return min_cost_assignment(employee_mismatches(first_grid, second_grid)).columns
+
+    def aligned(self, first: BlockGenome, second: BlockGenome) -> BlockGenome:
+        """Les gènes de ``second``, remis dans l'ordre des employés de ``first`` qui leur sont appariés."""
+        return tuple(second[column] for column in self.matching(first, second))
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
 
 
 class ShiftStartMutation(Mutation[BlockGenome]):
