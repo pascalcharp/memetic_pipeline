@@ -1757,3 +1757,20 @@ Aucune modification des algorithmes du moteur mémétique.
 **Confusion à lever** : le gain vient-il de la recombinaison, ou seulement des grands sous-problèmes imposés à la recherche locale ? Un témoin les séparerait : une mutation qui casse les quarts autour d'une période, sans second parent. bench_5 départagerait mieux les variantes, puisque bench_4 est arrivé à l'optimum.
 
 **Divers** : résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés.
+
+## 2026-12-02 — Étape 10i : croisement temporel à deux points (Pascal et Claude)
+
+**Idée de Pascal** : le croisement temporel est un croisement à un point, coupé le long de l'axe du temps ; le croisement à deux points en est la généralisation naturelle.
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-deux-points`)
+- Choix : un paramètre `cut_count` (1 par défaut, ou 2) de `TemporalCutCrossover`, plutôt qu'une nouvelle classe. Même nom au catalogue (`temporal_cut`), avec `{"cut_count": 2}` dans la configuration.
+- Deux coupes distinctes `t1 < t2` (`rng.sample`) ; avant `t1` et à partir de `t2`, le premier parent ; entre les deux, le second. Le second enfant fait l'inverse.
+- Règle de coupe généralisée : on parcourt les jalons en commençant par le parent du premier segment ; tant que le jalon du parent courant tombe avant la fin de son segment, on le garde, sinon on passe au segment suivant. Avec une coupe, c'est exactement la règle d'avant.
+- Reproductibilité vérifiée : avec une coupe, enfants et état du générateur identiques à l'ancienne implantation sur 300 paires (bench_3 à bench_5). La série `bench4_croisement_temporel` reste donc reproductible.
+- Nouveau message `INVALID_CUT_COUNT` dans `OperatorMessages`.
+
+**Mesures**
+- Sur des parents aléatoires (bench_4) : 16 % des enfants structurellement faisables avant la recherche locale, contre 18 % avec une coupe.
+- Essai au Mac (bench_3, graine 0, 60 unités) : 5 générations, coût 22. Un enfant libère 22 variables et coûte 2,25 unités (un mutant : 11 variables, 0,09 unité) ; 73 % des enfants faisables après la recherche locale. Même profil que la coupe unique.
+
+**Tests** (écrits par Claude, 11 de plus dans `tests/test_temporal_crossover.py`, 28 au total) : milieu du quart pris au second quart (jalons et activités, cas écrit à la main) ; coupes autour du quart → copie du second ; coupes avant ou après le quart → copie du premier ; deux coupes distinctes et croissantes, bornes atteintes ; seconde coupe après toutes les périodes = coupe unique ; enfants = coupes des parents alignés ; parents permutés → copies ; déterminisme ; fabrique du catalogue avec `cut_count` ; `cut_count` invalide rejeté. Suite complète verte (1 092 tests).
