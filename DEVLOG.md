@@ -1698,6 +1698,22 @@ Aucune modification des algorithmes du moteur mémétique.
 
 **Suite** : série `bench4_croisement_glouton` sur le protocole allégé, après celle de `aligned_uniform`.
 
+## 2026-12-02 — Étape 10i : série allégée du croisement aligné (Pascal et Claude)
+
+**Protocole allégé** (décision de Pascal : gérer le temps, s'orienter d'abord vers un croisement performant) : bench_4 seulement, 21 graines, 400 unités au lieu de 1 000, environ 50 minutes sur le serveur. Les témoins `bench4_sans_croisement` et `bench4_croisement_uniforme` sont tronqués au même budget ; pas de nouveau témoin. bench_3, où le croisement était neutre, est reporté.
+
+**Série** (serveur, commit `4de2ba3`, rapport `experiments/analysis/bench4_croisement_aligne.md`) : `bench4_croisement_aligne`, 21 exécutions en 49 minutes.
+
+**Résultats**
+- Prédiction réfutée. Médiane 17 à 300 et 400 unités, contre 12 sans croisement (p = 0,0011) et 14 avec `uniform_gene` (p = 0,066, non significatif). Optimum à 400 unités : 2 graines, comme `uniform_gene`, contre 6 sans croisement.
+- L'alignement corrige bien le défaut (plus proche + plus éloigné = 0,296, égal à la distance des parents), mais les enfants au-delà de 0,15 ne passent que de 38 % à 31 %, et les enfants réparés restent à 31 %.
+- La réparabilité par classe de distance est la même pour les deux croisements (71 % sous 0,05, 30 % de 0,05 à 0,10, 8 % de 0,10 à 0,15). Elle dépend de la distance, pas de l'alignement.
+- Le retard se forme dans la première époque (meilleur coût médian 19 contre 16 et 17, même durée) ; ensuite, les deux croisements améliorent autant (41 et 42 améliorations), contre 62 sans croisement.
+
+**Interprétation** : la cause principale est la distance entre les parents (0,30) face au rayon de réparation (environ 0,05). Un enfant qui prend ses quarts à parts comparables dans chaque parent sort de ce rayon, aligné ou non. Leviers qui en découlent : croisement déséquilibré (interpolation), ou parents proches.
+
+**Divers** : `main` intégrée dans la branche (sans conflit) ; résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés ; les originaux sont mis de côté dans `~/pascal/sauvegarde_bench4_croisement_aligne/` sur le serveur.
+
 ## 2026-12-02 — Étape 10i : série allégée du croisement glouton (Pascal et Claude)
 
 **Série** (serveur, commit `e7409ed`, rapport `experiments/analysis/bench4_croisement_glouton.md`) : `bench4_croisement_glouton`, 21 graines, 400 unités, `candidate_count` = 2 ; 45 minutes par exécution (médiane).
