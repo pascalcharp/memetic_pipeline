@@ -25041,3 +25041,255 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 15** (faisable) ; 306 générations, 22 restart(s)
 - **Effort cumulé du solveur** : 5900 appels ; failures 376481 ; propagations 625009932 ; nodes non rapporté ; temps déterministe 402.916 ; temps de résolution 532.7 s (non déterministe)
 - Durée de l'exécution : 2925.1 s ; commit `59152d0768b030daccb1d03f7596fdd3fe326c12`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s01
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 1.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s01_190623.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 279** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 319371 ; propagations 585635520 ; nodes non rapporté ; temps déterministe 402.663 ; temps de résolution 525.2 s (non déterministe)
+- Durée de l'exécution : 698.9 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s03
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 3.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s03_190623.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 19 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 360 appels ; failures 338388 ; propagations 591687302 ; nodes non rapporté ; temps déterministe 401.876 ; temps de résolution 525.1 s (non déterministe)
+- Durée de l'exécution : 706.4 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s04
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 4.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s04_190623.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 277** (faisable) ; 19 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 360 appels ; failures 367236 ; propagations 587017418 ; nodes non rapporté ; temps déterministe 415.733 ; temps de résolution 547.9 s (non déterministe)
+- Durée de l'exécution : 728.1 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s06
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 6.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s06_190623.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 277** (faisable) ; 23 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 432 appels ; failures 365333 ; propagations 617496346 ; nodes non rapporté ; temps déterministe 405.715 ; temps de résolution 535.4 s (non déterministe)
+- Durée de l'exécution : 750.0 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s02
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 2.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s02_190623.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 280** (faisable) ; 22 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 414 appels ; failures 396141 ; propagations 606918216 ; nodes non rapporté ; temps déterministe 412.73 ; temps de résolution 552.2 s (non déterministe)
+- Durée de l'exécution : 756.5 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s05
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 5.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s05_190623.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 29 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 540 appels ; failures 372822 ; propagations 640779362 ; nodes non rapporté ; temps déterministe 418.466 ; temps de résolution 553.6 s (non déterministe)
+- Durée de l'exécution : 820.5 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_deux_points_s00
+
+10i, bench_5 : croisement temporal_cut à deux coupes (cut_count 2, parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 0.
+
+- Configuration : `experiments/config/bench5_croisement_deux_points/bench5_croisement_deux_points_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_deux_points_s00_190623.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"cut_count": 2} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 271** (faisable) ; 33 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 629 appels ; failures 378562 ; propagations 588117144 ; nodes non rapporté ; temps déterministe 417.802 ; temps de résolution 542.1 s (non déterministe)
+- Durée de l'exécution : 842.8 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s04
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 4.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s04_190623.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 276** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 318937 ; propagations 576842911 ; nodes non rapporté ; temps déterministe 400.987 ; temps de résolution 521.2 s (non déterministe)
+- Durée de l'exécution : 696.1 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s06
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 6.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s06_190623.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 277** (faisable) ; 19 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 360 appels ; failures 341822 ; propagations 588573911 ; nodes non rapporté ; temps déterministe 404.088 ; temps de résolution 523.1 s (non déterministe)
+- Durée de l'exécution : 704.7 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s02
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 2.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s02_190623.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 277** (faisable) ; 24 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450 appels ; failures 360969 ; propagations 612852915 ; nodes non rapporté ; temps déterministe 412.238 ; temps de résolution 533.6 s (non déterministe)
+- Durée de l'exécution : 755.8 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s03
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 3.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s03_190623.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 271** (faisable) ; 29 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 557 appels ; failures 344568 ; propagations 621805419 ; nodes non rapporté ; temps déterministe 406.779 ; temps de résolution 508.8 s (non déterministe)
+- Durée de l'exécution : 779.2 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s00
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 0.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s00_190623.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 28 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 522 appels ; failures 373493 ; propagations 602196047 ; nodes non rapporté ; temps déterministe 403.596 ; temps de résolution 532.7 s (non déterministe)
+- Durée de l'exécution : 787.3 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s01
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 1.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s01_190623.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 275** (faisable) ; 29 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 557 appels ; failures 334080 ; propagations 607540708 ; nodes non rapporté ; temps déterministe 418.596 ; temps de résolution 532.9 s (non déterministe)
+- Durée de l'exécution : 803.2 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_croisement_temporel_s05
+
+10i, bench_5 : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 5.
+
+- Configuration : `experiments/config/bench5_croisement_temporel/bench5_croisement_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench5_croisement_temporel_s05_190623.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 271** (faisable) ; 37 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 684 appels ; failures 322081 ; propagations 593787998 ; nodes non rapporté ; temps déterministe 401.599 ; temps de résolution 512.5 s (non déterministe)
+- Durée de l'exécution : 842.1 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s01
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 1.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s01.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s01_190623.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 276** (faisable) ; 97 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1849 appels ; failures 396448 ; propagations 533578244 ; nodes non rapporté ; temps déterministe 402.594 ; temps de résolution 435.1 s (non déterministe)
+- Durée de l'exécution : 1242.0 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s00
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 0.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s00.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s00_190623.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 280** (faisable) ; 99 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1851 appels ; failures 337829 ; propagations 503211937 ; nodes non rapporté ; temps déterministe 413.212 ; temps de résolution 450.1 s (non déterministe)
+- Durée de l'exécution : 1248.4 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s04
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 4.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s04.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s04_190623.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 277** (faisable) ; 103 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1974 appels ; failures 405345 ; propagations 529339090 ; nodes non rapporté ; temps déterministe 402.561 ; temps de résolution 439.0 s (non déterministe)
+- Durée de l'exécution : 1284.4 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s05
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 5.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s05.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s05_190623.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 274** (faisable) ; 108 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 2064 appels ; failures 399941 ; propagations 531996782 ; nodes non rapporté ; temps déterministe 404.525 ; temps de résolution 435.1 s (non déterministe)
+- Durée de l'exécution : 1318.8 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s03
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 3.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s03.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s03_190623.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 285** (faisable) ; 113 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 2137 appels ; failures 410984 ; propagations 530778047 ; nodes non rapporté ; temps déterministe 400.197 ; temps de résolution 431.9 s (non déterministe)
+- Durée de l'exécution : 1343.7 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s02
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 2.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s02.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s02_190623.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 281** (faisable) ; 117 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 2192 appels ; failures 425783 ; propagations 549027718 ; nodes non rapporté ; temps déterministe 400.074 ; temps de résolution 430.7 s (non déterministe)
+- Durée de l'exécution : 1357.4 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
+
+## 2026-12-02 19:06 — bench5_sans_croisement_s06
+
+10i, bench_5 : témoin sans croisement (NR = 0, NM = 18, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines (série allégée, à compléter) ; à comparer à bench5_croisement_temporel, bench5_croisement_deux_points, bench5_sans_croisement et bench5_alns_m09 (uniform_gene) tronqué à 400 unités ; graine 6.
+
+- Configuration : `experiments/config/bench5_sans_croisement/bench5_sans_croisement_s06.json`
+- Résultats : `experiments/results/2026-12-02/bench5_sans_croisement_s06_190623.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 0, NM = 18, 600 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 275** (faisable) ; 117 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 2226 appels ; failures 450324 ; propagations 581883630 ; nodes non rapporté ; temps déterministe 403.03 ; temps de résolution 434.1 s (non déterministe)
+- Durée de l'exécution : 1374.7 s ; commit `036aea84ce4660379d3efa17fe5425263deb0017`
