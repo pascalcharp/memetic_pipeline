@@ -1804,3 +1804,19 @@ Aucune modification des algorithmes du moteur mémétique.
 **Interprétation** : c'est l'expérience qui manquait pour expliquer le croisement temporel. À distance comparable, seul change le sous-problème de réparation : grand et placé autour de la coupe pour le temporel, ordinaire pour l'interpolation, dont les enfants sont structurellement faisables. La garantie de faisabilité, un atout sur le papier, devient un handicap. Le témoin « mutation qui casse les quarts autour d'une période » reste le test direct de la recombinaison.
 
 **Divers** : résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés.
+
+## 2026-12-02 — Étape 10i : croisement temporel à une et deux coupes sur bench_5 (Pascal et Claude)
+
+**Séries** (serveur, commit `036aea8`, rapport `experiments/analysis/bench5_croisement_temporel.md`) : `bench5_croisement_deux_points`, `bench5_croisement_temporel` et `bench5_sans_croisement`, 7 graines chacune, 400 unités. Une vague de 21 exécutions en 23 minutes : trois conteneurs de 7, chacun avec son propre journal (`--log`), fusionnés ensuite dans l'EXPLOG. Référence `uniform_gene` : `bench5_alns_m09` (mêmes réglages, graines 0 à 6), tronquée à 400 unités.
+
+**Choix** : Pascal a demandé la série à deux coupes sur bench_5. bench_5 n'avait aucune référence au protocole allégé : j'ai ajouté la coupe unique et le témoin sans croisement, en 7 graines chacun pour tenir dans l'heure.
+
+**Résultats** (médianes à 400 unités ; aucun écart significatif sur 7 graines)
+- `uniform_gene` 273, une coupe 275, sans croisement 277, deux coupes 277.
+- Le croisement temporel démarre lentement (317 contre 289 à 100 unités, p = 0,016), puis passe devant la série sans croisement (6 graines sur 7, p = 0,078). À 400 unités, il est encore dans sa première époque (27 générations, aucun restart) et son coût baisse encore : le budget est trop court pour le juger sur bench_5.
+- Deux coupes : derrière la coupe unique à tous les budgets (5 graines sur 7 à 400 unités, p = 0,19) ; enfants plus chers (2,31 unités contre 1,92) et moins souvent réparés (70 % contre 83 %). À mettre de côté.
+- Même mécanisme que sur bench_4 : 21 à 22 variables libérées par enfant temporel, 74 à 78 % de l'effort dans les croisements.
+
+**Suite suggérée** : `temporal_cut` à une coupe et témoin sans croisement sur bench_5 à 1 000 unités.
+
+**Divers** : résultats et journaux rapatriés du serveur, sha256 vérifiés ; les trois journaux par série fusionnés dans l'EXPLOG.
