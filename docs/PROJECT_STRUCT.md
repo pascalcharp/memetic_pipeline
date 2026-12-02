@@ -104,7 +104,7 @@ memetic_pipeline/
 │   ├── minizinc_probe.py       # Outil de test (pas un test) : sonde horaire.mzn pour vérifier la cohérence avec Python
 │   ├── test_aligned_crossover.py # AlignedUniformCrossover (étape 10i) : appariement, enfants « entre » leurs parents, témoin uniforme, même aléa, erreurs
 │   ├── test_greedy_crossover.py # GreedyCoverageCrossover (étape 10i) : réserve des deux parents, choix glouton, quart cassé, déterminisme, erreurs
-│   ├── test_temporal_crossover.py # TemporalCutCrossover (étape 10i) : coupe d'un quart, coupes extrêmes, parents alignés, un seul tirage, erreurs
+│   ├── test_temporal_crossover.py # TemporalCutCrossover (étape 10i) : une et deux coupes, coupes extrêmes, parents alignés, tirages, erreurs
 │   ├── test_interpolation_crossover.py # LinearInterpolationCrossover (étape 10i) : arrondi, activités tirées selon le poids, enfants faisables, poids d et 1 − d, max_weight, erreurs
 │   ├── test_catalog.py         # Catalogue des stratégies (étapes 10c, 10k) : noms, création avec le contexte, vérification des paramètres, choix par défaut, rôle neighborhood
 │   ├── test_config.py          # MemeticConfig.validate : compatibilité opérateurs / encodage, paramètres invalides

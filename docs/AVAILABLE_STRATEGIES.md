@@ -76,7 +76,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `UniformGeneCrossover` | `uniform_gene` | `BlockEncoding` | 2 → 2 | aucun | ✅ |
 | `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `GreedyCoverageCrossover` | `greedy_coverage` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `candidate_count` (défaut 2) | 🧪 étape 10i |
-| `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
+| `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `cut_count` (1 par défaut, ou 2) | 🧪 étape 10i |
 | `LinearInterpolationCrossover` | `linear_interpolation` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `max_weight` (défaut 0,5) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 
@@ -105,8 +105,9 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - Pour chaque paire appariée, le quart du premier enfant prend son début au premier parent et sa fin au second ; le second enfant fait l'inverse. Chaque jalon (début, pause 1, dîner, pause 2, fin) vient du parent d'avant s'il tombe avant `t`, sinon du parent d'après. L'activité d'un bloc vient du parent qui fournit le jalon où il commence.
 - Près de la coupe, les deux moitiés d'un quart se raccordent souvent mal : sur des parents aléatoires, 16 à 26 % des enfants sont structurellement faisables avant la recherche locale.
 - **Coût de réparation élevé.** Les quarts cassés sont tous libérés pour la réparation (D11) : au premier essai (bench_3), un enfant libère 27 variables en moyenne et coûte 3,2 unités de recherche locale, contre 0,07 pour un mutant. La réparation réussit bien (14 enfants sur 18).
-- Deux parents identiques à l'ordre des employés près donnent deux copies. Un seul tirage aléatoire par croisement (la coupe).
-- Lève `WrongParentCountError` et `ParentLengthMismatchError`.
+- **Deux coupes** (`cut_count = 2`, croisement à deux points) : deux périodes distinctes `t1 < t2` ; avant `t1` et à partir de `t2`, le premier parent ; entre les deux, le second. Le milieu de la journée change de parent, le début et la fin restent. Deux jonctions, donc en principe plus de quarts cassés et de plus grands sous-problèmes de réparation. Avec une coupe, enfants et tirages sont exactement ceux d'avant l'ajout des deux coupes.
+- Deux parents identiques à l'ordre des employés près donnent deux copies. Seul aléa : le tirage des coupes.
+- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`cut_count` différent de 1 et de 2).
 
 **`LinearInterpolationCrossover`** (étape 10i ; design de l'étape 7c). Interpolation linéaire des jalons des quarts appariés.
 - Les employés du second parent sont d'abord appariés à ceux du premier, comme dans `AlignedUniformCrossover`.

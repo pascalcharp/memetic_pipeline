@@ -1,4 +1,4 @@
-"""Tests du croisement temporel (``TemporalCutCrossover``, étape 10i).
+"""Tests du croisement temporel (``TemporalCutCrossover``, étape 10i), à une coupe et à deux coupes.
 
 Tests écrits par Claude. Sans MiniZinc. Les parents sont des génomes tirés selon la loi de l'initialisation
 (``RandomBlockInitializer.random_genome``) sur les vraies instances, ou des permutations de ceux-ci.
@@ -12,6 +12,7 @@ from src.ga.chromosome import BlockEncoding, BlockGenome
 from src.ga.initialization import RandomBlockInitializer
 from src.ga.operators import (
     AlignedUniformCrossover,
+    InvalidOperatorParameterError,
     OperatorDefaults,
     ParentLengthMismatchError,
     TemporalCutCrossover,
@@ -36,6 +37,15 @@ SHIFT_AFTER: tuple[int, ...] = (9, 14, 22, 31, 40)
 CUT_AFTER_LUNCH_BEFORE: int = 20
 CUT_BEFORE_START: int = 3
 CUT_AFTER_END: int = 37
+# Deux coupes : début et pause 1 du premier quart (avant 12), dîner du second (22 < 25), puis pause 2 et fin du
+# premier (27 et 36). Les blocs 1 et 2 commencent à des jalons du premier quart, le bloc 3 au dîner du second, le bloc 4
+# à la pause 2 du premier.
+FIRST_OF_TWO_CUTS: int = 12
+SECOND_OF_TWO_CUTS: int = 25
+SHIFT_TWO_CUTS: tuple[int, ...] = (5, 11, 22, 27, 36)
+ACTIVITIES_TWO_CUTS: tuple[int, ...] = (1, 1, 2, 1)
+TWO_CUTS: int = 2
+INVALID_CUT_COUNTS: tuple[int, ...] = (0, 3)
 
 
 def bench(name: str) -> ProblemInstance:
@@ -94,6 +104,81 @@ class TestShiftCut(TemporalCrossoverFixture, unittest.TestCase):
 
     def test_a_cut_after_the_shift_copies_the_first_shift(self) -> None:
         self.assertEqual(self.crossover.cut_shift(self.before, self.after, CUT_AFTER_END), self.before)
+
+
+class TestTwoCutShift(TemporalCrossoverFixture, unittest.TestCase):
+
+    def setUp(self) -> None:
+        self.before = shift(SHIFT_BEFORE, ACTIVITIES_BEFORE)
+        self.after = shift(SHIFT_AFTER, ACTIVITIES_AFTER)
+
+    def test_the_middle_of_the_shift_comes_from_the_second_shift(self) -> None:
+        child = self.crossover.cut_shift(self.before, self.after, FIRST_OF_TWO_CUTS, SECOND_OF_TWO_CUTS)
+        self.assertEqual((child.start, child.break1, child.lunch, child.break2, child.end), SHIFT_TWO_CUTS)
+        self.assertEqual(child.activities, ACTIVITIES_TWO_CUTS)
+
+    def test_cuts_around_the_whole_shift_copy_the_second_shift(self) -> None:
+        child = self.crossover.cut_shift(self.before, self.after, CUT_BEFORE_START, CUT_AFTER_END + SHIFT_AFTER[-1])
+        self.assertEqual(child, self.after)
+
+    def test_cuts_after_the_shift_copy_the_first_shift(self) -> None:
+        child = self.crossover.cut_shift(self.before, self.after, CUT_AFTER_END, CUT_AFTER_END + 1)
+        self.assertEqual(child, self.before)
+
+    def test_cuts_before_the_shift_copy_the_first_shift(self) -> None:
+        child = self.crossover.cut_shift(self.before, self.after, BEFORE_EVERY_PERIOD, CUT_BEFORE_START)
+        self.assertEqual(child, self.before)
+
+
+class TestTwoCutRecombination(TemporalCrossoverFixture, unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        cls.two_cuts = TemporalCutCrossover(cls.instance, cut_count=TWO_CUTS)
+
+    def test_two_distinct_increasing_cuts_in_the_useful_range(self) -> None:
+        rng = random.Random(SEED)
+        firsts, seconds = set(), set()
+        for _ in range(DRAW_COUNT):
+            first_cut, second_cut = self.two_cuts.draw_cuts(rng)
+            self.assertLess(first_cut, second_cut)
+            firsts.add(first_cut)
+            seconds.add(second_cut)
+        self.assertEqual(min(firsts), self.instance.first_useful_period + OperatorDefaults.CUT_MARGIN)
+        self.assertEqual(max(seconds), self.instance.last_useful_period)
+
+    def test_a_second_cut_after_every_period_gives_the_single_cut(self) -> None:
+        rng = random.Random(SEED)
+        after_every_period = self.instance.period_count + 1
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            cut = self.crossover.draw_cut(rng)
+            self.assertEqual(self.two_cuts.cut_genomes(first, second, cut, after_every_period),
+                             self.crossover.cut_genomes(first, second, cut))
+
+    def test_children_are_the_two_cuts_of_the_aligned_parents(self) -> None:
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            seed = rng.random()
+            children = self.two_cuts.recombine((first, second), random.Random(seed))
+            cuts = self.two_cuts.draw_cuts(random.Random(seed))
+            aligned = self.alignment.aligned(first, second)
+            self.assertEqual(children, (self.two_cuts.cut_genomes(first, aligned, *cuts),
+                                        self.two_cuts.cut_genomes(aligned, first, *cuts)))
+
+    def test_parents_equal_up_to_the_order_of_employees_give_copies(self) -> None:
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            genome = self.generator.random_genome(rng)
+            for child in self.two_cuts.recombine((genome, shuffled(genome, rng)), rng):
+                self.assertEqual(self.grid(child), self.grid(genome))
+
+    def test_the_same_random_state_gives_the_same_children(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        self.assertEqual(self.two_cuts.recombine((first, second), random.Random(SEED)),
+                         self.two_cuts.recombine((first, second), random.Random(SEED)))
 
 
 class TestTemporalRecombination(TemporalCrossoverFixture, unittest.TestCase):
@@ -183,7 +268,21 @@ class TestTemporalCrossoverContract(TemporalCrossoverFixture, unittest.TestCase)
 
     def test_catalog_builds_the_crossover(self) -> None:
         context = BuildContext(instance=self.instance, encoding=self.encoding)
-        self.assertIsInstance(CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context), TemporalCutCrossover)
+        crossover = CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context)
+        self.assertIsInstance(crossover, TemporalCutCrossover)
+        self.assertEqual(crossover.cut_count, OperatorDefaults.CUT_COUNT)
+
+    def test_catalog_builds_the_two_cut_crossover(self) -> None:
+        context = BuildContext(instance=self.instance, encoding=self.encoding)
+        crossover = CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context, cut_count=TWO_CUTS)
+        self.assertEqual(crossover.cut_count, TWO_CUTS)
+
+    def test_a_cut_count_other_than_one_or_two_is_rejected(self) -> None:
+        for value in INVALID_CUT_COUNTS:
+            with self.subTest(cut_count=value):
+                with self.assertRaises(InvalidOperatorParameterError) as context:
+                    TemporalCutCrossover(self.instance, cut_count=value)
+                self.assertIn(str(value), str(context.exception))
 
 
 if __name__ == "__main__":
