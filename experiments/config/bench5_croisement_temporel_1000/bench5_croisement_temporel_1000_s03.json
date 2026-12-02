@@ -1,0 +1,35 @@
+{
+  "instance": "bench_5",
+  "description": "10i, bench_5, complément à 1 000 unités : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations, comme bench5_alns_m09), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_alns_m09 (uniform_gene, mêmes réglages) et à l'autre série du complément ; graine 3.",
+  "settings": {
+    "population_size": 18,
+    "generations": 800,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 3,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "temporal_cut",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 1000.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {
+        "reward_memory": 0.9
+      }
+    }
+  }
+}
