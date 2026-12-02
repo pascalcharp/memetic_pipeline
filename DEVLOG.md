@@ -1726,3 +1726,19 @@ Aucune modification des algorithmes du moteur mémétique.
 **Interprétation** : la réparabilité ne dépend pas seulement de la distance, mais aussi de la qualité de départ de l'enfant. Le rayon de réparation s'élargit quand l'enfant est construit avec l'information du coût. C'est une précision de la thèse du rapport.
 
 **Divers** : résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés ; analyse faite dans un worktree, pour ne pas toucher au travail en cours sur le croisement temporel.
+
+## 2026-12-02 — Étape 10i : croisement temporel (Pascal et Claude)
+
+**Ordre** : Pascal garde l'ordre prévu (temporel, puis interpolation), par méthode, malgré le résultat de la série alignée.
+
+**Implantation** (`src/ga/operators.py`, branche `etape-10i-croisement-temporel`)
+- `TemporalCutCrossover`, nom `temporal_cut` au catalogue.
+- Choix 1 : les parents sont **alignés** d'abord (composition avec `AlignedUniformCrossover`). Couper le quart d'un employé n'a de sens qu'entre deux quarts semblables.
+- Choix 2 : **une seule coupe** `t`, commune à tout l'horaire, tirée dans la plage utile (`OperatorDefaults.CUT_MARGIN` garde au moins une période de chaque côté). Loin de la coupe, la couverture de l'enfant est celle d'un parent.
+- Règle de coupe d'un quart : chaque jalon vient du parent d'avant s'il tombe avant `t`, sinon du parent d'après ; l'activité d'un bloc suit le jalon où il commence. Deux enfants, coupes inverses. Un seul tirage aléatoire.
+
+**Mesures**
+- Sur des parents aléatoires (100 paires par instance) : 16 à 26 % des enfants sont structurellement faisables avant la recherche locale ; enfant à 0,10 à 0,13 de son parent le plus proche.
+- Essai au Mac (bench_3, graine 0, 60 unités) : un enfant du croisement coûte **3,2 unités** de recherche locale et libère 27 variables en moyenne, contre 0,07 unité et 10 variables pour un mutant (0,11 pour un enfant glouton). Les quarts cassés à la coupe sont tous libérés pour la réparation (règle D11), d'où des sous-problèmes trois fois plus gros, souvent arrêtés à la limite de 5 unités. La réparation réussit bien : 14 enfants faisables sur 18. Chaque génération coûte 15 à 22 unités, contre environ 1 avec le glouton.
+
+**Tests** (écrits par Claude, `tests/test_temporal_crossover.py`, 17 tests ; plus `test_catalog`) : jalons et activités d'un quart coupé (quarts faisables de bench_4 écrits à la main) ; coupe avant ou après le quart ; coupe dans la plage utile, bornes atteintes ; coupes extrêmes → l'un ou l'autre parent ; enfants = les deux coupes des parents alignés ; parents permutés → copies ; un seul tirage ; déterminisme ; parents non modifiés ; erreurs avec le nom de l'opérateur ; fabrique du catalogue.

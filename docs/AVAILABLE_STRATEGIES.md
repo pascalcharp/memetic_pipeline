@@ -76,6 +76,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `UniformGeneCrossover` | `uniform_gene` | `BlockEncoding` | 2 → 2 | aucun | ✅ |
 | `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `GreedyCoverageCrossover` | `greedy_coverage` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `candidate_count` (défaut 2) | 🧪 étape 10i |
+| `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 
 **`UniformGeneCrossover`** (croisement uniforme, Syswerda 1989). Pour chaque employé, un tirage décide si les deux enfants échangent le gène de cet employé. Rend deux enfants complémentaires.
@@ -97,6 +98,14 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - Un enfant n'est pas forcément « entre » ses parents : il peut garder deux quarts semblables, un de chaque parent.
 - Sur des parents aléatoires (bench_3 à bench_5), le coût de couverture des enfants est 28 à 37 % plus bas que celui des parents ; environ 2 ms par croisement.
 - Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`candidate_count < 1`).
+
+**`TemporalCutCrossover`** (étape 10i). Croisement temporel : une coupe dans le temps, commune à tout l'horaire.
+- Les employés du second parent sont d'abord appariés à ceux du premier, comme dans `AlignedUniformCrossover`. Puis une période de coupe `t` est tirée dans la plage utile, de sorte que chaque côté garde au moins une période.
+- Pour chaque paire appariée, le quart du premier enfant prend son début au premier parent et sa fin au second ; le second enfant fait l'inverse. Chaque jalon (début, pause 1, dîner, pause 2, fin) vient du parent d'avant s'il tombe avant `t`, sinon du parent d'après. L'activité d'un bloc vient du parent qui fournit le jalon où il commence.
+- Près de la coupe, les deux moitiés d'un quart se raccordent souvent mal : sur des parents aléatoires, 16 à 26 % des enfants sont structurellement faisables avant la recherche locale.
+- **Coût de réparation élevé.** Les quarts cassés sont tous libérés pour la réparation (D11) : au premier essai (bench_3), un enfant libère 27 variables en moyenne et coûte 3,2 unités de recherche locale, contre 0,07 pour un mutant. La réparation réussit bien (14 enfants sur 18).
+- Deux parents identiques à l'ordre des employés près donnent deux copies. Un seul tirage aléatoire par croisement (la coupe).
+- Lève `WrongParentCountError` et `ParentLengthMismatchError`.
 
 **`RandomGenomeCrossover`** (témoin, étape 10d). Ignore les gènes des parents et rend deux génomes tirés au hasard, selon la loi de l'initialisation (`RandomBlockInitializer.random_genome`, deux tirages successifs avec le `rng` de la tâche). Garde 2 parents et 2 enfants, pour que le témoin soumette au solveur autant d'individus par génération que le mémétique. Lève `WrongParentCountError` si le nombre de parents n'est pas 2.
 
