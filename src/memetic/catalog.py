@@ -24,6 +24,7 @@ from src.ga.operators import (
     AlignedUniformCrossover,
     BlockBoundaryMutation,
     Crossover,
+    CutBreakCrossover,
     GreedyCoverageCrossover,
     LinearInterpolationCrossover,
     Mutation,
@@ -69,6 +70,7 @@ class StrategyNames:
     GREEDY_COVERAGE: str = "greedy_coverage"
     TEMPORAL_CUT: str = "temporal_cut"
     LINEAR_INTERPOLATION: str = "linear_interpolation"
+    CUT_BREAK: str = "cut_break"
     # Témoin de l'étape 10d, même nom pour le croisement et pour la mutation : des génomes tirés au hasard
     RANDOM_GENOME: str = "random_genome"
     # Mutations
@@ -235,6 +237,18 @@ def linear_interpolation_crossover(
         InvalidOperatorParameterError: si ``max_weight`` n'est pas dans ``]0, 0,5]``.
     """
     return LinearInterpolationCrossover(context.instance, max_weight=max_weight)
+
+
+def cut_break_crossover(
+        context: BuildContext,
+        break_count: int = OperatorDefaults.BREAK_COUNT,
+) -> CutBreakCrossover:
+    """``CutBreakCrossover`` (témoin de ``temporal_cut``) : ``break_count`` quarts cassés par enfant autour de la coupe.
+
+    Raises:
+        InvalidOperatorParameterError: si ``break_count < 1``.
+    """
+    return CutBreakCrossover(context.instance, break_count=break_count)
 
 
 def random_genome_crossover(context: BuildContext) -> RandomGenomeCrossover:
@@ -404,6 +418,7 @@ CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.GREEDY_COVERAGE: greedy_coverage_crossover,
     StrategyNames.TEMPORAL_CUT: temporal_cut_crossover,
     StrategyNames.LINEAR_INTERPOLATION: linear_interpolation_crossover,
+    StrategyNames.CUT_BREAK: cut_break_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
 }
 MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {
