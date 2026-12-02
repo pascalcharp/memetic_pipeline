@@ -291,7 +291,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
   - on en choisit E, un à un, en minimisant le coût de couverture ;
   - ce croisement exploite la structure du problème.
   - [x] **Implantation** (branche `etape-10i-croisement-glouton`, 2026-12-02) : `GreedyCoverageCrossover`, nom `greedy_coverage` au catalogue. Le quart ajouté est tiré parmi les `candidate_count` meilleurs (défaut 2, pour que les deux enfants diffèrent). Environ 2 ms par croisement. Tests écrits par Claude.
-  - [ ] **Série** : `bench4_croisement_glouton`, sur le protocole allégé de `aligned_uniform` (21 graines, 400 unités, plafond 600 générations, `candidate_count` = 2 par défaut) ; configurations prêtes (branche `etape-10i-serie-glouton`, 2026-12-02).
+  - [x] **Série** : `bench4_croisement_glouton`, sur le protocole allégé de `aligned_uniform` (21 graines, 400 unités, plafond 600 générations, `candidate_count` = 2 par défaut) ; configurations prêtes (branche `etape-10i-serie-glouton`, 2026-12-02).
+    - Exécutée (rapport `experiments/analysis/bench4_croisement_glouton.md`) : premier croisement qui égale la série sans croisement (médiane 12 à 300 et 400 unités, p ≥ 0,18) ; nettement meilleur que `aligned_uniform` (p = 0,004). Descente plus rapide (coût 20 en 33 unités contre 42). À distance égale, ses enfants se réparent deux à dix fois plus souvent (30 % contre 8 à 10 % entre 0,10 et 0,15) : la réparabilité dépend aussi de la qualité de départ de l'enfant.
 - [ ] **Croisement temporel :**
   - pour chaque employé, une coupe dans le temps : le début du quart vient d'un parent, la fin de l'autre ;
   - la recherche locale répare ensuite ;
