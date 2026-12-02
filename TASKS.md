@@ -317,7 +317,7 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [ ] **Croisement temporel à raccord propre** (décision de Pascal, 2026-12-02) : attaquer le départ lent de `temporal_cut` (chaque enfant coûte cher en réparation).
   - [x] **Implantation** (branche `etape-10i-croisement-raccord-propre`) : paramètre `junction` (`free` par défaut, ou `clean`) de `TemporalCutCrossover`. Un raccord libre infaisable devient le découpage faisable le plus proche. Raccord libre identique à avant (600 paires). Tests écrits par Claude.
   - Prédiction (d'après le témoin `cut_break` et l'interpolation) : départ plus rapide, mais sans grand sous-problème autour de la coupe, le croisement risque de retomber au niveau du croisement uniforme.
-  - [ ] **Série** : à décider (bench_4 à 400 unités et/ou bench_5 à 1 000 unités).
+  - [ ] **Séries** (décision de Pascal, branche `etape-10i-serie-raccord-propre`) : `bench4_croisement_raccord_propre` (21 graines, 400 unités) et `bench5_croisement_raccord_propre_1000` (7 graines, 1 000 unités), en même temps ; réglages des séries à raccord libre, sauf `junction`.
 - [ ] **Recombinaison optimale par CP :**
   - fixer ce que les parents alignés ont en commun, et laisser CP-SAT choisir le reste parmi les valeurs des parents ;
   - le croisement et la recherche locale fusionnent : comparer à effort cumulé égal, pas par appel ;
