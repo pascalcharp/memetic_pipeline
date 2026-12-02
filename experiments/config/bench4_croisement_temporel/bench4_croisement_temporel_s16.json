@@ -1,0 +1,35 @@
+{
+  "instance": "bench_4",
+  "description": "10i, série allégée : croisement temporal_cut, parents alignés, une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_glouton, bench4_croisement_aligne, et à bench4_sans_croisement et bench4_croisement_uniforme tronqués à 400 unités ; graine 16.",
+  "settings": {
+    "population_size": 18,
+    "generations": 600,
+    "crossover_count": 3,
+    "mutation_count": 12,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 16,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "temporal_cut",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 400.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {
+        "reward_memory": 0.9
+      }
+    }
+  }
+}
