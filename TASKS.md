@@ -316,6 +316,8 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [ ] **Croisement par interpolation :**
   - c'est un bouton de réglage de la distance ;
   - le design est dans l'archive (7c) et dans 10f.
+  - [x] **Implantation** (branche `etape-10i-croisement-interpolation`, 2026-12-02) : `LinearInterpolationCrossover`, nom `linear_interpolation` au catalogue, paramètre `max_weight` (défaut 0,5). Parents alignés, un poids `d` commun, jalons arrondis par `floor(x + 1/2)`, activités interpolées de façon probabiliste (celle du second parent avec la probabilité de son poids). Enfants toujours structurellement faisables. Tests écrits par Claude. La variante à `d` biaisé par les coûts (7c) reste à faire.
+  - [ ] **Série** : `bench4_croisement_interpolation`, protocole allégé (21 graines, 400 unités).
 - [ ] Pour chaque croisement : tests, catalogue, AVAILABLE_STRATEGIES.md, série, rapport.
 
 ---

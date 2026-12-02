@@ -14,6 +14,7 @@ Opérateurs pour l'encodage par blocs (D1) ; un gène est le quart complet d'un 
       (étape 10i) ;
     - ``TemporalCutCrossover`` : coupe l'horaire à une période ; avant elle, les quarts viennent d'un parent, après,
       de l'autre (étape 10i). Avec deux coupes, le milieu de la journée vient du second parent ;
+    - ``LinearInterpolationCrossover`` : interpole les jalons des quarts appariés des deux parents (étape 10i) ;
     - ``ShiftStartMutation`` : décale un quart entier ;
     - ``BlockBoundaryMutation`` : déplace la frontière entre deux blocs voisins (Σd conservée) ;
     - ``ActivityMutation`` : change l'activité d'un bloc.
@@ -25,6 +26,7 @@ Un opérateur peut produire un génome infaisable (D6) ; la première expérienc
 de faisabilité des enfants par opérateur.
 """
 
+import math
 import random
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
@@ -81,6 +83,14 @@ class OperatorDefaults:
     MIN_CUT_COUNT: int = 1
     MAX_CUT_COUNT: int = 2
 
+    # LinearInterpolationCrossover : le poids d du second parent est tiré dans [0, max_weight]. max_weight règle la
+    # distance des enfants à leurs parents : 0,5 couvre tout, du parent au mi-chemin.
+    INTERPOLATION_MAX_WEIGHT: float = 0.5
+    MIN_INTERPOLATION_WEIGHT: float = 0.0
+    MAX_INTERPOLATION_WEIGHT: float = 0.5
+    # Arrondi des jalons interpolés : floor(x + 1/2), croissant, qui préserve les écarts entiers (voir la classe).
+    ROUNDING_OFFSET: float = 0.5
+
 
 class OperatorMessages:
     """Gabarits des messages d'erreur des opérateurs de variation."""
@@ -91,6 +101,7 @@ class OperatorMessages:
     GENE_CANNOT_GIVE: str = "Aucun bloc du gène ne peut céder {transfer} périodes à un voisin sans descendre sous {minimum}."
     INVALID_CANDIDATE_COUNT: str = "Le croisement {operator} attend candidate_count ≥ {minimum} ; reçu {value}."
     INVALID_CUT_COUNT: str = "Le croisement {operator} attend {minimum} ≤ cut_count ≤ {maximum} ; reçu {value}."
+    INVALID_MAX_WEIGHT: str = "Le croisement {operator} attend {minimum} < max_weight ≤ {maximum} ; reçu {value}."
 
 
 class OperatorError(Exception):
@@ -523,6 +534,122 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
             sources[source].activities[block] for block, source in enumerate(chosen_sources[:len(before.activities)])
         )
         return HoraireEmploye(start=start, break1=break1, lunch=lunch, break2=break2, end=end, activities=activities)
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
+
+
+class LinearInterpolationCrossover(Crossover[BlockGenome]):
+    """Croisement par interpolation linéaire des jalons (étape 10i ; design de l'étape 7c, idée de Pascal).
+
+    Les employés du second parent sont d'abord appariés à ceux du premier, comme dans ``AlignedUniformCrossover`` :
+    interpoler un quart du matin avec un quart du soir donnerait un quart de midi qu'aucun parent ne voulait.
+
+    Un poids ``d`` est tiré dans ``[0, max_weight]``, commun à tous les employés. Pour chaque paire appariée, chaque
+    jalon (début, pause 1, dîner, pause 2, fin) du premier enfant vaut ``j1 + d·(j2 − j1)``, arrondi par
+    ``floor(x + 1/2)`` ; le second enfant utilise le poids ``1 − d``. Les durées se déduisent des jalons. Les
+    activités ne s'interpolent pas numériquement : l'interpolation est probabiliste. Chaque bloc prend l'activité du
+    second parent avec une probabilité égale au poids de ce parent (``d`` pour le premier enfant, ``1 − d`` pour le
+    second), sinon celle du premier parent ; un tirage par bloc.
+
+    Garantie : les règles d'un quart sont des inégalités linéaires à bornes entières (écarts minimaux entre jalons,
+    amplitude, fenêtres). Si deux quarts les respectent, leur interpolation réelle aussi ; et l'arrondi
+    ``floor(x + 1/2)`` est croissant et commute avec l'ajout d'un entier, donc il préserve ces inégalités. Deux parents
+    structurellement faisables donnent deux enfants structurellement faisables. ``round()`` arrondit au pair et
+    casserait cette garantie.
+
+    ``max_weight`` règle la distance : petit, les enfants restent près de leurs parents ; 0,5, ils peuvent aller
+    jusqu'au mi-chemin.
+
+    Rend deux enfants. L'appariement est déterministe. Aléa, dans l'ordre : le tirage de ``d``, puis un tirage par bloc
+    d'activité du premier enfant, puis du second.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: si ``max_weight`` n'est pas dans ``]0, 0,5]``.
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(
+            self,
+            instance: ProblemInstance,
+            max_weight: float = OperatorDefaults.INTERPOLATION_MAX_WEIGHT,
+    ) -> None:
+        if not OperatorDefaults.MIN_INTERPOLATION_WEIGHT < max_weight <= OperatorDefaults.MAX_INTERPOLATION_WEIGHT:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_MAX_WEIGHT.format(
+                operator=type(self).__name__, minimum=OperatorDefaults.MIN_INTERPOLATION_WEIGHT,
+                maximum=OperatorDefaults.MAX_INTERPOLATION_WEIGHT, value=max_weight
+            ))
+        self.instance = instance
+        self.max_weight = max_weight
+        self.encoding = BlockEncoding()
+        self.alignment = AlignedUniformCrossover(instance)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        second = self.alignment.aligned(first, second)
+        weight = self.draw_weight(rng)
+        first_child = self.interpolate_genomes(first, second, weight, rng)
+        second_child = self.interpolate_genomes(first, second, 1 - weight, rng)
+        return first_child, second_child
+
+    def draw_weight(self, rng: random.Random) -> float:
+        """Poids ``d`` du second parent pour le premier enfant, tiré uniformément dans ``[0, max_weight]``."""
+        return rng.uniform(OperatorDefaults.MIN_INTERPOLATION_WEIGHT, self.max_weight)
+
+    def interpolate_genomes(
+            self, first: BlockGenome, second: BlockGenome, weight: float, rng: random.Random
+    ) -> BlockGenome:
+        """Génome dont chaque quart interpole ceux de même rang de ``first`` et ``second`` avec le poids ``weight``
+        de ``second`` (gènes dans l'ordre, un tirage par bloc d'activité)."""
+        return tuple(
+            self.encoding.encode_shift(self.interpolate_shift(
+                self.encoding.decode_gene(gene_first), self.encoding.decode_gene(gene_second), weight, rng
+            ))
+            for gene_first, gene_second in zip(first, second)
+        )
+
+    def interpolate_shift(
+            self, first: HoraireEmploye, second: HoraireEmploye, weight: float, rng: random.Random
+    ) -> HoraireEmploye:
+        """Quart dont chaque jalon vaut ``floor(j1 + weight·(j2 − j1) + 1/2)`` et dont chaque bloc prend l'activité
+        de ``second`` avec la probabilité ``weight``, sinon celle de ``first``."""
+        milestones_first = (first.start, first.break1, first.lunch, first.break2, first.end)
+        milestones_second = (second.start, second.break1, second.lunch, second.break2, second.end)
+        start, break1, lunch, break2, end = (
+            self.rounded(milestone_first + weight * (milestone_second - milestone_first))
+            for milestone_first, milestone_second in zip(milestones_first, milestones_second)
+        )
+        activities = tuple(self.interpolated_activity(activity_first, activity_second, weight, rng)
+                           for activity_first, activity_second in zip(first.activities, second.activities))
+        return HoraireEmploye(start=start, break1=break1, lunch=lunch, break2=break2, end=end, activities=activities)
+
+    @staticmethod
+    def interpolated_activity(activity_first: int, activity_second: int, weight: float, rng: random.Random) -> int:
+        """Interpolation probabiliste d'une activité : celle du second parent avec la probabilité ``weight``."""
+        return activity_second if rng.random() < weight else activity_first
+
+    @staticmethod
+    def rounded(value: float) -> int:
+        """``floor(value + 1/2)`` : arrondi croissant, qui commute avec l'ajout d'un entier."""
+        return math.floor(value + OperatorDefaults.ROUNDING_OFFSET)
 
     def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
         if len(parents) != self.parent_count():

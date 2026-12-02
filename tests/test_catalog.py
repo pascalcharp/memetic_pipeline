@@ -16,6 +16,7 @@ from src.ga.operators import (
     AlignedUniformCrossover,
     GreedyCoverageCrossover,
     TemporalCutCrossover,
+    LinearInterpolationCrossover,
     BlockBoundaryMutation,
     RandomGenomeCrossover,
     RandomGenomeMutation,
@@ -73,6 +74,7 @@ EXPECTED_CLASSES: dict[str, dict[str, type]] = {
         StrategyNames.ALIGNED_UNIFORM: AlignedUniformCrossover,
         StrategyNames.GREEDY_COVERAGE: GreedyCoverageCrossover,
         StrategyNames.TEMPORAL_CUT: TemporalCutCrossover,
+        StrategyNames.LINEAR_INTERPOLATION: LinearInterpolationCrossover,
         StrategyNames.RANDOM_GENOME: RandomGenomeCrossover,
     },
     StrategyRoles.MUTATION: {

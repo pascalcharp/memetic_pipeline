@@ -77,6 +77,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `GreedyCoverageCrossover` | `greedy_coverage` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `candidate_count` (défaut 2) | 🧪 étape 10i |
 | `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `cut_count` (1 par défaut, ou 2) | 🧪 étape 10i |
+| `LinearInterpolationCrossover` | `linear_interpolation` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `max_weight` (défaut 0,5) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 
 **`UniformGeneCrossover`** (croisement uniforme, Syswerda 1989). Pour chaque employé, un tirage décide si les deux enfants échangent le gène de cet employé. Rend deux enfants complémentaires.
@@ -107,6 +108,14 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - **Deux coupes** (`cut_count = 2`, croisement à deux points) : deux périodes distinctes `t1 < t2` ; avant `t1` et à partir de `t2`, le premier parent ; entre les deux, le second. Le milieu de la journée change de parent, le début et la fin restent. Deux jonctions, donc en principe plus de quarts cassés et de plus grands sous-problèmes de réparation. Avec une coupe, enfants et tirages sont exactement ceux d'avant l'ajout des deux coupes.
 - Deux parents identiques à l'ordre des employés près donnent deux copies. Seul aléa : le tirage des coupes.
 - Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`cut_count` différent de 1 et de 2).
+
+**`LinearInterpolationCrossover`** (étape 10i ; design de l'étape 7c). Interpolation linéaire des jalons des quarts appariés.
+- Les employés du second parent sont d'abord appariés à ceux du premier, comme dans `AlignedUniformCrossover`.
+- Un poids `d` est tiré dans `[0, max_weight]`, commun à tous les employés. Chaque jalon du premier enfant vaut `floor(j1 + d·(j2 − j1) + 1/2)` ; le second enfant utilise `1 − d`. Les activités s'interpolent de façon probabiliste : chaque bloc prend l'activité du second parent avec une probabilité égale au poids de ce parent (`d` ou `1 − d`), sinon celle du premier.
+- **Garantie** : deux parents structurellement faisables donnent deux enfants structurellement faisables. Les règles d'un quart sont des inégalités linéaires à bornes entières, et l'arrondi `floor(x + 1/2)` les préserve ; `round()`, qui arrondit au pair, la casserait.
+- `max_weight` règle la distance des enfants à leurs parents : petit, ils restent proches ; 0,5, ils vont jusqu'au mi-chemin.
+- Aléa : le tirage de `d`, puis un tirage par bloc d'activité. Deux parents identiques à l'ordre des employés près donnent deux copies.
+- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`max_weight` hors de `]0, 0,5]`).
 
 **`RandomGenomeCrossover`** (témoin, étape 10d). Ignore les gènes des parents et rend deux génomes tirés au hasard, selon la loi de l'initialisation (`RandomBlockInitializer.random_genome`, deux tirages successifs avec le `rng` de la tâche). Garde 2 parents et 2 enfants, pour que le témoin soumette au solveur autant d'individus par génération que le mémétique. Lève `WrongParentCountError` si le nombre de parents n'est pas 2.
 
