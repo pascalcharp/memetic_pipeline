@@ -1742,3 +1742,18 @@ Aucune modification des algorithmes du moteur mémétique.
 - Essai au Mac (bench_3, graine 0, 60 unités) : un enfant du croisement coûte **3,2 unités** de recherche locale et libère 27 variables en moyenne, contre 0,07 unité et 10 variables pour un mutant (0,11 pour un enfant glouton). Les quarts cassés à la coupe sont tous libérés pour la réparation (règle D11), d'où des sous-problèmes trois fois plus gros, souvent arrêtés à la limite de 5 unités. La réparation réussit bien : 14 enfants faisables sur 18. Chaque génération coûte 15 à 22 unités, contre environ 1 avec le glouton.
 
 **Tests** (écrits par Claude, `tests/test_temporal_crossover.py`, 17 tests ; plus `test_catalog`) : jalons et activités d'un quart coupé (quarts faisables de bench_4 écrits à la main) ; coupe avant ou après le quart ; coupe dans la plage utile, bornes atteintes ; coupes extrêmes → l'un ou l'autre parent ; enfants = les deux coupes des parents alignés ; parents permutés → copies ; un seul tirage ; déterminisme ; parents non modifiés ; erreurs avec le nom de l'opérateur ; fabrique du catalogue.
+
+## 2026-12-02 — Étape 10i : série allégée du croisement temporel (Pascal et Claude)
+
+**Série** (serveur, commit `2d52c75`, rapport `experiments/analysis/bench4_croisement_temporel.md`) : `bench4_croisement_temporel`, 21 graines, 400 unités ; le croisement tel qu'il est spécifié (option a de Pascal) ; 17 minutes par exécution (médiane).
+
+**Résultats**
+- Premier croisement qui bat nettement la série sans croisement : médiane 10, l'optimum prouvé, dès 200 unités, contre 13 et 12 (p = 0,008 à 0,024). 16 graines sur 21 à l'optimum à 300 unités, contre 5 sans croisement. Il bat aussi `uniform_gene`, `aligned_uniform` et `greedy_coverage` à partir de 200 unités (p ≤ 0,007).
+- Départ plus lent (coût 20 en 82 unités, contre 42), et seulement 51 générations dans le budget, contre 269. Mais il atteint l'optimum dans la première époque (25 générations en médiane) et fait peu de restarts (3 contre 20).
+- 78 % des enfants sont faisables après la recherche locale (31 % pour `uniform_gene`, 54 % pour le glouton). Entre 0,15 et 0,25 de leur parent le plus proche, 57 % sont réparés, contre moins de 2 % pour le croisement uniforme.
+
+**Interprétation** : la réparation « coûteuse » constatée à l'essai est ce qui fait marcher ce croisement. Les quarts cassés à la coupe sont tous libérés (D11) : la recherche locale reçoit un grand sous-problème (21 variables contre 12 pour un mutant, graine 0), placé autour de la coupe. Les croisements prennent 86 % de l'effort, et cet effort est rentable. Le rayon de réparation dépend donc aussi de la taille et de la place du sous-problème donné à la recherche locale. Ma prédiction (série très désavantagée à effort égal) était fausse.
+
+**Confusion à lever** : le gain vient-il de la recombinaison, ou seulement des grands sous-problèmes imposés à la recherche locale ? Un témoin les séparerait : une mutation qui casse les quarts autour d'une période, sans second parent. bench_5 départagerait mieux les variantes, puisque bench_4 est arrivé à l'optimum.
+
+**Divers** : résultats et entrées de l'EXPLOG rapatriés du serveur, sha256 vérifiés.
