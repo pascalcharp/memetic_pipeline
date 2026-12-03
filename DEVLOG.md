@@ -1942,3 +1942,11 @@ Aucune modification des algorithmes du moteur mémétique.
 **Décision de Pascal** : fin des expériences. Le temps manque et l'examen final approche. La suite est la présentation des meilleurs résultats, sous l'angle de l'effort solveur réduit pour atteindre un coût donné.
 
 **Données** : 28 résultats dans `experiments/results/2026-12-03/` (21 + 7), entrées dans l'EXPLOG (journaux des deux conteneurs).
+
+## 2026-12-03 — Rapport : description du modèle et des stratégies (Pascal et Claude)
+
+**Modèle** (`rapport/description_modele.tex`, construit avec Pascal) : une table de notation en sections (paramètres structurels $N_e$, $N_a$, $N_p$, $p_{\min}$, $p_{\max}$ ; ensembles $E$, $A$, $P$, $P_u$ ; paramètres vectoriels $d$, $c^{+}$, $c^{-}$ en notation exponentielle ; variables de décision $t$, $\alpha$, $\ell$ de l'encodage par blocs ; expression dérivée $n$), une table des contraintes $\chi_1$ à $\chi_7$ (jalons, étendue, plage utile, couverture dure du modèle de référence) et la fonction de coût $Z$. Pascal justifiera dans le texte le choix du modèle assoupli pour l'algorithme mémétique.
+
+**Stratégies** (`rapport/description_strategies.tex`) : la configuration de `bench4_croisement_temporel` (meilleur résultat sur bench_4 : 16 graines sur 21 à l'optimum à 400 unités) et un pseudocode par composant, relu contre le code : boucle mémétique (`engine.py`), initialisation et redémarrage, tournoi et sélection (μ+λ) sans doublons, alignement hongrois et croisement temporel à raccord libre, mutation `shift_start`, recherche locale CP-SAT avec borne de coût, choix adaptatif ALNS (portefeuilles, plancher, réaction, mémoire 0,9) et voisinages (fenêtres, fenêtres ciblées, employés entiers).
+
+Pas encore compilé : LaTeX n'est pas installé sur le Mac de Pascal.

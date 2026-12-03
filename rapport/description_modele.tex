@@ -1,0 +1,84 @@
+% Notation du modèle : paramètres, ensembles d'indices et variables de décision, en ordre d'apparition.
+% Troisième colonne en \small pour tenir dans la marge (paquet array).
+% Deuxième colonne : « \in » donne le domaine d'un paramètre ou d'une variable, « = » définit un ensemble.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l l >{\small}l|}
+    \hline
+    Symbole & Domaine ou définition & Description \\
+    \hline
+    \multicolumn{3}{|l|}{\textit{Paramètres structurels}} \\[2pt]
+    $N_e$ & $\in \mathbb{N}^{*}$ & Nombre d'employés \\
+    $N_a$ & $\in \mathbb{N}^{*}$ & Nombre d'activités \\
+    $N_p$ & $\in \mathbb{N}^{*}$ & Nombre de périodes de 15 minutes de la journée \\
+    $p_{\min}$ & $\in \{1,\dots,N_p\}$ & Première période dont les données ne sont pas toutes nulles \\
+    $p_{\max}$ & $\in \{1,\dots,N_p\}$ & Dernière période dont les données ne sont pas toutes nulles \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Ensembles d'indices}} \\[2pt]
+    $E$ & $= \{1,\dots,N_e\}$ & Employés \\
+    $A$ & $= \{1,\dots,N_a\}$ & Activités \\
+    $P$ & $= \{1,\dots,N_p\}$ & Périodes de la journée \\
+    $P_u$ & $= \{p_{\min},\dots,p_{\max}\}$ & Périodes utiles \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Paramètres vectoriels, pour $p \in P$ et $a \in A$}} \\[2pt]
+    $d$ & $\in \{0,\dots,N_e\}^{P \times A}$ & Demande : nombre d'employés souhaité sur l'activité $a$ à la période $p$ \\
+    $c^{+}$ & $\in \mathbb{N}^{P \times A}$ & Surcoût de chaque employé en trop sur l'activité $a$ à la période $p$ \\
+    $c^{-}$ & $\in \mathbb{N}^{P \times A}$ & Sous-coût de chaque employé manquant sur l'activité $a$ à la période $p$ \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Variables de décision, pour $e \in E$ et $k \in \{1,\dots,4\}$}} \\[2pt]
+    $t$ & $\in \{p_{\min},\dots,p_{\max} - 27\}^{E}$ & Période de début du quart de l'employé $e$ \\
+    $\alpha$ & $\in A^{E \times \{1,\dots,4\}}$ & Activité du bloc $k$ du quart de l'employé $e$ \\
+    $\ell$ & $\in \{4,\dots,18\}^{E \times \{1,\dots,4\}}$ & Durée, en périodes, du bloc $k$ du quart de l'employé $e$ \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Expression dérivée, pour $p \in P_u$ et $a \in A$}} \\[2pt]
+    $n$ & $\in \{0,\dots,N_e\}^{P_u \times A}$ & Nombre d'employés affectés à l'activité $a$ à la période $p$ \\
+    \hline
+  \end{tabular}
+  \caption{Notation du modèle.}
+  \label{tab:notation-modele}
+\end{table}
+
+% Contraintes du modèle : structurelles (un seul quart) et de couverture (lie les employés entre eux).
+Les contraintes du modèle sont regroupées dans la table~\ref{tab:contraintes}. Les contraintes structurelles $\chi_{1}$ à $\chi_{6}$ portent sur le quart d'un seul employé ; la contrainte de couverture $\chi_{7}$ est la seule qui lie les employés entre eux.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l l l|}
+    \hline
+    Contrainte & Expression & Description \\
+    \hline
+    \multicolumn{3}{|l|}{\textit{Contraintes structurelles, pour $e \in E$}} \\[2pt]
+    $\chi_{1}$ & $\pi^{1}_{e} = t_{e} + \ell_{e,1}$ & Période de la première pause \\
+    $\chi_{2}$ & $\mu_{e} = \pi^{1}_{e} + 1 + \ell_{e,2}$ & Première période du dîner \\
+    $\chi_{3}$ & $\pi^{2}_{e} = \mu_{e} + 4 + \ell_{e,3}$ & Période de la seconde pause \\
+    $\chi_{4}$ & $f_{e} = \pi^{2}_{e} + \ell_{e,4}$ & Dernière période travaillée \\
+    $\chi_{5}$ & $22 \le \sum_{k=1}^{4} \ell_{e,k} \le 30$ & Étendue du quart \\
+    $\chi_{6}$ & $f_{e} \le p_{\max}$ & Fin du quart dans la plage utile \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Contrainte de couverture, pour $p \in P_u$ et $a \in A$ tels que $d_{p,a} > 0$}} \\[2pt]
+    $\chi_{7}$ & $n_{p,a} \ge 1$ & Au moins un employé sur chaque activité demandée \\
+    \hline
+  \end{tabular}
+  \caption{Contraintes du modèle.}
+  \label{tab:contraintes}
+\end{table}
+Les jalons se déduisent du début et des durées des blocs ; la pause dure une période et le dîner, quatre. La contrainte $\chi_{5}$ borne l'étendue du quart : $f_{e} - t_{e} = \sum_{k} \ell_{e,k} + 5$ doit valoir de 27 à 35. Le quart couvre alors de 28 à 36 périodes, bornes incluses : de 6 à 8 heures payées (pauses comprises), plus l'heure du dîner. La contrainte $\chi_{6}$ garde le quart dans la plage utile ; le début y est déjà par son domaine. Chaque bloc dure au moins une heure (4 périodes) : c'est le domaine de $\ell$, sans contrainte de plus.
+
+Le nombre $n_{p,a}$ (table~\ref{tab:notation-modele}) se calcule à partir des jalons. Le bloc $k$ de l'employé $e$ occupe les périodes de l'intervalle $I_{e,k}$ :
+\[
+  I_{e,1} = [t_{e},\, \pi^{1}_{e} - 1], \quad
+  I_{e,2} = [\pi^{1}_{e} + 1,\, \mu_{e} - 1], \quad
+  I_{e,3} = [\mu_{e} + 4,\, \pi^{2}_{e} - 1], \quad
+  I_{e,4} = [\pi^{2}_{e} + 1,\, f_{e}],
+\]
+et
+\[
+  n_{p,a} = \sum_{e \in E} \sum_{k=1}^{4} \bigl[\, p \in I_{e,k} \,\bigr] \, \bigl[\, \alpha_{e,k} = a \,\bigr],
+\]
+où $[\cdot]$ vaut 1 si la condition est vraie et 0 sinon.
+
+% Fonction de coût et problème d'optimisation (modèle de référence, couverture dure).
+Le coût d'un horaire pénalise, sur chaque période utile et chaque activité, chaque employé manquant par le sous-coût et chaque employé en trop par le surcoût :
+\begin{equation}
+  Z = \sum_{p \in P_u} \sum_{a \in A} \Bigl( c^{-}_{p,a} \max\bigl(0,\, d_{p,a} - n_{p,a}\bigr) + c^{+}_{p,a} \max\bigl(0,\, n_{p,a} - d_{p,a}\bigr) \Bigr).
+  \label{eq:cout}
+\end{equation}
+Le problème consiste à trouver $t$, $\alpha$ et $\ell$ qui minimisent $Z$ sous les contraintes $\chi_{1}$ à $\chi_{7}$ :
+\[
+  \min_{t,\, \alpha,\, \ell} \; Z \quad \text{sous } \chi_{1}, \dots, \chi_{7}.
+\]
+Pour chaque couple $(p, a)$, au plus un des deux termes est non nul : la couverture est soit insuffisante, soit excessive, soit exacte.

@@ -345,6 +345,13 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 
 ---
 
+## Priorité 4 — Rapport final (LaTeX, `rapport/`) **(C)** — Pascal et Claude ; fin des expériences le 2026-12-03
+
+- [x] **Description du modèle** (`rapport/description_modele.tex`) : table de notation (paramètres, ensembles, variables de décision, expression dérivée $n$), contraintes $\chi_1$ à $\chi_7$ (couverture dure, modèle de référence), fonction de coût $Z$.
+- [x] **Description des stratégies** (`rapport/description_strategies.tex`) : stratégies retenues pour le meilleur résultat sur bench_4 (série `bench4_croisement_temporel`) et pseudocode de chacune.
+- [ ] Justification du modèle assoupli (Pascal).
+- [ ] Présentation des meilleurs résultats : effort solveur réduit pour atteindre un coût donné.
+
 ## En attente (décision de Pascal)
 
 - **10e et 10f**, sur la branche `etape-10e-temoin-fort`.
