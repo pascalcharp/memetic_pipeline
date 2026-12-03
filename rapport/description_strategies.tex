@@ -1,0 +1,289 @@
+% Stratégies retenues pour le meilleur résultat sur bench_4 (série bench4_croisement_temporel) et leur pseudocode.
+% Préambule requis : \usepackage{algorithm}, \usepackage{algpseudocode}, \usepackage{amsmath}, \usepackage{array}.
+% Mots-clés de algpseudocode en français (peuvent aussi aller dans le préambule).
+\floatname{algorithm}{Algorithme}
+\algrenewcommand\algorithmicrequire{\textbf{Entrée :}}
+\algrenewcommand\algorithmicensure{\textbf{Sortie :}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tout}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+
+% -----------------------------------------------------------------------------------------------------------------
+% Table des stratégies retenues
+% -----------------------------------------------------------------------------------------------------------------
+Le meilleur résultat sur bench\_4 est obtenu avec les stratégies de la table~\ref{tab:strategies}. Dans tout ce qui suit, un individu $x$ est un horaire encodé par ses variables de décision $(t, \alpha, \ell)$, et $Z_W(x)$ est son coût pénalisé : le coût $Z$, plus $W = 10^{6}$ par cellule demandée et non couverte et par violation d'une contrainte structurelle. L'effort est le temps déterministe de CP-SAT, cumulé sur tous les appels à la recherche locale.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l >{\small}l >{\small}l|}
+    \hline
+    Composant & Stratégie retenue & Paramètres \\
+    \hline
+    Population & Taille fixe & $\mu = 18$ \\
+    Génération & Lots de croisements et de mutations & $N_R = 3$ croisements, $N_M = 12$ mutations \\
+    Initialisation & Quarts aléatoires faisables, puis recherche locale & --- \\
+    Sélection des parents & Tournoi & taille 2, avec remise \\
+    Croisement & Croisement temporel, parents alignés & une coupe, raccord libre \\
+    Sélection des mutants & Tirage uniforme & avec remise \\
+    Mutation & Décalage du début d'un quart & $\pm 1$ à $3$ périodes \\
+    Recherche locale & Grand voisinage résolu par CP-SAT & modèle assoupli, recherche libre, \\
+     & & 5 unités de temps déterministe par appel \\
+    Choix du voisinage & Adaptatif (ALNS) & plancher $0{,}2$, réaction $0{,}3$, mémoire $0{,}9$ \\
+    Sélection des survivants & $(\mu + \lambda)$ sans doublons & --- \\
+    Convergence & Stagnation du meilleur coût & 10 générations \\
+    Redémarrage & Élite & 1 individu gardé \\
+    Arrêt & Budget d'effort & 400 unités (plafond de 600 générations) \\
+    \hline
+  \end{tabular}
+  \caption{Stratégies retenues pour le meilleur résultat sur bench\_4.}
+  \label{tab:strategies}
+\end{table}
+
+% -----------------------------------------------------------------------------------------------------------------
+% Algorithme principal
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Algorithme mémétique}
+  \label{alg:memetique}
+  \begin{algorithmic}[1]
+    \Require instance, $\mu$, $N_R$, $N_M$, budget d'effort $B$, plafond de générations $G_{\max}$
+    \Ensure le meilleur individu trouvé
+    \State $\mathcal{P} \gets \Call{Initialiser}{\mu}$
+    \State $g \gets 0$
+    \While{effort cumulé $< B$ \textbf{et} $g < G_{\max}$}
+      \State $g \gets g + 1$
+      \State $(A_1, B_1, \dots, A_{N_R}, B_{N_R}) \gets$ $2 N_R$ parents tirés par \Call{Tournoi}{$\mathcal{P}$}
+      \For{$j = 1$ \textbf{à} $N_R$}
+        \State $(c_1, c_2) \gets \Call{CroisementTemporel}{A_j, B_j}$
+        \State $\mathcal{P} \gets \mathcal{P} \cup \{\Call{RechercheLocale}{c_1}, \Call{RechercheLocale}{c_2}\}$
+      \EndFor
+      \State $(y_1, \dots, y_{N_M}) \gets$ $N_M$ individus tirés uniformément dans $\mathcal{P}$
+      \For{$j = 1$ \textbf{à} $N_M$}
+        \State $\mathcal{P} \gets \mathcal{P} \cup \{\Call{RechercheLocale}{\Call{Mutation}{y_j}}\}$
+      \EndFor
+      \State $\mathcal{P} \gets \Call{SélectionSurvivants}{\mathcal{P}, \mu}$
+      \State \Call{MettreÀJourPoids}{} \Comment{ALNS, algorithme~\ref{alg:alns}}
+      \If{le meilleur coût n'a pas baissé depuis 10 générations}
+        \State $\mathcal{P} \gets \Call{Redémarrer}{\mathcal{P}}$
+      \EndIf
+    \EndWhile
+    \State \Return $\arg\min_{x \in \mathcal{P}} Z_W(x)$
+  \end{algorithmic}
+\end{algorithm}
+
+Les parents sont tirés dans la population du début de la génération ; les individus à muter, dans la population augmentée des enfants des croisements. Le critère d'arrêt est vérifié au début de chaque génération : la génération où le budget est franchi va jusqu'au bout.
+
+% -----------------------------------------------------------------------------------------------------------------
+% Initialisation et redémarrage
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Initialisation}
+  \label{alg:initialisation}
+  \begin{algorithmic}[1]
+    \Function{Initialiser}{$n$}
+      \For{$i = 1$ \textbf{à} $n$}
+        \ForAll{$e \in E$}
+          \State $S \gets$ entier uniforme dans $\{22, \dots, \min(30,\ p_{\max} - p_{\min} - 5)\}$ \Comment{somme des durées}
+          \State $\ell_{e,k} \gets 4$ pour $k = 1, \dots, 4$
+          \For{$S - 16$ fois}
+            \State $\ell_{e,k} \gets \ell_{e,k} + 1$ pour un bloc $k$ tiré uniformément
+          \EndFor
+          \State $\alpha_{e,k} \gets$ activité tirée uniformément dans $A$, pour $k = 1, \dots, 4$
+          \State $t_{e} \gets$ entier uniforme dans $\{p_{\min}, \dots, p_{\max} - S - 5\}$
+        \EndFor
+        \State $x_i \gets \Call{RechercheLocale}{x_i}$
+      \EndFor
+      \State \Return $\{x_1, \dots, x_n\}$
+    \EndFunction
+    \Statex
+    \Function{Redémarrer}{$\mathcal{P}$}
+      \State $x^{*} \gets \arg\min_{x \in \mathcal{P}} Z_W(x)$
+      \State \Return $\{x^{*}\} \cup \Call{Initialiser}{|\mathcal{P}| - 1}$ \Comment{compteur de stagnation remis à zéro}
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+Chaque quart tiré respecte les contraintes structurelles $\chi_{1}$ à $\chi_{6}$ ; la recherche locale s'occupe ensuite de la couverture.
+
+% -----------------------------------------------------------------------------------------------------------------
+% Sélections
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Sélection des parents et des survivants}
+  \label{alg:selections}
+  \begin{algorithmic}[1]
+    \Function{Tournoi}{$\mathcal{P}$}
+      \State tirer $x$ et $y$ uniformément dans $\mathcal{P}$, avec remise
+      \State \Return celui de $x$ et $y$ qui a le plus petit $Z_W$
+    \EndFunction
+    \Statex
+    \Function{SélectionSurvivants}{$\mathcal{Q}, \mu$}
+      \State trier $\mathcal{Q}$ par $Z_W$ croissant (tri stable)
+      \State $\mathcal{S} \gets$ les $\mu$ premiers individus distincts de $\mathcal{Q}$ \Comment{un exemplaire par génome}
+      \If{$|\mathcal{S}| < \mu$}
+        \State compléter $\mathcal{S}$ avec les doublons écartés, dans l'ordre des coûts
+      \EndIf
+      \State \Return $\mathcal{S}$
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------------------------------------------------------------
+% Croisement temporel
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Croisement temporel à une coupe, parents alignés}
+  \label{alg:croisement}
+  \begin{algorithmic}[1]
+    \Function{Aligner}{$A, B$}
+      \State $D_{i,j} \gets$ nombre de périodes où l'employé $i$ de $A$ et l'employé $j$ de $B$ ne font pas la même chose
+      \State $\sigma \gets$ affectation de coût minimal sur $D$ \Comment{algorithme hongrois}
+      \State \Return $B$ avec ses employés remis dans l'ordre $\sigma$
+    \EndFunction
+    \Statex
+    \Function{CroisementTemporel}{$A, B$}
+      \State $B \gets \Call{Aligner}{A, B}$
+      \State $\tau \gets$ période tirée uniformément dans $\{p_{\min} + 1, \dots, p_{\max}\}$
+      \State \Return $\big(\Call{Couper}{A, B, \tau},\ \Call{Couper}{B, A, \tau}\big)$
+    \EndFunction
+    \Statex
+    \Function{Couper}{$X, Y, \tau$}
+      \ForAll{$e \in E$}
+        \State $(m^{X}_{1}, \dots, m^{X}_{5}) \gets (t_{e}, \pi^{1}_{e}, \mu_{e}, \pi^{2}_{e}, f_{e})$ dans $X$ ; de même $m^{Y}$ dans $Y$
+        \State $j^{*} \gets$ le plus petit $j$ tel que $m^{X}_{j} \ge \tau$ (6 s'il n'y en a pas)
+        \State jalons de l'enfant : $m_{j} \gets m^{X}_{j}$ si $j < j^{*}$, $m^{Y}_{j}$ sinon
+        \State activité du bloc $k$ : celle du parent qui fournit le jalon $m_{k}$, pour $k = 1, \dots, 4$
+        \State $(t_{e}, \ell_{e,1}, \dots, \ell_{e,4}) \gets$ début et durées déduits des jalons par $\chi_{1}$ à $\chi_{4}$
+      \EndFor
+      \State \Return l'enfant
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+Le raccord est libre : près de la coupe, les deux morceaux d'un quart peuvent ne pas se raccorder (bloc trop court, jalons dans le désordre). L'enfant viole alors une contrainte structurelle, et la recherche locale libère tout le quart pour le réparer.
+
+% -----------------------------------------------------------------------------------------------------------------
+% Mutation
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Mutation par décalage du début d'un quart}
+  \label{alg:mutation}
+  \begin{algorithmic}[1]
+    \Function{Mutation}{$x$}
+      \State $e \gets$ employé tiré uniformément dans $E$
+      \State $\delta \gets s \cdot a$, avec $s$ uniforme dans $\{-1, +1\}$ et $a$ uniforme dans $\{1, 2, 3\}$
+      \State $t_{e} \gets \min\big(\max(t_{e} + \delta,\ p_{\min}),\ p_{\max} - \textstyle\sum_{k} \ell_{e,k} - 5\big)$ \Comment{durées et activités inchangées}
+      \State \Return $x$
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------------------------------------------------------------
+% Recherche locale
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Recherche locale par grand voisinage}
+  \label{alg:recherche-locale}
+  \begin{algorithmic}[1]
+    \Function{RechercheLocale}{$x$}
+      \State $R \gets \Call{ChoisirVoisinage}{x}$ \Comment{variables libérées, algorithme~\ref{alg:alns}}
+      \State fixer chaque variable de décision hors de $R$ à sa valeur dans $x$
+      \If{$x$ ne viole aucune contrainte structurelle}
+        \State ajouter la contrainte $Z_W \le Z_W(x)$
+      \EndIf
+      \State résoudre le modèle assoupli avec CP-SAT (un fil, recherche libre, au plus 5 unités de temps déterministe)
+      \If{une solution est trouvée}
+        \State \Return la meilleure solution trouvée
+      \Else
+        \State \Return $x$
+      \EndIf
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+La borne de coût n'est ajoutée que si $x$ est lui-même une solution du sous-problème, donc s'il respecte les contraintes structurelles. Un horaire qui viole seulement la couverture reste admissible dans le modèle assoupli, où la couverture est une pénalité.
+
+% -----------------------------------------------------------------------------------------------------------------
+% Voisinage adaptatif (ALNS)
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Choix adaptatif du voisinage (ALNS)}
+  \label{alg:alns}
+  \begin{algorithmic}[1]
+    \Require portefeuille de réparation $\mathcal{O}_{\mathrm{rep}} = \{$fenêtre ciblée 8, fenêtre ciblée 16, 1 employé$\}$,
+    \Statex \hspace{\algorithmicindent} portefeuille d'amélioration $\mathcal{O}_{\mathrm{amé}} = \{$fenêtre 16, fenêtre 24$\}$,
+    \Statex \hspace{\algorithmicindent} plancher $\varphi = 0{,}2$, réaction $r = 0{,}3$, mémoire $\lambda = 0{,}9$ ; au départ, $w_{o} = 1$ et $G_{o} = T_{o} = 0$
+    \Function{ChoisirVoisinage}{$x$}
+      \If{$x$ viole une contrainte structurelle ou a une cellule à réparer}
+        \State $\mathcal{O} \gets \mathcal{O}_{\mathrm{rep}}$
+      \Else
+        \State $\mathcal{O} \gets \mathcal{O}_{\mathrm{amé}}$
+      \EndIf
+      \State tirer $o \in \mathcal{O}$ avec la probabilité $\dfrac{\varphi}{|\mathcal{O}|} + (1 - \varphi)\dfrac{w_{o}}{\sum_{o' \in \mathcal{O}} w_{o'}}$
+      \State \Return les variables libérées par le voisinage $o$ appliqué à $x$
+    \EndFunction
+    \Statex
+    \Function{MettreÀJourPoids}{} \Comment{à la fin de chaque génération}
+      \ForAll{voisinage $o$}
+        \State $G_{o} \gets \lambda G_{o} + {}$gain de $o$ dans la génération \Comment{gain : $\max(0, Z_W \text{ avant} - Z_W \text{ après})$}
+        \State $T_{o} \gets \lambda T_{o} + {}$effort de $o$ dans la génération
+      \EndFor
+      \ForAll{portefeuille $\mathcal{O}$}
+        \State $s_{o} \gets G_{o} / T_{o}$ pour chaque $o \in \mathcal{O}$ déjà appelé \Comment{gain par unité d'effort}
+        \State $w_{o} \gets (1 - r)\, w_{o} + r\, s_{o} / \max_{o'} s_{o'}$
+      \EndFor
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+Une cellule $(p, a)$ est à réparer si elle est demandée et non couverte ($d_{p,a} > 0$ et $n_{p,a} = 0$), ou si elle est sous-couverte alors que son sous-coût est quasi dur ($c^{-}_{p,a} \ge 10^{6}$). Les poids ne changent qu'entre deux générations : pendant une génération, ils sont figés, et deux exécutions de même graine sont identiques. Le plancher $\varphi$ garde chaque voisinage dans le jeu.
+
+% -----------------------------------------------------------------------------------------------------------------
+% Voisinages
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Voisinages des portefeuilles}
+  \label{alg:voisinages}
+  \begin{algorithmic}[1]
+    \Function{Libérées}{$x, a, b$}
+      \State \Return les jalons qui tombent dans $[a, b]$ et les activités des blocs qui chevauchent $[a, b]$, chez tous les employés
+    \EndFunction
+    \Statex
+    \Function{FenêtreAutour}{$x, c, T$} \Comment{la plus grande fenêtre centrée sur $c$ qui libère au plus $T$ variables}
+      \For{$w = |P_u|$ \textbf{à} $1$ par pas de $-1$}
+        \State $[a, b] \gets$ fenêtre de $w$ périodes centrée sur $c$, coupée à $P_u$
+        \State $R \gets \Call{Libérées}{x, a, b}$
+        \If{$|R| \le T$}
+          \State \Return $R$ si $|R| > 0$, sinon \textsc{aucune}
+        \EndIf
+      \EndFor
+    \EndFunction
+    \Statex
+    \Function{Employés}{$x, k$}
+      \State $F \gets$ employés dont le quart viole une contrainte structurelle
+      \State \Return toutes les variables des employés de $F$ et de $k$ employés tirés uniformément hors de $F$
+    \EndFunction
+    \Statex
+    \Function{Fenêtre}{$x, T$} \Comment{amélioration, $T \in \{16, 24\}$}
+      \State $c \gets$ période tirée uniformément dans $P_u$
+      \State \Return $\Call{FenêtreAutour}{x, c, T}$, ou $\Call{Employés}{x, 1}$ si elle vaut \textsc{aucune}
+    \EndFunction
+    \Statex
+    \Function{FenêtreCiblée}{$x, T$} \Comment{réparation, $T \in \{8, 16\}$}
+      \If{$x$ viole une contrainte structurelle}
+        \State \Return $\Call{Employés}{x, 1}$
+      \EndIf
+      \State $(p, a) \gets$ cellule à réparer tirée uniformément
+      \State \Return $\Call{FenêtreAutour}{x, p, T}$, ou $\Call{Employés}{x, 1}$ si elle vaut \textsc{aucune}
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+Une fenêtre libère les variables de tous les employés sur une plage de temps : c'est un voisinage « vertical », adapté à la couverture, qui se compte par période. Le voisinage par employés est « horizontal » : il libère des quarts entiers. C'est lui qui répare les quarts structurellement infaisables, en particulier ceux que le croisement casse près de la coupe.
