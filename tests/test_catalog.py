@@ -18,6 +18,8 @@ from src.ga.operators import (
     TemporalCutCrossover,
     LinearInterpolationCrossover,
     CutBreakCrossover,
+    ConsensusCrossover,
+    MixedCrossover,
     BlockBoundaryMutation,
     RandomGenomeCrossover,
     RandomGenomeMutation,
@@ -77,6 +79,7 @@ EXPECTED_CLASSES: dict[str, dict[str, type]] = {
         StrategyNames.TEMPORAL_CUT: TemporalCutCrossover,
         StrategyNames.LINEAR_INTERPOLATION: LinearInterpolationCrossover,
         StrategyNames.CUT_BREAK: CutBreakCrossover,
+        StrategyNames.CONSENSUS: ConsensusCrossover,
         StrategyNames.RANDOM_GENOME: RandomGenomeCrossover,
     },
     StrategyRoles.MUTATION: {
@@ -88,13 +91,26 @@ EXPECTED_CLASSES: dict[str, dict[str, type]] = {
 }
 
 
+# Stratégies sans valeur par défaut pour un de leurs paramètres (étape 10i, test écrit par Claude) : elles sont
+# créées avec ces paramètres.
+EXPECTED_WITH_PARAMETERS: dict[str, dict[str, tuple[type, dict]]] = {
+    StrategyRoles.CROSSOVER: {
+        StrategyNames.MIXED: (MixedCrossover, {"crossovers": [
+            {"name": StrategyNames.TEMPORAL_CUT, "weight": 3.0},
+            {"name": StrategyNames.CONSENSUS, "weight": 1.0},
+        ]}),
+    },
+}
+
+
 class TestCatalogNames(unittest.TestCase):
 
     def test_givenCatalog_whenListingNames_thenEachRoleHasItsSortedStableNames(self) -> None:
         catalog = StrategyCatalog()
         for role, classes in EXPECTED_CLASSES.items():
             with self.subTest(role=role):
-                self.assertEqual(catalog.names(role), tuple(sorted(classes)))
+                names = set(classes) | set(EXPECTED_WITH_PARAMETERS.get(role, {}))
+                self.assertEqual(catalog.names(role), tuple(sorted(names)))
 
     def test_givenCatalog_whenListingRoles_thenAllRolesInOrder(self) -> None:
         self.assertEqual(StrategyCatalog().roles(), StrategyRoles.ALL)
@@ -124,6 +140,14 @@ class TestCatalogCreate(unittest.TestCase):
             for name, expected_class in classes.items():
                 with self.subTest(role=role, name=name):
                     operator = self.catalog.create(role, StrategyChoice(name), self.context)
+                    self.assertIsInstance(operator, expected_class)
+                    self.assertTrue(operator.is_compatible_with(self.encoding))
+
+    def test_givenStrategyWithRequiredParameters_whenCreate_thenItHasTheExpectedClass(self) -> None:
+        for role, strategies in EXPECTED_WITH_PARAMETERS.items():
+            for name, (expected_class, parameters) in strategies.items():
+                with self.subTest(role=role, name=name):
+                    operator = self.catalog.create(role, StrategyChoice(name, parameters), self.context)
                     self.assertIsInstance(operator, expected_class)
                     self.assertTrue(operator.is_compatible_with(self.encoding))
 

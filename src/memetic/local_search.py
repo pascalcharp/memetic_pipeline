@@ -60,6 +60,13 @@ class LocalSearchConstraints:
 
     # Ex. : COST_BOUND.format(objective=ModelObjective.TOTAL_COST, bound=94) → "constraint cout_total <= 94;"
     COST_BOUND: str = "constraint {objective} <= {bound};"
+    # Voisinage imposé par un croisement (étape 10i) : au moins une variable libérée change de valeur.
+    # Ex. : AT_LEAST_ONE_CHANGE.format(changes="debut[2] != 10 \/ activites[2, 3] != 1")
+    #       → "constraint debut[2] != 10 \/ activites[2, 3] != 1;"
+    CHANGE_MILESTONE: str = "{variable}[{employee}] != {value}"
+    CHANGE_ACTIVITY: str = "{variable}[{employee}, {block}] != {value}"
+    CHANGE_SEPARATOR: str = " \\/ "
+    AT_LEAST_ONE_CHANGE: str = "constraint {changes};"
 
 
 class NeighborhoodDefaults:
@@ -127,6 +134,7 @@ class LocalSearchMessages:
     INVALID_RELEASED_BLOCK: str = (
         "Bloc d'activité libéré invalide pour l'employé {employee} : {block} (blocs {first} à {last})."
     )
+    FOCUS_NOT_SUPPORTED: str = "Le solveur local {solver} n'accepte pas de voisinage imposé par un croisement."
 
 
 class LocalSearchError(Exception):
@@ -139,6 +147,10 @@ class InvalidNeighborhoodError(LocalSearchError):
 
 class InvalidReleaseError(LocalSearchError):
     """Une ``Release`` nomme un employé, un jalon ou un bloc d'activité qui n'existe pas."""
+
+
+class FocusNotSupportedError(LocalSearchError):
+    """Le ``LocalSolver`` ne sait pas faire une recherche locale dans un voisinage imposé (étape 10i)."""
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -282,6 +294,22 @@ class LocalSolver(ABC):
         Raises:
             SolverFailureError: propagée depuis le ``SolverAdapter`` en cas de panne du solveur.
         """
+
+    def improve_focused(self, horaire: Horaire, rng: random.Random, focus: Release) -> LocalSearchResult:
+        """Meilleur horaire qui change au moins une des variables de ``focus``, les autres variables étant fixées,
+        sauf celles des employés structurellement infaisables (D11) ; ``horaire`` n'est jamais modifié (étape 10i).
+
+        Sert aux croisements qui guident la recherche locale de leurs enfants (``FocusedChild.focus``). Le voisinage
+        du solveur n'est pas consulté. Une absence de solution n'est pas une erreur : le résultat contient alors
+        ``horaire`` inchangé.
+
+        Par défaut, un solveur local n'en est pas capable.
+
+        Raises:
+            FocusNotSupportedError: si le solveur local ne sait pas le faire.
+            SolverFailureError: propagée depuis le ``SolverAdapter`` en cas de panne du solveur.
+        """
+        raise FocusNotSupportedError(LocalSearchMessages.FOCUS_NOT_SUPPORTED.format(solver=type(self).__name__))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -504,6 +532,7 @@ class MiniZincLocalSolver(LocalSolver):
         self.neighborhood = neighborhood
         self.evaluator = evaluator
         self.feasible_adapter = feasible_adapter
+        self.feasibility_checker = FeasibilityChecker(instance)
 
     def adapter_for(self, horaire: Horaire) -> SolverAdapter:
         """L'adaptateur qui ré-optimise ``horaire`` : ``feasible_adapter`` si l'entrée est faisable et qu'il est
@@ -526,6 +555,57 @@ class MiniZincLocalSolver(LocalSolver):
             release=release,
             statistics=solver_run.statistics,
         )
+
+    def improve_focused(self, horaire: Horaire, rng: random.Random, focus: Release) -> LocalSearchResult:
+        """Voisinage imposé (étape 10i) : ``focus``, plus les employés structurellement infaisables (D11), avec la
+        contrainte qu'au moins une variable de ``focus`` change.
+
+        Toujours avec ``adapter`` (le modèle assoupli), et sans borne de coût : l'enfant doit quitter l'horaire
+        d'entrée, quitte à coûter plus cher, comme l'acceptation de Metropolis d'EDX. Le modèle dur et la borne
+        rendraient souvent le sous-problème insatisfiable, puisque l'entrée n'en est plus une solution.
+        """
+        infeasible = {violation.employee for violation in self.feasibility_checker.violations(horaire)}
+        release = Release(
+            employees=focus.employees | frozenset(infeasible),
+            milestones=focus.milestones,
+            activities=focus.activities,
+            operator=focus.operator,
+        )
+        additional_constraints = self.fixing_constraints(horaire, release)
+        additional_constraints.extend(self.change_constraints(horaire, focus))
+
+        solver_run = self.adapter.solve(self.instance, additional_constraints)
+
+        return LocalSearchResult(
+            horaire=Horaire.from_model_variables(solver_run.variables) if solver_run.outcome.has_solution else horaire,
+            outcome=solver_run.outcome,
+            release=release,
+            statistics=solver_run.statistics,
+        )
+
+    @staticmethod
+    def change_constraints(horaire: Horaire, focus: Release) -> list[str]:
+        """La contrainte « au moins une variable de ``focus`` change de valeur » (aucune si ``focus`` est vide).
+
+        Ordre des termes : celui de ``fixing_constraints`` (employé par employé, jalons puis activités).
+        """
+        changes: list[str] = []
+        for number, schedule in enumerate(horaire.employees, start=ModelIndexing.FIRST_INDEX):
+            for name, value in milestone_values(schedule):
+                if focus.is_milestone_free(number, name):
+                    changes.append(LocalSearchConstraints.CHANGE_MILESTONE.format(
+                        variable=name, employee=number, value=value
+                    ))
+            for block, activity in enumerate(schedule.activities, start=ModelIndexing.FIRST_INDEX):
+                if focus.is_activity_free(number, block):
+                    changes.append(LocalSearchConstraints.CHANGE_ACTIVITY.format(
+                        variable=ModelVariableNames.ACTIVITIES, employee=number, block=block, value=activity
+                    ))
+        if not changes:
+            return []
+        return [LocalSearchConstraints.AT_LEAST_ONE_CHANGE.format(
+            changes=LocalSearchConstraints.CHANGE_SEPARATOR.join(changes)
+        )]
 
     def fixing_constraints(self, horaire: Horaire, release: Release) -> list[str]:
         """Contraintes MiniZinc qui fixent chaque jalon et chaque activité que ``release`` ne libère pas.

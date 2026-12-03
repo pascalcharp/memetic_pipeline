@@ -23,11 +23,13 @@ from src.ga.operators import (
     ActivityMutation,
     AlignedUniformCrossover,
     BlockBoundaryMutation,
+    ConsensusCrossover,
     Crossover,
     CutBreakCrossover,
     GreedyCoverageCrossover,
     JunctionModes,
     LinearInterpolationCrossover,
+    MixedCrossover,
     Mutation,
     OperatorDefaults,
     RandomGenomeCrossover,
@@ -72,6 +74,9 @@ class StrategyNames:
     TEMPORAL_CUT: str = "temporal_cut"
     LINEAR_INTERPOLATION: str = "linear_interpolation"
     CUT_BREAK: str = "cut_break"
+    # Étape 10i : extrapolation du consensus (d'après EDX), et mélange de croisements
+    CONSENSUS: str = "consensus"
+    MIXED: str = "mixed"
     # Témoin de l'étape 10d, même nom pour le croisement et pour la mutation : des génomes tirés au hasard
     RANDOM_GENOME: str = "random_genome"
     # Mutations
@@ -93,6 +98,9 @@ class StrategyKeys:
     NAME: str = "name"
     PARAMETERS: str = "parameters"
     ALLOWED: tuple[str, ...] = (NAME, PARAMETERS)
+    # Un croisement du mélange ``mixed`` (étape 10i) : un choix, plus son poids.
+    WEIGHT: str = "weight"
+    MIXED_ALLOWED: tuple[str, ...] = (NAME, PARAMETERS, WEIGHT)
 
 
 class CatalogDefaults:
@@ -104,6 +112,8 @@ class CatalogDefaults:
     NEIGHBORHOOD: str = StrategyNames.RANDOM_EMPLOYEES
     # Nom réservé : chaque fabrique reçoit le contexte de construction sous ce nom, en plus des paramètres du choix.
     CONTEXT_PARAMETER: str = "context"
+    # Les croisements du mélange ``mixed`` sont numérotés à partir de 1 dans les messages d'erreur.
+    FIRST_MIXED_POSITION: int = 1
     REGISTRY_NAMES: dict[str, str] = {
         StrategyRoles.CROSSOVER: "croisements",
         StrategyRoles.MUTATION: "mutations",
@@ -123,6 +133,10 @@ class CatalogMessages:
     MISSING_CONTEXT: str = (
         "La stratégie « {name} » a besoin de « {field} » dans le contexte de construction, qui ne le fournit pas."
     )
+    INVALID_MIXED_ENTRY: str = (
+        "Croisement {position} du mélange invalide : {entry} ; il faut un objet avec les clés « {name} » et "
+        "« {weight} », et au plus « {parameters} » en plus."
+    )
 
 
 class StrategyError(Exception):
@@ -139,6 +153,10 @@ class ReservedStrategyParameterError(StrategyError):
 
 class MissingBuildContextError(StrategyError):
     """Une fabrique a besoin d'un champ du contexte de construction qui n'a pas été fourni."""
+
+
+class InvalidMixedCrossoverError(StrategyError):
+    """Un croisement du mélange ``mixed`` n'est pas décrit par un nom, un poids et d'éventuels paramètres."""
 
 
 @dataclass(frozen=True)
@@ -252,6 +270,51 @@ def cut_break_crossover(
         InvalidOperatorParameterError: si ``break_count < 1``.
     """
     return CutBreakCrossover(context.instance, break_count=break_count)
+
+
+def consensus_crossover(
+        context: BuildContext,
+        target_variables: int = OperatorDefaults.CONSENSUS_TARGET_VARIABLES,
+) -> ConsensusCrossover:
+    """``ConsensusCrossover`` (d'après EDX) : enfants copiés des parents, recherche locale imposée dans une fenêtre du
+    consensus d'au plus ``target_variables`` variables, qui doit en changer au moins une.
+
+    Raises:
+        InvalidOperatorParameterError: si ``target_variables < 1``.
+    """
+    return ConsensusCrossover(context.instance, target_variables=target_variables)
+
+
+def mixed_crossover(context: BuildContext, crossovers: Sequence[Mapping[str, Any]]) -> MixedCrossover:
+    """``MixedCrossover`` : chaque croisement de ``crossovers`` est un objet ``{"name": ..., "parameters": {...},
+    "weight": ...}`` (``parameters`` facultatif), créé par le catalogue des croisements avec le même contexte.
+
+    Exemple : ``[{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]``.
+
+    Raises:
+        InvalidMixedCrossoverError: si un croisement n'est pas un objet avec un nom et un poids, ou a une clé inconnue.
+        les exceptions de ``StrategyCatalog.create`` pour chaque croisement, et ``InvalidOperatorParameterError`` si
+        les poids ne sont pas strictement positifs (``MixedCrossover``).
+    """
+    catalog = StrategyCatalog()
+    components: list[Crossover] = []
+    weights: list[float] = []
+    for position, entry in enumerate(crossovers, start=CatalogDefaults.FIRST_MIXED_POSITION):
+        is_valid = (
+            isinstance(entry, Mapping)
+            and StrategyKeys.NAME in entry
+            and StrategyKeys.WEIGHT in entry
+            and set(entry) <= set(StrategyKeys.MIXED_ALLOWED)
+        )
+        if not is_valid:
+            raise InvalidMixedCrossoverError(CatalogMessages.INVALID_MIXED_ENTRY.format(
+                position=position, entry=entry, name=StrategyKeys.NAME, weight=StrategyKeys.WEIGHT,
+                parameters=StrategyKeys.PARAMETERS
+            ))
+        choice = StrategyChoice(name=entry[StrategyKeys.NAME], parameters=entry.get(StrategyKeys.PARAMETERS, {}))
+        components.append(catalog.create(StrategyRoles.CROSSOVER, choice, context))
+        weights.append(entry[StrategyKeys.WEIGHT])
+    return MixedCrossover(components, weights)
 
 
 def random_genome_crossover(context: BuildContext) -> RandomGenomeCrossover:
@@ -422,6 +485,8 @@ CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.TEMPORAL_CUT: temporal_cut_crossover,
     StrategyNames.LINEAR_INTERPOLATION: linear_interpolation_crossover,
     StrategyNames.CUT_BREAK: cut_break_crossover,
+    StrategyNames.CONSENSUS: consensus_crossover,
+    StrategyNames.MIXED: mixed_crossover,
     StrategyNames.RANDOM_GENOME: random_genome_crossover,
 }
 MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {

@@ -61,7 +61,7 @@ memetic_pipeline/
 │   │   ├── chromosome.py       # Génotype : interface Encoding[G], BlockEncoding (gènes BlockGene, ActivityBlock)
 │   │   ├── individual.py       # Individu : génome, horaire décodé, coût
 │   │   ├── initialization.py   # Initialisation : PopulationInitializer, InitializationResult, RandomBlockInitializer (étape 6)
-│   │   ├── operators.py        # Variation : Crossover[G], Mutation[G], opérateurs de BlockEncoding (étape 7b)
+│   │   ├── operators.py        # Variation : Crossover[G], Mutation[G], opérateurs de BlockEncoding (étape 7b) ; FocusedChild, ConsensusCrossover, MixedCrossover (10i)
 │   │   ├── population.py       # SelectPop, convergence, restart : PlusSurvivorSelector, StagnationCriterion, EliteRestart, RestartResult (étape 8)
 │   │   ├── registry.py         # Registre des opérateurs par nom, IncompatibleOperatorError (étape 7a)
 │   │   └── selection.py        # Sélection : ParentSelector, MutableSelector, TournamentSelector (étape 7a)
@@ -71,9 +71,9 @@ memetic_pipeline/
 │   │   ├── assembly.py         # Assemblage de référence avec les vrais composants : AssemblySettings, build_block_memetic_config (9-intégration)
 │   │   ├── catalog.py          # Catalogue des stratégies choisies par leur nom : StrategyCatalog, StrategyChoices, BuildContext (étapes 10c, 10k)
 │   │   ├── config.py           # MemeticConfig : stratégies, paramètres et hub d'observation d'une exécution (étape 9)
-│   │   ├── engine.py           # Moteur Memetic(NR, NM), lots NR et NM (D7), MemeticResult (étape 9)
+│   │   ├── engine.py           # Moteur Memetic(NR, NM), lots NR et NM (D7), MemeticResult (étape 9) ; enfants avec voisinage imposé et opérateur par enfant (10i)
 │   │   ├── executor.py         # Exécution des lots : Executor, SequentialExecutor (D7)
-│   │   ├── local_search.py     # Recherche locale : Neighborhood, LocalSolver, MiniZincLocalSolver, LocalSearchRecord, borne selon le modèle (étapes 5b, 5c) ; Release et TimeWindowNeighborhood (10k)
+│   │   ├── local_search.py     # Recherche locale : Neighborhood, LocalSolver, MiniZincLocalSolver, LocalSearchRecord, borne selon le modèle (étapes 5b, 5c) ; Release et TimeWindowNeighborhood (10k) ; improve_focused, voisinage imposé par un croisement (10i)
 │   │   ├── seeds.py            # Graines dérivées par tâche : derive_task_seeds, SeedStreams (étape 9)
 │   │   ├── solver.py           # Indirection vers les solveurs : SolverAdapter, CpSatAdapter, ModelVariant, limites d'effort, SolverRun
 │   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit (étape 9), EffortBudget (étape 10k)
@@ -107,6 +107,8 @@ memetic_pipeline/
 │   ├── test_temporal_crossover.py # TemporalCutCrossover (étape 10i) : une et deux coupes, raccord propre, coupes extrêmes, parents alignés, tirages, erreurs
 │   ├── test_interpolation_crossover.py # LinearInterpolationCrossover (étape 10i) : arrondi, activités tirées selon le poids, enfants faisables, poids d et 1 − d, max_weight, erreurs
 │   ├── test_cut_break_crossover.py # CutBreakCrossover (témoin de temporal_cut, étape 10i) : casse d'un quart, quarts qui chevauchent la coupe, break_count, tirages, erreurs
+│   ├── test_consensus_crossover.py # ConsensusCrossover, MixedCrossover, recombine_focused (étape 10i) : consensus, fenêtre, enfants copiés avec voisinage, tirages, mélange pondéré, catalogue, erreurs
+│   ├── test_focused_search.py  # Voisinage imposé (étape 10i) : contrainte « au moins un changement », improve_focused (scénarisé et CP-SAT), branchement dans le moteur
 │   ├── test_catalog.py         # Catalogue des stratégies (étapes 10c, 10k) : noms, création avec le contexte, vérification des paramètres, choix par défaut, rôle neighborhood
 │   ├── test_config.py          # MemeticConfig.validate : compatibilité opérateurs / encodage, paramètres invalides
 │   ├── test_chromosome.py      # Génotype : allers-retours, génomes infaisables, conditions de D1, solutions MiniZinc
