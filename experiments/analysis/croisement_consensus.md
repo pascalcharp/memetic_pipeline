@@ -46,4 +46,42 @@ Le consensus ne fait pas sur bench_4 ce qu'EDX fait sur abz5. Ses enfants sont d
 
 Le mélange ne nuit pas non plus : il garde la fin du croisement temporel et gagne au départ. Sur une instance où le départ compte (bench_5, où le croisement temporel démarre lentement), il pourrait valoir la peine.
 
-**Données** : 21 résultats dans `experiments/results/2026-12-03/`, entrées dans l'EXPLOG.
+## Compléments : plus de consensus sur bench_4, et bench_5
+
+Deux séries lancées en parallèle sur le serveur (branche `etape-10i-serie-consensus-bench5`, commits `2b0f219` et `9292494`) :
+- `bench4_croisement_consensus_moitie` : 21 graines, 400 unités, mélange `temporal_cut` 0,5 / `consensus` 0,5 (davantage de brassage) ;
+- `bench5_croisement_consensus_1000` : 7 graines, 1 000 unités, plafond 800 générations, mélange 0,75 / 0,25, comparé à `bench5_croisement_temporel_1000`.
+
+### bench_4 : plus de consensus, optimum plus tard
+
+| Budget | Temporel | 0,75 / 0,25 | 0,5 / 0,5 | 0,5 / 0,5 contre le temporel : gagnées / égales / perdues | p |
+|---:|---:|---:|---:|---|---:|
+| 100 | 18 | 13 | 17 | 10 / 4 / 7 | 0,21 |
+| 200 | 10 | 11 | 12 | 5 / 5 / 11 | 0,14 |
+| 300 | 10 | 10 | 11 | 4 / 5 / 12 | 0,16 |
+| 400 | 10 | 10 | 10 | 4 / 9 / 8 | 0,74 |
+
+| Graines à l'optimum | 100 | 150 | 200 | 250 | 300 | 350 | 400 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Temporel | 2 | 8 | 12 | 14 | 16 | 16 | 16 |
+| 0,75 / 0,25 | 1 | 6 | 9 | 12 | 13 | 16 | 17 |
+| 0,5 / 0,5 | 3 | 6 | 6 | 8 | 9 | 10 | 13 |
+
+Avec la moitié des croisements en consensus (5 644 enfants du consensus, 5 960 temporels), la série fait 93 générations contre 51, mais atteint l'optimum dans moins de graines à tous les budgets à partir de 150 unités : 13 graines contre 16 à 400 unités. Aucune différence n'est significative graine par graine, mais l'ordre est net : plus il y a de consensus, plus l'optimum arrive tard. Le gain au départ du mélange 0,75 / 0,25 ne se retrouve pas non plus (17 contre 18 à 100 unités, p = 0,21). Les enfants du consensus ont les mêmes caractéristiques qu'à 25 % (0,048 de leur parent après la recherche locale ; un sur quatre meilleur que lui ; la moitié gardés).
+
+### bench_5 : pas d'effet
+
+| Budget | Temporel | 0,75 / 0,25 | Gagnées / égales / perdues | p |
+|---:|---:|---:|---|---:|
+| 100 | 317 | 303 | 6 / 0 / 1 | 0,23 |
+| 200 | 285 | 288 | 4 / 0 / 3 | 0,98 |
+| 400 | 275 | 274 | 4 / 0 / 3 | 0,98 |
+| 1 000 | 270 | 270 | 2 / 1 / 4 | 0,88 |
+
+Médianes sur 7 graines ; optimum 267, atteint par aucune graine (meilleure : 269). Comme sur bench_4, le mélange part un peu mieux et fait plus de générations (77 contre 65), sans effet sur la suite. Les enfants du consensus finissent à 0,036 de leur parent.
+
+### Conclusion
+
+Le croisement par consensus n'améliore pas la recherche, ni sur bench_4 ni sur bench_5, ni à 25 % ni à 50 %. Plus il remplace de croisements temporels, plus l'optimum arrive tard. C'est un troisième contre-exemple, après le raccord propre et l'interpolation : un petit sous-problème, même placé là où la population a convergé, ne remplace pas le grand sous-problème autour de la coupe.
+
+**Données** : 49 résultats dans `experiments/results/2026-12-03/` (21 + 21 + 7), entrées dans l'EXPLOG.

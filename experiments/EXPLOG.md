@@ -26301,3 +26301,339 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 10** (faisable) ; 79 générations, 3 restart(s)
 - **Effort cumulé du solveur** : 1491 appels ; failures 547124 ; propagations 737417669 ; nodes non rapporté ; temps déterministe 400.043 ; temps de résolution 428.5 s (non déterministe)
 - Durée de l'exécution : 898.2 s ; commit `c010bc5d52f5d5608a9804e79b4d612b26f015a0`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s03
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s03.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s03_020905.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 79 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1542 appels ; failures 528669 ; propagations 675516816 ; nodes non rapporté ; temps déterministe 403.046 ; temps de résolution 510.2 s (non déterministe)
+- Durée de l'exécution : 1056.8 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s02
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s02.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s02_020905.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 87 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1669 appels ; failures 525995 ; propagations 688778541 ; nodes non rapporté ; temps déterministe 400.257 ; temps de résolution 507.2 s (non déterministe)
+- Durée de l'exécution : 1102.0 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s04
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s04.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s04_020905.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 96 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1814 appels ; failures 482194 ; propagations 663710058 ; nodes non rapporté ; temps déterministe 400.219 ; temps de résolution 497.3 s (non déterministe)
+- Durée de l'exécution : 1142.2 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s05
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s05.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s05_020905.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 92 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1776 appels ; failures 547554 ; propagations 712972966 ; nodes non rapporté ; temps déterministe 404.831 ; temps de résolution 516.9 s (non déterministe)
+- Durée de l'exécution : 1145.0 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s00
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s00.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s00_020905.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 94 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1795 appels ; failures 493627 ; propagations 674066398 ; nodes non rapporté ; temps déterministe 403.478 ; temps de résolution 522.7 s (non déterministe)
+- Durée de l'exécution : 1158.1 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s07
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 7.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s07.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s07_020905.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 95 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1830 appels ; failures 531413 ; propagations 716065860 ; nodes non rapporté ; temps déterministe 409.548 ; temps de résolution 511.1 s (non déterministe)
+- Durée de l'exécution : 1160.9 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s01
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s01.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s01_020905.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 96 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1848 appels ; failures 513169 ; propagations 695868292 ; nodes non rapporté ; temps déterministe 412.285 ; temps de résolution 517.5 s (non déterministe)
+- Durée de l'exécution : 1173.3 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:09 — bench4_croisement_consensus_moitie_s06
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s06.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s06_020905.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 101 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1938 appels ; failures 491139 ; propagations 645685706 ; nodes non rapporté ; temps déterministe 400.618 ; temps de résolution 496.9 s (non déterministe)
+- Durée de l'exécution : 1185.9 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s00
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 0.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s00.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s00_020615.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 270** (faisable) ; 78 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1490 appels ; failures 782492 ; propagations 1395069554 ; nodes non rapporté ; temps déterministe 1000.484 ; temps de résolution 1093.2 s (non déterministe)
+- Durée de l'exécution : 1697.5 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s01
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 1.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s01.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s01_020615.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 272** (faisable) ; 72 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1365 appels ; failures 936340 ; propagations 1534762573 ; nodes non rapporté ; temps déterministe 1006.359 ; temps de résolution 1167.6 s (non déterministe)
+- Durée de l'exécution : 1718.7 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s02
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 2.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s02.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s02_020615.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 270** (faisable) ; 81 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1544 appels ; failures 790524 ; propagations 1440669659 ; nodes non rapporté ; temps déterministe 1001.962 ; temps de résolution 1107.9 s (non déterministe)
+- Durée de l'exécution : 1733.5 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s03
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 3.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s03.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s03_020615.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 270** (faisable) ; 78 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1490 appels ; failures 891432 ; propagations 1415774365 ; nodes non rapporté ; temps déterministe 1001.107 ; temps de résolution 1156.7 s (non déterministe)
+- Durée de l'exécution : 1758.4 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s05
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 5.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s05.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s05_020615.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 269** (faisable) ; 81 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1561 appels ; failures 858605 ; propagations 1471173321 ; nodes non rapporté ; temps déterministe 1003.276 ; temps de résolution 1125.2 s (non déterministe)
+- Durée de l'exécution : 1760.9 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s04
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 4.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s04.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s04_020615.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 272** (faisable) ; 78 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 1473 appels ; failures 894212 ; propagations 1471454052 ; nodes non rapporté ; temps déterministe 1010.109 ; temps de résolution 1162.6 s (non déterministe)
+- Durée de l'exécution : 1762.9 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:06 — bench5_croisement_consensus_1000_s06
+
+10i, bench_5, 1 000 unités : mélange de croisements mixed, temporal_cut (poids 0,75, parents alignés, une coupe) et consensus (poids 0,25, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_5, arrêtée à 1 000 unités de temps déterministe cumulé (plafond 800 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; 7 graines ; à comparer à bench5_croisement_temporel_1000 ; graine 6.
+
+- Configuration : `experiments/config/bench5_croisement_consensus_1000/bench5_croisement_consensus_1000_s06.json`
+- Résultats : `experiments/results/2026-12-03/bench5_croisement_consensus_1000_s06_020615.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 272** (faisable) ; 91 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1724 appels ; failures 961501 ; propagations 1466408000 ; nodes non rapporté ; temps déterministe 1005.288 ; temps de résolution 1148.7 s (non déterministe)
+- Durée de l'exécution : 1845.2 s ; commit `2b0f219109efe0440363b12f0194927ee1ffedd9`
+
+## 2026-12-03 02:28 — bench4_croisement_consensus_moitie_s12
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 12.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s12.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s12_022824.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 70 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1363 appels ; failures 513757 ; propagations 672897467 ; nodes non rapporté ; temps déterministe 408.622 ; temps de résolution 509.1 s (non déterministe)
+- Durée de l'exécution : 988.3 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:26 — bench4_croisement_consensus_moitie_s08
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 8.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s08.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s08_022642.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 88 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1704 appels ; failures 528639 ; propagations 695356164 ; nodes non rapporté ; temps déterministe 405.945 ; temps de résolution 495.8 s (non déterministe)
+- Durée de l'exécution : 1094.4 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:27 — bench4_croisement_consensus_moitie_s09
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 9.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s09.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s09_022728.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 91 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1741 appels ; failures 474661 ; propagations 663527344 ; nodes non rapporté ; temps déterministe 400.183 ; temps de résolution 478.6 s (non déterministe)
+- Durée de l'exécution : 1092.1 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:28 — bench4_croisement_consensus_moitie_s13
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 13.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s13.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s13_022826.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 93 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1760 appels ; failures 512260 ; propagations 695176251 ; nodes non rapporté ; temps déterministe 403.658 ; temps de résolution 485.4 s (non déterministe)
+- Durée de l'exécution : 1106.8 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:28 — bench4_croisement_consensus_moitie_s14
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 14.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s14.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s14_022839.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 98 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1901 appels ; failures 518678 ; propagations 679349102 ; nodes non rapporté ; temps déterministe 404.863 ; temps de résolution 494.7 s (non déterministe)
+- Durée de l'exécution : 1156.9 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:28 — bench4_croisement_consensus_moitie_s10
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 10.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s10.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s10_022808.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 105 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 2010 appels ; failures 473590 ; propagations 667353443 ; nodes non rapporté ; temps déterministe 404.345 ; temps de résolution 500.3 s (non déterministe)
+- Durée de l'exécution : 1202.6 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:28 — bench4_croisement_consensus_moitie_s15
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 15.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s15.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s15_022851.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 106 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 2028 appels ; failures 521219 ; propagations 699277648 ; nodes non rapporté ; temps déterministe 408.868 ; temps de résolution 481.7 s (non déterministe)
+- Durée de l'exécution : 1187.4 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:28 — bench4_croisement_consensus_moitie_s11
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 11.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s11.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s11_022810.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 112 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 2119 appels ; failures 515082 ; propagations 689652354 ; nodes non rapporté ; temps déterministe 406.59 ; temps de résolution 491.3 s (non déterministe)
+- Durée de l'exécution : 1231.1 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:44 — bench4_croisement_consensus_moitie_s16
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 16.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s16.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s16_024452.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 68 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1310 appels ; failures 548885 ; propagations 672079444 ; nodes non rapporté ; temps déterministe 402.582 ; temps de résolution 460.0 s (non déterministe)
+- Durée de l'exécution : 878.1 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:44 — bench4_croisement_consensus_moitie_s17
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 17.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s17.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s17_024457.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 72 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1382 appels ; failures 538180 ; propagations 703879376 ; nodes non rapporté ; temps déterministe 405.661 ; temps de résolution 451.4 s (non déterministe)
+- Durée de l'exécution : 894.0 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:45 — bench4_croisement_consensus_moitie_s18
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 18.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s18.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s18_024540.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 90 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1706 appels ; failures 522228 ; propagations 704032572 ; nodes non rapporté ; temps déterministe 402.207 ; temps de résolution 443.8 s (non déterministe)
+- Durée de l'exécution : 984.2 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:46 — bench4_croisement_consensus_moitie_s19
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 19.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s19.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s19_024653.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 11** (faisable) ; 104 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1958 appels ; failures 525657 ; propagations 712830916 ; nodes non rapporté ; temps déterministe 406.77 ; temps de résolution 441.1 s (non déterministe)
+- Durée de l'exécution : 1050.9 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-03 02:47 — bench4_croisement_consensus_moitie_s20
+
+10i, série allégée : mélange de croisements mixed, temporal_cut (poids 0,5, parents alignés, une coupe commune) et consensus (poids 0,5, extrapolation du consensus d'après EDX, au plus 16 variables libérées, au moins une change, sans borne de coût) (NR = 3, NM = 12, soit 18 enfants par génération) ; base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, configuration économique de Mély sur bench_4, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; mesure de la distance des enfants à leurs parents (offspring_distances) ; à comparer à bench4_croisement_temporel et à bench4_croisement_consensus (mélange 0,75 / 0,25) ; graine 20.
+
+- Configuration : `experiments/config/bench4_croisement_consensus_moitie/bench4_croisement_consensus_moitie_s20.json`
+- Résultats : `experiments/results/2026-12-03/bench4_croisement_consensus_moitie_s20_024756.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `mixed` {"crossovers": [{"name": "temporal_cut", "weight": 0.5}, {"name": "consensus", "weight": 0.5}]} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 97 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1883 appels ; failures 538128 ; propagations 681187572 ; nodes non rapporté ; temps déterministe 408.577 ; temps de résolution 446.5 s (non déterministe)
+- Durée de l'exécution : 1029.9 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`

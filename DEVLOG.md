@@ -1928,3 +1928,17 @@ Aucune modification des algorithmes du moteur mémétique.
 **Interprétation** : sur bench_4, le consensus ne reproduit pas l'effet d'EDX sur abz5. Ses enfants sont des mutants guidés, avec un petit sous-problème : ils accélèrent le début mais n'aident pas à finir. La thèse du rapport tient (le grand sous-problème autour de la coupe fait le gain). Le mélange ne nuit pas à la fin et pourrait valoir la peine là où le départ compte (bench_5).
 
 **Données** : 21 résultats dans `experiments/results/2026-12-03/`, entrées dans l'EXPLOG.
+
+## 2026-12-03 — Étape 10i : séries complémentaires du croisement par consensus, fin des expériences (Pascal et Claude)
+
+**Séries** (serveur, en parallèle, branche `etape-10i-serie-consensus-bench5`) : `bench4_croisement_consensus_moitie` (21 graines, 400 unités, mélange `temporal_cut` 0,5 / `consensus` 0,5, demande de Pascal : « voir si en brassant plus les choses ça pourrait avoir un effet positif ») et `bench5_croisement_consensus_1000` (7 graines, 1 000 unités, mélange 0,75 / 0,25). Les configurations bench_4 ont été ajoutées par un second commit sur la même branche, pendant que bench_5 tournait : la provenance de chaque exécution est lue avant son démarrage, et le commit n'ajoutait que des configurations.
+
+**Résultats** (rapport `experiments/analysis/croisement_consensus.md`)
+- bench_4, 0,5 / 0,5 : 93 générations contre 51, mais l'optimum arrive plus tard. Graines à l'optimum à 400 unités : 13, contre 16 (temporel) et 17 (0,75 / 0,25) ; à 200 unités : 6, contre 12 et 9. Aucune différence significative graine par graine (p = 0,14 à 200 unités, 0,74 à 400), mais l'ordre est net.
+- bench_5, 0,75 / 0,25 : médiane 270 comme le temporel à 1 000 unités (p = 0,88) ; départ un peu meilleur (303 contre 317 à 100 unités, p = 0,23).
+
+**Conclusion** : le consensus n'améliore la recherche ni sur bench_4 ni sur bench_5. C'est le troisième contre-exemple de la thèse, après le raccord propre et l'interpolation.
+
+**Décision de Pascal** : fin des expériences. Le temps manque et l'examen final approche. La suite est la présentation des meilleurs résultats, sous l'angle de l'effort solveur réduit pour atteindre un coût donné.
+
+**Données** : 28 résultats dans `experiments/results/2026-12-03/` (21 + 7), entrées dans l'EXPLOG (journaux des deux conteneurs).
