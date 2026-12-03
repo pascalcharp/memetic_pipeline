@@ -1915,3 +1915,16 @@ Aucune modification des algorithmes du moteur mémétique.
 **Reproductibilité** : l'essai du raccord propre (bench_3, 60 unités), refait après le changement du moteur, redonne exactement la même trajectoire (26 générations, coût 17, mêmes propagations, mêmes minima par génération).
 
 **Tests** (écrits par Claude) : 30 dans `tests/test_consensus_crossover.py` (consensus, fenêtre la plus grande dans la cible, enfants copiés avec le même voisinage, seul aléa, absence de consensus, `recombine_focused` par défaut, mélange pondéré, erreurs, catalogue) ; 11 dans `tests/test_focused_search.py` (contrainte « au moins un changement », `improve_focused` avec un adaptateur scénarisé et avec CP-SAT, branchement dans le moteur, opérateur par enfant dans les événements) ; `tests/test_catalog.py` étendu. Suite complète : 1 176 tests verts.
+
+## 2026-12-03 — Étape 10i : série du croisement par consensus (Pascal et Claude)
+
+**Série** : `bench4_croisement_consensus` (serveur, commit `c010bc5`, 21 graines, 400 unités), mélange `temporal_cut` 0,75 / `consensus` 0,25, réglages de `bench4_croisement_temporel` sauf le croisement.
+
+**Résultats** (rapport `experiments/analysis/croisement_consensus.md`)
+- Les enfants du consensus sont 23 % des enfants de croisement. Ils finissent à 0,047 de leur parent ; un sur quatre seulement fait mieux que son parent, mais la sélection en garde la moitié. Croisements moins chers en moyenne (0,72 unité par appel contre 1,06), donc plus de générations (70 contre 51).
+- Départ plus rapide : médiane 13 contre 18 à 100 unités (15 graines gagnées sur 21, p = 0,024).
+- Optimum atteint un peu plus tard entre 150 et 300 unités (par exemple 9 graines contre 12 à 200 unités), même fin : 17 graines à l'optimum contre 16 à 400 unités (p = 0,77). Contre la mutation seule à 400 unités : p = 0,003, comme le croisement temporel seul.
+
+**Interprétation** : sur bench_4, le consensus ne reproduit pas l'effet d'EDX sur abz5. Ses enfants sont des mutants guidés, avec un petit sous-problème : ils accélèrent le début mais n'aident pas à finir. La thèse du rapport tient (le grand sous-problème autour de la coupe fait le gain). Le mélange ne nuit pas à la fin et pourrait valoir la peine là où le départ compte (bench_5).
+
+**Données** : 21 résultats dans `experiments/results/2026-12-03/`, entrées dans l'EXPLOG.
