@@ -328,7 +328,7 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
     - `ConsensusCrossover` (`consensus`) : parents alignés, fenêtre centrée sur une variable du consensus, au plus `target_variables` variables ;
     - `MixedCrossover` (`mixed`) : tire un croisement parmi plusieurs selon leurs poids, pour mélanger le consensus au croisement temporel comme EDX à JOX ;
     - tests écrits par Claude ; essai au Mac (bench_4, 60 unités) : les enfants du consensus, copies exactes, finissent à 0,087 de leur parent après la recherche locale.
-  - [ ] **Série** : bench_4, protocole allégé (21 graines, 400 unités), mélange `temporal_cut` / `consensus`, à comparer à `bench4_croisement_temporel`.
+  - [ ] **Série** : `bench4_croisement_consensus`, protocole allégé (21 graines, 400 unités, plafond 600 générations), mélange `temporal_cut` 0,75 / `consensus` 0,25, à comparer à `bench4_croisement_temporel` ; configurations prêtes (branche `etape-10i-serie-consensus`, 2026-12-02), lancée sur le serveur.
 - [ ] **Recombinaison optimale par CP :**
   - fixer ce que les parents alignés ont en commun, et laisser CP-SAT choisir le reste parmi les valeurs des parents ;
   - le croisement et la recherche locale fusionnent : comparer à effort cumulé égal, pas par appel ;
