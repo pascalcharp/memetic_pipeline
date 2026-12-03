@@ -34,12 +34,14 @@ import math
 import random
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Generator, Literal
 
 import numpy as np
 
 from src.ga.chromosome import ActivityBlock, BlockEncoding, BlockGene, BlockGenome, Encoding
 from src.ga.initialization import RandomBlockInitializer
+from src.memetic.local_search import Release, activity_blocks, milestone_values, window_release
 from src.model.distance import employee_mismatches, min_cost_assignment
 from src.model.evaluation import CostEvaluator
 from src.model.feasibility import FeasibilityChecker
@@ -102,6 +104,18 @@ class OperatorDefaults:
     # Arrondi des jalons interpolés : floor(x + 1/2), croissant, qui préserve les écarts entiers (voir la classe).
     ROUNDING_OFFSET: float = 0.5
 
+    # ConsensusCrossover : au plus ce nombre de variables du consensus libérées autour du centre. Même cible que les
+    # fenêtres de réparation (NeighborhoodDefaults.REPAIR_TARGET_VARIABLES, calibrée le 2026-11-30) : une fenêtre de
+    # 16 variables est presque toujours résolue jusqu'au bout, pour une fraction de l'effort d'un enfant temporel.
+    CONSENSUS_TARGET_VARIABLES: int = 16
+    MIN_CONSENSUS_TARGET_VARIABLES: int = 1
+    # La fenêtre grandit d'une période de chaque côté à la fois, à partir d'un rayon nul (la seule période du centre).
+    INITIAL_WINDOW_RADIUS: int = 0
+    WINDOW_RADIUS_STEP: int = 1
+
+    # MixedCrossover : les poids des croisements mélangés sont strictement positifs.
+    MIN_MIXED_WEIGHT_EXCLUSIVE: float = 0.0
+
 
 class JunctionModes:
     """Raccord des morceaux d'un quart dans ``TemporalCutCrossover`` (paramètre ``junction``).
@@ -129,6 +143,13 @@ class OperatorMessages:
     INVALID_JUNCTION: str = "Le croisement {operator} attend junction parmi {known} ; reçu {value}."
     INVALID_BREAK_COUNT: str = "Le croisement {operator} attend break_count ≥ {minimum} ; reçu {value}."
     INVALID_MAX_WEIGHT: str = "Le croisement {operator} attend {minimum} < max_weight ≤ {maximum} ; reçu {value}."
+    INVALID_TARGET_VARIABLES: str = "Le croisement {operator} attend target_variables ≥ {minimum} ; reçu {value}."
+    INVALID_MIX: str = (
+        "Le croisement {operator} attend au moins un croisement et un poids strictement positif par croisement ; "
+        "reçu {count} croisement(s) et les poids {weights}."
+    )
+    MIXED_PARENT_COUNTS: str = "Les croisements mélangés par {operator} n'attendent pas le même nombre de parents : {counts}."
+    INCOMPATIBLE_COMPONENT: str = "Le croisement {component} ne manipule pas les génomes de {encoding} ; {operator} ne peut pas le mélanger."
 
 
 class OperatorError(Exception):
@@ -167,6 +188,23 @@ class VariationOperator[G](ABC):
         return isinstance(encoding, cls.encoding_type())
 
 
+@dataclass(frozen=True)
+class FocusedChild[G]:
+    """Un enfant d'un croisement, avec ce que le moteur doit savoir pour sa recherche locale (étape 10i).
+
+    - ``genome`` : le génome de l'enfant ;
+    - ``operator`` : le nom de l'opérateur qui l'a produit (nom de classe), pour les événements ; un mélange de
+      croisements (``MixedCrossover``) y met le croisement tiré, pas le sien ;
+    - ``focus`` : ``None`` pour la recherche locale habituelle (son voisinage choisit les variables libérées) ; sinon,
+      les variables que la recherche locale doit libérer, et dont elle doit changer au moins une
+      (``LocalSolver.improve_focused``). Les employés sont numérotés à partir de 1, dans l'ordre de ``genome``.
+    """
+
+    genome: G
+    operator: str
+    focus: Release | None = None
+
+
 class Crossover[G](VariationOperator[G]):
     """``Recombine`` : produit des enfants à partir de parents."""
 
@@ -181,6 +219,20 @@ class Crossover[G](VariationOperator[G]):
         Raises:
             WrongParentCountError: si ``len(parents) != parent_count()``.
         """
+
+    def recombine_focused(self, parents: Sequence[G], rng: random.Random) -> tuple[FocusedChild[G], ...]:
+        """Enfants de ``parents``, chacun avec le nom de son opérateur et son éventuel voisinage imposé ; c'est ce que
+        le moteur appelle (étape 10i).
+
+        Par défaut : les enfants de ``recombine``, avec le même aléa, sans voisinage imposé. Seuls les croisements qui
+        guident la recherche locale de leurs enfants (``ConsensusCrossover``) ou qui en délèguent la production
+        (``MixedCrossover``) la redéfinissent.
+
+        Raises:
+            WrongParentCountError: si ``len(parents) != parent_count()``.
+        """
+        operator = type(self).__name__
+        return tuple(FocusedChild(genome=genome, operator=operator) for genome in self.recombine(parents, rng))
 
 
 class Mutation[G](VariationOperator[G]):
@@ -1082,3 +1134,204 @@ class RandomGenomeMutation(Mutation[BlockGenome]):
     def mutate(self, genome: BlockGenome, rng: random.Random) -> BlockGenome:
         # Le génome reçu n'est pas lu : un génome vide est accepté.
         return self.generator.random_genome(rng)
+
+
+class ConsensusCrossover(Crossover[BlockGenome]):
+    """Croisement par extrapolation du consensus (étape 10i), d'après EDX (Sakuma et Kobayashi, GECCO 2000).
+
+    Idée d'EDX : les croisements par interpolation gardent leurs enfants entre les parents, et la population
+    converge ; EDX part d'un parent et s'en éloigne en s'éloignant aussi de l'autre parent, guidé par le coût. Ici,
+    le guidage par le coût est celui de la recherche locale : le croisement ne modifie pas les génomes, il dit à la
+    recherche locale où chercher.
+
+    Les employés du second parent sont d'abord appariés à ceux du premier (``AlignedUniformCrossover``). Le
+    **consensus** est l'ensemble des variables où les deux parents alignés s'accordent : jalons de même valeur,
+    activités de même valeur dans le même bloc. C'est ce que la population a figé, et qu'aucune interpolation
+    n'explorera. Le croisement tire une variable du consensus au hasard, place le centre de la fenêtre à sa période
+    (la valeur du jalon, ou la première période du bloc d'activité, chez le premier parent), puis élargit la fenêtre
+    d'une période de chaque côté tant qu'elle libère au plus ``target_variables`` variables du consensus (au moins la
+    fenêtre d'une seule période, même si elle en libère plus). Le voisinage imposé est l'intersection de la fenêtre
+    (``window_release``, calculée sur le premier parent) et du consensus.
+
+    Les deux enfants sont des copies exactes des parents (le second, aligné), avec ce même voisinage imposé : la
+    recherche locale doit changer au moins une de ces variables, ce qui éloigne l'enfant des deux parents à la fois.
+    Si les parents n'ont aucune variable en commun, les enfants n'ont pas de voisinage imposé (recherche locale
+    habituelle). Le seul aléa est le tirage de la variable centrale.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: si ``target_variables < 1``.
+    Raises (``recombine``, ``recombine_focused``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(
+            self, instance: ProblemInstance, target_variables: int = OperatorDefaults.CONSENSUS_TARGET_VARIABLES
+    ) -> None:
+        if target_variables < OperatorDefaults.MIN_CONSENSUS_TARGET_VARIABLES:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_TARGET_VARIABLES.format(
+                operator=type(self).__name__, minimum=OperatorDefaults.MIN_CONSENSUS_TARGET_VARIABLES,
+                value=target_variables
+            ))
+        self.instance = instance
+        self.target_variables = target_variables
+        self.encoding = BlockEncoding()
+        self.alignment = AlignedUniformCrossover(instance)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        return tuple(child.genome for child in self.recombine_focused(parents, rng))
+
+    def recombine_focused(
+            self, parents: Sequence[BlockGenome], rng: random.Random
+    ) -> tuple[FocusedChild[BlockGenome], ...]:
+        first, second = self._valid_parents(parents)
+        second = self.alignment.aligned(first, second)
+        first_horaire = self.encoding.decode(first)
+        consensus = self.consensus(first_horaire, self.encoding.decode(second))
+        focus = None
+        if consensus.freed_variable_count > 0:
+            focus = self.window_on(first_horaire, consensus, self.draw_center(first_horaire, consensus, rng))
+        operator = type(self).__name__
+        return (FocusedChild(genome=first, operator=operator, focus=focus),
+                FocusedChild(genome=second, operator=operator, focus=focus))
+
+    @staticmethod
+    def consensus(first: Horaire, second: Horaire) -> Release:
+        """Les variables où ``first`` et ``second`` (employés de même rang) ont la même valeur."""
+        milestones: set[tuple[int, str]] = set()
+        activities: set[tuple[int, int]] = set()
+        for employee, (shift_first, shift_second) in enumerate(
+                zip(first.employees, second.employees), start=ModelIndexing.FIRST_INDEX):
+            for (name, value_first), (_, value_second) in zip(
+                    ConsensusCrossover.named_milestones(shift_first), ConsensusCrossover.named_milestones(shift_second)):
+                if value_first == value_second:
+                    milestones.add((employee, name))
+            for block, (activity_first, activity_second) in enumerate(
+                    zip(shift_first.activities, shift_second.activities), start=ModelIndexing.FIRST_INDEX):
+                if activity_first == activity_second:
+                    activities.add((employee, block))
+        return Release(milestones=frozenset(milestones), activities=frozenset(activities))
+
+    @staticmethod
+    def named_milestones(shift: HoraireEmploye) -> tuple[tuple[str, int], ...]:
+        """Les cinq jalons de ``shift`` avec leur nom de variable MiniZinc, dans l'ordre."""
+        return milestone_values(shift)
+
+    @staticmethod
+    def periods_of(horaire: Horaire, release: Release) -> list[int]:
+        """La période de chaque variable de ``release`` dans ``horaire``, dans un ordre fixe (jalons triés, puis
+        activités triées) : la valeur d'un jalon, la première période d'un bloc d'activité."""
+        periods: list[int] = []
+        for employee, name in sorted(release.milestones):
+            shift = horaire.employees[employee - ModelIndexing.FIRST_INDEX]
+            periods.append(dict(ConsensusCrossover.named_milestones(shift))[name])
+        for employee, block in sorted(release.activities):
+            shift = horaire.employees[employee - ModelIndexing.FIRST_INDEX]
+            first_period, _ = activity_blocks(shift)[block - ModelIndexing.FIRST_INDEX]
+            periods.append(first_period)
+        return periods
+
+    def draw_center(self, horaire: Horaire, consensus: Release, rng: random.Random) -> int:
+        """La période d'une variable du consensus tirée uniformément."""
+        return rng.choice(self.periods_of(horaire, consensus))
+
+    def window_on(self, horaire: Horaire, consensus: Release, center: int) -> Release:
+        """Variables du consensus dans la plus grande fenêtre centrée sur ``center`` qui en libère au plus
+        ``target_variables`` (au moins la fenêtre d'une seule période)."""
+        radius = OperatorDefaults.INITIAL_WINDOW_RADIUS
+        chosen = self.consensus_in_window(horaire, consensus, center, radius)
+        while radius < self.instance.period_count:
+            radius += OperatorDefaults.WINDOW_RADIUS_STEP
+            wider = self.consensus_in_window(horaire, consensus, center, radius)
+            if wider.freed_variable_count > self.target_variables:
+                break
+            chosen = wider
+        return chosen
+
+    @staticmethod
+    def consensus_in_window(horaire: Horaire, consensus: Release, center: int, radius: int) -> Release:
+        """Les variables du consensus que libère la fenêtre ``[center − radius, center + radius]``."""
+        window = window_release(horaire, center - radius, center + radius)
+        return Release(milestones=window.milestones & consensus.milestones,
+                       activities=window.activities & consensus.activities)
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
+
+
+class MixedCrossover(Crossover[BlockGenome]):
+    """Mélange de croisements (étape 10i) : à chaque appel, un croisement est tiré selon les poids, puis produit les
+    enfants.
+
+    Sert à combiner deux rôles, comme EDX et JOX dans le papier de Sakuma et Kobayashi : un croisement qui exploite
+    l'espace entre les parents (``TemporalCutCrossover``) et un qui explore hors de cet espace
+    (``ConsensusCrossover``). Les enfants portent le nom du croisement tiré (``FocusedChild.operator``) : les mesures
+    par opérateur restent séparées.
+
+    Aléa, dans l'ordre : le tirage du croisement (``rng.choices``), puis l'aléa du croisement tiré.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: s'il n'y a aucun croisement, si les poids ne sont pas un par croisement et
+            strictement positifs, si un croisement ne manipule pas les génomes de ``BlockEncoding``, ou si les
+            croisements n'attendent pas le même nombre de parents.
+    Raises (``recombine``, ``recombine_focused``): ceux du croisement tiré.
+    """
+
+    def __init__(self, crossovers: Sequence[Crossover], weights: Sequence[float]) -> None:
+        operator = type(self).__name__
+        has_valid_weights = (
+            len(crossovers) > 0
+            and len(weights) == len(crossovers)
+            and all(weight > OperatorDefaults.MIN_MIXED_WEIGHT_EXCLUSIVE for weight in weights)
+        )
+        if not has_valid_weights:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_MIX.format(
+                operator=operator, count=len(crossovers), weights=list(weights)
+            ))
+        for crossover in crossovers:
+            if not crossover.is_compatible_with(BlockEncoding()):
+                raise InvalidOperatorParameterError(OperatorMessages.INCOMPATIBLE_COMPONENT.format(
+                    component=type(crossover).__name__, encoding=BlockEncoding.__name__, operator=operator
+                ))
+        parent_counts = sorted({crossover.parent_count() for crossover in crossovers})
+        if len(parent_counts) > 1:
+            raise InvalidOperatorParameterError(OperatorMessages.MIXED_PARENT_COUNTS.format(
+                operator=operator, counts=parent_counts
+            ))
+        self.crossovers = tuple(crossovers)
+        self.weights = tuple(weights)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return self.crossovers[0].parent_count()
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        return tuple(child.genome for child in self.recombine_focused(parents, rng))
+
+    def recombine_focused(
+            self, parents: Sequence[BlockGenome], rng: random.Random
+    ) -> tuple[FocusedChild[BlockGenome], ...]:
+        return self.draw(rng).recombine_focused(parents, rng)
+
+    def draw(self, rng: random.Random) -> Crossover:
+        """Le croisement tiré selon les poids."""
+        return rng.choices(self.crossovers, weights=self.weights)[0]

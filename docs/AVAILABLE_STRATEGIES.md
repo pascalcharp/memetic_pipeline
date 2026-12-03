@@ -80,6 +80,8 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `LinearInterpolationCrossover` | `linear_interpolation` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `max_weight` (défaut 0,5) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 | `CutBreakCrossover` | `cut_break` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `break_count` (défaut 1) | ➖ témoin de `temporal_cut` |
+| `ConsensusCrossover` | `consensus` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `target_variables` (défaut 16) | 🧪 étape 10i |
+| `MixedCrossover` | `mixed` | `BlockEncoding` | celui des croisements mélangés | `crossovers` (obligatoire) : liste d'objets `{"name", "parameters", "weight"}` | 🧪 étape 10i |
 
 **`UniformGeneCrossover`** (croisement uniforme, Syswerda 1989). Pour chaque employé, un tirage décide si les deux enfants échangent le gène de cet employé. Rend deux enfants complémentaires.
 - Échange des **gènes entiers** : chaque quart reste faisable, seule la couverture change.
@@ -127,6 +129,21 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - Calibration (`break_count` = 1) : un enfant temporel libère en moyenne environ un employé de plus qu'un mutant (7 variables de plus sur bench_4, 10 sur bench_5).
 - Sert à séparer les deux effets du croisement temporel : s'il fait aussi bien, le gain vient du grand sous-problème autour de la coupe ; s'il fait moins bien, la recombinaison compte.
 - Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`break_count < 1`).
+
+**`ConsensusCrossover`** (étape 10i ; d'après EDX, Sakuma et Kobayashi, GECCO 2000). Extrapolation : explorer ce que la population a figé.
+- Les employés du second parent sont appariés à ceux du premier. Le **consensus** est l'ensemble des variables où les parents alignés s'accordent (jalons de même valeur, activités de même valeur dans le même bloc).
+- Une variable du consensus est tirée ; la fenêtre de temps centrée sur sa période grandit tant qu'elle libère au plus `target_variables` variables du consensus (au moins une période). Le voisinage imposé est la partie du consensus dans cette fenêtre.
+- Les deux enfants sont des **copies exactes** des parents (le second, aligné), avec ce voisinage imposé (`FocusedChild.focus`). Leur recherche locale (`LocalSolver.improve_focused`) libère ce voisinage, plus les employés structurellement infaisables, et **doit changer au moins une variable du voisinage** : dans le consensus, s'éloigner de l'un des parents, c'est s'éloigner des deux. Pas de borne de coût (l'enfant peut coûter plus cher, comme l'acceptation de Metropolis d'EDX), et toujours le modèle assoupli.
+- Sans aucune variable commune, les enfants n'ont pas de voisinage imposé (recherche locale habituelle). Seul aléa : le tirage de la variable centrale.
+- Il faut un `LocalSolver` qui accepte un voisinage imposé (`MiniZincLocalSolver`) ; sinon `FocusNotSupportedError`.
+- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`target_variables < 1`).
+
+**`MixedCrossover`** (étape 10i). Mélange de croisements : à chaque croisement, l'un d'eux est tiré selon les poids et produit les enfants.
+- Sert à combiner exploitation et exploration, comme EDX (10 à 25 % des paires) et JOX dans le papier : par exemple `temporal_cut` (poids 0,75) et `consensus` (poids 0,25).
+- Les enfants portent le nom du croisement tiré dans les événements et les résultats (`offspring_distances` par opérateur).
+- Aléa : le tirage du croisement, puis celui du croisement tiré.
+- Configuration : `{"name": "mixed", "parameters": {"crossovers": [{"name": "temporal_cut", "weight": 0.75}, {"name": "consensus", "weight": 0.25}]}}` ; chaque croisement peut avoir ses `parameters`.
+- Lève, à la construction, `InvalidOperatorParameterError` (aucun croisement, poids absents ou non strictement positifs, croisement d'un autre encodage, nombres de parents différents) ; le catalogue lève `InvalidMixedCrossoverError` pour un croisement mal décrit.
 
 ---
 

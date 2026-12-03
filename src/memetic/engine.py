@@ -33,7 +33,7 @@ from dataclasses import dataclass
 
 from src.ga.individual import Individu
 from src.memetic.config import MemeticConfig
-from src.memetic.local_search import LocalSearchRecord, LocalSearchResult
+from src.memetic.local_search import LocalSearchRecord, LocalSearchResult, Release
 from src.memetic.seeds import SeedStreams, derive_task_seeds
 from src.model.evaluation import CostBreakdown
 from src.model.horaire import Horaire
@@ -87,13 +87,16 @@ class MutationTask[G]:
 class ImprovedChild[G]:
     """Un nouvel individu produit par une tâche : résultat du ``LocalSolver``, coût avant la recherche locale, et
     individu ré-encodé et évalué (son coût est le coût après). ``parents`` et ``horaire_before`` (étape 10i) sont
-    les horaires des parents et celui de l'enfant avant la recherche locale, pour ``OffspringCreated``."""
+    les horaires des parents et celui de l'enfant avant la recherche locale, pour ``OffspringCreated``.
+    ``operator`` (étape 10i) est le nom de l'opérateur qui a produit l'enfant, pour les événements : celui de
+    ``FocusedChild.operator`` pour un croisement, le nom de classe de la mutation pour un mutant."""
 
     search: LocalSearchResult
     cost_before: CostBreakdown
     individual: Individu[G]
     parents: tuple[Horaire, ...]
     horaire_before: Horaire
+    operator: str
 
 
 class Memetic[G]:
@@ -190,7 +193,7 @@ class Memetic[G]:
         ]
         children_by_task = self.config.executor.map(self.run_crossover_task, tasks)
         children = [child for task_children in children_by_task for child in task_children]
-        return self.publish(children, generation, Origins.CROSSOVER, type(self.config.crossover).__name__)
+        return self.publish(children, generation, Origins.CROSSOVER)
 
     def mutation_batch(self, population: Sequence[Individu[G]], generation: int) -> tuple[Individu[G], ...]:
         """Lot NM : les NM individus mutés, réparés et évalués (événements émis après le lot)."""
@@ -203,14 +206,15 @@ class Memetic[G]:
         seeds = derive_task_seeds(self.config.master_seed, generation, SeedStreams.MUTATION)
         tasks = [MutationTask(genome=individual.genome, seed=next(seeds)) for individual in selected]
         children = self.config.executor.map(self.run_mutation_task, tasks)
-        return self.publish(children, generation, Origins.MUTATION, type(self.config.mutation).__name__)
+        return self.publish(children, generation, Origins.MUTATION)
 
     def publish(
-            self, children: Sequence[ImprovedChild[G]], generation: int, origin: Origins, operator: str
+            self, children: Sequence[ImprovedChild[G]], generation: int, origin: Origins
     ) -> tuple[Individu[G], ...]:
-        """Émet ``OffspringCreated``, ``LocalSearchDone`` puis ``IndividualCreated`` pour chaque enfant, dans l'ordre ;
-        rend les individus."""
+        """Émet ``OffspringCreated``, ``LocalSearchDone`` puis ``IndividualCreated`` pour chaque enfant, dans l'ordre,
+        avec l'opérateur de l'enfant ; rend les individus."""
         for child in children:
+            operator = child.operator
             self.config.dispatcher.emit(OffspringCreated(
                 generation=generation,
                 origin=origin.value,
@@ -253,30 +257,51 @@ class Memetic[G]:
     # -----------------------------------------------------------------------------------------------------------------
 
     def run_crossover_task(self, task: CrossoverTask[G]) -> tuple[ImprovedChild[G], ...]:
-        """Un croisement, puis la recherche locale de chaque enfant, avec le générateur de la tâche."""
+        """Un croisement, puis la recherche locale de chaque enfant, avec le générateur de la tâche.
+
+        Le croisement est appelé par ``recombine_focused`` (étape 10i) : pour un croisement qui ne la redéfinit pas,
+        mêmes enfants et même aléa que ``recombine``. Un enfant avec un voisinage imposé passe par
+        ``LocalSolver.improve_focused``."""
         rng = random.Random(task.seed)
-        child_genomes = self.config.crossover.recombine(task.parents, rng)
+        children = self.config.crossover.recombine_focused(task.parents, rng)
         parents = tuple(self.config.encoding.decode(parent) for parent in task.parents)
-        return tuple(self.improve(genome, rng, parents) for genome in child_genomes)
+        return tuple(
+            self.improve(child.genome, rng, parents, child.operator, child.focus) for child in children
+        )
 
     def run_mutation_task(self, task: MutationTask[G]) -> ImprovedChild[G]:
         """Une mutation, puis la recherche locale du mutant, avec le générateur de la tâche."""
         rng = random.Random(task.seed)
         mutant = self.config.mutation.mutate(task.genome, rng)
-        return self.improve(mutant, rng, (self.config.encoding.decode(task.genome),))
+        return self.improve(
+            mutant, rng, (self.config.encoding.decode(task.genome),), type(self.config.mutation).__name__
+        )
 
-    def improve(self, genome: G, rng: random.Random, parents: tuple[Horaire, ...]) -> ImprovedChild[G]:
+    def improve(
+            self,
+            genome: G,
+            rng: random.Random,
+            parents: tuple[Horaire, ...],
+            operator: str,
+            focus: Release | None = None,
+    ) -> ImprovedChild[G]:
         """Décode ``genome``, l'évalue (coût avant), le passe au ``LocalSolver``, ré-encode l'horaire rendu et
-        l'évalue (coût après). ``parents`` sont gardés pour ``OffspringCreated``."""
+        l'évalue (coût après). ``parents`` et ``operator`` sont gardés pour les événements.
+
+        Sans ``focus``, la recherche locale habituelle (``LocalSolver.improve``) ; avec ``focus``, la recherche dans
+        ce voisinage imposé (``LocalSolver.improve_focused``, étape 10i)."""
         encoding = self.config.encoding
         evaluator = self.config.evaluator
         horaire = encoding.decode(genome)
         cost_before = evaluator.evaluate(horaire)
-        search = self.config.local_solver.improve(horaire, rng)
+        if focus is None:
+            search = self.config.local_solver.improve(horaire, rng)
+        else:
+            search = self.config.local_solver.improve_focused(horaire, rng, focus)
         individual = Individu.from_genome(encoding.encode(search.horaire), encoding)
         individual = individual.with_cost(evaluator.evaluate(individual.horaire))
         return ImprovedChild(search=search, cost_before=cost_before, individual=individual, parents=parents,
-                             horaire_before=horaire)
+                             horaire_before=horaire, operator=operator)
 
     # -----------------------------------------------------------------------------------------------------------------
     # Utilitaires

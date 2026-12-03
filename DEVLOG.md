@@ -1892,3 +1892,26 @@ Aucune modification des algorithmes du moteur mémétique.
 **Suites possibles, non décidées** : passer du raccord propre au raccord libre en cours d'exécution ; garder le raccord libre avec moins de croisements par génération.
 
 **Données** : 28 résultats dans `experiments/results/2026-12-02/` (sha256 vérifiés contre le serveur) ; les deux journaux séparés des conteneurs sont fusionnés dans l'EXPLOG.
+
+## 2026-12-02 — Étape 10i : croisement par extrapolation du consensus et mélange de croisements (Pascal et Claude)
+
+**Origine** : après les séries du raccord propre, Pascal tire la leçon que les croisements ne doivent pas être « disciplinés » : ils doivent apporter de la diversité en gardant des éléments favorables des parents, et produire des enfants réparables, pas faisables. Il propose un croisement par extrapolation, d'après le papier de Sakuma et Kobayashi (« Extrapolation-Directed Crossover for Job-shop Scheduling Problems: Complementary Combination with JOX », GECCO 2000).
+
+**Lecture du papier**
+- Définitions par les distances seules : pour deux parents à distance `d`, un enfant à au plus `d` de chacun est dans la zone d'interpolation, sinon dans la zone d'extrapolation. Plus de 99 % des enfants de JOX sont dans la zone d'interpolation, et la population converge ; une mutation aléatoire explore trop large en fin de recherche.
+- EDX n'est pas une extrapolation arithmétique : c'est une recherche locale stochastique qui part du parent A et choisit, avec la probabilité `p_ex` (0,66 à 0,75 au mieux, 1 est moins bon), un voisin qui s'éloigne du parent B ; acceptation de Metropolis. EDX est appliqué à 10 à 25 % des paires, JOX au reste. Sur abz5, l'optimum est trouvé dans 24 essais sur 30, contre 4 avec JOX et une mutation.
+
+**Transposition retenue** (option (a), décision de Pascal) : le guidage par le coût est celui de notre recherche locale. Le croisement ne modifie pas les génomes ; il dit à la recherche locale où chercher : dans le **consensus** des parents alignés (les variables où ils s'accordent), ce que la population a figé et qu'aucune interpolation n'explorera. La recherche locale doit changer au moins une de ces variables : dans le consensus, s'éloigner de A, c'est s'éloigner de B.
+
+**Implantation** (branche `etape-10i-croisement-consensus`)
+- `FocusedChild` (`src/ga/operators.py`) : un enfant avec le nom de son opérateur et un voisinage imposé facultatif. `Crossover.recombine_focused`, appelé par le moteur ; par défaut, les enfants de `recombine` avec le même aléa, sans voisinage imposé : les croisements existants et les trajectoires des séries passées ne changent pas.
+- Moteur : un enfant avec voisinage imposé passe par `LocalSolver.improve_focused` ; les événements portent l'opérateur de chaque enfant (`ImprovedChild.operator`).
+- `LocalSolver.improve_focused` (par défaut `FocusNotSupportedError`) ; `MiniZincLocalSolver` : libère le voisinage imposé et les employés structurellement infaisables (D11), ajoute la contrainte `x1 != v1 \/ x2 != v2 \/ …` sur les variables du voisinage, toujours avec le modèle assoupli et sans borne de coût (l'entrée n'est plus une solution du sous-problème ; comme Metropolis, l'enfant peut coûter plus cher).
+- `ConsensusCrossover` (`consensus`, paramètre `target_variables`, défaut 16 comme les fenêtres de réparation) : fenêtre centrée sur une variable du consensus tirée au hasard, élargie tant qu'elle libère au plus `target_variables` variables du consensus. Enfants : copies exactes des deux parents (le second, aligné), avec le même voisinage imposé.
+- `MixedCrossover` (`mixed`, paramètre `crossovers` : liste de `{"name", "parameters", "weight"}`) : tire un croisement selon les poids, pour mélanger le consensus au croisement temporel comme EDX à JOX. Les enfants portent le nom du croisement tiré.
+
+**Essai au Mac** (bench_4, graine 0, 60 unités, mélange `temporal_cut` 0,75 / `consensus` 0,25) : 6 générations, coût 27. Les enfants du consensus partent de leur parent (distance 0) et finissent à 0,087 après la recherche locale ; les enfants temporels, à 0,209.
+
+**Reproductibilité** : l'essai du raccord propre (bench_3, 60 unités), refait après le changement du moteur, redonne exactement la même trajectoire (26 générations, coût 17, mêmes propagations, mêmes minima par génération).
+
+**Tests** (écrits par Claude) : 30 dans `tests/test_consensus_crossover.py` (consensus, fenêtre la plus grande dans la cible, enfants copiés avec le même voisinage, seul aléa, absence de consensus, `recombine_focused` par défaut, mélange pondéré, erreurs, catalogue) ; 11 dans `tests/test_focused_search.py` (contrainte « au moins un changement », `improve_focused` avec un adaptateur scénarisé et avec CP-SAT, branchement dans le moteur, opérateur par enfant dans les événements) ; `tests/test_catalog.py` étendu. Suite complète : 1 176 tests verts.
