@@ -26637,3 +26637,2415 @@ CP-SAT classique monothread, bench_5, relaxed, graine 2
 - **Coût obtenu : 10** (faisable) ; 97 générations, 7 restart(s)
 - **Effort cumulé du solveur** : 1883 appels ; failures 538128 ; propagations 681187572 ; nodes non rapporté ; temps déterministe 408.577 ; temps de résolution 446.5 s (non déterministe)
 - Durée de l'exécution : 1029.9 s ; commit `929249468f23fb14feb13051231f29fb6d76493b`
+
+## 2026-12-04 01:18 — bench5_monothread_dt0200_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0200_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0200_s01_011856.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 272** (non prouvé) ; 56 solutions intermédiaires
+- **Effort du solveur** : propagations 146061475 ; failures 111491 ; temps de résolution 380.2 s (non déterministe)
+- Temps CPU total des processus enfants : 379.503492 s
+- Durée de l'exécution : 380.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:18 — bench5_monothread_dt0200_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0200_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0200_s02_011857.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 272** (non prouvé) ; 54 solutions intermédiaires
+- **Effort du solveur** : propagations 144651851 ; failures 110146 ; temps de résolution 394.5 s (non déterministe)
+- Temps CPU total des processus enfants : 393.943 s
+- Durée de l'exécution : 395.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s04
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 4.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s04_011541.json`
+- Instance : bench_3 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 503 appels ; failures 536581 ; propagations 603736094 ; nodes non rapporté ; temps déterministe 400.791 ; temps de résolution 513.3 s (non déterministe)
+- Durée de l'exécution : 740.5 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:25 — bench5_monothread_dt0100_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0100_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0100_s02_012532.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 275** (non prouvé) ; 52 solutions intermédiaires
+- **Effort du solveur** : propagations 82091423 ; failures 56875 ; temps de résolution 181.8 s (non déterministe)
+- Temps CPU total des processus enfants : 181.756316 s
+- Durée de l'exécution : 182.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s06
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 6.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s06_011541.json`
+- Instance : bench_3 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 31 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 610 appels ; failures 507749 ; propagations 600092534 ; nodes non rapporté ; temps déterministe 400.836 ; temps de résolution 514.0 s (non déterministe)
+- Durée de l'exécution : 784.8 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s01
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 1.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s01_011541.json`
+- Instance : bench_3 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 33 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 646 appels ; failures 530720 ; propagations 602452932 ; nodes non rapporté ; temps déterministe 402.492 ; temps de résolution 516.0 s (non déterministe)
+- Durée de l'exécution : 807.4 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s06
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 6.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s06_011540.json`
+- Instance : bench_2 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 50 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 986 appels ; failures 6284194 ; propagations 954143837 ; nodes non rapporté ; temps déterministe 400.707 ; temps de résolution 516.0 s (non déterministe)
+- Durée de l'exécution : 858.8 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s03
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 3.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s03_011541.json`
+- Instance : bench_3 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 38 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 753 appels ; failures 522864 ; propagations 622136441 ; nodes non rapporté ; temps déterministe 408.61 ; temps de résolution 539.5 s (non déterministe)
+- Durée de l'exécution : 880.0 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:25 — bench5_monothread_dt0200_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0200_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0200_s00_012518.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 270** (non prouvé) ; 66 solutions intermédiaires
+- **Effort du solveur** : propagations 148295366 ; failures 114142 ; temps de résolution 374.2 s (non déterministe)
+- Temps CPU total des processus enfants : 373.58662799999996 s
+- Durée de l'exécution : 374.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:28 — bench5_monothread_dt0100_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0100_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0100_s01_012835.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 272** (non prouvé) ; 56 solutions intermédiaires
+- **Effort du solveur** : propagations 84010311 ; failures 57569 ; temps de résolution 187.6 s (non déterministe)
+- Temps CPU total des processus enfants : 187.577477 s
+- Durée de l'exécution : 188.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:18 — bench5_monothread_dt0400_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0400_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0400_s00_011857.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 269** (non prouvé) ; 67 solutions intermédiaires
+- **Effort du solveur** : propagations 268672765 ; failures 212313 ; temps de résolution 772.8 s (non déterministe)
+- Temps CPU total des processus enfants : 770.592621 s
+- Durée de l'exécution : 773.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:18 — bench5_monothread_dt0400_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0400_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0400_s01_011857.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 269** (non prouvé) ; 59 solutions intermédiaires
+- **Effort du solveur** : propagations 289156272 ; failures 241501 ; temps de résolution 782.6 s (non déterministe)
+- Temps CPU total des processus enfants : 780.3753780000001 s
+- Durée de l'exécution : 783.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s02
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 2.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s02_011541.json`
+- Instance : bench_3 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 49 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 968 appels ; failures 516399 ; propagations 619337053 ; nodes non rapporté ; temps déterministe 402.721 ; temps de résolution 544.3 s (non déterministe)
+- Durée de l'exécution : 984.1 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:18 — bench5_monothread_dt0400_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0400_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0400_s02_011857.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 270** (non prouvé) ; 56 solutions intermédiaires
+- **Effort du solveur** : propagations 264890611 ; failures 213247 ; temps de résolution 794.4 s (non déterministe)
+- Temps CPU total des processus enfants : 792.1570760000001 s
+- Durée de l'exécution : 795.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s00
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 0.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s00_011541.json`
+- Instance : bench_3 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 53 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1040 appels ; failures 537295 ; propagations 612241669 ; nodes non rapporté ; temps déterministe 403.159 ; temps de résolution 524.8 s (non déterministe)
+- Durée de l'exécution : 999.3 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:32 — bench5_monothread_dt0020_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0020_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0020_s02_013212.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 275** (non prouvé) ; 52 solutions intermédiaires
+- **Effort du solveur** : propagations 25361356 ; failures 9931 ; temps de résolution 34.5 s (non déterministe)
+- Temps CPU total des processus enfants : 35.16379799999999 s
+- Durée de l'exécution : 35.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s02
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 2.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s02_011540.json`
+- Instance : bench_2 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 71 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1398 appels ; failures 6063333 ; propagations 876458807 ; nodes non rapporté ; temps déterministe 404.005 ; temps de résolution 540.7 s (non déterministe)
+- Durée de l'exécution : 1030.6 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench3_croisement_temporel_s05
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 5.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s05_011541.json`
+- Instance : bench_3 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 53 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 1040 appels ; failures 543105 ; propagations 623399712 ; nodes non rapporté ; temps déterministe 401.273 ; temps de résolution 558.6 s (non déterministe)
+- Durée de l'exécution : 1031.3 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s03
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 3.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s03_011540.json`
+- Instance : bench_2 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 75 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1470 appels ; failures 5769824 ; propagations 855545341 ; nodes non rapporté ; temps déterministe 402.254 ; temps de résolution 532.7 s (non déterministe)
+- Durée de l'exécution : 1048.3 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:31 — bench5_monothread_dt0050_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0050_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0050_s02_013144.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 275** (non prouvé) ; 52 solutions intermédiaires
+- **Effort du solveur** : propagations 46349878 ; failures 26051 ; temps de résolution 87.9 s (non déterministe)
+- Temps CPU total des processus enfants : 88.22382 s
+- Durée de l'exécution : 88.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:31 — bench5_monothread_dt0050_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0050_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0050_s01_013151.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 278** (non prouvé) ; 50 solutions intermédiaires
+- **Effort du solveur** : propagations 46297487 ; failures 26669 ; temps de résolution 95.0 s (non déterministe)
+- Temps CPU total des processus enfants : 95.22223100000001 s
+- Durée de l'exécution : 95.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:32 — bench5_monothread_dt0020_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0020_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0020_s01_013248.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 280** (non prouvé) ; 49 solutions intermédiaires
+- **Effort du solveur** : propagations 25353819 ; failures 9794 ; temps de résolution 37.7 s (non déterministe)
+- Temps CPU total des processus enfants : 38.214321 s
+- Durée de l'exécution : 38.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:32 — bench5_monothread_dt0050_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0050_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0050_s00_013200.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 277** (non prouvé) ; 60 solutions intermédiaires
+- **Effort du solveur** : propagations 48124783 ; failures 26965 ; temps de résolution 89.9 s (non déterministe)
+- Temps CPU total des processus enfants : 90.037696 s
+- Durée de l'exécution : 90.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0010_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0010_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0010_s02_013327.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 280** (non prouvé) ; 47 solutions intermédiaires
+- **Effort du solveur** : propagations 15605896 ; failures 2797 ; temps de résolution 15.7 s (non déterministe)
+- Temps CPU total des processus enfants : 16.389393000000002 s
+- Durée de l'exécution : 16.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0010_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0010_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0010_s01_013327.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 288** (non prouvé) ; 45 solutions intermédiaires
+- **Effort du solveur** : propagations 15643879 ; failures 2713 ; temps de résolution 16.7 s (non déterministe)
+- Temps CPU total des processus enfants : 17.319273 s
+- Durée de l'exécution : 17.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0010_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0010_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0010_s00_013332.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 293** (non prouvé) ; 50 solutions intermédiaires
+- **Effort du solveur** : propagations 15614101 ; failures 2746 ; temps de résolution 14.6 s (non déterministe)
+- Temps CPU total des processus enfants : 15.250764 s
+- Durée de l'exécution : 15.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0005_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0005_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0005_s02_013344.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 319** (non prouvé) ; 34 solutions intermédiaires
+- **Effort du solveur** : propagations 15605896 ; failures 2797 ; temps de résolution 6.2 s (non déterministe)
+- Temps CPU total des processus enfants : 6.735187000000001 s
+- Durée de l'exécution : 6.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0020_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0020_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0020_s00_013314.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 280** (non prouvé) ; 57 solutions intermédiaires
+- **Effort du solveur** : propagations 25510316 ; failures 9532 ; temps de résolution 36.9 s (non déterministe)
+- Temps CPU total des processus enfants : 37.382709999999996 s
+- Durée de l'exécution : 37.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0005_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0005_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0005_s01_013345.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 310** (non prouvé) ; 38 solutions intermédiaires
+- **Effort du solveur** : propagations 15643879 ; failures 2713 ; temps de résolution 6.6 s (non déterministe)
+- Temps CPU total des processus enfants : 7.224570999999999 s
+- Durée de l'exécution : 7.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0005_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0005_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0005_s00_013347.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 331** (non prouvé) ; 35 solutions intermédiaires
+- **Effort du solveur** : propagations 15614101 ; failures 2746 ; temps de résolution 6.3 s (non déterministe)
+- Temps CPU total des processus enfants : 6.984832 s
+- Durée de l'exécution : 7.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0002_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0002_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0002_s02_013351.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 4081672 ; failures 0 ; temps de résolution 2.6 s (non déterministe)
+- Temps CPU total des processus enfants : 3.3014170000000003 s
+- Durée de l'exécution : 3.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0002_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0002_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0002_s01_013352.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 4081672 ; failures 0 ; temps de résolution 3.1 s (non déterministe)
+- Temps CPU total des processus enfants : 3.6257020000000004 s
+- Durée de l'exécution : 3.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0002_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0002_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0002_s00_013353.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 4081672 ; failures 0 ; temps de résolution 2.5 s (non déterministe)
+- Temps CPU total des processus enfants : 3.0716979999999996 s
+- Durée de l'exécution : 3.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0001_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0001_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0001_s02_013355.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 1641493 ; failures 0 ; temps de résolution 1.2 s (non déterministe)
+- Temps CPU total des processus enfants : 1.7261699999999998 s
+- Durée de l'exécution : 1.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0001_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0001_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0001_s01_013355.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 1641493 ; failures 0 ; temps de résolution 1.1 s (non déterministe)
+- Temps CPU total des processus enfants : 1.690154 s
+- Durée de l'exécution : 1.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench5_monothread_dt0001_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0001_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0001_s00_013356.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 1641493 ; failures 0 ; temps de résolution 1.1 s (non déterministe)
+- Temps CPU total des processus enfants : 1.648129 s
+- Durée de l'exécution : 1.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s04
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 4.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s04_011540.json`
+- Instance : bench_2 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 83 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1631 appels ; failures 5939749 ; propagations 852086062 ; nodes non rapporté ; temps déterministe 404.567 ; temps de résolution 544.4 s (non déterministe)
+- Durée de l'exécution : 1117.6 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s00
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 0.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s00_011540.json`
+- Instance : bench_2 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 87 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1703 appels ; failures 5616923 ; propagations 817225032 ; nodes non rapporté ; temps déterministe 400.833 ; temps de résolution 536.4 s (non déterministe)
+- Durée de l'exécution : 1135.5 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:31 — bench5_monothread_dt0100_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt0100_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt0100_s00_013133.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 273** (non prouvé) ; 63 solutions intermédiaires
+- **Effort du solveur** : propagations 84190331 ; failures 57486 ; temps de résolution 184.6 s (non déterministe)
+- Temps CPU total des processus enfants : 184.046454 s
+- Durée de l'exécution : 185.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s05
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 5.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s05_011540.json`
+- Instance : bench_2 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 97 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 1900 appels ; failures 5854803 ; propagations 820966319 ; nodes non rapporté ; temps déterministe 400.835 ; temps de résolution 554.4 s (non déterministe)
+- Durée de l'exécution : 1224.1 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench2_croisement_temporel_s01
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 1.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s01_011540.json`
+- Instance : bench_2 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 99 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 1953 appels ; failures 5764917 ; propagations 809171418 ; nodes non rapporté ; temps déterministe 400.479 ; temps de résolution 546.4 s (non déterministe)
+- Durée de l'exécution : 1232.2 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:33 — bench4_monothread_dt0200_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0200_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0200_s02_013359.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 80065181 ; failures 119657 ; temps de résolution 352.8 s (non déterministe)
+- Temps CPU total des processus enfants : 352.024771 s
+- Durée de l'exécution : 353.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:34 — bench4_monothread_dt0200_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0200_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0200_s01_013439.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 80065181 ; failures 119657 ; temps de résolution 342.2 s (non déterministe)
+- Temps CPU total des processus enfants : 341.44436500000006 s
+- Durée de l'exécution : 342.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:40 — bench4_monothread_dt0100_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0100_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0100_s02_014023.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 46899723 ; failures 67280 ; temps de résolution 166.9 s (non déterministe)
+- Temps CPU total des processus enfants : 166.82458899999997 s
+- Durée de l'exécution : 167.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:28 — bench3_croisement_temporel_s08
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 8.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s08.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s08_012846.json`
+- Instance : bench_3 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 37 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 718 appels ; failures 544683 ; propagations 627029933 ; nodes non rapporté ; temps déterministe 402.106 ; temps de résolution 562.5 s (non déterministe)
+- Durée de l'exécution : 908.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:28 — bench3_croisement_temporel_s07
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 7.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s07.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s07_012801.json`
+- Instance : bench_3 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 39 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 771 appels ; failures 554326 ; propagations 650635449 ; nodes non rapporté ; temps déterministe 411.303 ; temps de résolution 608.7 s (non déterministe)
+- Durée de l'exécution : 980.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench4_monothread_dt0400_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0400_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0400_s02_013357.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 146378258 ; failures 227084 ; temps de résolution 678.2 s (non déterministe)
+- Temps CPU total des processus enfants : 676.054729 s
+- Durée de l'exécution : 678.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench4_monothread_dt0400_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0400_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0400_s01_013358.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 146378258 ; failures 227084 ; temps de résolution 685.9 s (non déterministe)
+- Temps CPU total des processus enfants : 683.9131480000001 s
+- Durée de l'exécution : 686.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench4_monothread_dt0400_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0400_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0400_s00_013358.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 146378257 ; failures 227084 ; temps de résolution 697.7 s (non déterministe)
+- Temps CPU total des processus enfants : 695.480904 s
+- Durée de l'exécution : 698.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:39 — bench4_monothread_dt0200_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0200_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0200_s00_013952.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 80065180 ; failures 119657 ; temps de résolution 346.3 s (non déterministe)
+- Temps CPU total des processus enfants : 345.484505 s
+- Durée de l'exécution : 346.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:43 — bench4_monothread_dt0100_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0100_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0100_s01_014311.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 46899723 ; failures 67280 ; temps de résolution 172.7 s (non déterministe)
+- Temps CPU total des processus enfants : 172.43935499999998 s
+- Durée de l'exécution : 173.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:30 — bench3_croisement_temporel_s10
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 10.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s10.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s10_013021.json`
+- Instance : bench_3 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 39 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 771 appels ; failures 541396 ; propagations 610117415 ; nodes non rapporté ; temps déterministe 405.208 ; temps de résolution 586.8 s (non déterministe)
+- Durée de l'exécution : 958.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:32 — bench3_croisement_temporel_s12
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 12.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s12.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s12_013220.json`
+- Instance : bench_3 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 30 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 575 appels ; failures 525398 ; propagations 601470324 ; nodes non rapporté ; temps déterministe 408.751 ; temps de résolution 577.0 s (non déterministe)
+- Durée de l'exécution : 853.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:46 — bench4_monothread_dt0020_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0020_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0020_s02_014604.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 17378688 ; failures 20049 ; temps de résolution 33.9 s (non déterministe)
+- Temps CPU total des processus enfants : 34.352978 s
+- Durée de l'exécution : 34.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:45 — bench4_monothread_dt0050_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0050_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0050_s02_014525.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 29966739 ; failures 39250 ; temps de résolution 91.1 s (non déterministe)
+- Temps CPU total des processus enfants : 91.212245 s
+- Durée de l'exécution : 91.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:45 — bench4_monothread_dt0050_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0050_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0050_s01_014537.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 29966739 ; failures 39250 ; temps de résolution 86.8 s (non déterministe)
+- Temps CPU total des processus enfants : 86.873489 s
+- Durée de l'exécution : 87.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:45 — bench4_monothread_dt0050_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0050_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0050_s00_014540.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 29966738 ; failures 39250 ; temps de résolution 89.3 s (non déterministe)
+- Temps CPU total des processus enfants : 89.412046 s
+- Durée de l'exécution : 89.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:46 — bench4_monothread_dt0020_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0020_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0020_s01_014639.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 17167399 ; failures 19424 ; temps de résolution 34.7 s (non déterministe)
+- Temps CPU total des processus enfants : 35.015417 s
+- Durée de l'exécution : 35.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0010_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0010_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0010_s02_014705.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 10** (non prouvé) ; 18 solutions intermédiaires
+- **Effort du solveur** : propagations 9566586 ; failures 6035 ; temps de résolution 15.9 s (non déterministe)
+- Temps CPU total des processus enfants : 16.274248 s
+- Durée de l'exécution : 16.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0010_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0010_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0010_s01_014710.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 10** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 9566586 ; failures 6035 ; temps de résolution 15.8 s (non déterministe)
+- Temps CPU total des processus enfants : 16.205694 s
+- Durée de l'exécution : 16.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0005_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0005_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0005_s02_014722.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 12** (non prouvé) ; 16 solutions intermédiaires
+- **Effort du solveur** : propagations 9566586 ; failures 6035 ; temps de résolution 7.6 s (non déterministe)
+- Temps CPU total des processus enfants : 8.059316 s
+- Durée de l'exécution : 8.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:46 — bench4_monothread_dt0020_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0020_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0020_s00_014657.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 16550401 ; failures 17998 ; temps de résolution 33.7 s (non déterministe)
+- Temps CPU total des processus enfants : 33.870714 s
+- Durée de l'exécution : 34.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0010_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0010_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0010_s00_014715.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 9566585 ; failures 6035 ; temps de résolution 17.1 s (non déterministe)
+- Temps CPU total des processus enfants : 17.440159 s
+- Durée de l'exécution : 17.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0002_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0002_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0002_s02_014732.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 124** (non prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 5389891 ; failures 26 ; temps de résolution 2.3 s (non déterministe)
+- Temps CPU total des processus enfants : 2.8148359999999997 s
+- Durée de l'exécution : 2.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0005_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0005_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0005_s01_014727.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 12** (non prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 9566586 ; failures 6035 ; temps de résolution 7.5 s (non déterministe)
+- Temps CPU total des processus enfants : 8.025229999999999 s
+- Durée de l'exécution : 8.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0002_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0002_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0002_s01_014734.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 18** (non prouvé) ; 5 solutions intermédiaires
+- **Effort du solveur** : propagations 7391815 ; failures 1863 ; temps de résolution 2.3 s (non déterministe)
+- Temps CPU total des processus enfants : 2.688732 s
+- Durée de l'exécution : 2.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0001_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0001_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0001_s02_014736.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 2046416 ; failures 0 ; temps de résolution 1.3 s (non déterministe)
+- Temps CPU total des processus enfants : 1.7586629999999999 s
+- Durée de l'exécution : 1.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0005_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0005_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0005_s00_014730.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 12** (non prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 9566585 ; failures 6035 ; temps de résolution 7.0 s (non déterministe)
+- Temps CPU total des processus enfants : 7.438752 s
+- Durée de l'exécution : 7.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0002_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0002_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0002_s00_014735.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 124** (non prouvé) ; 1 solutions intermédiaires
+- **Effort du solveur** : propagations 5947699 ; failures 26 ; temps de résolution 2.2 s (non déterministe)
+- Temps CPU total des processus enfants : 2.5775849999999996 s
+- Durée de l'exécution : 2.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0001_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0001_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0001_s01_014737.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 2046416 ; failures 0 ; temps de résolution 1.3 s (non déterministe)
+- Temps CPU total des processus enfants : 1.700126 s
+- Durée de l'exécution : 1.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench4_monothread_dt0001_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0001_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0001_s00_014738.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : None** (aucune solution) ; 0 solutions intermédiaires
+- **Effort du solveur** : propagations 2046416 ; failures 0 ; temps de résolution 1.2 s (non déterministe)
+- Temps CPU total des processus enfants : 1.7444770000000003 s
+- Durée de l'exécution : 1.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:29 — bench3_croisement_temporel_s09
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 9.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s09.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s09_012908.json`
+- Instance : bench_3 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 57 générations, 5 restart(s)
+- **Effort cumulé du solveur** : 1129 appels ; failures 504428 ; propagations 620208239 ; nodes non rapporté ; temps déterministe 401.24 ; temps de résolution 579.3 s (non déterministe)
+- Durée de l'exécution : 1118.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:45 — bench4_monothread_dt0100_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_4, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench4_monothread_dt0100_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_monothread_dt0100_s00_014516.json`
+- Témoin CP-SAT seul : instance bench_4 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 10** (non prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 46899722 ; failures 67280 ; temps de résolution 182.2 s (non déterministe)
+- Temps CPU total des processus enfants : 181.276214 s
+- Durée de l'exécution : 182.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:29 — bench2_croisement_temporel_s07
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 7.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s07.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s07_012959.json`
+- Instance : bench_2 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 74 générations, 6 restart(s)
+- **Effort cumulé du solveur** : 1452 appels ; failures 6075791 ; propagations 867938213 ; nodes non rapporté ; temps déterministe 401.927 ; temps de résolution 568.6 s (non déterministe)
+- Durée de l'exécution : 1104.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:32 — bench3_croisement_temporel_s13
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 13.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s13.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s13_013252.json`
+- Instance : bench_3 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 38 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 736 appels ; failures 542068 ; propagations 618216993 ; nodes non rapporté ; temps déterministe 406.255 ; temps de résolution 578.0 s (non déterministe)
+- Durée de l'exécution : 933.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:32 — bench3_croisement_temporel_s11
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 11.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s11.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s11_013205.json`
+- Instance : bench_3 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 48 générations, 4 restart(s)
+- **Effort cumulé du solveur** : 950 appels ; failures 506094 ; propagations 615180509 ; nodes non rapporté ; temps déterministe 402.844 ; temps de résolution 579.0 s (non déterministe)
+- Durée de l'exécution : 1035.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:18 — bench5_monothread_dt1000_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 1000 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt1000_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt1000_s00_011857.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 1000.0
+- **Meilleur coût : 268** (non prouvé) ; 68 solutions intermédiaires
+- **Effort du solveur** : propagations 569706632 ; failures 462782 ; temps de résolution 1919.7 s (non déterministe)
+- Temps CPU total des processus enfants : 1911.9494240000001 s
+- Durée de l'exécution : 1920.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:18 — bench5_monothread_dt1000_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 1000 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt1000_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt1000_s02_011857.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 1000.0
+- **Meilleur coût : 269** (non prouvé) ; 57 solutions intermédiaires
+- **Effort du solveur** : propagations 590948174 ; failures 497189 ; temps de résolution 1939.1 s (non déterministe)
+- Temps CPU total des processus enfants : 1931.528042 s
+- Durée de l'exécution : 1939.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:33 — bench2_croisement_temporel_s09
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 9.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s09.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s09_013309.json`
+- Instance : bench_2 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 78 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1541 appels ; failures 5841118 ; propagations 839276454 ; nodes non rapporté ; temps déterministe 401.462 ; temps de résolution 565.7 s (non déterministe)
+- Durée de l'exécution : 1134.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:18 — bench5_monothread_dt1000_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_5, palier de 1000 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench5_monothread_dt1000_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench5_monothread_dt1000_s01_011856.json`
+- Témoin CP-SAT seul : instance bench_5 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 1000.0
+- **Meilleur coût : 269** (non prouvé) ; 59 solutions intermédiaires
+- **Effort du solveur** : propagations 657948899 ; failures 618267 ; temps de résolution 2025.6 s (non déterministe)
+- Temps CPU total des processus enfants : 2017.685912 s
+- Durée de l'exécution : 2026.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench3_monothread_dt0200_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0200_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0200_s02_014741.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 76698158 ; failures 106760 ; temps de résolution 315.9 s (non déterministe)
+- Temps CPU total des processus enfants : 315.15779 s
+- Durée de l'exécution : 316.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:34 — bench2_croisement_temporel_s10
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 10.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s10.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s10_013418.json`
+- Instance : bench_2 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 82 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1613 appels ; failures 5794878 ; propagations 877912446 ; nodes non rapporté ; temps déterministe 402.594 ; temps de résolution 559.2 s (non déterministe)
+- Durée de l'exécution : 1152.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:48 — bench3_monothread_dt0200_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0200_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0200_s01_014819.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 17** (non prouvé) ; 14 solutions intermédiaires
+- **Effort du solveur** : propagations 76450498 ; failures 106402 ; temps de résolution 311.9 s (non déterministe)
+- Temps CPU total des processus enfants : 311.116695 s
+- Durée de l'exécution : 312.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:51 — bench3_monothread_dt0100_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0100_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0100_s02_015117.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 44342411 ; failures 58854 ; temps de résolution 156.0 s (non déterministe)
+- Temps CPU total des processus enfants : 155.78809900000002 s
+- Durée de l'exécution : 156.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:53 — bench3_monothread_dt0050_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0050_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0050_s02_015332.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 27148762 ; failures 33408 ; temps de résolution 76.5 s (non déterministe)
+- Temps CPU total des processus enfants : 76.602313 s
+- Durée de l'exécution : 76.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:53 — bench3_monothread_dt0050_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0050_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0050_s01_015354.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 17** (non prouvé) ; 14 solutions intermédiaires
+- **Effort du solveur** : propagations 27148762 ; failures 33408 ; temps de résolution 81.3 s (non déterministe)
+- Temps CPU total des processus enfants : 81.370273 s
+- Durée de l'exécution : 81.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:32 — bench2_croisement_temporel_s08
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 8.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s08.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s08_013251.json`
+- Instance : bench_2 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 109 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2133 appels ; failures 5497116 ; propagations 802171264 ; nodes non rapporté ; temps déterministe 400.694 ; temps de résolution 565.7 s (non déterministe)
+- Durée de l'exécution : 1346.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:52 — bench3_monothread_dt0100_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0100_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0100_s01_015243.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 17** (non prouvé) ; 14 solutions intermédiaires
+- **Effort du solveur** : propagations 44342409 ; failures 58854 ; temps de résolution 161.8 s (non déterministe)
+- Temps CPU total des processus enfants : 161.552238 s
+- Durée de l'exécution : 162.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:52 — bench3_monothread_dt0100_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0100_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0100_s00_015258.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 47485878 ; failures 63404 ; temps de résolution 156.6 s (non déterministe)
+- Temps CPU total des processus enfants : 156.22458600000002 s
+- Durée de l'exécution : 157.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:34 — bench2_croisement_temporel_s11
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 11.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s11.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s11_013436.json`
+- Instance : bench_2 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 97 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 1900 appels ; failures 5745777 ; propagations 823178346 ; nodes non rapporté ; temps déterministe 401.039 ; temps de résolution 566.0 s (non déterministe)
+- Durée de l'exécution : 1264.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench3_monothread_dt0020_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0020_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0020_s02_015516.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 16322108 ; failures 17049 ; temps de résolution 31.3 s (non déterministe)
+- Temps CPU total des processus enfants : 31.54989 s
+- Durée de l'exécution : 31.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:36 — bench2_croisement_temporel_s12
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 12.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s12.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s12_013605.json`
+- Instance : bench_2 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 87 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1703 appels ; failures 6004242 ; propagations 875465237 ; nodes non rapporté ; temps déterministe 402.25 ; temps de résolution 570.3 s (non déterministe)
+- Durée de l'exécution : 1193.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench3_monothread_dt0020_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0020_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0020_s01_015526.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 17** (non prouvé) ; 14 solutions intermédiaires
+- **Effort du solveur** : propagations 15651783 ; failures 16300 ; temps de résolution 31.7 s (non déterministe)
+- Temps CPU total des processus enfants : 32.003499 s
+- Durée de l'exécution : 32.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench3_monothread_dt0010_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0010_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0010_s02_015549.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 11113745 ; failures 9638 ; temps de résolution 16.7 s (non déterministe)
+- Temps CPU total des processus enfants : 17.060323999999998 s
+- Durée de l'exécution : 17.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:50 — bench3_monothread_dt0200_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0200_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0200_s00_015058.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 76450502 ; failures 106402 ; temps de résolution 308.1 s (non déterministe)
+- Temps CPU total des processus enfants : 307.18307999999996 s
+- Durée de l'exécution : 308.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench3_monothread_dt0020_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0020_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0020_s00_015535.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 18059816 ; failures 18682 ; temps de résolution 31.0 s (non déterministe)
+- Temps CPU total des processus enfants : 31.195123 s
+- Durée de l'exécution : 31.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:54 — bench3_monothread_dt0050_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0050_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0050_s00_015450.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 27148762 ; failures 33408 ; temps de résolution 76.8 s (non déterministe)
+- Temps CPU total des processus enfants : 76.734717 s
+- Durée de l'exécution : 77.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench3_monothread_dt0010_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0010_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0010_s01_015559.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 17** (non prouvé) ; 14 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 15.0 s (non déterministe)
+- Temps CPU total des processus enfants : 15.195542 s
+- Durée de l'exécution : 15.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0005_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0005_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0005_s02_015607.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 20** (non prouvé) ; 15 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 7.4 s (non déterministe)
+- Temps CPU total des processus enfants : 7.6858249999999995 s
+- Durée de l'exécution : 7.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0005_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0005_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0005_s01_015607.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 20** (non prouvé) ; 12 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 8.2 s (non déterministe)
+- Temps CPU total des processus enfants : 8.527366 s
+- Durée de l'exécution : 8.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0005_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0005_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0005_s00_015608.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 7.7 s (non déterministe)
+- Temps CPU total des processus enfants : 8.063501 s
+- Durée de l'exécution : 8.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0002_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0002_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0002_s02_015615.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 29** (non prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 1.9 s (non déterministe)
+- Temps CPU total des processus enfants : 2.2107319999999997 s
+- Durée de l'exécution : 2.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0002_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0002_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0002_s01_015615.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 29** (non prouvé) ; 6 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 2.0 s (non déterministe)
+- Temps CPU total des processus enfants : 2.344356 s
+- Durée de l'exécution : 2.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0001_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0001_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0001_s02_015617.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 68** (non prouvé) ; 7 solutions intermédiaires
+- **Effort du solveur** : propagations 2383634 ; failures 64 ; temps de résolution 1.2 s (non déterministe)
+- Temps CPU total des processus enfants : 1.5408750000000002 s
+- Durée de l'exécution : 1.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0002_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0002_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0002_s00_015616.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 29** (non prouvé) ; 11 solutions intermédiaires
+- **Effort du solveur** : propagations 9357636 ; failures 6924 ; temps de résolution 2.1 s (non déterministe)
+- Temps CPU total des processus enfants : 2.399958 s
+- Durée de l'exécution : 2.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0001_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0001_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0001_s01_015618.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 68** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 2415999 ; failures 64 ; temps de résolution 1.2 s (non déterministe)
+- Temps CPU total des processus enfants : 1.462758 s
+- Durée de l'exécution : 1.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0001_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0001_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0001_s00_015618.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 68** (non prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 2061186 ; failures 64 ; temps de résolution 1.2 s (non déterministe)
+- Temps CPU total des processus enfants : 1.542965 s
+- Durée de l'exécution : 1.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench3_monothread_dt0010_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0010_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0010_s00_015607.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 17** (non prouvé) ; 20 solutions intermédiaires
+- **Effort du solveur** : propagations 11150431 ; failures 9705 ; temps de résolution 14.5 s (non déterministe)
+- Temps CPU total des processus enfants : 14.541185 s
+- Durée de l'exécution : 14.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0400_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0400_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0400_s01_015620.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.2 s (non déterministe)
+- Temps CPU total des processus enfants : 6.287196 s
+- Durée de l'exécution : 6.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0200_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0200_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0200_s01_015622.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.2 s (non déterministe)
+- Temps CPU total des processus enfants : 6.3865739999999995 s
+- Durée de l'exécution : 6.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0400_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0400_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0400_s02_015619.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 13.6 s (non déterministe)
+- Temps CPU total des processus enfants : 13.552788 s
+- Durée de l'exécution : 13.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0400_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0400_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0400_s00_015620.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 12.9 s (non déterministe)
+- Temps CPU total des processus enfants : 12.975904000000002 s
+- Durée de l'exécution : 13.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0200_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0200_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0200_s02_015620.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 13.9 s (non déterministe)
+- Temps CPU total des processus enfants : 13.846511999999999 s
+- Durée de l'exécution : 14.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0100_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0100_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0100_s01_015633.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.1 s (non déterministe)
+- Temps CPU total des processus enfants : 6.224339 s
+- Durée de l'exécution : 6.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0200_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0200_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0200_s00_015627.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 13.6 s (non déterministe)
+- Temps CPU total des processus enfants : 13.597031000000001 s
+- Durée de l'exécution : 13.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0100_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0100_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0100_s02_015629.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 14.1 s (non déterministe)
+- Temps CPU total des processus enfants : 14.190900000000001 s
+- Durée de l'exécution : 14.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0050_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0050_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0050_s01_015640.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.1 s (non déterministe)
+- Temps CPU total des processus enfants : 6.270157 s
+- Durée de l'exécution : 6.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0100_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0100_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0100_s00_015634.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 13.6 s (non déterministe)
+- Temps CPU total des processus enfants : 13.624467 s
+- Durée de l'exécution : 13.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0050_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0050_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0050_s02_015635.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 14.2 s (non déterministe)
+- Temps CPU total des processus enfants : 14.094725 s
+- Durée de l'exécution : 14.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0020_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0020_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0020_s01_015647.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.4 s (non déterministe)
+- Temps CPU total des processus enfants : 6.512448999999999 s
+- Durée de l'exécution : 6.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0050_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0050_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0050_s00_015641.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 13.8 s (non déterministe)
+- Temps CPU total des processus enfants : 13.727765 s
+- Durée de l'exécution : 14.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0020_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0020_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0020_s02_015644.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 14.6 s (non déterministe)
+- Temps CPU total des processus enfants : 14.584293999999998 s
+- Durée de l'exécution : 14.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0010_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0010_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0010_s01_015654.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.5 s (non déterministe)
+- Temps CPU total des processus enfants : 6.5151390000000005 s
+- Durée de l'exécution : 6.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0020_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0020_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0020_s00_015648.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 14.0 s (non déterministe)
+- Temps CPU total des processus enfants : 13.730901000000001 s
+- Durée de l'exécution : 14.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0010_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0010_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0010_s02_015650.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6318448 ; failures 38141 ; temps de résolution 12.6 s (non déterministe)
+- Temps CPU total des processus enfants : 12.570741 s
+- Durée de l'exécution : 12.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0005_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0005_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0005_s02_015700.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4315202 ; failures 21604 ; temps de résolution 6.3 s (non déterministe)
+- Temps CPU total des processus enfants : 6.3481440000000005 s
+- Durée de l'exécution : 6.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0002_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0002_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0002_s02_015704.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4315202 ; failures 21604 ; temps de résolution 3.2 s (non déterministe)
+- Temps CPU total des processus enfants : 3.37465 s
+- Durée de l'exécution : 3.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0005_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0005_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0005_s01_015702.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 38** (optimum prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 6.4 s (non déterministe)
+- Temps CPU total des processus enfants : 6.408162 s
+- Durée de l'exécution : 6.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:56 — bench2_monothread_dt0010_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0010_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0010_s00_015656.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 6766179 ; failures 40825 ; temps de résolution 13.0 s (non déterministe)
+- Temps CPU total des processus enfants : 12.857143 s
+- Durée de l'exécution : 13.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0001_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0001_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0001_s02_015709.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4270943 ; failures 21145 ; temps de résolution 0.7 s (non déterministe)
+- Temps CPU total des processus enfants : 0.932425 s
+- Durée de l'exécution : 1.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0005_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0005_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0005_s00_015703.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4709725 ; failures 23831 ; temps de résolution 6.8 s (non déterministe)
+- Temps CPU total des processus enfants : 6.685034 s
+- Durée de l'exécution : 7.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0001_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0001_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0001_s01_015710.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4755359 ; failures 24262 ; temps de résolution 0.8 s (non déterministe)
+- Temps CPU total des processus enfants : 0.958788 s
+- Durée de l'exécution : 1.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0002_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0002_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0002_s01_015707.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4800067 ; failures 24758 ; temps de résolution 3.4 s (non déterministe)
+- Temps CPU total des processus enfants : 3.469363 s
+- Durée de l'exécution : 3.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0400_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0400_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0400_s02_015711.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.25906799999999996 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0002_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0002_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0002_s00_015708.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4709725 ; failures 23831 ; temps de résolution 3.5 s (non déterministe)
+- Temps CPU total des processus enfants : 3.491693 s
+- Durée de l'exécution : 3.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0400_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0400_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0400_s01_015711.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.257725 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_monothread_dt0001_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0001_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0001_s00_015711.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 4647944 ; failures 23182 ; temps de résolution 0.8 s (non déterministe)
+- Temps CPU total des processus enfants : 0.9586640000000001 s
+- Durée de l'exécution : 1.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0400_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0400_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0400_s00_015712.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.26086699999999996 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0200_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0200_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0200_s02_015712.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.26403899999999997 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0200_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0200_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0200_s00_015712.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.259239 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0200_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 200 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0200_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0200_s01_015712.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 200.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.266978 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0100_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0100_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0100_s02_015713.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.270874 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0100_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0100_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0100_s01_015713.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.268613 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0100_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 100 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0100_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0100_s00_015713.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 100.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.278806 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0050_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0050_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0050_s02_015713.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.257613 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0050_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0050_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0050_s01_015714.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.28137999999999996 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0050_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 50 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0050_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0050_s00_015714.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 50.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.269862 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0020_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0020_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0020_s02_015714.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.27400399999999997 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0020_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0020_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0020_s01_015714.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.26464999999999994 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0010_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0010_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0010_s02_015715.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.263836 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0020_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 20 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0020_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0020_s00_015715.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 20.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.264407 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0010_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0010_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0010_s01_015715.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.264963 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0010_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 10 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0010_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0010_s00_015715.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 10.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.281742 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0005_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0005_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0005_s02_015715.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.281344 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0005_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0005_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0005_s01_015716.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.26658899999999996 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0005_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 5 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0005_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0005_s00_015716.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 5.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.258144 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0002_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0002_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0002_s01_015716.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.262266 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0002_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0002_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0002_s02_015716.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.303266 s
+- Durée de l'exécution : 0.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0002_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 2 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0002_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0002_s00_015716.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 2.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.25456 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0001_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0001_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0001_s02_015717.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.27594699999999994 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0001_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0001_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0001_s01_015717.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.271619 s
+- Durée de l'exécution : 0.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench1_monothread_dt0001_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier de 1 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0001_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0001_s00_015717.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 1.0
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.24531299999999998 s
+- Durée de l'exécution : 0.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:36 — bench2_croisement_temporel_s13
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 13.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s13.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s13_013613.json`
+- Instance : bench_2 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 97 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 1900 appels ; failures 5701289 ; propagations 799321837 ; nodes non rapporté ; temps déterministe 400.239 ; temps de résolution 573.9 s (non déterministe)
+- Durée de l'exécution : 1270.6 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench3_monothread_dt0400_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0400_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0400_s02_014738.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 16** (non prouvé) ; 19 solutions intermédiaires
+- **Effort du solveur** : propagations 128698125 ; failures 192476 ; temps de résolution 598.5 s (non déterministe)
+- Temps CPU total des processus enfants : 593.7643770000001 s
+- Durée de l'exécution : 598.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench3_monothread_dt0400_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0400_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0400_s00_014739.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 16** (non prouvé) ; 21 solutions intermédiaires
+- **Effort du solveur** : propagations 128698133 ; failures 192476 ; temps de résolution 600.0 s (non déterministe)
+- Temps CPU total des processus enfants : 595.3823239999999 s
+- Durée de l'exécution : 600.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench3_monothread_dt0400_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, palier de 400 unités de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench3_monothread_dt0400_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench3_monothread_dt0400_s01_014738.json`
+- Témoin CP-SAT seul : instance bench_3 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 400.0
+- **Meilleur coût : 16** (non prouvé) ; 15 solutions intermédiaires
+- **Effort du solveur** : propagations 128698129 ; failures 192476 ; temps de résolution 611.5 s (non déterministe)
+- Temps CPU total des processus enfants : 606.524565 s
+- Durée de l'exécution : 611.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:43 — bench3_croisement_temporel_s14
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 14.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s14.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s14_014354.json`
+- Instance : bench_3 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 29 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 574 appels ; failures 556215 ; propagations 625918349 ; nodes non rapporté ; temps déterministe 400.352 ; temps de résolution 569.0 s (non déterministe)
+- Durée de l'exécution : 841.4 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:44 — bench3_croisement_temporel_s15
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 15.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s15.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s15_014422.json`
+- Instance : bench_3 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 47 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 915 appels ; failures 539600 ; propagations 636881421 ; nodes non rapporté ; temps déterministe 402.433 ; temps de résolution 542.5 s (non déterministe)
+- Durée de l'exécution : 955.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:46 — bench3_croisement_temporel_s17
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 17.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s17.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s17_014634.json`
+- Instance : bench_3 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 17** (faisable) ; 32 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 628 appels ; failures 563072 ; propagations 636230174 ; nodes non rapporté ; temps déterministe 409.226 ; temps de résolution 540.1 s (non déterministe)
+- Durée de l'exécution : 825.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:46 — bench3_croisement_temporel_s16
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 16.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s16.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s16_014619.json`
+- Instance : bench_3 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 44 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 861 appels ; failures 530519 ; propagations 614815457 ; nodes non rapporté ; temps déterministe 401.461 ; temps de résolution 526.3 s (non déterministe)
+- Durée de l'exécution : 907.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:47 — bench3_croisement_temporel_s18
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 18.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s18.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s18_014747.json`
+- Instance : bench_3 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 34 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 664 appels ; failures 539282 ; propagations 617574201 ; nodes non rapporté ; temps déterministe 405.463 ; temps de résolution 542.1 s (non déterministe)
+- Durée de l'exécution : 831.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:48 — bench3_croisement_temporel_s19
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 19.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s19.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s19_014825.json`
+- Instance : bench_3 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 36 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 700 appels ; failures 523028 ; propagations 597367769 ; nodes non rapporté ; temps déterministe 405.135 ; temps de résolution 515.6 s (non déterministe)
+- Durée de l'exécution : 815.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:49 — bench3_croisement_temporel_s20
+
+10i, bench_3, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 20.
+
+- Configuration : `experiments/config/bench3_croisement_temporel/bench3_croisement_temporel_s20.json`
+- Résultats : `experiments/results/2026-12-04/bench3_croisement_temporel_s20_014920.json`
+- Instance : bench_3 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 16** (faisable) ; 43 générations, 3 restart(s)
+- **Effort cumulé du solveur** : 843 appels ; failures 508427 ; propagations 588653166 ; nodes non rapporté ; temps déterministe 408.843 ; temps de résolution 503.6 s (non déterministe)
+- Durée de l'exécution : 846.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:48 — bench2_croisement_temporel_s14
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 14.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s14.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s14_014824.json`
+- Instance : bench_2 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 84 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1649 appels ; failures 5981828 ; propagations 877882235 ; nodes non rapporté ; temps déterministe 401.358 ; temps de résolution 488.8 s (non déterministe)
+- Durée de l'exécution : 1009.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:53 — bench2_croisement_temporel_s16
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 16.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s16.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s16_015330.json`
+- Instance : bench_2 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 84 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1649 appels ; failures 5877432 ; propagations 866019161 ; nodes non rapporté ; temps déterministe 404.641 ; temps de résolution 457.2 s (non déterministe)
+- Durée de l'exécution : 932.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:52 — bench2_croisement_temporel_s15
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 15.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s15.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s15_015203.json`
+- Instance : bench_2 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 111 générations, 10 restart(s)
+- **Effort cumulé du solveur** : 2186 appels ; failures 5667999 ; propagations 828696063 ; nodes non rapporté ; temps déterministe 400.724 ; temps de résolution 464.3 s (non déterministe)
+- Durée de l'exécution : 1094.7 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench2_croisement_temporel_s17
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 17.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s17.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s17_015518.json`
+- Instance : bench_2 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 95 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 1864 appels ; failures 5894611 ; propagations 859133134 ; nodes non rapporté ; temps déterministe 403.48 ; temps de résolution 434.1 s (non déterministe)
+- Durée de l'exécution : 955.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench2_croisement_temporel_s18
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 18.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s18.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s18_015540.json`
+- Instance : bench_2 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 93 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 1828 appels ; failures 5528763 ; propagations 806426639 ; nodes non rapporté ; temps déterministe 400.972 ; temps de résolution 432.4 s (non déterministe)
+- Durée de l'exécution : 943.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:57 — bench2_croisement_temporel_s20
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 20.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s20.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s20_015723.json`
+- Instance : bench_2 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 81 générations, 7 restart(s)
+- **Effort cumulé du solveur** : 1595 appels ; failures 5881143 ; propagations 870947737 ; nodes non rapporté ; temps déterministe 404.356 ; temps de résolution 410.2 s (non déterministe)
+- Durée de l'exécution : 840.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:55 — bench2_croisement_temporel_s19
+
+10i, bench_2, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 19.
+
+- Configuration : `experiments/config/bench2_croisement_temporel/bench2_croisement_temporel_s19.json`
+- Résultats : `experiments/results/2026-12-04/bench2_croisement_temporel_s19_015558.json`
+- Instance : bench_2 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 38** (faisable) ; 92 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 1810 appels ; failures 5972970 ; propagations 859651734 ; nodes non rapporté ; temps déterministe 404.349 ; temps de résolution 432.5 s (non déterministe)
+- Durée de l'exécution : 927.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s06
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 6.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s06_011540.json`
+- Instance : bench_1 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 30553 ; propagations 37167210 ; nodes non rapporté ; temps déterministe 180.192 ; temps de résolution 303.2 s (non déterministe)
+- Durée de l'exécution : 3848.2 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s02
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 2.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s02_011540.json`
+- Instance : bench_1 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 30244 ; propagations 37791906 ; nodes non rapporté ; temps déterministe 181.781 ; temps de résolution 309.6 s (non déterministe)
+- Durée de l'exécution : 3850.4 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s00
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 0.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s00_011540.json`
+- Instance : bench_1 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 32021 ; propagations 38590518 ; nodes non rapporté ; temps déterministe 183.9 ; temps de résolution 310.3 s (non déterministe)
+- Durée de l'exécution : 3851.1 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s04
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 4.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s04_011540.json`
+- Instance : bench_1 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31364 ; propagations 37343089 ; nodes non rapporté ; temps déterministe 181.671 ; temps de résolution 307.0 s (non déterministe)
+- Durée de l'exécution : 3852.1 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s03
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 3.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s03_011540.json`
+- Instance : bench_1 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31490 ; propagations 37925122 ; nodes non rapporté ; temps déterministe 182.712 ; temps de résolution 307.1 s (non déterministe)
+- Durée de l'exécution : 3854.5 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s05
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 5.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s05_011540.json`
+- Instance : bench_1 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31870 ; propagations 38393525 ; nodes non rapporté ; temps déterministe 184.765 ; temps de résolution 311.4 s (non déterministe)
+- Durée de l'exécution : 3858.4 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 01:15 — bench1_croisement_temporel_s01
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 1.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s01_011540.json`
+- Instance : bench_1 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31665 ; propagations 39034319 ; nodes non rapporté ; temps déterministe 191.315 ; temps de résolution 318.2 s (non déterministe)
+- Durée de l'exécution : 3861.4 s ; commit `7b193d292f7eb9994ffacba768cccf335f08ca1b`
+
+## 2026-12-04 02:19 — bench1_croisement_temporel_s08
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 8.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s08.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s08_021951.json`
+- Instance : bench_1 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 32555 ; propagations 39025559 ; nodes non rapporté ; temps déterministe 177.128 ; temps de résolution 218.3 s (non déterministe)
+- Durée de l'exécution : 2845.8 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 02:19 — bench1_croisement_temporel_s09
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 9.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s09.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s09_021951.json`
+- Instance : bench_1 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31382 ; propagations 37547442 ; nodes non rapporté ; temps déterministe 180.846 ; temps de résolution 218.6 s (non déterministe)
+- Durée de l'exécution : 2846.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 02:19 — bench1_croisement_temporel_s07
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 7.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s07.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s07_021948.json`
+- Instance : bench_1 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 32950 ; propagations 39342972 ; nodes non rapporté ; temps déterministe 189.032 ; temps de résolution 224.4 s (non déterministe)
+- Durée de l'exécution : 2851.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 02:19 — bench1_croisement_temporel_s10
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 10.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s10.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s10_021952.json`
+- Instance : bench_1 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31472 ; propagations 37748370 ; nodes non rapporté ; temps déterministe 185.222 ; temps de résolution 221.5 s (non déterministe)
+- Durée de l'exécution : 2848.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 02:19 — bench1_croisement_temporel_s11
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 11.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s11.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s11_021955.json`
+- Instance : bench_1 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31128 ; propagations 37441846 ; nodes non rapporté ; temps déterministe 190.311 ; temps de résolution 225.5 s (non déterministe)
+- Durée de l'exécution : 2852.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 02:19 — bench1_croisement_temporel_s12
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 12.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s12.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s12_021959.json`
+- Instance : bench_1 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 32978 ; propagations 39171731 ; nodes non rapporté ; temps déterministe 186.306 ; temps de résolution 223.2 s (non déterministe)
+- Durée de l'exécution : 2850.1 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 02:20 — bench1_croisement_temporel_s13
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 13.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s13.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s13_022002.json`
+- Instance : bench_1 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31198 ; propagations 37590299 ; nodes non rapporté ; temps déterministe 183.975 ; temps de résolution 220.4 s (non déterministe)
+- Durée de l'exécution : 2847.2 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s15
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 15.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s15.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s15_030717.json`
+- Instance : bench_1 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 29838 ; propagations 37181730 ; nodes non rapporté ; temps déterministe 176.733 ; temps de résolution 215.1 s (non déterministe)
+- Durée de l'exécution : 2836.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s16
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 16.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s16.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s16_030720.json`
+- Instance : bench_1 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 29603 ; propagations 35218706 ; nodes non rapporté ; temps déterministe 176.137 ; temps de résolution 212.7 s (non déterministe)
+- Durée de l'exécution : 2834.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s14
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 14.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s14.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s14_030716.json`
+- Instance : bench_1 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 32457 ; propagations 37980675 ; nodes non rapporté ; temps déterministe 183.926 ; temps de résolution 220.5 s (non déterministe)
+- Durée de l'exécution : 2842.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s17
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 17.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s17.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s17_030721.json`
+- Instance : bench_1 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31989 ; propagations 38657501 ; nodes non rapporté ; temps déterministe 183.164 ; temps de résolution 221.6 s (non déterministe)
+- Durée de l'exécution : 2843.0 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s20
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 20.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s20.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s20_030729.json`
+- Instance : bench_1 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 30233 ; propagations 37532245 ; nodes non rapporté ; temps déterministe 178.833 ; temps de résolution 217.6 s (non déterministe)
+- Durée de l'exécution : 2838.5 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s18
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 18.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s18.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s18_030727.json`
+- Instance : bench_1 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 33129 ; propagations 38625558 ; nodes non rapporté ; temps déterministe 183.105 ; temps de résolution 220.7 s (non déterministe)
+- Durée de l'exécution : 2841.9 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 03:07 — bench1_croisement_temporel_s19
+
+10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliquée telle quelle : croisement temporal_cut à une coupe (parents alignés ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par défaut, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; même stratégie sur les cinq instances, pour la table des meilleurs résultats du rapport ; graine 19.
+
+- Configuration : `experiments/config/bench1_croisement_temporel/bench1_croisement_temporel_s19.json`
+- Résultats : `experiments/results/2026-12-04/bench1_croisement_temporel_s19_030729.json`
+- Instance : bench_1 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
+- **Effort cumulé du solveur** : 11736 appels ; failures 31451 ; propagations 37792630 ; nodes non rapporté ; temps déterministe 180.569 ; temps de résolution 219.3 s (non déterministe)
+- Durée de l'exécution : 2840.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
