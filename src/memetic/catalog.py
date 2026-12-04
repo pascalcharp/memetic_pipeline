@@ -238,14 +238,16 @@ def temporal_cut_crossover(
         context: BuildContext,
         cut_count: int = OperatorDefaults.CUT_COUNT,
         junction: str = JunctionModes.FREE,
+        align: bool = OperatorDefaults.TEMPORAL_ALIGN,
 ) -> TemporalCutCrossover:
     """``TemporalCutCrossover`` : une coupe (défaut), ou deux pour le croisement à deux points ; raccord libre
-    (défaut) ou propre (``junction = "clean"``).
+    (défaut) ou propre (``junction = "clean"``) ; employés appariés (défaut) ou non (``align = false``, témoin).
 
     Raises:
-        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2, ou si ``junction`` est inconnu.
+        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2, si ``junction`` est inconnu, ou si
+            ``align`` n'est pas un booléen.
     """
-    return TemporalCutCrossover(context.instance, cut_count=cut_count, junction=junction)
+    return TemporalCutCrossover(context.instance, cut_count=cut_count, junction=junction, align=align)
 
 
 def linear_interpolation_crossover(

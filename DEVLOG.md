@@ -1972,3 +1972,27 @@ Pas encore compilé : LaTeX n'est pas installé sur le Mac de Pascal.
 **Tests** (écrits par Claude) : 16 dans `tests/test_analyze_resultats_principaux.py`. Suite complète : 1 192 tests verts.
 
 **Données** : 225 résultats dans `experiments/results/2026-12-04/` (63 + 138 + 24), entrées dans l'EXPLOG. Les doublons du serveur sont mis de côté dans `~/pascal/sauvegarde_doublons_20261204/` (sommes de contrôle identiques).
+
+## 2026-12-04 — Étape 10i : croisement temporel sans appariement des employés (Pascal et Claude)
+
+**Demande de Pascal** : essayer une série avec un croisement temporel sans appariement des employés. On mesure ainsi ce que l'appariement hongrois apporte au meilleur croisement.
+
+**Implantation** : paramètre `align` de `TemporalCutCrossover` (`OperatorDefaults.TEMPORAL_ALIGN = True`, donc les séries passées ne changent pas), transmis par le catalogue. Avec `align = false`, le second parent n'est pas réordonné : l'employé `i` d'un enfant prend le début du quart de l'employé `i` d'un parent et la fin de celui de l'employé `i` de l'autre. Les coupes sont tirées de la même façon. Une valeur qui n'est pas un booléen (par exemple `"false"` dans un JSON) lève `InvalidOperatorParameterError`.
+
+**Mesure sur parents aléatoires** (500 paires, 1 000 enfants par instance)
+
+| Instance | Enfants faisables, avec / sans | Quarts cassés par enfant, avec / sans |
+|---|---|---|
+| bench_3 | 24 % / 12 % | 1,62 / 2,48 |
+| bench_4 | 20 % / 8 % | 1,92 / 3,21 |
+| bench_5 | 22 % / 9 % | 1,97 / 3,29 |
+
+Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais l'enfant hérite moins de ses parents. Selon la thèse du rapport (compromis entre la distance aux parents et la réparabilité), c'est un test direct : si le gain du croisement temporel ne venait que de la taille du sous-problème, ce témoin ferait au moins aussi bien.
+
+**Note** : l'appariement hongrois n'est pas idempotent. En cas d'égalité de coût, réapparier un parent déjà apparié peut encore permuter des employés. Un test qui le supposait a été retiré.
+
+**Essai au Mac** (bench_4, graine 0, 40 unités) : la configuration se charge et tourne (coût 16 en 2 générations).
+
+**Série** : `bench4_croisement_sans_appariement`, 21 graines, 400 unités, plafond 600 générations, réglages de `bench4_croisement_temporel` sauf `align`.
+
+**Tests** (écrits par Claude) : 8 dans `tests/test_temporal_crossover.py` (enfants coupés dans l'ordre des génomes, différents du croisement apparié, copies permutées non réassemblées, mêmes tirages, deux coupes, défaut, catalogue, valeur non booléenne). Suite complète : 1 200 tests verts.

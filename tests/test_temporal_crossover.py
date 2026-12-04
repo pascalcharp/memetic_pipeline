@@ -49,6 +49,8 @@ ACTIVITIES_TWO_CUTS: tuple[int, ...] = (1, 1, 2, 1)
 TWO_CUTS: int = 2
 INVALID_CUT_COUNTS: tuple[int, ...] = (0, 3)
 UNKNOWN_JUNCTION: str = "soudure"
+# Valeurs refusées pour align : un texte JSON mal écrit et un entier.
+INVALID_ALIGNS: tuple[object, ...] = ("false", 0)
 CUT_COUNTS: tuple[int, ...] = (1, 2)
 BENCHES: tuple[str, ...] = ("bench_3", "bench_4", "bench_5")
 # Une activité hors du domaine rend un quart structurellement infaisable, quel que soit son découpage.
@@ -403,3 +405,77 @@ class TestTemporalCrossoverContract(TemporalCrossoverFixture, unittest.TestCase)
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestUnalignedRecombination(TemporalCrossoverFixture, unittest.TestCase):
+    """Croisement temporel sans appariement des employés (``align = False``, témoin)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        cls.unaligned = TemporalCutCrossover(cls.instance, align=False)
+
+    def test_children_are_the_cuts_of_the_parents_in_their_own_order(self) -> None:
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            seed = rng.random()
+            children = self.unaligned.recombine((first, second), random.Random(seed))
+            cut = self.unaligned.draw_cut(random.Random(seed))
+            self.assertEqual(children, (self.unaligned.cut_genomes(first, second, cut),
+                                        self.unaligned.cut_genomes(second, first, cut)))
+
+    def test_children_differ_from_the_aligned_crossover(self) -> None:
+        # Sur des parents aléatoires, l'appariement réordonne presque toujours le second parent.
+        rng = random.Random(SEED)
+        differing = 0
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            seed = rng.random()
+            if (self.unaligned.recombine((first, second), random.Random(seed))
+                    != self.crossover.recombine((first, second), random.Random(seed))):
+                differing += 1
+        self.assertGreater(differing, PAIR_COUNT // 2)
+
+    def test_shuffled_copies_are_not_reassembled(self) -> None:
+        # Avec appariement, une copie permutée donne deux copies ; sans appariement, presque jamais.
+        rng = random.Random(SEED)
+        copies = 0
+        for _ in range(PAIR_COUNT):
+            genome = self.generator.random_genome(rng)
+            children = self.unaligned.recombine((genome, shuffled(genome, rng)), rng)
+            copies += sum(self.grid(child) == self.grid(genome) for child in children)
+        self.assertLess(copies, PAIR_COUNT)
+
+    def test_the_same_random_draws_as_the_aligned_crossover(self) -> None:
+        first, second = self.parents(random.Random(SEED))
+        unaligned_rng, aligned_rng = random.Random(SEED), random.Random(SEED)
+        self.unaligned.recombine((first, second), unaligned_rng)
+        self.crossover.recombine((first, second), aligned_rng)
+        self.assertEqual(unaligned_rng.random(), aligned_rng.random())
+
+    def test_two_cuts_without_alignment(self) -> None:
+        crossover = TemporalCutCrossover(self.instance, cut_count=TWO_CUTS, align=False)
+        rng = random.Random(SEED)
+        for _ in range(PAIR_COUNT):
+            first, second = self.parents(rng)
+            seed = rng.random()
+            children = crossover.recombine((first, second), random.Random(seed))
+            cuts = crossover.draw_cuts(random.Random(seed))
+            self.assertEqual(children, (crossover.cut_genomes(first, second, *cuts),
+                                        crossover.cut_genomes(second, first, *cuts)))
+
+    def test_default_is_aligned(self) -> None:
+        self.assertTrue(self.crossover.align)
+
+    def test_catalog_builds_the_unaligned_crossover(self) -> None:
+        context = BuildContext(instance=self.instance, encoding=self.encoding)
+        self.assertFalse(CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context, align=False).align)
+        self.assertTrue(CROSSOVER_FACTORIES[StrategyNames.TEMPORAL_CUT](context).align)
+
+    def test_a_non_boolean_align_is_rejected(self) -> None:
+        for value in INVALID_ALIGNS:
+            with self.subTest(align=value):
+                with self.assertRaises(InvalidOperatorParameterError) as context:
+                    TemporalCutCrossover(self.instance, align=value)
+                self.assertIn(repr(value), str(context.exception))
