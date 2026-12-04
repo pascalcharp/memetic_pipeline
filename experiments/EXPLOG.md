@@ -29589,3 +29589,507 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 10** (faisable) ; 33 générations, 2 restart(s)
 - **Effort cumulé du solveur** : 646 appels ; failures 532636 ; propagations 728370368 ; nodes non rapporté ; temps déterministe 405.878 ; temps de résolution 488.4 s (non déterministe)
 - Durée de l'exécution : 715.7 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s03
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 3.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s03_210324.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 540878 ; propagations 677364059 ; nodes non rapporté ; temps déterministe 400.677 ; temps de résolution 615.7 s (non déterministe)
+- Durée de l'exécution : 788.3 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s05
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 5.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s05_210325.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 552037 ; propagations 712527580 ; nodes non rapporté ; temps déterministe 404.866 ; temps de résolution 630.6 s (non déterministe)
+- Durée de l'exécution : 806.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s03
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 3.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s03_210325.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 360 appels ; failures 558212 ; propagations 706803956 ; nodes non rapporté ; temps déterministe 409.188 ; temps de résolution 627.7 s (non déterministe)
+- Durée de l'exécution : 808.2 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s06
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 6.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s06_210324.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 359 appels ; failures 523683 ; propagations 703361206 ; nodes non rapporté ; temps déterministe 409.118 ; temps de résolution 639.0 s (non déterministe)
+- Durée de l'exécution : 822.8 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s05
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 5.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s05_210324.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 359 appels ; failures 550621 ; propagations 716877319 ; nodes non rapporté ; temps déterministe 407.995 ; temps de résolution 645.5 s (non déterministe)
+- Durée de l'exécution : 824.8 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s00
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 0.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s00_210324.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 559791 ; propagations 724980379 ; nodes non rapporté ; temps déterministe 403.152 ; temps de résolution 629.9 s (non déterministe)
+- Durée de l'exécution : 827.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s02
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 2.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s02_210324.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 553061 ; propagations 719741604 ; nodes non rapporté ; temps déterministe 411.057 ; temps de résolution 639.5 s (non déterministe)
+- Durée de l'exécution : 827.4 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s04
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 4.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s04_210325.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 530841 ; propagations 692144312 ; nodes non rapporté ; temps déterministe 406.726 ; temps de résolution 633.6 s (non déterministe)
+- Durée de l'exécution : 831.4 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s07
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 7.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s07.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s07_210325.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 324 appels ; failures 535270 ; propagations 714343863 ; nodes non rapporté ; temps déterministe 412.262 ; temps de résolution 666.7 s (non déterministe)
+- Durée de l'exécution : 831.7 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s00
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 0.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s00_210325.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 558769 ; propagations 723943115 ; nodes non rapporté ; temps déterministe 405.449 ; temps de résolution 635.3 s (non déterministe)
+- Durée de l'exécution : 832.7 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s01
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 1.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s01_210324.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 561455 ; propagations 716783645 ; nodes non rapporté ; temps déterministe 411.834 ; temps de résolution 644.1 s (non déterministe)
+- Durée de l'exécution : 834.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s02
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 2.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s02_210325.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 572593 ; propagations 733820342 ; nodes non rapporté ; temps déterministe 414.901 ; temps de résolution 648.8 s (non déterministe)
+- Durée de l'exécution : 837.4 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s04
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 4.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s04_210324.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 531749 ; propagations 690943807 ; nodes non rapporté ; temps déterministe 407.224 ; temps de résolution 645.2 s (non déterministe)
+- Durée de l'exécution : 841.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s01
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 1.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s01_210325.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 561455 ; propagations 716783645 ; nodes non rapporté ; temps déterministe 411.834 ; temps de résolution 655.4 s (non déterministe)
+- Durée de l'exécution : 843.5 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s07
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 7.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s07.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s07_210324.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 541537 ; propagations 733862211 ; nodes non rapporté ; temps déterministe 414.954 ; temps de résolution 654.7 s (non déterministe)
+- Durée de l'exécution : 843.8 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s10
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 10.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s10.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s10_210324.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 413 appels ; failures 557995 ; propagations 722528549 ; nodes non rapporté ; temps déterministe 411.778 ; temps de résolution 648.2 s (non déterministe)
+- Durée de l'exécution : 854.1 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s08
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 8.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s08.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s08_210324.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 559386 ; propagations 738262142 ; nodes non rapporté ; temps déterministe 416.722 ; temps de résolution 665.2 s (non déterministe)
+- Durée de l'exécution : 855.1 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s08
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 8.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s08.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s08_210325.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 560362 ; propagations 741500104 ; nodes non rapporté ; temps déterministe 419.502 ; temps de résolution 663.6 s (non déterministe)
+- Durée de l'exécution : 863.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s10
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 10.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s10.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s10_210325.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 413 appels ; failures 566893 ; propagations 735060939 ; nodes non rapporté ; temps déterministe 418.509 ; temps de résolution 658.9 s (non déterministe)
+- Durée de l'exécution : 868.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s06
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 6.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s06_210325.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 22 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 431 appels ; failures 558375 ; propagations 726008613 ; nodes non rapporté ; temps déterministe 421.972 ; temps de résolution 667.6 s (non déterministe)
+- Durée de l'exécution : 884.3 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_s09
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 9.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s09.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s09_210324.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 27 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 521 appels ; failures 569203 ; propagations 773786918 ; nodes non rapporté ; temps déterministe 417.957 ; temps de résolution 650.3 s (non déterministe)
+- Durée de l'exécution : 912.6 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:03 — bench4_parents_distants_apparies_s09
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 9.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s09.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s09_210325.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 27 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 521 appels ; failures 587387 ; propagations 765105331 ; nodes non rapporté ; temps déterministe 424.386 ; temps de résolution 679.7 s (non déterministe)
+- Durée de l'exécution : 938.2 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:16 — bench4_parents_distants_s11
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 11.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s11.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s11_211633.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 324 appels ; failures 559654 ; propagations 715739647 ; nodes non rapporté ; temps déterministe 402.966 ; temps de résolution 604.3 s (non déterministe)
+- Durée de l'exécution : 762.7 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:16 — bench4_parents_distants_apparies_s11
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 11.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s11.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s11_211651.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 324 appels ; failures 559654 ; propagations 715739647 ; nodes non rapporté ; temps déterministe 402.966 ; temps de résolution 598.5 s (non déterministe)
+- Durée de l'exécution : 757.6 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s15
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 15.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s15.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s15_211717.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 341 appels ; failures 502749 ; propagations 708795275 ; nodes non rapporté ; temps déterministe 402.513 ; temps de résolution 591.7 s (non déterministe)
+- Durée de l'exécution : 755.6 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s15
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 15.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s15.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s15_211712.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 341 appels ; failures 502749 ; propagations 708795275 ; nodes non rapporté ; temps déterministe 402.513 ; temps de résolution 595.4 s (non déterministe)
+- Durée de l'exécution : 761.9 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s16
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 16.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s16.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s16_211722.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 16 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 323 appels ; failures 515330 ; propagations 672466143 ; nodes non rapporté ; temps déterministe 400.532 ; temps de résolution 598.5 s (non déterministe)
+- Durée de l'exécution : 752.6 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s16
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 16.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s16.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s16_211718.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 16 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 323 appels ; failures 515330 ; propagations 672466143 ; nodes non rapporté ; temps déterministe 400.532 ; temps de résolution 604.8 s (non déterministe)
+- Durée de l'exécution : 759.5 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s17
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 17.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s17.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s17_211728.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 341 appels ; failures 545714 ; propagations 712079185 ; nodes non rapporté ; temps déterministe 402.241 ; temps de résolution 598.6 s (non déterministe)
+- Durée de l'exécution : 758.0 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s19
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 19.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s19.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s19_211739.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 538172 ; propagations 718081287 ; nodes non rapporté ; temps déterministe 415.587 ; temps de résolution 596.7 s (non déterministe)
+- Durée de l'exécution : 756.9 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s13
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 13.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s13.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s13_211709.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 341 appels ; failures 578517 ; propagations 725970839 ; nodes non rapporté ; temps déterministe 424.085 ; temps de résolution 624.7 s (non déterministe)
+- Durée de l'exécution : 787.2 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s14
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 14.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s14.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s14_211712.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 359 appels ; failures 560834 ; propagations 752217977 ; nodes non rapporté ; temps déterministe 418.363 ; temps de résolution 615.0 s (non déterministe)
+- Durée de l'exécution : 785.3 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:16 — bench4_parents_distants_apparies_s12
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 12.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s12.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s12_211653.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 560893 ; propagations 729747595 ; nodes non rapporté ; temps déterministe 420.682 ; temps de résolution 615.3 s (non déterministe)
+- Durée de l'exécution : 805.9 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s13
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 13.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s13.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s13_211716.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 17 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 341 appels ; failures 578517 ; propagations 725970839 ; nodes non rapporté ; temps déterministe 424.085 ; temps de résolution 629.1 s (non déterministe)
+- Durée de l'exécution : 789.3 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s14
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 14.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s14.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s14_211716.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 359 appels ; failures 576687 ; propagations 767980160 ; nodes non rapporté ; temps déterministe 425.07 ; temps de résolution 621.6 s (non déterministe)
+- Durée de l'exécution : 793.6 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s19
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 19.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s19.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s19_211753.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 531812 ; propagations 712215754 ; nodes non rapporté ; temps déterministe 414.591 ; temps de résolution 599.9 s (non déterministe)
+- Durée de l'exécution : 759.7 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s12
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 12.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s12.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s12_211707.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 560893 ; propagations 729747595 ; nodes non rapporté ; temps déterministe 420.682 ; temps de résolution 619.0 s (non déterministe)
+- Durée de l'exécution : 806.9 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s18
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 18.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s18.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s18_211728.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 413 appels ; failures 536324 ; propagations 723530518 ; nodes non rapporté ; temps déterministe 408.412 ; temps de résolution 597.6 s (non déterministe)
+- Durée de l'exécution : 790.5 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s17
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 17.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s17.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s17_211726.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 359 appels ; failures 570533 ; propagations 739129279 ; nodes non rapporté ; temps déterministe 418.457 ; temps de résolution 626.7 s (non déterministe)
+- Durée de l'exécution : 793.6 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_apparies_s18
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 18.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s18.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s18_211748.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 527453 ; propagations 705969094 ; nodes non rapporté ; temps déterministe 402.172 ; temps de résolution 591.6 s (non déterministe)
+- Durée de l'exécution : 774.1 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:17 — bench4_parents_distants_s20
+
+10i, série allégée, interdiction de l'inceste : sélecteur de parents distant_pairs (min_distance = 0,10, align = false comme le croisement, au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement ; graine 20.
+
+- Configuration : `experiments/config/bench4_parents_distants/bench4_parents_distants_s20.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_s20_211740.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 23 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 449 appels ; failures 554067 ; propagations 715770649 ; nodes non rapporté ; temps déterministe 414.92 ; temps de résolution 594.3 s (non déterministe)
+- Durée de l'exécution : 800.5 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:18 — bench4_parents_distants_apparies_s20
+
+10i, série allégée, interdiction de l'inceste avec distance appariée : sélecteur de parents distant_pairs (min_distance = 0,10, align = true : distance après appariement des employés, alors que le croisement n'apparie pas ; au plus 10 tirages, repli sur le plus éloigné) ; sinon réglages de bench4_croisement_sans_appariement : temporal_cut sans appariement, NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_sans_appariement et à bench4_parents_distants ; graine 20.
+
+- Configuration : `experiments/config/bench4_parents_distants_apparies/bench4_parents_distants_apparies_s20.json`
+- Résultats : `experiments/results/2026-12-04/bench4_parents_distants_apparies_s20_211809.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": true}
+- **Coût obtenu : 10** (faisable) ; 26 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 520 appels ; failures 533001 ; propagations 701843734 ; nodes non rapporté ; temps déterministe 413.975 ; temps de résolution 575.7 s (non déterministe)
+- Durée de l'exécution : 809.1 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
