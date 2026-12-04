@@ -2029,3 +2029,17 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 - 200 unités : optimum 10 à la génération 9 ; distance moyenne des couples entre 0,59 et 0,75 à chaque génération ; 7 tirages refusés en tout, aucun repli. **Sans appariement, deux horaires sont presque toujours à plus de 0,5 l'un de l'autre** : un seuil de 0,10 n'écarte que les clones (le même individu tiré deux fois, ou deux copies).
 - Dans `bench4_croisement_sans_appariement` (distance **avec** appariement, `offspring_distances`), les enfants à moins de 0,05 de leur parent le plus proche (37 %) ont des parents à 0,18 en moyenne, contre 0,34 à 0,48 pour les autres classes. Ils sont aussi souvent gardés (49 %) que les autres.
 - **Décision de Pascal** : deux séries de 21 graines à 400 unités, seuil 0,10 : `bench4_parents_distants` (`align = false`, surtout anti-clones) et `bench4_parents_distants_apparies` (`align = true`). Configurations dans `experiments/config/`.
+
+## 2026-12-04 — Étape 10i : séries de l'interdiction de l'inceste (Pascal et Claude)
+
+**Séries** (serveur, commit `fb77787`, en parallèle, 11 processus chacune) : `bench4_parents_distants` (distance des parents sans appariement) et `bench4_parents_distants_apparies` (distance appariée). 21 graines, 400 unités, réglages de `bench4_croisement_sans_appariement` plus `distant_pairs` (`min_distance` 0,10).
+
+**Résultats** (rapport `experiments/analysis/bench4_parents_distants.md`)
+- **21 graines sur 21 à l'optimum** à 400 unités dans les deux séries, contre 19 pour la base (`bench4_croisement_sans_appariement`) et 16 avec appariement (`bench4_croisement_temporel`). Les deux graines gagnées (13 et 15) étaient bloquées à 12 ; aucune n'est perdue (p = 0,5).
+- Effort médian pour l'optimum : 129 unités contre 152. Sur les 19 graines communes, pas de différence (p = 0,94). Coût à 150 unités : médiane 10 contre 11 (p = 0,066).
+- Le sélecteur refuse peu : 0,19 tirage par couple (0,24 avec distance appariée), et presque aucun repli (0 % et 0,1 %). Les deux distances donnent presque les mêmes séries : 8 graines ont la même trajectoire.
+- Enfants : plus loin de leurs parents (0,158 contre 0,118), faisables avant la recherche locale à 7 % contre 27 %, aussi souvent réparés (80 %), plus souvent améliorés (93 % contre 76 %). 18 générations contre 23.
+
+**Interprétation** : le seuil de 0,10 n'écarte presque que les couples d'un individu avec lui-même. Le tournoi tire avec remise, et la population n'a pas de doublons. Ces couples donnaient deux copies exactes du parent. Une fois retirés, tous les enfants sont de vrais croisements. Ce gain va dans le même sens que l'abandon de l'appariement, sans être significatif à lui seul. À eux deux, ces changements font passer la configuration retenue de 16 à 21 graines sur 21 à l'optimum. Face au témoin CP-SAT monothread, l'effort reste bien plus élevé (environ 130 unités contre 10 au plus).
+
+**Données** : 42 résultats dans `experiments/results/2026-12-04/`, entrées dans l'EXPLOG.
