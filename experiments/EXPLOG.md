@@ -30093,3 +30093,87 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 10** (faisable) ; 26 générations, 2 restart(s)
 - **Effort cumulé du solveur** : 520 appels ; failures 533001 ; propagations 701843734 ; nodes non rapporté ; temps déterministe 413.975 ; temps de résolution 575.7 s (non déterministe)
 - Durée de l'exécution : 809.1 s ; commit `fb77787e4f18a06a868b7790c7658a86ce8191d3`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s02
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s02_215935.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 14** (faisable) ; 276 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 5326 appels ; failures 364835 ; propagations 621755168 ; nodes non rapporté ; temps déterministe 400.025 ; temps de résolution 426.3 s (non déterministe)
+- Durée de l'exécution : 2194.7 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s03
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s03_215935.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 18** (faisable) ; 278 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5379 appels ; failures 387752 ; propagations 644141585 ; nodes non rapporté ; temps déterministe 401.304 ; temps de résolution 433.6 s (non déterministe)
+- Durée de l'exécution : 2217.7 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s06
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s06_215935.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 17** (faisable) ; 278 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 5396 appels ; failures 354664 ; propagations 639472273 ; nodes non rapporté ; temps déterministe 400.013 ; temps de résolution 427.8 s (non déterministe)
+- Durée de l'exécution : 2218.0 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s04
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s04_215935.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 282 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5451 appels ; failures 382544 ; propagations 667775401 ; nodes non rapporté ; temps déterministe 401.347 ; temps de résolution 430.4 s (non déterministe)
+- Durée de l'exécution : 2236.2 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s00
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s00_215935.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 13** (faisable) ; 286 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 5523 appels ; failures 381816 ; propagations 651294742 ; nodes non rapporté ; temps déterministe 400.402 ; temps de résolution 427.0 s (non déterministe)
+- Durée de l'exécution : 2253.8 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s01
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s01_215935.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 16** (faisable) ; 293 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5683 appels ; failures 378390 ; propagations 645877536 ; nodes non rapporté ; temps déterministe 402.151 ; temps de résolution 432.5 s (non déterministe)
+- Durée de l'exécution : 2305.7 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-04 21:59 — bench4_croisement_lox_s05
+
+10i, série courte (7 graines) : croisement LOX transposé aux employés (linear_order, segment du premier parent en place, reste du second dans son ordre en sautant les quarts appariés au segment) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_aligne (aligned_uniform, équivalent à la loi du masque près) et bench4_croisement_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_lox/bench4_croisement_lox_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_lox_s05_215935.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `linear_order` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 297 générations, 23 restart(s)
+- **Effort cumulé du solveur** : 5755 appels ; failures 364421 ; propagations 649257260 ; nodes non rapporté ; temps déterministe 400.392 ; temps de résolution 433.7 s (non déterministe)
+- Durée de l'exécution : 2327.2 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`

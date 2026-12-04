@@ -2055,3 +2055,16 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 **Série** : `bench4_croisement_lox`, 7 graines (0 à 6), 400 unités, réglages de `bench4_croisement_temporel` sauf le croisement.
 
 **Tests** (écrits par Claude) : 17 dans `tests/test_linear_order_crossover.py`. Ils couvrent la règle de remplissage sur des gènes symboliques, le tirage du segment, la règle sur parents aléatoires, le même multiensemble de quarts que le croisement uniforme apparié de même masque, les enfants « entre » leurs parents, les copies permutées, le contrat et le catalogue. `test_catalog` est mis à jour. Suite complète : 1 253 tests verts.
+
+## 2026-12-04 — Étape 10i : série courte du croisement LOX (Pascal et Claude)
+
+**Série** : `bench4_croisement_lox` (serveur, commit `25904e3`, 7 graines, 400 unités), réglages de `bench4_croisement_temporel` sauf le croisement.
+
+**Résultats** (rapport `experiments/analysis/bench4_croisement_lox.md`, graines 0 à 6)
+- Médiane 14 à 400 unités, une graine sur 7 à l'optimum. Les autres séries, sur les mêmes graines : `aligned_uniform` 15 (0 graine sur 7), sans croisement 12 (1 sur 7), `uniform_gene` 14 (1 sur 7), croisement temporel 10 (5 sur 7).
+- Graine par graine, contre `aligned_uniform` : mieux sur 4 graines, moins bien sur 3 (p = 0,48). Contre la série sans croisement : mieux sur 2, moins bien sur 5 (p = 0,48).
+- Ses enfants ressemblent à ceux d'`aligned_uniform` : 20 % faisables avant la recherche locale, 37 % après, 39 % gardés.
+
+**Interprétation** : prédiction confirmée. LOX sur les employés est un croisement uniforme apparié à masque contigu, et il en a les résultats. Il s'ajoute aux contre-exemples de la thèse : un croisement qui mélange des quarts entiers disperse les défauts de couverture, et ne donne pas à la recherche locale le sous-problème localisé du croisement temporel.
+
+**Données** : 7 résultats dans `experiments/results/2026-12-04/`, entrées dans l'EXPLOG.
