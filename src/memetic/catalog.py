@@ -9,8 +9,9 @@ Le catalogue tient un registre (``OperatorRegistry``, étape 7a) par **rôle** d
 viennent pas du fichier de configuration) et les paramètres du choix. Les noms sont stables : ils figurent dans les
 configurations et dans les fichiers de résultats ; ils ne dépendent pas du nom des classes.
 
-Rôles couverts : le croisement, la mutation, le critère d'arrêt et le voisinage de la recherche locale (étape 10k). Les
-autres rôles (sélecteurs, survivants, restart) suivront le même patron : un nom dans ``StrategyRoles``, un registre dans ``StrategyCatalog``, un champ dans
+Rôles couverts : le croisement, la mutation, le critère d'arrêt, le voisinage de la recherche locale (étape 10k) et
+la sélection des parents (étape 10i, interdiction de l'inceste). Les autres rôles (sélection des individus à muter,
+survivants, restart) suivront le même patron : un nom dans ``StrategyRoles``, un registre dans ``StrategyCatalog``, un champ dans
 ``StrategyChoices``.
 """
 
@@ -39,6 +40,7 @@ from src.ga.operators import (
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
+from src.ga.selection import ParentSelector, TournamentSelector
 from src.memetic.adaptive import AdaptiveDefaults, AdaptiveNeighborhood
 from src.memetic.local_search import (
     Neighborhood,
@@ -48,6 +50,7 @@ from src.memetic.local_search import (
     TimeWindowNeighborhood,
     WindowChoices,
 )
+from src.memetic.pairing import DistantPairSelector, PairingDefaults
 from src.memetic.termination import EffortBudget, EffortMetrics, GenerationLimit, TerminationCriterion
 from src.observability.hub import ObservationHub
 from src.utils.io import ProblemInstance
@@ -60,7 +63,8 @@ class StrategyRoles:
     MUTATION: str = "mutation"
     TERMINATION: str = "termination"
     NEIGHBORHOOD: str = "neighborhood"
-    ALL: tuple[str, ...] = (CROSSOVER, MUTATION, TERMINATION, NEIGHBORHOOD)
+    PARENT_SELECTOR: str = "parent_selector"
+    ALL: tuple[str, ...] = (CROSSOVER, MUTATION, TERMINATION, NEIGHBORHOOD, PARENT_SELECTOR)
 
 
 class StrategyNames:
@@ -90,6 +94,9 @@ class StrategyNames:
     RANDOM_EMPLOYEES: str = "random_employees"
     TIME_WINDOW: str = "time_window"
     ADAPTIVE: str = "adaptive"
+    # Sélection des parents (étape 10i) : le tournoi de référence, et l'interdiction de l'inceste
+    TOURNAMENT: str = "tournament"
+    DISTANT_PAIRS: str = "distant_pairs"
 
 
 class StrategyKeys:
@@ -110,6 +117,7 @@ class CatalogDefaults:
     MUTATION: str = StrategyNames.SHIFT_START
     TERMINATION: str = StrategyNames.GENERATION_LIMIT
     NEIGHBORHOOD: str = StrategyNames.RANDOM_EMPLOYEES
+    PARENT_SELECTOR: str = StrategyNames.TOURNAMENT
     # Nom réservé : chaque fabrique reçoit le contexte de construction sous ce nom, en plus des paramètres du choix.
     CONTEXT_PARAMETER: str = "context"
     # Les croisements du mélange ``mixed`` sont numérotés à partir de 1 dans les messages d'erreur.
@@ -119,6 +127,7 @@ class CatalogDefaults:
         StrategyRoles.MUTATION: "mutations",
         StrategyRoles.TERMINATION: "critères d'arrêt",
         StrategyRoles.NEIGHBORHOOD: "voisinages",
+        StrategyRoles.PARENT_SELECTOR: "sélecteurs de parents",
     }
 
 
@@ -166,8 +175,9 @@ class BuildContext:
     ``dispatcher`` et ``generations`` servent aux critères d'arrêt (étape 10k) : le hub auquel abonner un critère
     qui écoute les événements, et le nombre de générations de l'assemblage (``AssemblySettings.generations``), limite
     de ``generation_limit`` et plafond de sécurité de ``effort_budget``. ``neighborhood_size`` est le nombre
-    d'employés que libère ``random_employees`` (``AssemblySettings.neighborhood_size``). Les fabriques qui en ont
-    besoin lèvent ``MissingBuildContextError`` s'ils manquent.
+    d'employés que libère ``random_employees`` (``AssemblySettings.neighborhood_size``), ``tournament_size`` la taille
+    du tournoi des sélecteurs de parents (``AssemblySettings.tournament_size``). Les fabriques qui en ont besoin lèvent
+    ``MissingBuildContextError`` s'ils manquent.
     """
 
     instance: ProblemInstance
@@ -175,6 +185,7 @@ class BuildContext:
     dispatcher: ObservationHub | None = None
     generations: int | None = None
     neighborhood_size: int | None = None
+    tournament_size: int | None = None
 
 
 @dataclass(frozen=True)
@@ -196,6 +207,7 @@ class StrategyChoices:
     mutation: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.MUTATION))
     termination: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.TERMINATION))
     neighborhood: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.NEIGHBORHOOD))
+    parent_selector: StrategyChoice = field(default_factory=lambda: StrategyChoice(CatalogDefaults.PARENT_SELECTOR))
 
     def by_role(self) -> dict[str, StrategyChoice]:
         """Le choix de chaque rôle, dans l'ordre de ``StrategyRoles.ALL``."""
@@ -204,6 +216,7 @@ class StrategyChoices:
             StrategyRoles.MUTATION: self.mutation,
             StrategyRoles.TERMINATION: self.termination,
             StrategyRoles.NEIGHBORHOOD: self.neighborhood,
+            StrategyRoles.PARENT_SELECTOR: self.parent_selector,
         }
 
     def to_json(self) -> dict[str, dict[str, Any]]:
@@ -480,6 +493,54 @@ def adaptive_neighborhood(
     return neighborhood
 
 
+def required_tournament_size(context: BuildContext, name: str) -> int:
+    """``context.tournament_size``.
+
+    Raises:
+        MissingBuildContextError: s'il manque.
+    """
+    if context.tournament_size is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(name=name, field="tournament_size"))
+    return context.tournament_size
+
+
+def tournament_parent_selector(context: BuildContext) -> TournamentSelector:
+    """``TournamentSelector`` avec la taille de l'assemblage (``context.tournament_size``) : le sélecteur de
+    référence. La taille vient des réglages, pour que les configurations existantes (``settings.tournament_size``)
+    gardent leur sens.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de taille de tournoi.
+        InvalidSelectionParameterError: si la taille est inférieure à 1.
+    """
+    return TournamentSelector(required_tournament_size(context, StrategyNames.TOURNAMENT))
+
+
+def distant_pairs_parent_selector(
+        context: BuildContext,
+        min_distance: float = PairingDefaults.MIN_DISTANCE,
+        max_tries: int = PairingDefaults.MAX_TRIES,
+        align: bool = PairingDefaults.ALIGN,
+) -> DistantPairSelector:
+    """``DistantPairSelector`` autour du tournoi de l'assemblage, sur les périodes de l'instance, abonné au hub du
+    contexte pour publier ses totaux à chaque génération. ``align`` doit suivre celui du croisement.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de hub ou pas de taille de tournoi.
+        InvalidPairingParameterError: si ``min_distance``, ``max_tries`` ou ``align`` est invalide.
+    """
+    if context.dispatcher is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
+            name=StrategyNames.DISTANT_PAIRS, field="dispatcher"
+        ))
+    base = TournamentSelector(required_tournament_size(context, StrategyNames.DISTANT_PAIRS))
+    selector: DistantPairSelector = DistantPairSelector(
+        base, context.instance.period_count, min_distance=min_distance, max_tries=max_tries, align=align
+    )
+    context.dispatcher.subscribe(selector)
+    return selector
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
@@ -506,6 +567,10 @@ NEIGHBORHOOD_FACTORIES: dict[str, Callable[..., Neighborhood]] = {
     StrategyNames.TIME_WINDOW: time_window_neighborhood,
     StrategyNames.ADAPTIVE: adaptive_neighborhood,
 }
+PARENT_SELECTOR_FACTORIES: dict[str, Callable[..., ParentSelector]] = {
+    StrategyNames.TOURNAMENT: tournament_parent_selector,
+    StrategyNames.DISTANT_PAIRS: distant_pairs_parent_selector,
+}
 
 
 class StrategyCatalog:
@@ -520,6 +585,7 @@ class StrategyCatalog:
             StrategyRoles.MUTATION: MUTATION_FACTORIES,
             StrategyRoles.TERMINATION: TERMINATION_FACTORIES,
             StrategyRoles.NEIGHBORHOOD: NEIGHBORHOOD_FACTORIES,
+            StrategyRoles.PARENT_SELECTOR: PARENT_SELECTOR_FACTORIES,
         }
         self._registries: dict[str, OperatorRegistry] = {}
         for role, factories in factories_by_role.items():

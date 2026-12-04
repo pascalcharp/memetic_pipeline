@@ -74,6 +74,7 @@ memetic_pipeline/
 │   │   ├── engine.py           # Moteur Memetic(NR, NM), lots NR et NM (D7), MemeticResult (étape 9) ; enfants avec voisinage imposé et opérateur par enfant (10i)
 │   │   ├── executor.py         # Exécution des lots : Executor, SequentialExecutor (D7)
 │   │   ├── local_search.py     # Recherche locale : Neighborhood, LocalSolver, MiniZincLocalSolver, LocalSearchRecord, borne selon le modèle (étapes 5b, 5c) ; Release et TimeWindowNeighborhood (10k) ; improve_focused, voisinage imposé par un croisement (10i)
+│   │   ├── pairing.py          # Interdiction de l'inceste (étape 10i) : DistantPairSelector, couples de parents assez distants, repli, totaux par génération
 │   │   ├── seeds.py            # Graines dérivées par tâche : derive_task_seeds, SeedStreams (étape 9)
 │   │   ├── solver.py           # Indirection vers les solveurs : SolverAdapter, CpSatAdapter, ModelVariant, limites d'effort, SolverRun
 │   │   └── termination.py      # Critère d'arrêt : TerminationCriterion, GenerationLimit (étape 9), EffortBudget (étape 10k)
@@ -139,6 +140,7 @@ memetic_pipeline/
 │   ├── test_analyze_subproblem_sizes.py # Tailles de sous-problèmes d'une série (étape 10k) sur des résultats construits
 │   ├── test_calibrate_window.py # Calibration de la fenêtre (étape 10k) : variables libérées par une fenêtre, placement, cas, tableaux, un appel à CP-SAT
 │   ├── test_run_experiment.py  # Script d'expériences (étapes 10a, 10c) : configuration et stratégies, chemins, résultats, journal, exécution courte sur bench_1
+│   ├── test_pairing.py         # Interdiction de l'inceste (étape 10i) : distance sans appariement, choix du second parent, repli, totaux, catalogue, exécution sur bench_1
 │   ├── test_registry.py        # Registre (étapes 7a, 10c) : enregistrement et création par nom, vérification des paramètres, compatibilité opérateur / encodage
 │   ├── test_selection.py       # Sélection (étape 7a) : check_selectable, tournoi, tirage uniforme, reproductibilité
 │   ├── test_shift_rules.py     # Constantes du domaine et sondes de cohérence avec horaire.mzn

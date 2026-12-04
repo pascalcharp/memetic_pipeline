@@ -68,7 +68,11 @@ def check_selectable(population: Sequence[Individu], count: int) -> None:
 
 
 class ParentSelector[G](ABC):
-    """``SelectParent`` : tire les parents des croisements d'une boucle NR."""
+    """``SelectParent`` : tire les parents des croisements d'une boucle NR.
+
+    Le moteur groupe les parents rendus **dans l'ordre**, ``parent_count`` par croisement : un sélecteur peut donc
+    former des couples (``DistantPairSelector``, ``src/memetic/pairing.py``, étape 10i).
+    """
 
     @abstractmethod
     def select(self, population: Sequence[Individu[G]], count: int, rng: random.Random) -> tuple[Individu[G], ...]:

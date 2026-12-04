@@ -2009,3 +2009,23 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 **Interprétation** : avec appariement, quand la population converge, plus de la moitié des enfants (57 %) sont à moins de 0,05 de leur parent le plus proche, contre 37 % sans. L'appariement fabrique des quasi-copies dont la réparation est perdue. Le gain du croisement temporel vient du grand sous-problème autour de la coupe, pas de l'héritage de quarts appariés : tant que la recherche locale répare, s'éloigner davantage des parents paie. La thèse (compromis distance / réparabilité) tient, avec un point d'équilibre plus loin des parents. Face au témoin CP-SAT monothread, l'effort reste bien plus élevé (153 unités médianes pour l'optimum, contre ≤ 10).
 
 **Données** : 21 résultats dans `experiments/results/2026-12-04/`, entrées dans l'EXPLOG.
+
+## 2026-12-04 — Étape 10i : interdiction de l'inceste, sélecteur de couples distants (Pascal et Claude)
+
+**Demande de Pascal** : ne pas croiser deux parents trop proches, qui donneraient une quasi-copie. **Règle pédagogique suspendue** (Pascal, 2026-12-04, contraintes de temps pour le rapport) : code et tests écrits par Claude.
+
+**Implantation** (branche `etape-10i-parents-distants`)
+- `DistantPairSelector` (`src/memetic/pairing.py`, nom `distant_pairs`) enveloppe le tournoi. Pour chaque couple, le premier parent vient du tournoi ; le second aussi, un candidat à la fois, jusqu'à ce que sa distance au premier atteigne `min_distance` (0,10 par défaut), au plus `max_tries` fois (10) ; sinon, repli sur le candidat le plus éloigné (le premier tiré à égalité). Avec `min_distance = 0`, les parents sont exactement ceux du tournoi.
+- Distance avec appariement des employés (`schedule_distance`) ou sans (`employeewise_distance`, employé `i` contre employé `i`), selon `align` : elle doit suivre celui du croisement.
+- Le sélecteur est aussi un collecteur abonné au hub, comme l'ALNS : un enregistrement `parent_pairing` par génération (couples, tirages refusés, replis, somme des distances retenues), gardé dans le fichier de résultats.
+- Module hors de `src/ga/selection.py` : il dépend de l'observabilité, dont `src/ga` ne dépend pas.
+- Le sélecteur de parents devient un rôle du catalogue (`parent_selector`) : `tournament` par défaut (taille prise dans `settings.tournament_size`, via `BuildContext.tournament_size`), `distant_pairs`. L'assemblage le crée par le catalogue. Les configurations existantes ne changent pas ; les fichiers de résultats et l'EXPLOG mentionnent désormais le rôle `parent_selector`.
+- Contrat documenté dans `ParentSelector` : le moteur groupe les parents dans l'ordre, `parent_count` par croisement. C'était déjà le comportement du moteur ; le sélecteur en dépend (à signaler à l'équipe : interface commune).
+
+**Tests** (écrits par Claude) : 36 dans `tests/test_pairing.py` (distance sans appariement, paramètres, choix du second parent avec un sélecteur scripté, seuil atteint exactement, repli et égalité, nombre de tirages, couples consécutifs, compte impair, équivalence au tournoi à seuil nul, reproductibilité, appariement, enregistrements, catalogue, deux exécutions réelles sur bench_1). Vérifiés par mutation : sept fautes introduites dans l'implantation, chacune détectée. `test_catalog` mis à jour (`to_json` contient le nouveau rôle). Suite complète : 1 236 tests, un échec **préexistant** sur `main` (`test_adaptive.TestAdaptiveEndToEnd.test_two_runs_with_the_same_seed_are_identical`, poids de l'ALNS légèrement différents d'une exécution à l'autre au Mac), sans lien avec cette branche.
+
+**Essais au Mac** (bench_4, graine 0, `align = false`, `min_distance` = 0,10)
+- 40 unités : la configuration se charge et tourne ; distance moyenne des couples 0,67.
+- 200 unités : optimum 10 à la génération 9 ; distance moyenne des couples entre 0,59 et 0,75 à chaque génération ; 7 tirages refusés en tout, aucun repli. **Sans appariement, deux horaires sont presque toujours à plus de 0,5 l'un de l'autre** : un seuil de 0,10 n'écarte que les clones (le même individu tiré deux fois, ou deux copies).
+- Dans `bench4_croisement_sans_appariement` (distance **avec** appariement, `offspring_distances`), les enfants à moins de 0,05 de leur parent le plus proche (37 %) ont des parents à 0,18 en moyenne, contre 0,34 à 0,48 pour les autres classes. Ils sont aussi souvent gardés (49 %) que les autres.
+- **Décision de Pascal** : deux séries de 21 graines à 400 unités, seuil 0,10 : `bench4_parents_distants` (`align = false`, surtout anti-clones) et `bench4_parents_distants_apparies` (`align = true`). Configurations dans `experiments/config/`.

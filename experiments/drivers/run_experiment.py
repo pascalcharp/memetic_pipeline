@@ -51,6 +51,7 @@ from minizinc.error import MiniZincWarning
 from src.config import ProjectPaths
 from src.ga.registry import RegistryError
 from src.memetic.adaptive import AdaptiveRecordNames
+from src.memetic.pairing import PairingRecordNames
 from src.memetic.assembly import AssemblySettings, build_block_memetic_config
 from src.memetic.catalog import StrategyCatalog, StrategyChoice, StrategyChoices, StrategyError, StrategyKeys
 from src.memetic.engine import Memetic, MemeticResult
@@ -142,6 +143,7 @@ class ResultKeys:
     SUBPROBLEM_SIZES: str = "subproblem_sizes"
     OFFSPRING_DISTANCES: str = "offspring_distances"
     ADAPTIVE_WEIGHTS: str = "adaptive_weights"
+    PARENT_PAIRING: str = "parent_pairing"
     COST_STATISTICS: str = "cost_statistics"
     DIVERSITY: str = "diversity"
 
@@ -445,7 +447,8 @@ def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> di
     solveur, taux de faisabilité cumulés, effort et réussite par taille de sous-problème (10k), et pour chaque
     génération les statistiques de coût, la diversité et l'effort du solveur (étape 10d). Avec le voisinage
     ``adaptive`` (10k, ALNS), ``adaptive_weights`` donne ses poids et ses totaux à chaque génération ; sinon la liste
-    est vide."""
+    est vide. De même, avec le sélecteur de parents ``distant_pairs`` (10i), ``parent_pairing`` donne à chaque
+    génération les couples formés, les tirages refusés et les replis."""
     best = outcome.result.best
     (solver_effort,) = cumulative_record(outcome, RecordNames.SOLVER_EFFORT)
     return {
@@ -474,6 +477,7 @@ def results_document(config: ExperimentConfig, outcome: ExperimentOutcome) -> di
         ResultKeys.SUBPROBLEM_SIZES: cumulative_record(outcome, RecordNames.SUBPROBLEM_SIZES),
         ResultKeys.OFFSPRING_DISTANCES: cumulative_record(outcome, RecordNames.OFFSPRING_DISTANCES),
         ResultKeys.ADAPTIVE_WEIGHTS: records_of(outcome, AdaptiveRecordNames.WEIGHTS),
+        ResultKeys.PARENT_PAIRING: records_of(outcome, PairingRecordNames.PARENT_PAIRING),
         ResultKeys.COST_STATISTICS: records_of(outcome, RecordNames.COST_STATISTICS),
         ResultKeys.DIVERSITY: records_of(outcome, RecordNames.DIVERSITY),
     }

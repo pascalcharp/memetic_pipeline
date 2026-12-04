@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from src.ga.chromosome import BlockGenome, BlockEncoding
 from src.ga.initialization import RandomBlockInitializer
 from src.ga.population import PopulationDefaults, PlusSurvivorSelector, StagnationCriterion, EliteRestart
-from src.ga.selection import SelectionDefaults, TournamentSelector, UniformMutableSelector
+from src.ga.selection import SelectionDefaults, UniformMutableSelector
 from src.memetic.catalog import BuildContext, StrategyCatalog, StrategyChoices, StrategyRoles
 from src.memetic.config import MemeticConfig
 from src.memetic.executor import SequentialExecutor
@@ -94,7 +94,9 @@ def build_block_memetic_config(
         - évaluateur : ``CostEvaluator(instance)``, le même objet pour le ``LocalSolver``, le moteur et le restart ;
         - initialiseur : ``RandomBlockInitializer(instance, encoding)``, avec ``local_solver`` si
           ``settings.initial_local_search`` est vrai ; le même objet pour le moteur et le restart ;
-        - sélection : ``TournamentSelector(settings.tournament_size)`` et ``UniformMutableSelector()`` ;
+        - sélection : le sélecteur de parents créé par le catalogue à partir de ``strategies.parent_selector``
+          (étape 10i), par défaut ``TournamentSelector(settings.tournament_size)`` ; ``distant_pairs`` est abonné à
+          ``dispatcher`` ; et ``UniformMutableSelector()`` ;
         - variation : créés par le catalogue (``StrategyCatalog``) à partir de ``strategies`` ; par défaut
           ``UniformGeneCrossover()`` et ``ShiftStartMutation(instance)`` ;
         - population : ``PlusSurvivorSelector()``, ``StagnationCriterion(settings.stagnation_generations)``,
@@ -131,6 +133,7 @@ def build_block_memetic_config(
         dispatcher=dispatcher,
         generations=settings.generations,
         neighborhood_size=settings.neighborhood_size,
+        tournament_size=settings.tournament_size,
     )
     neighborhood = catalog.create(StrategyRoles.NEIGHBORHOOD, strategies.neighborhood, context)
     evaluator = CostEvaluator(instance)
@@ -139,11 +142,12 @@ def build_block_memetic_config(
     crossover = catalog.create(StrategyRoles.CROSSOVER, strategies.crossover, context)
     mutation = catalog.create(StrategyRoles.MUTATION, strategies.mutation, context)
     termination = catalog.create(StrategyRoles.TERMINATION, strategies.termination, context)
+    parent_selector = catalog.create(StrategyRoles.PARENT_SELECTOR, strategies.parent_selector, context)
 
     return MemeticConfig(
         encoding=encoding,
         initializer=initializer,
-        parent_selector=TournamentSelector(settings.tournament_size),
+        parent_selector=parent_selector,
         crossover=crossover,
         mutable_selector=UniformMutableSelector(),
         mutation=mutation,
