@@ -30,6 +30,7 @@ from src.ga.operators import (
     GreedyCoverageCrossover,
     JunctionModes,
     LinearInterpolationCrossover,
+    LinearOrderCrossover,
     MixedCrossover,
     Mutation,
     OperatorDefaults,
@@ -76,6 +77,7 @@ class StrategyNames:
     ALIGNED_UNIFORM: str = "aligned_uniform"
     GREEDY_COVERAGE: str = "greedy_coverage"
     TEMPORAL_CUT: str = "temporal_cut"
+    LINEAR_ORDER: str = "linear_order"
     LINEAR_INTERPOLATION: str = "linear_interpolation"
     CUT_BREAK: str = "cut_break"
     # Étape 10i : extrapolation du consensus (d'après EDX), et mélange de croisements
@@ -261,6 +263,11 @@ def temporal_cut_crossover(
             ``align`` n'est pas un booléen.
     """
     return TemporalCutCrossover(context.instance, cut_count=cut_count, junction=junction, align=align)
+
+
+def linear_order_crossover(context: BuildContext) -> LinearOrderCrossover:
+    """``LinearOrderCrossover`` : LOX transposé aux employés, appariés par l'algorithme hongrois."""
+    return LinearOrderCrossover(context.instance)
 
 
 def linear_interpolation_crossover(
@@ -546,6 +553,7 @@ CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
     StrategyNames.GREEDY_COVERAGE: greedy_coverage_crossover,
     StrategyNames.TEMPORAL_CUT: temporal_cut_crossover,
+    StrategyNames.LINEAR_ORDER: linear_order_crossover,
     StrategyNames.LINEAR_INTERPOLATION: linear_interpolation_crossover,
     StrategyNames.CUT_BREAK: cut_break_crossover,
     StrategyNames.CONSENSUS: consensus_crossover,

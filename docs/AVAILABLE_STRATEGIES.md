@@ -80,6 +80,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `GreedyCoverageCrossover` | `greedy_coverage` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `candidate_count` (défaut 2) | 🧪 étape 10i |
 | `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `cut_count` (1 par défaut, ou 2), `junction` (`free` par défaut, ou `clean`), `align` (`true` par défaut) | 🧪 étape 10i |
+| `LinearOrderCrossover` | `linear_order` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `LinearInterpolationCrossover` | `linear_interpolation` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `max_weight` (défaut 0,5) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 | `CutBreakCrossover` | `cut_break` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `break_count` (défaut 1) | ➖ témoin de `temporal_cut` |
@@ -116,6 +117,11 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - **Sans appariement** (`align = false`, témoin) : l'employé `i` d'un enfant prend le début du quart de l'employé `i` d'un parent et la fin de celui de l'employé `i` de l'autre, dans l'ordre des génomes. Les employés sont interchangeables (D3) : ces deux quarts n'ont en général rien de commun. Mesure ce que l'appariement apporte au croisement temporel ; mêmes tirages des coupes.
 - Deux parents identiques à l'ordre des employés près donnent deux copies (avec appariement). Seul aléa : le tirage des coupes.
 - Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`cut_count` différent de 1 et de 2, `junction` inconnu, ou `align` qui n'est pas un booléen).
+
+**`LinearOrderCrossover`** (étape 10i ; LOX de Falkenauer et Bouffouix, 1991, transposé aux employés). Un segment `[c1, c2)` du premier parent reste en place ; les autres positions reçoivent, de gauche à droite, les quarts du second parent dans son ordre, en sautant ceux qui sont appariés (algorithme hongrois) à un quart du segment. Le second enfant inverse les rôles sur le même segment.
+- L'appariement est une bijection : chaque enfant prend exactement un quart de chaque paire appariée. À la position des employés près (sans effet sur l'horaire, D3), c'est `aligned_uniform` avec pour masque les employés du segment ; seule la loi du masque diffère (un segment contigu dans l'ordre arbitraire du premier parent, plutôt qu'un tirage par gène).
+- Enfants « entre » leurs parents ; deux parents identiques à l'ordre des employés près donnent deux copies. Seul aléa : le segment, uniforme parmi les segments non vides autres que le génome entier.
+- Lève `WrongParentCountError` et `ParentLengthMismatchError`.
 
 **`LinearInterpolationCrossover`** (étape 10i ; design de l'étape 7c). Interpolation linéaire des jalons des quarts appariés.
 - Les employés du second parent sont d'abord appariés à ceux du premier, comme dans `AlignedUniformCrossover`.
