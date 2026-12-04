@@ -6,7 +6,7 @@ Pour **brancher** une stratégie, ou en **écrire** une nouvelle, voir [`HOWTO.m
 
 Légende de la colonne « Réf. » : ✅ utilisée par l'assemblage de référence ; ➖ disponible, à brancher soi-même.
 
-La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation, le critère d'arrêt et le voisinage de la recherche locale (étape 10k) sont au catalogue.
+La colonne « Nom » donne le nom stable d'une stratégie dans le catalogue (`src/memetic/catalog.py`, étape 10c) : c'est ce qu'on écrit dans la clé `strategies` d'une configuration d'expérience pour la choisir sans code (voir [`HOWTO.md`, section 1](HOWTO.md#1-je-veux-lancer-une-expérience)). Pour l'instant, le croisement, la mutation, le critère d'arrêt, le voisinage de la recherche locale (étape 10k) et la sélection des parents (étape 10i) sont au catalogue.
 
 1. [Encodage](#1-encodage)
 2. [Initialisation](#2-initialisation)
@@ -55,13 +55,16 @@ Rôle `initializer`, interface `PopulationInitializer[G]` (`src/ga/initializatio
 
 ## 3. Sélection des parents
 
-Rôle `parent_selector`, interface `ParentSelector[G]` (`src/ga/selection.py`). Le moteur tire en **un seul appel** les `NR × parent_count()` parents d'une génération (D7), avec remise.
+Rôle `parent_selector`, interface `ParentSelector[G]` (`src/ga/selection.py`). Le moteur tire en **un seul appel** les `NR × parent_count()` parents d'une génération (D7), avec remise, puis les groupe **dans l'ordre**, `parent_count()` par croisement.
 
-| Classe | Paramètres | Réf. |
-|---|---|---|
-| `TournamentSelector` | `size: int = 2` (`SelectionDefaults.TOURNAMENT_SIZE`, au moins 1) | ✅ `AssemblySettings.tournament_size` |
+| Classe | Nom | Paramètres | Réf. |
+|---|---|---|---|
+| `TournamentSelector` | `tournament` | `size: int = 2` (`SelectionDefaults.TOURNAMENT_SIZE`, au moins 1), pris dans `AssemblySettings.tournament_size` | ✅ |
+| `DistantPairSelector` (`src/memetic/pairing.py`) | `distant_pairs` | `min_distance` (0,10, dans [0, 1]), `max_tries` (10, au moins 1), `align` (`true`) ; tournoi de `AssemblySettings.tournament_size` | 🧪 étape 10i |
 
 **`TournamentSelector`**. Pour chaque parent, tire `size` individus au hasard (avec remise) et retient celui de plus petit `cost.total`. `size = 1` équivaut à un tirage uniforme ; plus `size` est grand, plus la pression de sélection est forte.
+
+**`DistantPairSelector`** (interdiction de l'inceste, étape 10i). Tire les parents par couples consécutifs (croisements à deux parents seulement ; `count` impair refusé). Le premier parent vient du tournoi ; le second aussi, un candidat à la fois, jusqu'à ce que sa distance au premier atteigne `min_distance`, au plus `max_tries` fois. Sinon, **repli** sur le candidat le plus éloigné (le premier tiré à égalité). La distance est la part des cellules « employé × période » qui diffèrent : après appariement des employés si `align` (`schedule_distance`), employé `i` contre employé `i` sinon (`employeewise_distance`). **`align` doit suivre celui du croisement** : c'est la distance qu'il voit (`temporal_cut` avec `align = false` → `distant_pairs` avec `align = false`). Avec `min_distance = 0`, les parents sont exactement ceux du tournoi. Le sélecteur est abonné au hub : à chaque génération, un enregistrement `parent_pairing` (couples, tirages refusés, replis, somme des distances retenues), que le fichier de résultats garde sous `parent_pairing`. Le seuil 0,10 vise les quasi-copies : un enfant « entre » ses parents est au plus à la moitié de leur distance de son parent le plus proche.
 
 Commun à tous les sélecteurs : `check_selectable(population, count)` lève `InvalidSelectionParameterError` (`count < 1`), `EmptyPopulationError` ou `UnevaluatedIndividualError`.
 

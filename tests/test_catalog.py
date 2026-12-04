@@ -251,6 +251,7 @@ class TestStrategyChoices(unittest.TestCase):
             StrategyRoles.MUTATION: {StrategyKeys.NAME: StrategyNames.ACTIVITY, StrategyKeys.PARAMETERS: {}},
             StrategyRoles.TERMINATION: {StrategyKeys.NAME: StrategyNames.GENERATION_LIMIT, StrategyKeys.PARAMETERS: {}},
             StrategyRoles.NEIGHBORHOOD: {StrategyKeys.NAME: StrategyNames.RANDOM_EMPLOYEES, StrategyKeys.PARAMETERS: {}},
+            StrategyRoles.PARENT_SELECTOR: {StrategyKeys.NAME: StrategyNames.TOURNAMENT, StrategyKeys.PARAMETERS: {}},
         })
 
 
