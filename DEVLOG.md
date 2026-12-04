@@ -2028,4 +2028,4 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 - 40 unités : la configuration se charge et tourne ; distance moyenne des couples 0,67.
 - 200 unités : optimum 10 à la génération 9 ; distance moyenne des couples entre 0,59 et 0,75 à chaque génération ; 7 tirages refusés en tout, aucun repli. **Sans appariement, deux horaires sont presque toujours à plus de 0,5 l'un de l'autre** : un seuil de 0,10 n'écarte que les clones (le même individu tiré deux fois, ou deux copies).
 - Dans `bench4_croisement_sans_appariement` (distance **avec** appariement, `offspring_distances`), les enfants à moins de 0,05 de leur parent le plus proche (37 %) ont des parents à 0,18 en moyenne, contre 0,34 à 0,48 pour les autres classes. Ils sont aussi souvent gardés (49 %) que les autres.
-- **Question ouverte** (Pascal) : quelle distance pour la série, avec ou sans appariement, et quel seuil.
+- **Décision de Pascal** : deux séries de 21 graines à 400 unités, seuil 0,10 : `bench4_parents_distants` (`align = false`, surtout anti-clones) et `bench4_parents_distants_apparies` (`align = true`). Configurations dans `experiments/config/`.
