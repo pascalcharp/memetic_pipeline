@@ -350,7 +350,10 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [x] **Description du modèle** (`rapport/description_modele.tex`) : table de notation (paramètres, ensembles, variables de décision, expression dérivée $n$), contraintes $\chi_1$ à $\chi_7$ (couverture dure, modèle de référence), fonction de coût $Z$.
 - [x] **Description des stratégies** (`rapport/description_strategies.tex`) : stratégies retenues pour le meilleur résultat sur bench_4 (série `bench4_croisement_temporel`) et pseudocode de chacune.
 - [ ] Justification du modèle assoupli (Pascal).
-- [ ] Présentation des meilleurs résultats : effort solveur réduit pour atteindre un coût donné.
+- [x] **Tableau du résultat principal** (`rapport/results.tex`, branche `etape-10i-serie-temporel-bench123`, 2026-12-04) : la stratégie retenue (croisement temporel + ALNS) sur bench_1 à bench_5 contre le témoin CP-SAT portefeuille monothread par paliers de temps déterministe (0,05 à 400 unités, 1 000 sur bench_5). Script `experiments/analysis/analyze_resultats_principaux.py`.
+    - Optimum atteint sur bench_1 à bench_4, 268 sur bench_5 (optimum 267).
+    - **Pas de réduction de l'effort face à ce témoin** : CP-SAT monothread atteint le même coût avec un effort médian inférieur ou du même ordre sur les cinq instances (par exemple bench_4 : ≤ 10 unités contre 156).
+- [ ] Rédiger la discussion du résultat principal (cadrage à décider avec Pascal).
 
 ## En attente (décision de Pascal)
 

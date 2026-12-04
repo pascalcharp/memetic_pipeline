@@ -1,0 +1,35 @@
+{
+    "instance": "bench_1",
+    "description": "10i, bench_1, configuration retenue sur bench_4 (bench4_croisement_temporel) appliqu\u00e9e telle quelle : croisement temporal_cut \u00e0 une coupe (parents align\u00e9s ; NR = 3, NM = 12), mutation shift_start, base ALNS (adaptive, portefeuilles par d\u00e9faut, m\u00e9moire de la r\u00e9compense 0,9), recherche libre, arr\u00eat\u00e9e \u00e0 400 unit\u00e9s de temps d\u00e9terministe cumul\u00e9 (plafond 600 g\u00e9n\u00e9rations), sur le serveur ; m\u00eame strat\u00e9gie sur les cinq instances, pour la table des meilleurs r\u00e9sultats du rapport ; graine 0.",
+    "settings": {
+        "population_size": 18,
+        "generations": 600,
+        "crossover_count": 3,
+        "mutation_count": 12,
+        "stagnation_generations": 10,
+        "neighborhood_size": 1,
+        "deterministic_time_units": 5.0,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "initial_local_search": true,
+        "master_seed": 0,
+        "free_search": true
+    },
+    "strategies": {
+        "crossover": "temporal_cut",
+        "mutation": "shift_start",
+        "termination": {
+            "name": "effort_budget",
+            "parameters": {
+                "budget": 400.0,
+                "metric": "deterministic_time"
+            }
+        },
+        "neighborhood": {
+            "name": "adaptive",
+            "parameters": {
+                "reward_memory": 0.9
+            }
+        }
+    }
+}

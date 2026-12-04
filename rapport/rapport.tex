@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Paquets standard ---
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[useregional]{datetime2} % dates en français
+\DTMsetdatestyle{french}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm} 
+\usepackage{booktabs} 
+\usepackage{geometry} 
+\usepackage{array} % for >{\small} in tabular
+\usepackage{algorithm} % environnement flottant algorithm (\floatname, \caption, \label)
+\usepackage{algpseudocode} % pseudocode (charge algorithmicx)
+\geometry{margin=2.5cm}
+
+\usepackage{booktabs} 
+\usepackage{multirow} 
+\usepackage[labelfont=bf, textfont=it, font=small, labelsep=period]{caption}
+\usepackage{float} % pour l'option [H] (forcer l'emplacement des flottants)
+
+% Contrôle fin du \maketitle (réduire la place prise par le titre/auteurs/date)
+\usepackage{titling}
+\setlength{\droptitle}{-1.2cm}
+\pretitle{\centering\large\bfseries}
+\posttitle{\par\vskip -0.6em}
+\preauthor{\centering\normalsize}
+\postauthor{\par\vskip -0.6em}
+\predate{\centering\small}
+\postdate{\par\vskip -1.0em}
+
+% Pseudocode / algorithmes : algorithm + algpseudocode (plus haut).
+% Ne pas charger algorithm2e : il redéfinit \For, \ForAll, \If, etc. et casse algpseudocode.
+
+% Verbatim avec espacement entre caractères (letterspacing)
+\usepackage{microtype}
+\usepackage{fancyvrb}
+\SetTracking{encoding=*}{200} % ajustez (0--200 typiquement)
+\DefineVerbatimEnvironment{SpacedVerbatim}{Verbatim}{formatcom=\lsstyle, fontsize=\small}
+
+\usepackage{enumitem}
+\setlist[itemize]{itemsep=1em}
+
+% Bibliographie (biblatex)
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+
+\setlength{\parindent}{0pt}   % paragraphes sans indentation (noindent)
+\setlength{\parskip}{0.3\baselineskip} % petit espace entre paragraphes
+
+% --- Global (préambule) ---
+\setlength{\abovecaptionskip}{8pt} % espace au-dessus de la légende
+\setlength{\belowcaptionskip}{6pt} % espace entre légende et table 
+
+\floatname{algorithm}{Algorithme}
+\algrenewcommand\algorithmicrequire{\textbf{Entrée :}}
+\algrenewcommand\algorithmicensure{\textbf{Sortie :}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tout}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+
+
+% --- Informations du document ---
+\title{Faisabilité de l'utilisation d'un algorithme génétique pour la résolution d'un problème d'horaires}
+\author{%
+\begin{tabular}{@{}l l@{\hspace{1.5cm}} l l@{}}
+Pascal Charpentier & NI: 111\,283\,256 & Tristan Perreault & NI: 537\,233\,024\\
+Xavier Legault     & NI: 537\,014\,266 & Mély Fillion     & NI: 537\,152\,460\\
+\end{tabular}%
+}
+\date{\DTMtoday}
+
+\begin{document}
+
+% --- Page couverture ---
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+
+  {\Large\bfseries \thetitle\par}
+  \vspace{1cm}
+
+  {\theauthor\par}
+
+  \vfill
+
+  \begin{abstract}
+    Dans ce travail de type validation de concept, on teste si un algorithme génétique peut être utilisé de concert avec un solveur pour générer des solutions à un problème de génération d'horaire des employés d'une boutique.
+
+    Les questions suivantes sont explorées: l'algorithme génétique est-il supérieur à une simple exploration aléatoire?  L'algorithme génétique permet-il d'épargner de l'effort de solveur?
+  \end{abstract}
+
+  \vfill
+
+  {\small \thedate\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\section{Introduction}
+
+La confection d'horaires d'employés est un problème de satisfaction de contraintes pour lequel sont employés des solveurs bien connus, comme CP-SAT.  Bien que ces solveurs soient très performants, pour des instances complexes, le temps de résolution et l'effort du solveur croissent rapidement.
+
+L'utilisation de métaheuristiques est une stratégie courante pour améliorer les performances du solveur: elle vise à proposer des solutions initiales au solveur afin d'orienter sa recherche locale.
+
+L'une de ces métaheuristiques est la classe des algorithmes génétiques: ceux-ci permettent une exploration globale de l'espace des solutions en simulant le processus de sélection naturelle.  Chaque solution est un individu, et plus l'individu est associé à un coût favorable, plus il a des chances de propager ses gènes.
+
+Le présent travail vise à répondre à la question suivante: y a-t-il un intérêt à utiliser un algorithme génétique afin d'appuyer le travail d'un solveur conventionnel pour la résolution de problèmes de génération d'horaires.
+
+\section{Description du problème}
+
+\subsection{Position du problème}
+
+Une boutique doit assigner des employés à ses diverses activités au cours d'une journée.  Pour cette journée, qui est divisée en plages horaires de $15$ minutes, on dispose d'une liste d'employés disponibles, et de tâches à accomplir.  On dispose également d'un répertoire du nombre d'employés requis pour chaque tâche, à chacune des plages horaires, ou période.
+
+La grille horaire de la boutique doit respecter les contraintes suivantes:
+
+\begin{itemize}
+    \item Chaque employé doit bénéficier, au cours de la journée, de deux pauses d'une période chacune, et d'un dîner de $4$ périodes.
+    \item Chaque employé doit travailler au-moins $6$ heures, mais au plus $8$ heures, au cours de la journée, ces heures incluent les pauses, mais excluent le dîner.
+    \item Il doit y avoir un bloc continu d'une activité quelconque d'au-moins $4$ périodes avant la première pause, entre la première pause et le dîner, entre le dîner et la seconde pause, ainsi qu'après la seconde pause.
+    \item Les changements d'activités ne sont permis qu'avant et après une pause, ou le dîner.
+    \item Si une activité requiert au-moins un employé pour une période, alors au-moins un employé doit être affecté à ce travail lors de cette période.
+    \item Si aucune activité ne requiert au-moins un employé, lors d'une période, la boutique est fermée, et aucun employé ne doit être présent.
+\end{itemize}
+
+On dispose aussi, dans les données du problème, d'une liste des coûts unitaires associés à une carence, ou un surplus d'employé.  Si, lors d'une période, le nombre d'employés assignés à une tâche est inférieur au nombre requis, ceci entraîne un coût de carence égal au nombre d'employés manquants multiplié par le coût unitaire de carence, pour cette tâche, et cette période.  Un coût de surplus d'employé est défini de manière correspondante.
+
+\subsection{Modélisation du problème}
+
+% Notation du modèle : paramètres, ensembles d'indices et variables de décision, en ordre d'apparition.
+% Troisième colonne en \small pour tenir dans la marge (paquet array).
+% Deuxième colonne : « \in » donne le domaine d'un paramètre ou d'une variable, « = » définit un ensemble.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l l >{\small}l|}
+    \hline
+    Symbole & Domaine ou définition & Description \\
+    \hline
+    \multicolumn{3}{|l|}{\textit{Paramètres structurels}} \\[2pt]
+    $N_e$ & $\in \mathbb{N}^{*}$ & Nombre d'employés \\
+    $N_a$ & $\in \mathbb{N}^{*}$ & Nombre d'activités \\
+    $N_p$ & $\in \mathbb{N}^{*}$ & Nombre de périodes de 15 minutes de la journée \\
+    $p_{\min}$ & $\in \{1,\dots,N_p\}$ & Première période dont les données ne sont pas toutes nulles \\
+    $p_{\max}$ & $\in \{1,\dots,N_p\}$ & Dernière période dont les données ne sont pas toutes nulles \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Ensembles d'indices}} \\[2pt]
+    $E$ & $= \{1,\dots,N_e\}$ & Employés \\
+    $A$ & $= \{1,\dots,N_a\}$ & Activités \\
+    $P$ & $= \{1,\dots,N_p\}$ & Périodes de la journée \\
+    $P_u$ & $= \{p_{\min},\dots,p_{\max}\}$ & Périodes utiles \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Paramètres vectoriels, pour $p \in P$ et $a \in A$}} \\[2pt]
+    $d$ & $\in \{0,\dots,N_e\}^{P \times A}$ & Demande : nombre d'employés souhaité sur l'activité $a$ à la période $p$ \\
+    $c^{+}$ & $\in \mathbb{N}^{P \times A}$ & Surcoût de chaque employé en trop sur l'activité $a$ à la période $p$ \\
+    $c^{-}$ & $\in \mathbb{N}^{P \times A}$ & Sous-coût de chaque employé manquant sur l'activité $a$ à la période $p$ \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Variables de décision, pour $e \in E$ et $k \in \{1,\dots,4\}$}} \\[2pt]
+    $t$ & $\in \{p_{\min},\dots,p_{\max} - 27\}^{E}$ & Période de début du quart de l'employé $e$ \\
+    $\alpha$ & $\in A^{E \times \{1,\dots,4\}}$ & Activité du bloc $k$ du quart de l'employé $e$ \\
+    $\ell$ & $\in \{4,\dots,18\}^{E \times \{1,\dots,4\}}$ & Durée, en périodes, du bloc $k$ du quart de l'employé $e$ \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Expression dérivée, pour $p \in P_u$ et $a \in A$}} \\[2pt]
+    $n$ & $\in \{0,\dots,N_e\}^{P_u \times A}$ & Nombre d'employés affectés à l'activité $a$ à la période $p$ \\
+    \hline
+  \end{tabular}
+  \caption{Notation du modèle.}
+  \label{tab:notation-modele}
+\end{table}
+
+% Contraintes du modèle : structurelles (un seul quart) et de couverture (lie les employés entre eux).
+Les contraintes du modèle sont regroupées dans la table~\ref{tab:contraintes}. Les contraintes structurelles $\chi_{1}$ à $\chi_{6}$ portent sur le quart d'un seul employé ; la contrainte de couverture $\chi_{7}$ est la seule qui lie les employés entre eux.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l l l|}
+    \hline
+    Contrainte & Expression & Description \\
+    \hline
+    \multicolumn{3}{|l|}{\textit{Contraintes structurelles, pour $e \in E$}} \\[2pt]
+    $\chi_{1}$ & $\pi^{1}_{e} = t_{e} + \ell_{e,1}$ & Période de la première pause \\
+    $\chi_{2}$ & $\mu_{e} = \pi^{1}_{e} + 1 + \ell_{e,2}$ & Première période du dîner \\
+    $\chi_{3}$ & $\pi^{2}_{e} = \mu_{e} + 4 + \ell_{e,3}$ & Période de la seconde pause \\
+    $\chi_{4}$ & $f_{e} = \pi^{2}_{e} + \ell_{e,4}$ & Dernière période travaillée \\
+    $\chi_{5}$ & $22 \le \sum_{k=1}^{4} \ell_{e,k} \le 30$ & Étendue du quart \\
+    $\chi_{6}$ & $f_{e} \le p_{\max}$ & Fin du quart dans la plage utile \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Contrainte de couverture, pour $p \in P_u$ et $a \in A$ tels que $d_{p,a} > 0$}} \\[2pt]
+    $\chi_{7}$ & $n_{p,a} \ge 1$ & Au moins un employé sur chaque activité demandée \\
+    \hline
+  \end{tabular}
+  \caption{Contraintes du modèle.}
+  \label{tab:contraintes}
+\end{table}
+Les jalons se déduisent du début et des durées des blocs ; la pause dure une période et le dîner, quatre. La contrainte $\chi_{5}$ borne l'étendue du quart : $f_{e} - t_{e} = \sum_{k} \ell_{e,k} + 5$ doit valoir de 27 à 35. Le quart couvre alors de 28 à 36 périodes, bornes incluses : de 6 à 8 heures payées (pauses comprises), plus l'heure du dîner. La contrainte $\chi_{6}$ garde le quart dans la plage utile ; le début y est déjà par son domaine. Chaque bloc dure au moins une heure (4 périodes) : c'est le domaine de $\ell$, sans contrainte de plus.
+
+Le nombre $n_{p,a}$ (table~\ref{tab:notation-modele}) se calcule à partir des jalons. Le bloc $k$ de l'employé $e$ occupe les périodes de l'intervalle $I_{e,k}$ :
+\[
+  I_{e,1} = [t_{e},\, \pi^{1}_{e} - 1], \quad
+  I_{e,2} = [\pi^{1}_{e} + 1,\, \mu_{e} - 1], \quad
+  I_{e,3} = [\mu_{e} + 4,\, \pi^{2}_{e} - 1], \quad
+  I_{e,4} = [\pi^{2}_{e} + 1,\, f_{e}],
+\]
+et
+\[
+  n_{p,a} = \sum_{e \in E} \sum_{k=1}^{4} \bigl[\, p \in I_{e,k} \,\bigr] \, \bigl[\, \alpha_{e,k} = a \,\bigr],
+\]
+où $[\cdot]$ vaut 1 si la condition est vraie et 0 sinon.
+
+% Fonction de coût et problème d'optimisation (modèle de référence, couverture dure).
+Le coût d'un horaire pénalise, sur chaque période utile et chaque activité, chaque employé manquant par le sous-coût et chaque employé en trop par le surcoût :
+\begin{equation}
+  Z = \sum_{p \in P_u} \sum_{a \in A} \Bigl( c^{-}_{p,a} \max\bigl(0,\, d_{p,a} - n_{p,a}\bigr) + c^{+}_{p,a} \max\bigl(0,\, n_{p,a} - d_{p,a}\bigr) \Bigr).
+  \label{eq:cout}
+\end{equation}
+Le problème consiste à trouver $t$, $\alpha$ et $\ell$ qui minimisent $Z$ sous les contraintes $\chi_{1}$ à $\chi_{7}$ :
+\[
+  \min_{t,\, \alpha,\, \ell} \; Z \quad \text{sous } \chi_{1}, \dots, \chi_{7}.
+\]
+Pour chaque couple $(p, a)$, au plus un des deux termes est non nul : la couverture est soit insuffisante, soit excessive, soit exacte.
+
+\section{Algorithme génétique}
+
+\begin{algorithm}[H]
+  \caption{Algorithme mémétique \textsc{Memetic}$(N_R, N_M)$ (d'après Krasnogor)}
+  \label{alg:krasnogor}
+  \begin{algorithmic}[1]
+    \Require $N_R$ : nombre de recombinaisons ; $N_M$ : nombre de mutations
+    \State Initialiser la population $P$
+    \While{\textbf{non} terminé$(P)$}
+      \For{$j = 1$ \textbf{à} $N_R$}
+        \State $\mathit{Parents} \gets \Call{SelectParent}{P}$
+        \State $\mathit{Enfants} \gets \Call{Recombine}{\mathit{Parents}}$
+        \State $\mathit{Enfants} \gets \Call{SolveurLocal}{\mathit{Enfants}}$
+        \State \Call{Evaluer}{$\mathit{Enfants}$}
+        \State $P \gets P \cup \mathit{Enfants}$
+      \EndFor
+      \For{$j = 1$ \textbf{à} $N_M$}
+        \State $i \gets \Call{SelectMutable}{P}$
+        \State \Call{Mute}{$i$}
+        \State $i \gets \Call{SolveurLocal}{i}$
+        \State \Call{Evaluer}{$i$}
+        \State $P \gets P \cup \{i\}$
+      \EndFor
+      \State $P \gets \Call{SelectPop}{P}$
+      \If{$P$ a convergé}
+        \State $P \gets \Call{Restart}{P}$
+      \EndIf
+    \EndWhile
+  \end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------------------------------------------------------------
+% Initialisation et redémarrage
+% -----------------------------------------------------------------------------------------------------------------
+\begin{algorithm}[h]
+  \caption{Initialisation}
+  \label{alg:initialisation}
+  \begin{algorithmic}[1]
+    \Function{Initialiser}{$n$}
+      \For{$i = 1$ \textbf{à} $n$}
+        \ForAll{$e \in E$}
+          \State $S \gets$ entier uniforme dans $\{22, \dots, \min(30,\ p_{\max} - p_{\min} - 5)\}$ \Comment{somme des durées}
+          \State $\ell_{e,k} \gets 4$ pour $k = 1, \dots, 4$
+          \For{$S - 16$ fois}
+            \State $\ell_{e,k} \gets \ell_{e,k} + 1$ pour un bloc $k$ tiré uniformément
+          \EndFor
+          \State $\alpha_{e,k} \gets$ activité tirée uniformément dans $A$, pour $k = 1, \dots, 4$
+          \State $t_{e} \gets$ entier uniforme dans $\{p_{\min}, \dots, p_{\max} - S - 5\}$
+        \EndFor
+        \State $x_i \gets \Call{RechercheLocale}{x_i}$
+      \EndFor
+      \State \Return $\{x_1, \dots, x_n\}$
+    \EndFunction
+    \Statex
+    \Function{Redémarrer}{$\mathcal{P}$}
+      \State $x^{*} \gets \arg\min_{x \in \mathcal{P}} Z_W(x)$
+      \State \Return $\{x^{*}\} \cup \Call{Initialiser}{|\mathcal{P}| - 1}$ \Comment{compteur de stagnation remis à zéro}
+    \EndFunction
+  \end{algorithmic}
+\end{algorithm}
+
+Chaque quart tiré respecte les contraintes structurelles $\chi_{1}$ à $\chi_{6}$ ; la recherche locale s'occupe ensuite de la couverture.
+
+
+\section{Description des expériences}
+
+\section{Résultats}
+
+\section{Discussion}
+
+\section{Conclusion}
+
+
+
+
+
+
+% Si vous n'avez pas encore de citation dans le texte, la bibliographie sera vide.
+% Option A (recommandée): citez au moins une référence, par ex. \cite{goldberg1989genetic}
+% Option B: afficher toutes les entrées du .bib même si elles ne sont pas citées:
+%\nocite{*}
+
+%\printbibliography
+
+
+
+\end{document}
