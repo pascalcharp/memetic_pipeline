@@ -391,6 +391,104 @@ class AlignedUniformCrossover(Crossover[BlockGenome]):
         return first, second
 
 
+class LinearOrderCrossover(Crossover[BlockGenome]):
+    """Croisement LOX (*linear order crossover*, Falkenauer et Bouffouix, 1991), transposé aux employés (étape 10i).
+
+    LOX est fait pour les permutations : un segment du premier parent reste en place, et les autres positions
+    reçoivent, de gauche à droite, les éléments du second parent dans l'ordre où ils y apparaissent, en sautant ceux
+    du segment. Ici, le génome est vu comme la suite des quarts des employés, et un quart du second parent est
+    « déjà présent » s'il est apparié (algorithme hongrois, comme dans ``AlignedUniformCrossover``) à un quart du
+    segment.
+
+    Pour deux points de coupe ``c1 < c2`` (segment ``[c1, c2)``, jamais le génome entier) :
+        - premier enfant : les quarts ``c1`` à ``c2 - 1`` du premier parent, en place ; les autres positions, de gauche
+          à droite, reçoivent les quarts du second parent non appariés au segment, dans l'ordre du second parent ;
+        - second enfant : les rôles des parents sont inversés, sur le même segment ; un quart du premier parent est
+          sauté s'il est apparié à un quart du segment du second.
+
+    Propriété : l'appariement est une bijection, donc chaque enfant contient, pour chaque paire appariée, exactement
+    un des deux quarts. À la position des employés près (sans effet sur l'horaire, D3), c'est le croisement uniforme
+    apparié avec pour masque les employés du segment ; seules la loi du masque (un segment contigu dans l'ordre,
+    arbitraire, du premier parent) et l'ordre des gènes de l'enfant diffèrent.
+
+    Aléa : un seul tirage, celui du segment, uniforme parmi les segments ``[c1, c2)`` non vides autres que le génome
+    entier (qui donnerait une copie). L'appariement est déterministe.
+
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(self, instance: ProblemInstance) -> None:
+        self.instance = instance
+        self.alignment = AlignedUniformCrossover(instance)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        matching = self.alignment.matching(first, second)
+        inverse = self.inverse_matching(matching)
+        start, end = self.draw_segment(len(first), rng)
+        return (self.linear_order_child(first, second, matching, start, end),
+                self.linear_order_child(second, first, inverse, start, end))
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
+
+    @staticmethod
+    def inverse_matching(matching: Sequence[int]) -> tuple[int, ...]:
+        """Pour chaque employé du second parent, l'indice de l'employé du premier qui lui est apparié."""
+        inverse = [0] * len(matching)
+        for first_index, second_index in enumerate(matching):
+            inverse[second_index] = first_index
+        return tuple(inverse)
+
+    @staticmethod
+    def segments(length: int) -> list[tuple[int, int]]:
+        """Les segments ``[c1, c2)`` non vides d'un génome de ``length`` gènes, sauf le génome entier."""
+        return [
+            (start, end)
+            for start in range(length)
+            for end in range(start + 1, length + 1)
+            if not (start == 0 and end == length)
+        ]
+
+    def draw_segment(self, length: int, rng: random.Random) -> tuple[int, int]:
+        """Le segment gardé en place, tiré uniformément par ``rng.choice`` parmi ``segments(length)``."""
+        return rng.choice(self.segments(length))
+
+    @staticmethod
+    def linear_order_child(kept: BlockGenome, filler: BlockGenome, matching: Sequence[int],
+                           start: int, end: int) -> BlockGenome:
+        """L'enfant qui garde ``kept[start:end]`` en place et remplit le reste avec ``filler``.
+
+        ``matching[i]`` est l'indice, dans ``filler``, du quart apparié à ``kept[i]``. Les quarts de ``filler``
+        appariés au segment sont sautés ; les autres remplissent, dans l'ordre de ``filler``, les positions hors du
+        segment, de gauche à droite.
+        """
+        skipped = {matching[index] for index in range(start, end)}
+        remaining = iter(gene for index, gene in enumerate(filler) if index not in skipped)
+        return tuple(
+            kept[index] if start <= index < end else next(remaining)
+            for index in range(len(kept))
+        )
+
+
 class GreedyCoverageCrossover(Crossover[BlockGenome]):
     """Croisement glouton guidé par la couverture (étape 10i).
 

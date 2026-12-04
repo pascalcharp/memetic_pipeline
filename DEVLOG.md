@@ -2043,3 +2043,15 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 **Interprétation** : le seuil de 0,10 n'écarte presque que les couples d'un individu avec lui-même. Le tournoi tire avec remise, et la population n'a pas de doublons. Ces couples donnaient deux copies exactes du parent. Une fois retirés, tous les enfants sont de vrais croisements. Ce gain va dans le même sens que l'abandon de l'appariement, sans être significatif à lui seul. À eux deux, ces changements font passer la configuration retenue de 16 à 21 graines sur 21 à l'optimum. Face au témoin CP-SAT monothread, l'effort reste bien plus élevé (environ 130 unités contre 10 au plus).
 
 **Données** : 42 résultats dans `experiments/results/2026-12-04/`, entrées dans l'EXPLOG.
+
+## 2026-12-04 — Étape 10i : croisement LOX transposé aux employés (Pascal et Claude)
+
+**Demande de Pascal** : essayer le croisement LOX (*linear order crossover*, Falkenauer et Bouffouix, 1991). LOX est fait pour les permutations : un segment du premier parent reste en place, et le reste vient du second parent, dans son ordre, en sautant les éléments déjà présents. Quatre transpositions ont été proposées : sur les employés, sur le temps, sur les activités d'un quart, ou par un encodage en permutation. Pascal a choisi celle **sur les employés**.
+
+**Implantation** : `LinearOrderCrossover` (`linear_order`). Un quart du second parent est « déjà présent » s'il est apparié (algorithme hongrois) à un quart du segment. Le segment `[c1, c2)` est tiré uniformément parmi les segments non vides, sauf le génome entier. Le second enfant inverse les rôles des parents sur le même segment.
+
+**Équivalence signalée à Pascal avant la série** : l'appariement est une bijection, donc chaque enfant prend exactement un quart de chaque paire appariée. À la position des employés près, sans effet sur l'horaire (D3), c'est `aligned_uniform` avec pour masque les employés du segment. Seule la loi du masque diffère : un segment contigu dans l'ordre, arbitraire, du premier parent. Pascal a demandé une courte série pour voir.
+
+**Série** : `bench4_croisement_lox`, 7 graines (0 à 6), 400 unités, réglages de `bench4_croisement_temporel` sauf le croisement.
+
+**Tests** (écrits par Claude) : 17 dans `tests/test_linear_order_crossover.py`. Ils couvrent la règle de remplissage sur des gènes symboliques, le tirage du segment, la règle sur parents aléatoires, le même multiensemble de quarts que le croisement uniforme apparié de même masque, les enfants « entre » leurs parents, les copies permutées, le contrat et le catalogue. `test_catalog` est mis à jour. Suite complète : 1 253 tests verts.
