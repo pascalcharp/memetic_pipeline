@@ -1996,3 +1996,16 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 **Série** : `bench4_croisement_sans_appariement`, 21 graines, 400 unités, plafond 600 générations, réglages de `bench4_croisement_temporel` sauf `align`.
 
 **Tests** (écrits par Claude) : 8 dans `tests/test_temporal_crossover.py` (enfants coupés dans l'ordre des génomes, différents du croisement apparié, copies permutées non réassemblées, mêmes tirages, deux coupes, défaut, catalogue, valeur non booléenne). Suite complète : 1 200 tests verts.
+
+## 2026-12-04 — Étape 10i : série du croisement temporel sans appariement (Pascal et Claude)
+
+**Série** : `bench4_croisement_sans_appariement` (serveur, commit `ba5d7ba`, 21 graines, 400 unités), réglages de `bench4_croisement_temporel` sauf `align = false`.
+
+**Résultats** (rapport `experiments/analysis/bench4_croisement_sans_appariement.md`)
+- **Départ nettement plus rapide** : médiane 14 contre 32 à 50 unités (p = 0,027), et 11 contre 18 à 100 unités (p = 0,014). Graines à l'optimum à 100 unités : 6 contre 2.
+- Fin : 19 graines à l'optimum contre 16 à 400 unités (5 graines gagnées, 2 perdues ; p = 0,45). Le pire coût final passe de 17 à 12.
+- Les enfants coûtent plus cher (23 générations contre 51 dans le même budget ; 2,06 unités par appel sur employés entiers, contre 1,21). Ils sont plus loin de leurs parents (0,118 contre 0,061 avant la recherche locale), moins souvent faisables avant (27 % contre 47 %), aussi souvent après (81 % contre 78 %), plus souvent améliorés (76 % contre 62 %), et aussi souvent gardés (48 % contre 49 %).
+
+**Interprétation** : avec appariement, quand la population converge, plus de la moitié des enfants (57 %) sont à moins de 0,05 de leur parent le plus proche, contre 37 % sans. L'appariement fabrique des quasi-copies dont la réparation est perdue. Le gain du croisement temporel vient du grand sous-problème autour de la coupe, pas de l'héritage de quarts appariés : tant que la recherche locale répare, s'éloigner davantage des parents paie. La thèse (compromis distance / réparabilité) tient, avec un point d'équilibre plus loin des parents. Face au témoin CP-SAT monothread, l'effort reste bien plus élevé (153 unités médianes pour l'optimum, contre ≤ 10).
+
+**Données** : 21 résultats dans `experiments/results/2026-12-04/`, entrées dans l'EXPLOG.

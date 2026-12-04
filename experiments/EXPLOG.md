@@ -29337,3 +29337,255 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Effort du solveur** : propagations 2126021 ; failures 7745 ; temps de résolution 0.2 s (non déterministe)
 - Temps CPU total des processus enfants : 0.35848199999999997 s
 - Durée de l'exécution : 0.4 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s03
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s03.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s03_121514.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 21 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 396 appels ; failures 547388 ; propagations 698825512 ; nodes non rapporté ; temps déterministe 403.977 ; temps de résolution 515.6 s (non déterministe)
+- Durée de l'exécution : 656.1 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s05
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s05.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s05_121514.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 22 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 431 appels ; failures 526903 ; propagations 707406076 ; nodes non rapporté ; temps déterministe 402.866 ; temps de résolution 515.4 s (non déterministe)
+- Durée de l'exécution : 669.5 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s01
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s01_121514.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 553106 ; propagations 709671651 ; nodes non rapporté ; temps déterministe 418.688 ; temps de résolution 529.9 s (non déterministe)
+- Durée de l'exécution : 671.2 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s10
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 10.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s10.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s10_121514.json`
+- Instance : bench_4 ; graine 10 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 556348 ; propagations 733529037 ; nodes non rapporté ; temps déterministe 423.836 ; temps de résolution 533.9 s (non déterministe)
+- Durée de l'exécution : 674.5 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s06
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s06.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s06_121514.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 527171 ; propagations 724556051 ; nodes non rapporté ; temps déterministe 424.003 ; temps de résolution 544.5 s (non déterministe)
+- Durée de l'exécution : 686.6 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s08
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 8.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s08.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s08_121514.json`
+- Instance : bench_4 ; graine 8 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 413 appels ; failures 537050 ; propagations 699602999 ; nodes non rapporté ; temps déterministe 414.778 ; temps de résolution 539.9 s (non déterministe)
+- Durée de l'exécution : 688.3 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s07
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 7.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s07.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s07_121514.json`
+- Instance : bench_4 ; graine 7 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 24 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 467 appels ; failures 549323 ; propagations 736991719 ; nodes non rapporté ; temps déterministe 412.657 ; temps de résolution 526.8 s (non déterministe)
+- Durée de l'exécution : 691.6 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s02
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s02_121514.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 503 appels ; failures 569951 ; propagations 746662527 ; nodes non rapporté ; temps déterministe 421.79 ; temps de résolution 519.5 s (non déterministe)
+- Durée de l'exécution : 698.5 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s04
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s04.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s04_121514.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 25 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 502 appels ; failures 547403 ; propagations 711738383 ; nodes non rapporté ; temps déterministe 403.774 ; temps de résolution 526.7 s (non déterministe)
+- Durée de l'exécution : 703.9 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s00
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s00_121514.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 32 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 628 appels ; failures 540610 ; propagations 718931076 ; nodes non rapporté ; temps déterministe 420.995 ; temps de résolution 525.6 s (non déterministe)
+- Durée de l'exécution : 742.8 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:15 — bench4_croisement_sans_appariement_s09
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 9.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s09.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s09_121514.json`
+- Instance : bench_4 ; graine 9 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 37 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 718 appels ; failures 552018 ; propagations 708582699 ; nodes non rapporté ; temps déterministe 411.319 ; temps de résolution 521.4 s (non déterministe)
+- Durée de l'exécution : 769.7 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s12
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 12.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s12.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s12_122624.json`
+- Instance : bench_4 ; graine 12 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 541062 ; propagations 694197645 ; nodes non rapporté ; temps déterministe 406.709 ; temps de résolution 514.8 s (non déterministe)
+- Durée de l'exécution : 650.0 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s13
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 13.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s13.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s13_122625.json`
+- Instance : bench_4 ; graine 13 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 24 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 467 appels ; failures 547739 ; propagations 703710624 ; nodes non rapporté ; temps déterministe 402.339 ; temps de résolution 508.1 s (non déterministe)
+- Durée de l'exécution : 676.4 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s14
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 14.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s14.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s14_122629.json`
+- Instance : bench_4 ; graine 14 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 18 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 359 appels ; failures 567273 ; propagations 754926687 ; nodes non rapporté ; temps déterministe 425.741 ; temps de résolution 548.3 s (non déterministe)
+- Durée de l'exécution : 680.1 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s11
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 11.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s11.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s11_122610.json`
+- Instance : bench_4 ; graine 11 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 29 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 557 appels ; failures 525779 ; propagations 679038707 ; nodes non rapporté ; temps déterministe 400.122 ; temps de résolution 503.7 s (non déterministe)
+- Durée de l'exécution : 703.1 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s19
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 19.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s19.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s19_122658.json`
+- Instance : bench_4 ; graine 19 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 23 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 449 appels ; failures 568611 ; propagations 721445565 ; nodes non rapporté ; temps déterministe 411.556 ; temps de résolution 509.6 s (non déterministe)
+- Durée de l'exécution : 670.7 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s15
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 15.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s15.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s15_122641.json`
+- Instance : bench_4 ; graine 15 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 12** (faisable) ; 30 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 592 appels ; failures 557532 ; propagations 706272466 ; nodes non rapporté ; temps déterministe 403.013 ; temps de résolution 497.2 s (non déterministe)
+- Durée de l'exécution : 707.8 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s18
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 18.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s18.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s18_122653.json`
+- Instance : bench_4 ; graine 18 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 26 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 520 appels ; failures 546550 ; propagations 730633235 ; nodes non rapporté ; temps déterministe 417.486 ; temps de résolution 533.5 s (non déterministe)
+- Durée de l'exécution : 717.0 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s16
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 16.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s16.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s16_122642.json`
+- Instance : bench_4 ; graine 16 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 33 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 629 appels ; failures 499661 ; propagations 684054090 ; nodes non rapporté ; temps déterministe 407.437 ; temps de résolution 518.3 s (non déterministe)
+- Durée de l'exécution : 739.9 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:26 — bench4_croisement_sans_appariement_s17
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 17.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s17.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s17_122646.json`
+- Instance : bench_4 ; graine 17 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 38 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 736 appels ; failures 539245 ; propagations 707833696 ; nodes non rapporté ; temps déterministe 407.394 ; temps de résolution 502.3 s (non déterministe)
+- Durée de l'exécution : 761.3 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
+
+## 2026-12-04 12:27 — bench4_croisement_sans_appariement_s20
+
+10i, série allégée, témoin de l'appariement : croisement temporal_cut SANS appariement des employés (align = false), une coupe commune (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf l'appariement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel ; graine 20.
+
+- Configuration : `experiments/config/bench4_croisement_sans_appariement/bench4_croisement_sans_appariement_s20.json`
+- Résultats : `experiments/results/2026-12-04/bench4_croisement_sans_appariement_s20_122737.json`
+- Instance : bench_4 ; graine 20 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9}
+- **Coût obtenu : 10** (faisable) ; 33 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 646 appels ; failures 532636 ; propagations 728370368 ; nodes non rapporté ; temps déterministe 405.878 ; temps de résolution 488.4 s (non déterministe)
+- Durée de l'exécution : 715.7 s ; commit `ba5d7badcfdc1f9aaf519e5811d97497530302f1`
