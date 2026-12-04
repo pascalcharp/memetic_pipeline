@@ -89,6 +89,10 @@ class OperatorDefaults:
     CUT_COUNT: int = 1
     MIN_CUT_COUNT: int = 1
     MAX_CUT_COUNT: int = 2
+    # TemporalCutCrossover : appariement des employés du second parent à ceux du premier avant la coupe. False sert
+    # de témoin : chaque employé prend le début de son quart à un parent et la fin au même employé (même indice) de
+    # l'autre, sans tenir compte de la ressemblance des quarts.
+    TEMPORAL_ALIGN: bool = True
 
     # CutBreakCrossover (témoin de temporal_cut) : nombre de quarts cassés par enfant parmi ceux qui chevauchent la
     # coupe. Calibration du 2026-12-02 : un enfant temporel libère en moyenne 7 (bench_4) à 10 (bench_5) variables de
@@ -141,6 +145,7 @@ class OperatorMessages:
     INVALID_CANDIDATE_COUNT: str = "Le croisement {operator} attend candidate_count ≥ {minimum} ; reçu {value}."
     INVALID_CUT_COUNT: str = "Le croisement {operator} attend {minimum} ≤ cut_count ≤ {maximum} ; reçu {value}."
     INVALID_JUNCTION: str = "Le croisement {operator} attend junction parmi {known} ; reçu {value}."
+    INVALID_ALIGN: str = "Le croisement {operator} attend un booléen pour align ; reçu {value!r}."
     INVALID_BREAK_COUNT: str = "Le croisement {operator} attend break_count ≥ {minimum} ; reçu {value}."
     INVALID_MAX_WEIGHT: str = "Le croisement {operator} attend {minimum} < max_weight ≤ {maximum} ; reçu {value}."
     INVALID_TARGET_VARIABLES: str = "Le croisement {operator} attend target_variables ≥ {minimum} ; reçu {value}."
@@ -542,11 +547,17 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
     en existe toujours un. Si aucun ne l'est (parents infaisables), le raccord libre est gardé. Un raccord libre
     faisable n'est jamais changé ; le raccord propre ne consomme pas d'aléa de plus.
 
+    Sans appariement (``align = False``, témoin, étape 10i) : l'employé ``i`` d'un enfant prend le début du quart de
+    l'employé ``i`` d'un parent et la fin de celui de l'employé ``i`` de l'autre, dans l'ordre où les génomes les
+    rangent. Les employés étant interchangeables (D3), ces deux quarts n'ont en général rien de commun : on mesure
+    ainsi ce que l'appariement apporte au croisement temporel. Les coupes sont tirées de la même façon.
+
     Rend deux enfants. L'appariement est déterministe ; le seul aléa est le tirage des coupes (un tirage pour une
     coupe, ``rng.sample`` pour deux coupes distinctes).
 
     Raises (``__init__``):
-        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2, ou si ``junction`` est inconnu.
+        InvalidOperatorParameterError: si ``cut_count`` n'est pas 1 ou 2, si ``junction`` est inconnu, ou si
+            ``align`` n'est pas un booléen.
     Raises (``recombine``):
         WrongParentCountError: si le nombre de parents n'est pas 2.
         ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
@@ -557,6 +568,7 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
             instance: ProblemInstance,
             cut_count: int = OperatorDefaults.CUT_COUNT,
             junction: str = JunctionModes.FREE,
+            align: bool = OperatorDefaults.TEMPORAL_ALIGN,
     ) -> None:
         if not OperatorDefaults.MIN_CUT_COUNT <= cut_count <= OperatorDefaults.MAX_CUT_COUNT:
             raise InvalidOperatorParameterError(OperatorMessages.INVALID_CUT_COUNT.format(
@@ -567,9 +579,14 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
             raise InvalidOperatorParameterError(OperatorMessages.INVALID_JUNCTION.format(
                 operator=type(self).__name__, known=", ".join(JunctionModes.ALL), value=junction
             ))
+        if not isinstance(align, bool):
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_ALIGN.format(
+                operator=type(self).__name__, value=align
+            ))
         self.instance = instance
         self.cut_count = cut_count
         self.junction = junction
+        self.align = align
         self.encoding = BlockEncoding()
         self.alignment = AlignedUniformCrossover(instance)
         self.checker = FeasibilityChecker(instance)
@@ -583,7 +600,8 @@ class TemporalCutCrossover(Crossover[BlockGenome]):
 
     def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
         first, second = self._valid_parents(parents)
-        second = self.alignment.aligned(first, second)
+        if self.align:
+            second = self.alignment.aligned(first, second)
         cuts = self.draw_cuts(rng)
         return self.cut_genomes(first, second, *cuts), self.cut_genomes(second, first, *cuts)
 

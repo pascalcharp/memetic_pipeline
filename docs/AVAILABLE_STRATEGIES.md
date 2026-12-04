@@ -76,7 +76,7 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 | `UniformGeneCrossover` | `uniform_gene` | `BlockEncoding` | 2 → 2 | aucun | ✅ |
 | `AlignedUniformCrossover` | `aligned_uniform` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | 🧪 étape 10i |
 | `GreedyCoverageCrossover` | `greedy_coverage` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `candidate_count` (défaut 2) | 🧪 étape 10i |
-| `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `cut_count` (1 par défaut, ou 2), `junction` (`free` par défaut, ou `clean`) | 🧪 étape 10i |
+| `TemporalCutCrossover` | `temporal_cut` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `cut_count` (1 par défaut, ou 2), `junction` (`free` par défaut, ou `clean`), `align` (`true` par défaut) | 🧪 étape 10i |
 | `LinearInterpolationCrossover` | `linear_interpolation` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `max_weight` (défaut 0,5) | 🧪 étape 10i |
 | `RandomGenomeCrossover` | `random_genome` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue) | ➖ témoin |
 | `CutBreakCrossover` | `cut_break` | `BlockEncoding` | 2 → 2 | `instance` (fournie par le catalogue), `break_count` (défaut 1) | ➖ témoin de `temporal_cut` |
@@ -110,8 +110,9 @@ Rôle `crossover`, interface `Crossover[G]` (`src/ga/operators.py`). Le moteur f
 - **Coût de réparation élevé.** Les quarts cassés sont tous libérés pour la réparation (D11) : au premier essai (bench_3), un enfant libère 27 variables en moyenne et coûte 3,2 unités de recherche locale, contre 0,07 pour un mutant. La réparation réussit bien (14 enfants sur 18).
 - **Deux coupes** (`cut_count = 2`, croisement à deux points) : deux périodes distinctes `t1 < t2` ; avant `t1` et à partir de `t2`, le premier parent ; entre les deux, le second. Le milieu de la journée change de parent, le début et la fin restent. Deux jonctions, donc en principe plus de quarts cassés et de plus grands sous-problèmes de réparation. Avec une coupe, enfants et tirages sont exactement ceux d'avant l'ajout des deux coupes.
 - **Raccord propre** (`junction = "clean"`) : un quart dont le raccord libre est structurellement infaisable prend le découpage faisable le plus proche (le moins de jalons changés de parent ; le quart entier d'un parent est toujours un découpage faisable si les parents le sont). Les enfants de parents faisables sont faisables ; un raccord libre faisable n'est jamais changé ; pas d'aléa de plus. Contrepartie : la recherche locale ne reçoit plus le grand sous-problème autour de la coupe (essai sur bench_3 : 14 variables et 0,15 unité par enfant, contre 21 à 27 variables et 1,3 à 3,2 unités avec le raccord libre).
-- Deux parents identiques à l'ordre des employés près donnent deux copies. Seul aléa : le tirage des coupes.
-- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`cut_count` différent de 1 et de 2, ou `junction` inconnu).
+- **Sans appariement** (`align = false`, témoin) : l'employé `i` d'un enfant prend le début du quart de l'employé `i` d'un parent et la fin de celui de l'employé `i` de l'autre, dans l'ordre des génomes. Les employés sont interchangeables (D3) : ces deux quarts n'ont en général rien de commun. Mesure ce que l'appariement apporte au croisement temporel ; mêmes tirages des coupes.
+- Deux parents identiques à l'ordre des employés près donnent deux copies (avec appariement). Seul aléa : le tirage des coupes.
+- Lève `WrongParentCountError`, `ParentLengthMismatchError` et, à la construction, `InvalidOperatorParameterError` (`cut_count` différent de 1 et de 2, `junction` inconnu, ou `align` qui n'est pas un booléen).
 
 **`LinearInterpolationCrossover`** (étape 10i ; design de l'étape 7c). Interpolation linéaire des jalons des quarts appariés.
 - Les employés du second parent sont d'abord appariés à ceux du premier, comme dans `AlignedUniformCrossover`.
