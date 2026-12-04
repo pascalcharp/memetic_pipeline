@@ -1950,3 +1950,25 @@ Aucune modification des algorithmes du moteur mémétique.
 **Stratégies** (`rapport/description_strategies.tex`) : la configuration de `bench4_croisement_temporel` (meilleur résultat sur bench_4 : 16 graines sur 21 à l'optimum à 400 unités) et un pseudocode par composant, relu contre le code : boucle mémétique (`engine.py`), initialisation et redémarrage, tournoi et sélection (μ+λ) sans doublons, alignement hongrois et croisement temporel à raccord libre, mutation `shift_start`, recherche locale CP-SAT avec borne de coût, choix adaptatif ALNS (portefeuilles, plancher, réaction, mémoire 0,9) et voisinages (fenêtres, fenêtres ciblées, employés entiers).
 
 Pas encore compilé : LaTeX n'est pas installé sur le Mac de Pascal.
+
+## 2026-12-04 — Étape 10i : résultat principal, stratégie retenue contre CP-SAT monothread (Pascal et Claude)
+
+**Séries** (serveur, commit `d5b4475`, en parallèle) : `bench1/2/3_croisement_temporel` (21 graines chacune, 400 unités, configuration de `bench4_croisement_temporel` appliquée telle quelle) et `cpsat_monothread_paliers` : le témoin CP-SAT portefeuille déterministe à un thread (`interleave_search`), modèle de référence, 3 graines, paliers de 1 à 400 unités (1 000 sur bench_5). Puis, au commit `1d4327b`, des paliers fins (0,05, 0,1, 0,2 et 0,5 unité) sur bench_1 et bench_2, où le mémétique atteint l'optimum en moins d'une unité.
+
+**Analyse** (`experiments/analysis/analyze_resultats_principaux.py`) : pour chaque instance, le meilleur coût du mémétique toutes graines confondues, et l'effort de première atteinte (temps déterministe cumulé, population initiale comprise). L'effort du témoin est encadré par le premier palier qui atteint ce coût. Le script vérifie que le coût du témoin ne remonte jamais d'un palier au suivant. bench_4 : `bench4_croisement_temporel` ; bench_5 : `bench5_croisement_temporel_1000` (7 graines).
+
+**Résultats** (effort médian, en unités de temps déterministe)
+
+| Instance | Meilleur coût (optimum) | Graines | Mémétique | CP-SAT monothread |
+|---|---|---:|---:|---:|
+| bench_1 | 94 (94) | 21/21 | 0,39 | ≤ 0,05 (optimum prouvé) |
+| bench_2 | 38 (38) | 21/21 | 1,9 | ≤ 0,5 |
+| bench_3 | 16 (16) | 13/21 | 194 | ≤ 400 (une graine ≤ 10) |
+| bench_4 | 10 (10) | 16/21 | 156 | ≤ 10 |
+| bench_5 | 268 (267) | 1/7 | 910 | 1 graine sur 3 (400 à 1 000), 269 pour les autres |
+
+**Conclusion** : face à CP-SAT avec son portefeuille, même limité à un thread, le mémétique ne réduit pas l'effort du solveur sur ces instances. À budget égal, le témoin garde l'avantage partout (bench_5 : 272 à 275 à 100 unités, contre 317 pour le mémétique médian). La population initiale coûte à elle seule 2 à 20 unités. Le « 30 fois moins d'effort » sur bench_2 du brouillon venait de la comparaison avec CP-SAT 8 threads, preuve comprise ; le brouillon de `rapport/results.tex` est remplacé.
+
+**Tests** (écrits par Claude) : 16 dans `tests/test_analyze_resultats_principaux.py`. Suite complète : 1 192 tests verts.
+
+**Données** : 225 résultats dans `experiments/results/2026-12-04/` (63 + 138 + 24), entrées dans l'EXPLOG. Les doublons du serveur sont mis de côté dans `~/pascal/sauvegarde_doublons_20261204/` (sommes de contrôle identiques).

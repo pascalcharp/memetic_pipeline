@@ -10,8 +10,8 @@
 \usepackage{booktabs} 
 \usepackage{geometry} 
 \usepackage{array} % for >{\small} in tabular
-\usepackage{algorithmicx} % for \algrenewcommand
-\usepackage{algpseudocode} % for \algorithmicensure and related commands
+\usepackage{algorithm} % environnement flottant algorithm (\floatname, \caption, \label)
+\usepackage{algpseudocode} % pseudocode (charge algorithmicx)
 \geometry{margin=2.5cm}
 
 \usepackage{booktabs} 
@@ -29,8 +29,8 @@
 \predate{\centering\small}
 \postdate{\par\vskip -1.0em}
 
-% Pseudocode / algorithmes
-\usepackage[ruled,vlined]{algorithm2e}
+% Pseudocode / algorithmes : algorithm + algpseudocode (plus haut).
+% Ne pas charger algorithm2e : il redéfinit \For, \ForAll, \If, etc. et casse algpseudocode.
 
 % Verbatim avec espacement entre caractères (letterspacing)
 \usepackage{microtype}
@@ -223,31 +223,32 @@ Pour chaque couple $(p, a)$, au plus un des deux termes est non nul : la couvert
 \section{Algorithme génétique}
 
 \begin{algorithm}[H]
-\caption{Algorithme mémétique \textsc{Memetic}$(N_R, N_M)$ (d'après Krasnogor)}
-\KwIn{$N_R$ : nombre de recombinaisons ; $N_M$ : nombre de mutations}
-\KwData{Population $P$}
-\BlankLine
-Initialiser la population $P$\;
-\While{\textbf{non} terminé$(P)$}{
-    \For{$j \leftarrow 1$ \KwTo $N_R$}{
-        $\mathit{Parents} \leftarrow \textsc{SelectParent}(P)$\;
-        $\mathit{Enfants} \leftarrow \textsc{Recombine}(\mathit{Parents})$\;
-        $\mathit{Enfants} \leftarrow \textsc{SolveurLocal}(\mathit{Enfants})$\;
-        \textsc{Evaluer}$(\mathit{Enfants})$\;
-        $P \leftarrow P \cup \mathit{Enfants}$\;
-    }
-    \For{$j \leftarrow 1$ \KwTo $N_M$}{
-        $i \leftarrow \textsc{SelectMutable}(P)$\;
-        \textsc{Mute}$(i)$\;
-        $i \leftarrow \textsc{SolveurLocal}(i)$\;
-        \textsc{Evaluer}$(i)$\;
-        $P \leftarrow P \cup \{i\}$\;
-    }
-    $P \leftarrow \textsc{SelectPop}(P)$\;
-    \If{$P$ a convergé}{
-        $P \leftarrow \textsc{Restart}(P)$\;
-    }
-}
+  \caption{Algorithme mémétique \textsc{Memetic}$(N_R, N_M)$ (d'après Krasnogor)}
+  \label{alg:krasnogor}
+  \begin{algorithmic}[1]
+    \Require $N_R$ : nombre de recombinaisons ; $N_M$ : nombre de mutations
+    \State Initialiser la population $P$
+    \While{\textbf{non} terminé$(P)$}
+      \For{$j = 1$ \textbf{à} $N_R$}
+        \State $\mathit{Parents} \gets \Call{SelectParent}{P}$
+        \State $\mathit{Enfants} \gets \Call{Recombine}{\mathit{Parents}}$
+        \State $\mathit{Enfants} \gets \Call{SolveurLocal}{\mathit{Enfants}}$
+        \State \Call{Evaluer}{$\mathit{Enfants}$}
+        \State $P \gets P \cup \mathit{Enfants}$
+      \EndFor
+      \For{$j = 1$ \textbf{à} $N_M$}
+        \State $i \gets \Call{SelectMutable}{P}$
+        \State \Call{Mute}{$i$}
+        \State $i \gets \Call{SolveurLocal}{i}$
+        \State \Call{Evaluer}{$i$}
+        \State $P \gets P \cup \{i\}$
+      \EndFor
+      \State $P \gets \Call{SelectPop}{P}$
+      \If{$P$ a convergé}
+        \State $P \gets \Call{Restart}{P}$
+      \EndIf
+    \EndWhile
+  \end{algorithmic}
 \end{algorithm}
 
 % -----------------------------------------------------------------------------------------------------------------

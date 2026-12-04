@@ -29049,3 +29049,291 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_3, pali
 - **Coût obtenu : 94** (faisable) ; 600 générations, 54 restart(s)
 - **Effort cumulé du solveur** : 11736 appels ; failures 31451 ; propagations 37792630 ; nodes non rapporté ; temps déterministe 180.569 ; temps de résolution 219.3 s (non déterministe)
 - Durée de l'exécution : 2840.3 s ; commit `d5b4475ce92d9460e043ac8e536fee504cef09f9`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p10_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,1 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p10_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p10_s02_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.1
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.172558 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p05_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,05 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p05_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p05_s02_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.05
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.176415 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p10_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,1 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p10_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p10_s01_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.1
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.173672 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p20_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,2 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p20_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p20_s01_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.2
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.176751 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p05_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,05 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p05_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p05_s00_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.05
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.17937999999999998 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p10_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,1 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p10_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p10_s00_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.1
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.180346 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p05_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,05 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p05_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p05_s01_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.05
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.184633 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p20_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,2 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p20_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p20_s00_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.2
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.175075 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p20_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,2 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p20_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p20_s02_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.2
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.15947899999999998 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p50_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,5 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p50_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p50_s00_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.5
+- **Meilleur coût : 94** (optimum prouvé) ; 9 solutions intermédiaires
+- **Effort du solveur** : propagations 222288 ; failures 1070 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.168183 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p50_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,5 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p50_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p50_s01_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.5
+- **Meilleur coût : 94** (optimum prouvé) ; 8 solutions intermédiaires
+- **Effort du solveur** : propagations 207789 ; failures 1030 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.163017 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench1_monothread_dt0p50_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_1, palier fin de 0,5 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench1_monothread_dt0p50_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench1_monothread_dt0p50_s02_114136.json`
+- Témoin CP-SAT seul : instance bench_1 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.5
+- **Meilleur coût : 94** (optimum prouvé) ; 10 solutions intermédiaires
+- **Effort du solveur** : propagations 190351 ; failures 862 ; temps de résolution 0.0 s (non déterministe)
+- Temps CPU total des processus enfants : 0.162554 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p05_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,05 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p05_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p05_s00_114136.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.05
+- **Meilleur coût : 39** (non prouvé) ; 3 solutions intermédiaires
+- **Effort du solveur** : propagations 246409 ; failures 1033 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.191108 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p05_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,05 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p05_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p05_s01_114136.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.05
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 265184 ; failures 1044 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.19162199999999996 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p05_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,05 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p05_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p05_s02_114136.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.05
+- **Meilleur coût : 39** (non prouvé) ; 3 solutions intermédiaires
+- **Effort du solveur** : propagations 251295 ; failures 1054 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.19536599999999998 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p10_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,1 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p10_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p10_s00_114136.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.1
+- **Meilleur coût : 39** (non prouvé) ; 3 solutions intermédiaires
+- **Effort du solveur** : propagations 542415 ; failures 2657 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.22160899999999997 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p10_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,1 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p10_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p10_s01_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.1
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 529882 ; failures 2597 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.227234 s
+- Durée de l'exécution : 0.3 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p10_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,1 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p10_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p10_s02_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.1
+- **Meilleur coût : 39** (non prouvé) ; 3 solutions intermédiaires
+- **Effort du solveur** : propagations 525221 ; failures 2483 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.22109499999999999 s
+- Durée de l'exécution : 0.2 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p20_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,2 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p20_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p20_s00_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.2
+- **Meilleur coût : 39** (non prouvé) ; 3 solutions intermédiaires
+- **Effort du solveur** : propagations 981705 ; failures 5015 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.265464 s
+- Durée de l'exécution : 0.3 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p20_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,2 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p20_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p20_s02_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.2
+- **Meilleur coût : 39** (non prouvé) ; 3 solutions intermédiaires
+- **Effort du solveur** : propagations 965632 ; failures 4844 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.26457 s
+- Durée de l'exécution : 0.3 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p20_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,2 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p20_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p20_s01_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.2
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 1007101 ; failures 5235 ; temps de résolution 0.1 s (non déterministe)
+- Temps CPU total des processus enfants : 0.266073 s
+- Durée de l'exécution : 0.3 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p50_s00
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,5 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 0
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p50_s00.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p50_s00_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 0 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.5
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 2376320 ; failures 9661 ; temps de résolution 0.2 s (non déterministe)
+- Temps CPU total des processus enfants : 0.37922 s
+- Durée de l'exécution : 0.4 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p50_s01
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,5 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 1
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p50_s01.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p50_s01_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 1 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.5
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 2461241 ; failures 10337 ; temps de résolution 0.3 s (non déterministe)
+- Temps CPU total des processus enfants : 0.385646 s
+- Durée de l'exécution : 0.4 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
+
+## 2026-12-04 11:41 — bench2_monothread_dt0p50_s02
+
+Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, palier fin de 0,5 unité de temps déterministe : meilleur coût atteint dans ce budget, pour la table des meilleurs résultats du rapport ; graine 2
+
+- Configuration : `experiments/config/cpsat_monothread_paliers/bench2_monothread_dt0p50_s02.json`
+- Résultats : `experiments/results/2026-12-04/bench2_monothread_dt0p50_s02_114137.json`
+- Témoin CP-SAT seul : instance bench_2 ; modèle `reference` ; graine 2 ; 1 thread ; recherche entrelacée True ; limite déterministe 0.5
+- **Meilleur coût : 38** (non prouvé) ; 4 solutions intermédiaires
+- **Effort du solveur** : propagations 2126021 ; failures 7745 ; temps de résolution 0.2 s (non déterministe)
+- Temps CPU total des processus enfants : 0.35848199999999997 s
+- Durée de l'exécution : 0.4 s ; commit `1d4327b4ebe3113efe212808dba8f1adf8e2018a`
