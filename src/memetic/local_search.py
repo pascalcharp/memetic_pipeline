@@ -510,6 +510,28 @@ def milestone_values(schedule: HoraireEmploye) -> tuple[tuple[str, int], ...]:
     return tuple(zip(ModelVariableNames.MILESTONES, values))
 
 
+class IdentityLocalSolver(LocalSolver):
+    """Témoin « GA seul » (étape 10i) : ne cherche rien, rend l'horaire reçu tel quel.
+
+    Remplace ``MiniZincLocalSolver`` quand l'algorithme doit tourner sans solveur : les enfants et les mutants sont
+    seulement évalués (coût de couverture plus pénalités, ``CostEvaluator``), et la sélection fait tout le travail.
+    Aucun solveur n'est appelé : l'issue est ``NO_SOLUTION`` (aucune solution produite, l'horaire d'entrée est rendu
+    inchangé, comme le prévoit ``LocalSolver.improve``), rien n'est libéré, et les statistiques sont vides (aucun
+    effort de solveur). Le collecteur d'effort compte tout de même les appels : leur nombre est celui des individus
+    évalués hors de l'initialisation.
+
+    Accepte aussi ``improve_focused``, pour que les croisements qui guident la recherche locale restent utilisables :
+    le voisinage imposé est ignoré.
+    """
+
+    def improve(self, horaire: Horaire, rng: random.Random) -> LocalSearchResult:
+        return LocalSearchResult(horaire=horaire, outcome=SolveOutcome.NO_SOLUTION, release=Release(),
+                                 statistics=SolverStatistics())
+
+    def improve_focused(self, horaire: Horaire, rng: random.Random, focus: Release) -> LocalSearchResult:
+        return self.improve(horaire, rng)
+
+
 class MiniZincLocalSolver(LocalSolver):
     """Recherche locale par MiniZinc : fixe les employés non libérés et ré-optimise les autres (D11).
 

@@ -20,7 +20,7 @@ from src.ga.selection import SelectionDefaults, UniformMutableSelector
 from src.memetic.catalog import BuildContext, StrategyCatalog, StrategyChoices, StrategyRoles
 from src.memetic.config import MemeticConfig
 from src.memetic.executor import SequentialExecutor
-from src.memetic.local_search import NeighborhoodDefaults, MiniZincLocalSolver
+from src.memetic.local_search import IdentityLocalSolver, LocalSolver, MiniZincLocalSolver, NeighborhoodDefaults
 from src.memetic.solver import SolverDefaults, CpSatAdapter, SolverOptions, DeterministicTimeLimit, ModelVariants
 from src.model.evaluation import CostEvaluator
 from src.observability.hub import ObservationHub
@@ -46,6 +46,9 @@ class AssemblyDefaults:
     HARD_MODEL_WHEN_FEASIBLE: bool = False
     # Étape 10k : recherche libre de CP-SAT dans les sous-problèmes (SolverOptions.free_search).
     FREE_SEARCH: bool = SolverDefaults.FREE_SEARCH
+    # Étape 10i, témoin « GA seul » : False remplace le LocalSolver par IdentityLocalSolver (aucun appel au solveur),
+    # y compris à l'initialisation et au restart.
+    LOCAL_SEARCH: bool = True
 
 
 @dataclass(frozen=True)
@@ -71,6 +74,7 @@ class AssemblySettings:
     initial_local_search: bool = AssemblyDefaults.INITIAL_LOCAL_SEARCH
     hard_model_when_feasible: bool = AssemblyDefaults.HARD_MODEL_WHEN_FEASIBLE
     free_search: bool = AssemblyDefaults.FREE_SEARCH
+    local_search: bool = AssemblyDefaults.LOCAL_SEARCH
 
 
 def build_block_memetic_config(
@@ -94,6 +98,8 @@ def build_block_memetic_config(
         - évaluateur : ``CostEvaluator(instance)``, le même objet pour le ``LocalSolver``, le moteur et le restart ;
         - initialiseur : ``RandomBlockInitializer(instance, encoding)``, avec ``local_solver`` si
           ``settings.initial_local_search`` est vrai ; le même objet pour le moteur et le restart ;
+        - témoin « GA seul » (étape 10i) : si ``settings.local_search`` est faux, le ``LocalSolver`` est
+          ``IdentityLocalSolver()`` (aucun appel au solveur), et l'initialiseur n'en reçoit pas ;
         - sélection : le sélecteur de parents créé par le catalogue à partir de ``strategies.parent_selector``
           (étape 10i), par défaut ``TournamentSelector(settings.tournament_size)`` ; ``distant_pairs`` est abonné à
           ``dispatcher`` ; et ``UniformMutableSelector()`` ;
@@ -137,8 +143,13 @@ def build_block_memetic_config(
     )
     neighborhood = catalog.create(StrategyRoles.NEIGHBORHOOD, strategies.neighborhood, context)
     evaluator = CostEvaluator(instance)
-    local_solver = MiniZincLocalSolver(instance, solver_adaptor, neighborhood, evaluator, feasible_adapter)
-    initializer = RandomBlockInitializer(instance, encoding, local_solver if settings.initial_local_search else None)
+    local_solver: LocalSolver
+    if settings.local_search:
+        local_solver = MiniZincLocalSolver(instance, solver_adaptor, neighborhood, evaluator, feasible_adapter)
+    else:
+        local_solver = IdentityLocalSolver()
+    initial_solver = local_solver if settings.local_search and settings.initial_local_search else None
+    initializer = RandomBlockInitializer(instance, encoding, initial_solver)
     crossover = catalog.create(StrategyRoles.CROSSOVER, strategies.crossover, context)
     mutation = catalog.create(StrategyRoles.MUTATION, strategies.mutation, context)
     termination = catalog.create(StrategyRoles.TERMINATION, strategies.termination, context)
