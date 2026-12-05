@@ -2125,3 +2125,16 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Taille des résultats** : environ 1 Mo par 1 000 générations (surtout `cost_statistics` et l'effort par génération), soit environ 3 Mo par exécution et 200 Mo pour les 70.
 
 **Tests** (écrits par Claude) : 11 dans `tests/test_identity_local_solver.py` (solveur identité, réglage de l'assemblage, exécution complète sans MiniZinc sur bench_1 : chaque individu évalué sans effort, meilleur coût qui ne remonte jamais, reproductibilité).
+
+## 2026-12-05 — Étape 10i : résultats de la coupe guidée et du croisement en un point (Pascal et Claude)
+
+**Coupe guidée** (rapport `experiments/analysis/croisement_coupe_guidee.md`, serveur, commit `63a7215`, 7 graines) :
+- bench_4 : optimum sur les 7 graines, comme la base ; effort médian 184 unités contre 114 (plus lente sur 4 graines, plus rapide sur 3, p = 0,81).
+- bench_5 : 273 contre 273 à 1 000 unités ; départ un peu plus rapide (5 graines sur 7 meilleures à 200 unités). Meilleur coût 268, comme le meilleur connu du mémétique.
+- Les enfants ressemblent davantage au meilleur parent (47 % à moins de 0,10 d'un parent contre 40 % sur bench_4), et la population converge plus vite. Même compromis que pour le raccord propre.
+
+**Constat à part** : sur bench_5, la configuration retenue sur bench_4 (sans appariement, parents distants, `bench5_parents_distants_1000`) fait moins bien que le croisement temporel apparié : 273 contre 270 à 1 000 unités, 6 graines sur 7 moins bonnes de 400 à 800 unités (p ≈ 0,03). Ses enfants sont deux fois plus loin de leurs parents et coûtent deux fois plus à réparer (38 générations contre 65). Le tableau du résultat principal garde donc le croisement temporel apparié. La conclusion « l'appariement est inutile » vaut pour bench_4 seulement.
+
+**Croisement en un point** (rapport `experiments/analysis/bench4_croisement_un_point.md`, commit `9856b46`, 7 graines) : prédiction confirmée. Médiane 16 à 400 unités, une graine sur 7 à l'optimum, au niveau des croisements uniformes ; moins bien que le croisement temporel sur 5 graines, mieux sur aucune (p = 0,063). Enfants réparés à 38 % contre 78 % pour le croisement temporel. Le croisement temporel est le croisement en un point de la linéarisation « temps d'abord » : c'est l'ordre des gènes qui fait la différence.
+
+**Données** : 35 résultats dans `experiments/results/2026-12-05/`. Les entrées de l'EXPLOG seront rapatriées avec celles du témoin « GA seul », en cours sur le serveur.
