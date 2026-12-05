@@ -103,9 +103,41 @@ Le coût pénalisé rend ces compromis stables. Un quart cassé coûte 10⁶, au
 
 **Pour le rapport** : c'est exactement ce que la recherche locale apporte au mémétique. Elle libère des employés entiers et réoptimise ensemble leurs jalons et leurs activités sous les contraintes dures (D11). Elle fait donc d'un coup les pas coordonnés que le GA seul ne peut pas faire. La chute de bench_1 et bench_2 à bench_3 tient au nombre d'activités et d'employés : plus il y en a, plus la faisabilité demande de coordination.
 
-## 6. Données
+## 6. Deux leviers sur la barrière : le tirage des quarts et le raccord propre
 
-70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), et 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`),, **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
+**Le tirage des quarts** (question de Pascal). `random_gene` distribue le surplus des durées période par période : la loi est multinomiale et concentrée autour de la répartition égale. Sur bench_4, 35 % des 33 714 structures valides ne sortent jamais en 200 000 tirages. Les quarts des meilleures solutions du mémétique sont déséquilibrés (plus long bloc médian de 11 à 14,5 périodes), et 10 à 100 fois moins probables sous ce tirage qu'en tirage uniforme. Option `duration_sampling = "uniform"` : chaque structure valide également probable.
+
+**Le raccord propre** (question de Pascal : compenser la casse du croisement temporel). Avec `junction = "clean"`, un quart dont le raccord est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables. Sans solveur, le GA ne crée alors plus de quart cassé.
+
+Séries de 7 graines sur bench_3 à bench_5 (serveur, commits `3f7ba9d` et `44df908`), réglages des témoins sauf le levier.
+
+### Meilleur coût après 450 000 individus évalués (médiane ; graines faisables)
+
+| Instance | `uniform_gene` | + tirage uniforme | `temporal_cut` | + tirage uniforme | **`temporal_cut`, raccord propre** |
+|---|---|---|---|---|---|
+| bench_3 (16) | 2 v + 83 (0/7) | 1 v + 96 (1/7) | 3 v + 33 (0/7) | 2 v + 73 (0/7) | **52 (5/7)** |
+| bench_4 (10) | 7 v + 130 (0/7) | 5 v + 141 (0/7) | 3 v + 92 (0/7) | 3 v + 97 (0/7) | **86 (4/7)** |
+| bench_5 (267) | 10 v + 343 (0/7) | 6 v + 367 (0/7) | 6 v + 327 (0/7) | 5 v + 294 (0/7) | **2 v + 313 (0/7)** |
+
+Coûts des graines faisables avec le raccord propre : 45 à 54 sur bench_3, 53 à 86 sur bench_4. Aucune graine n'atteint l'optimum.
+
+Comparaisons graine par graine :
+- tirage uniforme : avec `uniform_gene`, mieux sur 5, 5 et 7 graines sur 7 (bench_5 : p = 0,016) ; avec `temporal_cut`, pas d'effet (p de 0,47 à 0,81) ;
+- raccord propre contre le raccord libre : mieux sur 5, 7 et 5 graines (bench_4 : p = 0,016 ; bench_5 : p = 0,078) ; contre `uniform_gene` : mieux sur 6, 6 et 7 graines (bench_4 : p = 0,031 ; bench_5 : p = 0,016).
+
+Le raccord propre ne laisse aucune violation structurelle : il ne reste que des cellules découvertes (7, 4 et 18 au total sur les 7 graines, contre 21 à 36 quarts cassés avec le raccord libre).
+
+### Lecture
+
+**Le raccord propre lève la barrière sur bench_3 et bench_4.** C'est le premier levier qui rend le GA seul faisable au-delà de bench_2 : 9 exécutions sur 14. La barrière venait bien des quarts cassés que rien ne répare sans solveur. Une fois la recherche gardée dans la région structurellement faisable, la cohérence temporelle du croisement temporel fait mieux que `uniform_gene`. Le GA seul reste loin de l'optimum (bench_4 : 53 au mieux, pour 10) et ne devient pas faisable sur bench_5.
+
+**Le même opérateur s'inverse selon qu'il y a une recherche locale ou non.** Dans le mémétique, le raccord propre perdait (bench_4 : médiane 12 contre 10, p = 0,005, `croisement_raccord_propre.md`) : la casse donne à la recherche locale un grand sous-problème autour de la coupe, et c'est ce qui fait gagner le croisement temporel. Sans recherche locale, la même casse n'est qu'une violation de plus. Pour le rapport, c'est l'illustration la plus nette de la thèse : la valeur d'un croisement dépend de ce que la recherche locale peut faire de ses enfants.
+
+**Le tirage uniforme aide quand les quarts viennent de l'initialisation.** `uniform_gene` ne fait que recombiner des quarts entiers : il ne peut composer un horaire qu'avec les quarts tirés au départ et aux redémarrages. Lui donner les quarts déséquilibrés des bonnes solutions l'améliore nettement sur bench_5. Avec le raccord libre, le tirage ne change rien : les quarts cassés dominent.
+
+## 7. Données
+
+70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`) et 63 pour la section 6 (`bench{3..5}_ga_seul_{uniforme,temporel}_quarts_uniformes_s*`, `bench{3..5}_ga_seul_raccord_propre_s*`),, **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
 
 La synthèse versionnée est dans `rapport/data/ga_seul_convergence_bench*.csv` : médianes sur les graines du coût minimum et du coût moyen de la population, une génération sur 5, pour les deux croisements. Elle vient de :
 
