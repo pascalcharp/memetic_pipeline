@@ -31857,3 +31857,759 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 4000286** (infaisable) ; 600 générations, 19 restart(s)
 - **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
 - Durée de l'exécution : 605.7 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s06
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s06_225030.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000092** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 393.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s00
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s00_225030.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000081** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 397.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s03
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s03_225030.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000096** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 397.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s02
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s02_225030.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000083** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 402.1 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s01
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s01_225030.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000072** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 403.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s05
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s05_225030.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 100** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 404.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_uniforme_quarts_uniformes_s04
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_uniforme ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme_quarts_uniformes/bench3_ga_seul_uniforme_quarts_uniformes_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_quarts_uniformes_s04_225030.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000078** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 409.8 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s02
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s02_225030.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000060** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 427.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s06
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s06_225030.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000073** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 429.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s03
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s03_225030.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000054** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 430.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s05
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s05_225030.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000045** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 432.6 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s00
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s00_225030.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000046** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 433.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s04
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s04_225030.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000051** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 433.9 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:50 — bench3_ga_seul_temporel_quarts_uniformes_s01
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench3_ga_seul_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel_quarts_uniformes/bench3_ga_seul_temporel_quarts_uniformes_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_quarts_uniformes_s01_225030.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000048** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 435.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s06
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s06_225720.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000141** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 501.1 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s01
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s01_225720.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000193** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 504.8 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s00
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s00_225720.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000148** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 509.1 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s03
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s03_225720.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000122** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 511.2 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s02
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s02_225720.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000140** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 514.3 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s05
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s05_225720.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 9000137** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 515.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_uniforme_quarts_uniformes_s04
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_uniforme ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme_quarts_uniformes/bench4_ga_seul_uniforme_quarts_uniformes_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_quarts_uniformes_s04_225720.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000091** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 523.3 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s02
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s02_225746.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000059** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 522.2 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s03
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s03_225746.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000073** (infaisable) ; 3000 générations, 24 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 525.1 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s00
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s00_225746.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000082** (infaisable) ; 3000 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 527.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s01
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s01_225746.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000057** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 527.9 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s04
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s04_225746.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000097** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 529.3 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s06
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s06_225746.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000068** (infaisable) ; 3000 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 533.1 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 22:57 — bench4_ga_seul_temporel_quarts_uniformes_s05
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench4_ga_seul_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel_quarts_uniformes/bench4_ga_seul_temporel_quarts_uniformes_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_quarts_uniformes_s05_225746.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000066** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 543.6 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s03
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s03_230604.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000348** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 516.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s04
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s04_230604.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000352** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 516.4 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s06
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s06_230604.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 9000377** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 520.7 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s01
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s01_230604.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 8000384** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 524.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s00
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s00_230604.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000371** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 529.7 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s05
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s05_230604.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000367** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 532.1 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_uniforme_quarts_uniformes_s02
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_uniforme ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme_quarts_uniformes/bench5_ga_seul_uniforme_quarts_uniformes_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_quarts_uniformes_s02_230604.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 8000358** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 545.2 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s06
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s06_230650.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000305** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 550.2 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s03
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s03_230650.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000322** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 558.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s01
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s01_230650.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000278** (infaisable) ; 3000 générations, 24 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 560.9 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s05
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s05_230650.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000304** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 563.3 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s04
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s04_230650.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000297** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 564.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s00
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s00_230650.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000294** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 566.5 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:06 — bench5_ga_seul_temporel_quarts_uniformes_s02
+
+10i, témoin « GA seul », tirage uniforme des structures de quart (7 graines) : duration_sampling = uniform à l'initialisation et aux restarts (chaque structure valide, début et quatre durées, également probable ; la référence multinomiale ne tire presque jamais les quarts déséquilibrés des solutions optimales) ; sinon réglages de bench5_ga_seul_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel_quarts_uniformes/bench5_ga_seul_temporel_quarts_uniformes_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_quarts_uniformes_s02_230650.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000306** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 576.2 s ; commit `3f7ba9d28e2e01a7744e7c83c767558eebf609f0`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s04
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s04_232125.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 54** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 428.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s03
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s03_232125.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 50** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 445.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s01
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s01_232125.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000054** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 509.8 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s00
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s00_232125.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000059** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 511.1 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s05
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s05_232125.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 49** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 511.3 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s06
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s06_232125.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 52** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 569.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s01
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s01_232125.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000317** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 593.1 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench3_ga_seul_raccord_propre_s02
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench3_ga_seul_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_raccord_propre/bench3_ga_seul_raccord_propre_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_raccord_propre_s02_232125.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 45** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 600.1 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s00
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s00_232125.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000339** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 610.5 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s03
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s03_232125.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000305** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 627.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s04
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s04_232125.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000313** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 632.9 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s02
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s02_232125.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000328** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 634.1 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s03
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s03_232125.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000086** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 640.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s06
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s06_232125.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000323** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 641.4 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench5_ga_seul_raccord_propre_s05
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench5_ga_seul_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_raccord_propre/bench5_ga_seul_raccord_propre_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_raccord_propre_s05_232125.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000319** (infaisable) ; 3000 générations, 22 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 651.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s06
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s06_232125.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 86** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 658.7 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s05
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s05_232125.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 61** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 687.4 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s00
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s00_232125.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000067** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 687.6 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s01
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s01_232125.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 53** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 697.0 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s04
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s04_232125.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000068** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 704.6 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-05 23:21 — bench4_ga_seul_raccord_propre_s02
+
+10i, témoin « GA seul », raccord propre (7 graines) : temporal_cut sans appariement avec junction = clean (un quart dont le raccord libre est infaisable prend le découpage faisable le plus proche ; deux parents faisables donnent des enfants faisables), pour ne plus créer de quarts cassés que rien ne répare sans solveur ; sinon réglages de bench4_ga_seul_temporel ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_raccord_propre/bench4_ga_seul_raccord_propre_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_raccord_propre_s02_232125.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 62** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 721.2 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`

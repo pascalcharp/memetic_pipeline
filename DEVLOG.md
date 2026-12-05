@@ -2216,3 +2216,15 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Réponse** : le raccord propre (`junction = "clean"`, déjà codé) fait mieux qu'un ajustement de la durée. Il traite aussi les écarts trop courts entre pauses (environ un quart des violations restantes sur bench_5), et deux parents faisables donnent toujours des enfants faisables. Dans le GA seul, avec une initialisation qui ne tire que des quarts valides, plus aucun quart cassé n'apparaît.
 
 **Série** : `bench{3..5}_ga_seul_raccord_propre`, 7 graines, réglages de `ga_seul_temporel` sauf `junction`. Configuration seulement, sans code.
+
+## 2026-12-05 — Étape 10i : résultats du tirage uniforme et du raccord propre dans le GA seul (Pascal et Claude)
+
+**Séries** (7 graines, bench_3 à bench_5) : `ga_seul_{uniforme,temporel}_quarts_uniformes` (commit `3f7ba9d`) et `ga_seul_raccord_propre` (commit `44df908`). Rapport : section 6 de `experiments/analysis/temoin_ga_seul.md`.
+
+**Tirage uniforme** : il aide `uniform_gene` (mieux sur 5, 5 et 7 graines sur 7 ; bench_5 : p = 0,016), qui ne compose un horaire qu'avec les quarts tirés ; une graine devient faisable sur bench_3 (coût 100). Sans effet sur `temporal_cut`, dominé par les quarts cassés.
+
+**Raccord propre** : premier levier qui rend le GA seul faisable au-delà de bench_2. bench_3 : 5 graines faisables sur 7 (coûts 45 à 54) ; bench_4 : 4 sur 7 (53 à 86) ; bench_5 : 1 à 6 violations, contre 3 à 7. Plus aucune violation structurelle. Mieux que le raccord libre sur 5, 7 et 5 graines (bench_4 : p = 0,016) et que `uniform_gene` sur 6, 6 et 7 graines. Loin de l'optimum (bench_4 : 53 au mieux, pour 10).
+
+**Lecture** : la barrière était bien la casse que rien ne répare sans solveur. Le même opérateur s'inverse selon la présence de la recherche locale : dans le mémétique, le raccord propre perdait (bench_4 : 12 contre 10), parce que la casse y donne à la recherche locale son grand sous-problème. Illustration nette de la thèse du rapport.
+
+**Données** : 63 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.
