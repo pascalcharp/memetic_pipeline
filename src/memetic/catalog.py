@@ -33,6 +33,7 @@ from src.ga.operators import (
     LinearInterpolationCrossover,
     LinearOrderCrossover,
     MixedCrossover,
+    MixedMutation,
     OnePointBlockCrossover,
     Mutation,
     OperatorDefaults,
@@ -149,7 +150,7 @@ class CatalogMessages:
         "La stratégie « {name} » a besoin de « {field} » dans le contexte de construction, qui ne le fournit pas."
     )
     INVALID_MIXED_ENTRY: str = (
-        "Croisement {position} du mélange invalide : {entry} ; il faut un objet avec les clés « {name} » et "
+        "Élément {position} du mélange de {role} invalide : {entry} ; il faut un objet avec les clés « {name} » et "
         "« {weight} », et au plus « {parameters} » en plus."
     )
 
@@ -171,7 +172,8 @@ class MissingBuildContextError(StrategyError):
 
 
 class InvalidMixedCrossoverError(StrategyError):
-    """Un croisement du mélange ``mixed`` n'est pas décrit par un nom, un poids et d'éventuels paramètres."""
+    """Un élément d'un mélange ``mixed`` (croisements, ou mutations depuis l'étape 10i) n'est pas décrit par un nom,
+    un poids et d'éventuels paramètres."""
 
 
 @dataclass(frozen=True)
@@ -330,6 +332,36 @@ def consensus_crossover(
     return ConsensusCrossover(context.instance, target_variables=target_variables)
 
 
+def mixed_components(role: str, entries: Sequence[Mapping[str, Any]],
+                     context: BuildContext) -> tuple[list[Any], list[float]]:
+    """Les stratégies du rôle ``role`` décrites par ``entries`` (objets ``{"name": ..., "parameters": {...},
+    "weight": ...}``, ``parameters`` facultatif), créées par le catalogue avec le même contexte, et leurs poids.
+
+    Raises:
+        InvalidMixedCrossoverError: si un élément n'est pas un objet avec un nom et un poids, ou a une clé inconnue.
+        les exceptions de ``StrategyCatalog.create`` pour chaque élément.
+    """
+    catalog = StrategyCatalog()
+    components: list[Any] = []
+    weights: list[float] = []
+    for position, entry in enumerate(entries, start=CatalogDefaults.FIRST_MIXED_POSITION):
+        is_valid = (
+            isinstance(entry, Mapping)
+            and StrategyKeys.NAME in entry
+            and StrategyKeys.WEIGHT in entry
+            and set(entry) <= set(StrategyKeys.MIXED_ALLOWED)
+        )
+        if not is_valid:
+            raise InvalidMixedCrossoverError(CatalogMessages.INVALID_MIXED_ENTRY.format(
+                position=position, role=role, entry=entry, name=StrategyKeys.NAME, weight=StrategyKeys.WEIGHT,
+                parameters=StrategyKeys.PARAMETERS
+            ))
+        choice = StrategyChoice(name=entry[StrategyKeys.NAME], parameters=entry.get(StrategyKeys.PARAMETERS, {}))
+        components.append(catalog.create(role, choice, context))
+        weights.append(entry[StrategyKeys.WEIGHT])
+    return components, weights
+
+
 def mixed_crossover(context: BuildContext, crossovers: Sequence[Mapping[str, Any]]) -> MixedCrossover:
     """``MixedCrossover`` : chaque croisement de ``crossovers`` est un objet ``{"name": ..., "parameters": {...},
     "weight": ...}`` (``parameters`` facultatif), créé par le catalogue des croisements avec le même contexte.
@@ -341,25 +373,23 @@ def mixed_crossover(context: BuildContext, crossovers: Sequence[Mapping[str, Any
         les exceptions de ``StrategyCatalog.create`` pour chaque croisement, et ``InvalidOperatorParameterError`` si
         les poids ne sont pas strictement positifs (``MixedCrossover``).
     """
-    catalog = StrategyCatalog()
-    components: list[Crossover] = []
-    weights: list[float] = []
-    for position, entry in enumerate(crossovers, start=CatalogDefaults.FIRST_MIXED_POSITION):
-        is_valid = (
-            isinstance(entry, Mapping)
-            and StrategyKeys.NAME in entry
-            and StrategyKeys.WEIGHT in entry
-            and set(entry) <= set(StrategyKeys.MIXED_ALLOWED)
-        )
-        if not is_valid:
-            raise InvalidMixedCrossoverError(CatalogMessages.INVALID_MIXED_ENTRY.format(
-                position=position, entry=entry, name=StrategyKeys.NAME, weight=StrategyKeys.WEIGHT,
-                parameters=StrategyKeys.PARAMETERS
-            ))
-        choice = StrategyChoice(name=entry[StrategyKeys.NAME], parameters=entry.get(StrategyKeys.PARAMETERS, {}))
-        components.append(catalog.create(StrategyRoles.CROSSOVER, choice, context))
-        weights.append(entry[StrategyKeys.WEIGHT])
+    components, weights = mixed_components(StrategyRoles.CROSSOVER, crossovers, context)
     return MixedCrossover(components, weights)
+
+
+def mixed_mutation(context: BuildContext, mutations: Sequence[Mapping[str, Any]]) -> MixedMutation:
+    """``MixedMutation`` (étape 10i) : chaque mutation de ``mutations`` est un objet ``{"name": ..., "parameters":
+    {...}, "weight": ...}`` (``parameters`` facultatif), créé par le catalogue des mutations avec le même contexte.
+
+    Exemple : ``[{"name": "shift_start", "weight": 1}, {"name": "activity", "weight": 1}]``.
+
+    Raises:
+        InvalidMixedCrossoverError: si une mutation n'est pas un objet avec un nom et un poids, ou a une clé inconnue.
+        les exceptions de ``StrategyCatalog.create`` pour chaque mutation, et ``InvalidOperatorParameterError`` si
+        les poids ne sont pas strictement positifs (``MixedMutation``).
+    """
+    components, weights = mixed_components(StrategyRoles.MUTATION, mutations, context)
+    return MixedMutation(components, weights)
 
 
 def random_genome_crossover(context: BuildContext) -> RandomGenomeCrossover:
@@ -590,6 +620,7 @@ MUTATION_FACTORIES: dict[str, Callable[..., Mutation]] = {
     StrategyNames.BLOCK_BOUNDARY: block_boundary_mutation,
     StrategyNames.ACTIVITY: activity_mutation,
     StrategyNames.RANDOM_GENOME: random_genome_mutation,
+    StrategyNames.MIXED: mixed_mutation,
 }
 TERMINATION_FACTORIES: dict[str, Callable[..., TerminationCriterion]] = {
     StrategyNames.GENERATION_LIMIT: generation_limit_termination,

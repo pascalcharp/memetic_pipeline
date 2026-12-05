@@ -23,6 +23,7 @@ from src.ga.operators import (
     CutBreakCrossover,
     ConsensusCrossover,
     MixedCrossover,
+    MixedMutation,
     BlockBoundaryMutation,
     RandomGenomeCrossover,
     RandomGenomeMutation,
@@ -104,6 +105,12 @@ EXPECTED_WITH_PARAMETERS: dict[str, dict[str, tuple[type, dict]]] = {
         StrategyNames.MIXED: (MixedCrossover, {"crossovers": [
             {"name": StrategyNames.TEMPORAL_CUT, "weight": 3.0},
             {"name": StrategyNames.CONSENSUS, "weight": 1.0},
+        ]}),
+    },
+    StrategyRoles.MUTATION: {
+        StrategyNames.MIXED: (MixedMutation, {"mutations": [
+            {"name": StrategyNames.SHIFT_START, "weight": 1.0},
+            {"name": StrategyNames.ACTIVITY, "weight": 1.0},
         ]}),
     },
 }

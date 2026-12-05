@@ -1,0 +1,43 @@
+{
+    "instance": "bench_4",
+    "description": "10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 1.",
+    "settings": {
+        "population_size": 100,
+        "generations": 3000,
+        "crossover_count": 50,
+        "mutation_count": 50,
+        "stagnation_generations": 100,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "master_seed": 1,
+        "initial_local_search": false,
+        "local_search": false
+    },
+    "strategies": {
+        "crossover": {
+            "name": "temporal_cut",
+            "parameters": {
+                "align": false
+            }
+        },
+        "mutation": {
+            "name": "mixed",
+            "parameters": {
+                "mutations": [
+                    {
+                        "name": "shift_start",
+                        "weight": 1.0
+                    },
+                    {
+                        "name": "activity",
+                        "weight": 1.0
+                    },
+                    {
+                        "name": "block_boundary",
+                        "weight": 1.0
+                    }
+                ]
+            }
+        }
+    }
+}

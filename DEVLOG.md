@@ -2167,3 +2167,20 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Constat** : non. Sur bench_2, le coût médian dépasse 10⁶ dans 12 % des générations après la 50ᵉ ; quand il reste faisable, il saute entre 40 et 68 au rythme des redémarrages. Sur bench_1, il ressemble au coût moyen. Aucun des deux ne montre la convergence.
 
 **Décision** : la figure (`rapport/figure_ga_seul.tex`) ne trace plus que le coût minimum de la population, avec l'optimum et la zone infaisable. Les CSV gardent le coût moyen et ajoutent le coût médian (`export_ga_seul_convergence.py`, fins de ligne Unix).
+
+## 2026-12-05 — Étape 10i : pourquoi le GA seul plafonne sur bench_3 à bench_5 (Pascal et Claude)
+
+**Question de Pascal** : la chute à partir de bench_3 viendrait-elle d'un manque de diversité, en particulier de la population initiale ? On dirait une convergence vers un très mauvais optimum local.
+
+**Constats dans les résultats du témoin**
+- Convergence, oui : avec `temporal_cut`, la population de 100 n'a plus que 1 à 4 coûts distincts sur les 500 dernières générations (médiane des graines), contre 6 à 8 sur bench_1 et bench_2. Les génomes restent tous distincts : ce sont des quasi-clones du meilleur.
+- La population initiale n'explique pas tout : elle est remplacée environ 27 fois par exécution, sans effet ; les nouveaux individus (des dizaines de violations) sont éliminés par la sélection avant de rien transmettre. `uniform_gene` garde 30 à 60 coûts distincts et plafonne quand même.
+- Hypothèse concurrente, les pas manquants : `shift_start` ne fait que translater un quart. Elle ne change ni les activités ni les durées, ce qu'exigent les violations restantes (quarts cassés avec `temporal_cut`, cellules découvertes avec `uniform_gene`). bench_1 a une activité, bench_2 deux, bench_3 à bench_5 trois à cinq.
+
+**Implantation** : `MixedMutation` (`mixed` au catalogue des mutations), le pendant de `MixedCrossover`. La validation des éléments d'un mélange est mise en commun (`mixed_components`) ; le message d'erreur nomme le rôle.
+
+**Séries** (7 graines, bench_3 à bench_5, `temporal_cut` sans appariement, base `bench{3..5}_ga_seul_temporel`) :
+- `bench{3..5}_ga_seul_mutations` : mutation mélangée `shift_start` / `activity` / `block_boundary`, poids égaux ;
+- `bench{3..5}_ga_seul_pop500` : population 500, NR = NM = 250, 600 générations (les mêmes 450 000 individus évalués), restart après 20 générations sans amélioration (15 000 individus évalués, comme la base).
+
+**Tests** (écrits par Claude) : 9 dans `tests/test_mixed_mutation.py` ; `test_catalog` mis à jour.

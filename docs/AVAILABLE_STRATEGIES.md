@@ -185,6 +185,7 @@ Rôle `mutation`, interface `Mutation[G]` (`src/ga/operators.py`). Le moteur fai
 | `BlockBoundaryMutation` | `block_boundary` | `BlockEncoding` | aucun | ➖ |
 | `ActivityMutation` | `activity` | `BlockEncoding` | `instance` (fournie par le catalogue) | ➖ |
 | `RandomGenomeMutation` | `random_genome` | `BlockEncoding` | `instance` (fournie par le catalogue) | ➖ témoin |
+| `MixedMutation` | `mixed` | `BlockEncoding` | `mutations` (obligatoire) : liste d'objets `{"name", "parameters", "weight"}` | 🧪 étape 10i |
 
 **`ShiftStartMutation`**. Décale le quart entier d'un employé tiré au hasard, de 1 à 3 périodes (`MIN_SHIFT_AMPLITUDE`, `MAX_SHIFT_AMPLITUDE`) vers le plus tôt ou le plus tard. Le décalage est borné pour que le quart reste dans les fenêtres de début et de fin de l'instance. Les durées ne changent pas.
 
@@ -194,6 +195,8 @@ Rôle `mutation`, interface `Mutation[G]` (`src/ga/operators.py`). Le moteur fai
 **`ActivityMutation`**. Change l'activité d'un bloc tiré au hasard pour une **autre** activité de l'instance. Les jalons ne changent pas, donc le quart reste faisable. Sur une instance à une seule activité (`bench_1`), le génome est rendu inchangé.
 
 **`RandomGenomeMutation`** (témoin, étape 10d). Ignore le génome reçu et rend un génome tiré au hasard, selon la loi de l'initialisation (`RandomBlockInitializer.random_genome` avec le `rng` de la tâche). Exception à la règle de la section : elle ne modifie pas un seul gène, et accepte un génome vide, puisqu'elle ne le lit pas.
+
+**`MixedMutation`** (étape 10i). Mélange de mutations : à chaque mutation, l'une d'elles est tirée selon les poids et mute le génome. Sert au témoin « GA seul », où `shift_start` seule ne peut changer ni les activités ni les durées des blocs. Exemple : `{"name": "mixed", "parameters": {"mutations": [{"name": "shift_start", "weight": 1}, {"name": "activity", "weight": 1}, {"name": "block_boundary", "weight": 1}]}}`. Lève, à la construction, `InvalidOperatorParameterError` (aucune mutation, poids absents ou non strictement positifs, mutation d'un autre encodage) ; le catalogue lève `InvalidMixedCrossoverError` pour une mutation mal décrite.
 
 ---
 
