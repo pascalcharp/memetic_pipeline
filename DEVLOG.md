@@ -2088,3 +2088,18 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Séries** : `bench4_coupe_guidee` (7 graines, 400 unités) contre `bench4_parents_distants` ; `bench5_coupe_guidee_1000` et sa base `bench5_parents_distants_1000` (7 graines, 1 000 unités).
 
 **Tests** (écrits par Claude) : 25 dans `tests/test_guided_cut_crossover.py` (score d'une coupe sur des coûts construits, égalités gardées, tirage, enfants égaux aux coupes temporelles à leur propre coupe, variante appariée, contrat, catalogue) ; `test_catalog` mis à jour.
+
+## 2026-12-05 — Étape 10i : croisement en un point classique sur la suite de blocs (Pascal et Claude)
+
+**Demande de Pascal** : un croisement en un point de manuel, sur le génome vu comme une suite de blocs. Par exemple, avec 2 employés : `t1, a11, a12, a13, a14, t2, a21, a22, a23, a24`.
+
+**Implantation** : `OnePointBlockCrossover` (`one_point`), sans appariement. La coupe `k` est tirée uniformément dans `[1, 5E − 1]`, pour que chaque parent donne au moins une position. Le premier enfant prend les `k` premières positions du premier parent et le reste du second ; le second enfant fait l'inverse.
+
+**Analyse avant la série** :
+- Les employés avant le gène coupé viennent en entier d'un parent, et ceux d'après en entier de l'autre. C'est `uniform_gene` avec un masque « préfixe des employés », et l'ordre des employés est arbitraire (D3).
+- Le gène coupé est hybride : les durées sont relatives au début, donc les blocs de l'autre parent sont décalés dans le temps. Ce quart peut être infaisable, et il est alors libéré (D11).
+- C'est le croisement en un point de la linéarisation « employé d'abord ». `temporal_cut` est celui de la linéarisation « temps d'abord ». Le coût lie les employés d'une même période : la prédiction est donc un comportement de croisement uniforme.
+
+**Série** : `bench4_croisement_un_point`, 7 graines, 400 unités, réglages de `bench4_croisement_temporel` sauf le croisement. Prédiction : médiane d'environ 14, au plus 1 graine sur 7 à l'optimum.
+
+**Tests** (écrits par Claude) : 16 dans `tests/test_one_point_crossover.py` (suite de blocs et son inverse, tirage de la coupe, coupe dans un gène et entre deux gènes sur des parents construits, règle sur parents aléatoires, au plus un gène hybride, contrat, catalogue) ; `test_catalog` mis à jour.

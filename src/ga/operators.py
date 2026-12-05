@@ -99,6 +99,11 @@ class OperatorDefaults:
     # coupes de bench_4 et de bench_5.
     GUIDED_CUT_CANDIDATE_COUNT: int = 4
     MIN_GUIDED_CUT_CANDIDATE_COUNT: int = 1
+    # OnePointBlockCrossover : chaque gène occupe GENE_POSITIONS positions dans la suite de blocs (le début, puis les
+    # quatre blocs d'activité). La coupe k est tirée dans [ONE_POINT_MIN_CUT, positions - 1] : chaque parent donne au
+    # moins une position, sinon l'enfant serait une copie.
+    GENE_POSITIONS: int = 1 + ShiftStructure.ACTIVITIES_PER_SHIFT
+    ONE_POINT_MIN_CUT: int = 1
 
     # CutBreakCrossover (témoin de temporal_cut) : nombre de quarts cassés par enfant parmi ceux qui chevauchent la
     # coupe. Calibration du 2026-12-02 : un enfant temporel libère en moyenne 7 (bench_4) à 10 (bench_5) variables de
@@ -1226,6 +1231,84 @@ class GuidedCutCrossover(TemporalCutCrossover):
     def draw_guided_cut(self, before_costs: np.ndarray, after_costs: np.ndarray, rng: random.Random) -> int:
         """La coupe d'un enfant, tirée uniformément parmi ``best_cuts``."""
         return rng.choice(self.best_cuts(before_costs, after_costs))
+
+
+class OnePointBlockCrossover(Crossover[BlockGenome]):
+    """Croisement en un point classique sur le génome vu comme une suite de blocs (demande de Pascal, étape 10i).
+
+    Le génome de E employés est lu comme une suite de 5E positions, employé après employé :
+    ``t1, b11, b12, b13, b14, t2, b21, …`` (le début du quart, puis ses quatre blocs d'activité, chacun avec son
+    activité et sa durée). Une coupe ``k`` est tirée uniformément dans ``[1, 5E - 1]`` : le premier enfant prend les
+    ``k`` premières positions du premier parent et les suivantes du second ; le second enfant fait l'inverse.
+
+    Les employés avant le gène coupé viennent en entier du premier parent, ceux d'après en entier du second : c'est
+    ``uniform_gene`` avec un masque « préfixe des employés ». Le gène coupé est hybride : début et premiers blocs
+    d'un parent, blocs suivants de l'autre. Les durées étant relatives au début, les blocs du second parent sont
+    décalés dans le temps, et le quart hybride peut être structurellement infaisable (la recherche locale le libère,
+    D11). Une coupe juste après un début donne le quart du second parent translaté au début de celui du premier ; une
+    coupe entre deux gènes ne casse aucun quart.
+
+    Aucun appariement des employés : c'est la version de manuel. C'est le croisement en un point d'une linéarisation
+    « employé d'abord » de l'horaire ; le croisement temporel (``TemporalCutCrossover``) est celui d'une linéarisation
+    « temps d'abord ». Comparer les deux isole l'ordre des gènes.
+
+    Rend deux enfants. Aléa : un seul tirage (la coupe).
+
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def parent_count(self) -> int:
+        return OperatorDefaults.CROSSOVER_PARENT_COUNT
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        cut = self.draw_cut(len(first), rng)
+        first_positions, second_positions = self.positions(first), self.positions(second)
+        first_child = self.genome_from_positions(first_positions[:cut] + second_positions[cut:])
+        second_child = self.genome_from_positions(second_positions[:cut] + first_positions[cut:])
+        return first_child, second_child
+
+    @staticmethod
+    def draw_cut(gene_count: int, rng: random.Random) -> int:
+        """La coupe : le nombre de positions prises au parent du début, dans ``[1, 5E - 1]``."""
+        return rng.randint(OperatorDefaults.ONE_POINT_MIN_CUT, gene_count * OperatorDefaults.GENE_POSITIONS - 1)
+
+    @staticmethod
+    def positions(genome: BlockGenome) -> list[int | ActivityBlock]:
+        """La suite de blocs : pour chaque gène, son début puis ses quatre blocs."""
+        sequence: list[int | ActivityBlock] = []
+        for gene in genome:
+            sequence.append(gene.start)
+            sequence.extend(gene.blocks)
+        return sequence
+
+    @staticmethod
+    def genome_from_positions(sequence: Sequence[int | ActivityBlock]) -> BlockGenome:
+        """Le génome d'une suite de blocs (l'inverse de ``positions``)."""
+        genes: list[BlockGene] = []
+        for offset in range(0, len(sequence), OperatorDefaults.GENE_POSITIONS):
+            start = sequence[offset]
+            blocks = tuple(sequence[offset + 1:offset + OperatorDefaults.GENE_POSITIONS])
+            genes.append(BlockGene(start=start, blocks=blocks))
+        return tuple(genes)
+
+    def _valid_parents(self, parents: Sequence[BlockGenome]) -> tuple[BlockGenome, BlockGenome]:
+        if len(parents) != self.parent_count():
+            raise WrongParentCountError(OperatorMessages.WRONG_PARENT_COUNT.format(
+                operator=type(self).__name__, expected=self.parent_count(), found=len(parents)
+            ))
+        first, second = parents[0], parents[1]
+        if len(first) != len(second):
+            raise ParentLengthMismatchError(OperatorMessages.PARENT_LENGTH_MISMATCH.format(
+                operator=type(self).__name__, lengths=[len(first), len(second)]
+            ))
+        return first, second
 
 
 class CutBreakCrossover(Crossover[BlockGenome]):

@@ -1,0 +1,35 @@
+{
+    "instance": "bench_4",
+    "description": "10i, s\u00e9rie courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, g\u00e9nome lu employ\u00e9 apr\u00e8s employ\u00e9 : d\u00e9but puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par g\u00e9n\u00e9ration) ; r\u00e9glages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, m\u00e9moire de la r\u00e9compense 0,9), recherche libre, arr\u00eat\u00e9e \u00e0 400 unit\u00e9s de temps d\u00e9terministe cumul\u00e9 (plafond 600 g\u00e9n\u00e9rations), sur le serveur ; \u00e0 comparer \u00e0 bench4_croisement_temporel (un point \u00ab temps d'abord \u00bb), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; pr\u00e9diction : comme uniform_gene ; graine 5.",
+    "settings": {
+        "population_size": 18,
+        "generations": 600,
+        "crossover_count": 3,
+        "mutation_count": 12,
+        "stagnation_generations": 10,
+        "neighborhood_size": 1,
+        "deterministic_time_units": 5.0,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "initial_local_search": true,
+        "master_seed": 5,
+        "free_search": true
+    },
+    "strategies": {
+        "crossover": "one_point",
+        "mutation": "shift_start",
+        "termination": {
+            "name": "effort_budget",
+            "parameters": {
+                "budget": 400.0,
+                "metric": "deterministic_time"
+            }
+        },
+        "neighborhood": {
+            "name": "adaptive",
+            "parameters": {
+                "reward_memory": 0.9
+            }
+        }
+    }
+}

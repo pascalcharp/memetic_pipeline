@@ -348,6 +348,9 @@ Décision de Pascal (2026-11-27). Le témoin de 10g (CP-SAT 1 thread) est faible
 - [ ] **Croisement temporel à coupe guidée par le coût** (proposition de Claude, choisie par Pascal le 2026-12-05) : la coupe de chaque enfant prend le meilleur début et la meilleure fin des deux parents, selon leur coût par période.
   - [x] **Implantation** (branche `etape-10i-coupe-guidee`) : `GuidedCutCrossover`, nom `guided_cut` au catalogue ; tirage parmi les `candidate_count` (4) meilleures coupes, égalités gardées. Tests écrits par Claude.
   - [ ] **Séries courtes** (7 graines, 0 à 6) : `bench4_coupe_guidee` (400 unités) contre `bench4_parents_distants` ; `bench5_coupe_guidee_1000` contre `bench5_parents_distants_1000`, la configuration retenue sur bench_4 (sans appariement, parents distants) portée sur bench_5. Critères : effort pour atteindre l'optimum de bench_4, coût de bench_5 à 1 000 unités.
+- [ ] **Croisement en un point classique sur la suite de blocs** (demande de Pascal, 2026-12-05) : au moins une mention du croisement en un point de manuel dans le rapport.
+  - [x] **Implantation** (branche `etape-10i-croisement-un-point`) : `OnePointBlockCrossover`, nom `one_point` au catalogue, sans appariement. Tests écrits par Claude.
+  - [ ] **Série courte** : `bench4_croisement_un_point`, 7 graines (0 à 6), 400 unités, réglages de `bench4_croisement_temporel` sauf le croisement. Prédiction (écrite avant la série) : comme `uniform_gene` (médiane d'environ 14, au plus 1 graine sur 7 à l'optimum). La linéarisation « employé d'abord » regroupe les gènes par employé, alors que le coût lie les employés à une même période.
 - [ ] **Recombinaison optimale par CP :**
   - fixer ce que les parents alignés ont en commun, et laisser CP-SAT choisir le reste parmi les valeurs des parents ;
   - le croisement et la recherche locale fusionnent : comparer à effort cumulé égal, pas par appel ;
