@@ -28,6 +28,7 @@ from src.ga.operators import (
     Crossover,
     CutBreakCrossover,
     GreedyCoverageCrossover,
+    GuidedCutCrossover,
     JunctionModes,
     LinearInterpolationCrossover,
     LinearOrderCrossover,
@@ -77,6 +78,7 @@ class StrategyNames:
     ALIGNED_UNIFORM: str = "aligned_uniform"
     GREEDY_COVERAGE: str = "greedy_coverage"
     TEMPORAL_CUT: str = "temporal_cut"
+    GUIDED_CUT: str = "guided_cut"
     LINEAR_ORDER: str = "linear_order"
     LINEAR_INTERPOLATION: str = "linear_interpolation"
     CUT_BREAK: str = "cut_break"
@@ -263,6 +265,20 @@ def temporal_cut_crossover(
             ``align`` n'est pas un booléen.
     """
     return TemporalCutCrossover(context.instance, cut_count=cut_count, junction=junction, align=align)
+
+
+def guided_cut_crossover(
+        context: BuildContext,
+        candidate_count: int = OperatorDefaults.GUIDED_CUT_CANDIDATE_COUNT,
+        align: bool = OperatorDefaults.TEMPORAL_ALIGN,
+) -> GuidedCutCrossover:
+    """``GuidedCutCrossover`` : croisement temporel dont la coupe de chaque enfant est tirée parmi les
+    ``candidate_count`` meilleures selon le coût des parents ; employés appariés (défaut) ou non (``align = false``).
+
+    Raises:
+        InvalidOperatorParameterError: si ``candidate_count < 1``, ou si ``align`` n'est pas un booléen.
+    """
+    return GuidedCutCrossover(context.instance, candidate_count=candidate_count, align=align)
 
 
 def linear_order_crossover(context: BuildContext) -> LinearOrderCrossover:
@@ -553,6 +569,7 @@ CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
     StrategyNames.GREEDY_COVERAGE: greedy_coverage_crossover,
     StrategyNames.TEMPORAL_CUT: temporal_cut_crossover,
+    StrategyNames.GUIDED_CUT: guided_cut_crossover,
     StrategyNames.LINEAR_ORDER: linear_order_crossover,
     StrategyNames.LINEAR_INTERPOLATION: linear_interpolation_crossover,
     StrategyNames.CUT_BREAK: cut_break_crossover,
