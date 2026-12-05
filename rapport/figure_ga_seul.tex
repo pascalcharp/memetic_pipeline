@@ -1,0 +1,87 @@
+% Figure : convergence du témoin « GA seul » (sans solveur), croisement temporel, bench_1 à bench_5.
+% Données : rapport/data/ga_seul_convergence_bench*.csv, produites par
+%   python -m experiments.analysis.export_ga_seul_convergence
+% (médianes sur 7 graines ; les fichiers de résultats bruts restent hors du dépôt).
+% Préambule requis :
+%   \usepackage{pgfplots}
+%   \usepgfplotslibrary{groupplots}
+%   \pgfplotsset{compat=1.18}
+%   \usepackage{float}  % pour [H]
+% Utilisation : \input{figure_ga_seul}
+\definecolor{courbemin}{HTML}{257DE0}
+\definecolor{courbemoyenne}{HTML}{F47230}
+\definecolor{optimum}{HTML}{191919}
+\colorlet{infaisable}{gray!12}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={group size=3 by 2, horizontal sep=1.2cm, vertical sep=1.5cm},
+            width=5.4cm, height=4.6cm,
+            xmin=0, xmax=3000,
+            xtick={0, 1000, 2000, 3000},
+            xticklabel style={/pgf/number format/1000 sep={\,}},
+            scaled x ticks=false,
+            tick label style={font=\scriptsize},
+            label style={font=\scriptsize},
+            title style={font=\small, yshift=-1ex},
+            xlabel={Génération},
+            grid=major,
+            grid style={draw=gray!20},
+            axis line style={draw=gray!60},
+            axis on top,
+            every axis plot/.append style={line width=1pt},
+            legend style={font=\scriptsize, draw=none, fill=none},
+            legend cell align=left,
+            % Échelle linéaire : les points des horaires infaisables (coût ≥ 10⁶) sont retirés, et la courbe est
+            % interrompue à leur place (ils dépasseraient de toute façon les limites de TeX).
+            plafond/.style={restrict y to domain=0:1000, unbounded coords=jump},
+        ]
+            \nextgroupplot[title={bench\_1 (optimum 94)}, ymin=85, ymax=140, ytick={94, 100, 120, 140}, ylabel={Coût}, plafond]
+            \addplot[courbemoyenne, line width=0.5pt] table[x=generation, y=mean_temporel, col sep=comma] {data/ga_seul_convergence_bench1.csv};
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench1.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {94};
+            \nextgroupplot[title={bench\_2 (optimum 38)}, ymin=30, ymax=80, ytick={38, 50, 60, 70, 80}, plafond]
+            \addplot[courbemoyenne, line width=0.5pt] table[x=generation, y=mean_temporel, col sep=comma] {data/ga_seul_convergence_bench2.csv};
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench2.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {38};
+            \nextgroupplot[hide axis, ymin=0, ymax=1, legend to name=legendegaseul, legend columns=1]
+            \addlegendimage{courbemin}
+            \addlegendentry{Coût minimum de la population}
+            \addlegendimage{courbemoyenne, line width=0.5pt}
+            \addlegendentry{Coût moyen de la population}
+            \addlegendimage{optimum, dashed, line width=0.7pt}
+            \addlegendentry{Optimum prouvé}
+            \addlegendimage{area legend, fill=infaisable, draw=gray!50}
+            \addlegendentry{Horaires infaisables (coût $\geq 10^6$)}
+            \nextgroupplot[title={bench\_3 (optimum 16)}, ymode=log, ymin=5, ymax=1e8,
+                           ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false, ylabel={Coût (échelle log.)}]
+            \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
+            \addplot[courbemoyenne, line width=0.5pt] table[x=generation, y=mean_temporel, col sep=comma] {data/ga_seul_convergence_bench3.csv};
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench3.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {16};
+            \nextgroupplot[title={bench\_4 (optimum 10)}, ymode=log, ymin=5, ymax=1e8,
+                           ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false]
+            \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
+            \addplot[courbemoyenne, line width=0.5pt] table[x=generation, y=mean_temporel, col sep=comma] {data/ga_seul_convergence_bench4.csv};
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench4.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {10};
+            \nextgroupplot[title={bench\_5 (optimum 267)}, ymode=log, ymin=5, ymax=1e8,
+                           ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false]
+            \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
+            \addplot[courbemoyenne, line width=0.5pt] table[x=generation, y=mean_temporel, col sep=comma] {data/ga_seul_convergence_bench5.csv};
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench5.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {267};
+        \end{groupplot}
+        % La légende occupe la troisième case de la première rangée.
+        \node at (group c3r1.center) {\pgfplotslegendfromname{legendegaseul}};
+    \end{tikzpicture}
+    \caption{Convergence de l'algorithme génétique seul, sans aucun appel au solveur (croisement temporel, mutation
+        \texttt{shift\_start}, population de 100, redémarrage après 100 générations sans amélioration) : coût minimum
+        et coût moyen de la population, médianes sur 7 graines. En haut, bench\_1 et bench\_2, échelle linéaire
+        restreinte aux horaires faisables : le coût minimum descend jusqu'à l'optimum ou tout près, et le coût moyen le
+        suit. Ses pics suivent les redémarrages, qui réintroduisent des individus aléatoires, presque tous
+        infaisables ; au-delà du cadre, la courbe est interrompue. En bas, bench\_3 à bench\_5, échelle logarithmique : le coût compte $10^6$ par
+        violation, et le meilleur horaire reste dans la zone infaisable (grisée) après 3\,000 générations.}
+    \label{fig:ga_seul}
+\end{figure}
