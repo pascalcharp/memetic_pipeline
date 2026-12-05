@@ -164,6 +164,11 @@ class OperatorMessages:
         "Le croisement {operator} attend au moins un croisement et un poids strictement positif par croisement ; "
         "reçu {count} croisement(s) et les poids {weights}."
     )
+    INVALID_MUTATION_MIX: str = (
+        "La mutation {operator} attend au moins une mutation et un poids strictement positif par mutation ; "
+        "reçu {count} mutation(s) et les poids {weights}."
+    )
+    INCOMPATIBLE_MUTATION: str = "La mutation {component} ne manipule pas les génomes de {encoding} ; {operator} ne peut pas la mélanger."
     MIXED_PARENT_COUNTS: str = "Les croisements mélangés par {operator} n'attendent pas le même nombre de parents : {counts}."
     INCOMPATIBLE_COMPONENT: str = "Le croisement {component} ne manipule pas les génomes de {encoding} ; {operator} ne peut pas le mélanger."
 
@@ -1570,6 +1575,52 @@ class ConsensusCrossover(Crossover[BlockGenome]):
                 operator=type(self).__name__, lengths=[len(first), len(second)]
             ))
         return first, second
+
+
+class MixedMutation(Mutation[BlockGenome]):
+    """Mélange de mutations (étape 10i) : à chaque appel, une mutation est tirée selon les poids, puis mute le génome.
+
+    Sert au témoin « GA seul » : ``ShiftStartMutation`` ne fait que translater un quart, sans changer ni les
+    activités ni les durées des blocs. Sans recherche locale, ces pas manquent ; le mélange les rend possibles
+    (``ActivityMutation``, ``BlockBoundaryMutation``).
+
+    Aléa, dans l'ordre : le tirage de la mutation (``rng.choices``), puis l'aléa de la mutation tirée.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: s'il n'y a aucune mutation, si les poids ne sont pas un par mutation et
+            strictement positifs, ou si une mutation ne manipule pas les génomes de ``BlockEncoding``.
+    Raises (``mutate``): ceux de la mutation tirée.
+    """
+
+    def __init__(self, mutations: Sequence[Mutation], weights: Sequence[float]) -> None:
+        operator = type(self).__name__
+        has_valid_weights = (
+            len(mutations) > 0
+            and len(weights) == len(mutations)
+            and all(weight > OperatorDefaults.MIN_MIXED_WEIGHT_EXCLUSIVE for weight in weights)
+        )
+        if not has_valid_weights:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_MUTATION_MIX.format(
+                operator=operator, count=len(mutations), weights=list(weights)
+            ))
+        for mutation in mutations:
+            if not mutation.is_compatible_with(BlockEncoding()):
+                raise InvalidOperatorParameterError(OperatorMessages.INCOMPATIBLE_MUTATION.format(
+                    component=type(mutation).__name__, encoding=BlockEncoding.__name__, operator=operator
+                ))
+        self.mutations = tuple(mutations)
+        self.weights = tuple(weights)
+
+    @classmethod
+    def encoding_type(cls) -> type[Encoding[BlockGenome]]:
+        return BlockEncoding
+
+    def mutate(self, genome: BlockGenome, rng: random.Random) -> BlockGenome:
+        return self.draw(rng).mutate(genome, rng)
+
+    def draw(self, rng: random.Random) -> Mutation:
+        """La mutation tirée selon les poids."""
+        return rng.choices(self.mutations, weights=self.weights)[0]
 
 
 class MixedCrossover(Crossover[BlockGenome]):
