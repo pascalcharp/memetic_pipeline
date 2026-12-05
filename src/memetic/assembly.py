@@ -14,7 +14,7 @@ aussi par le catalogue (étape 10k).
 from dataclasses import dataclass
 
 from src.ga.chromosome import BlockGenome, BlockEncoding
-from src.ga.initialization import RandomBlockInitializer
+from src.ga.initialization import DurationSampling, RandomBlockInitializer
 from src.ga.population import PopulationDefaults, PlusSurvivorSelector, StagnationCriterion, EliteRestart
 from src.ga.selection import SelectionDefaults, UniformMutableSelector
 from src.memetic.catalog import BuildContext, StrategyCatalog, StrategyChoices, StrategyRoles
@@ -49,6 +49,8 @@ class AssemblyDefaults:
     # Étape 10i, témoin « GA seul » : False remplace le LocalSolver par IdentityLocalSolver (aucun appel au solveur),
     # y compris à l'initialisation et au restart.
     LOCAL_SEARCH: bool = True
+    # Étape 10i : loi des durées des quarts tirés à l'initialisation et au restart (DurationSampling).
+    DURATION_SAMPLING: str = DurationSampling.MULTINOMIAL
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,7 @@ class AssemblySettings:
     hard_model_when_feasible: bool = AssemblyDefaults.HARD_MODEL_WHEN_FEASIBLE
     free_search: bool = AssemblyDefaults.FREE_SEARCH
     local_search: bool = AssemblyDefaults.LOCAL_SEARCH
+    duration_sampling: str = AssemblyDefaults.DURATION_SAMPLING
 
 
 def build_block_memetic_config(
@@ -100,6 +103,7 @@ def build_block_memetic_config(
           ``settings.initial_local_search`` est vrai ; le même objet pour le moteur et le restart ;
         - témoin « GA seul » (étape 10i) : si ``settings.local_search`` est faux, le ``LocalSolver`` est
           ``IdentityLocalSolver()`` (aucun appel au solveur), et l'initialiseur n'en reçoit pas ;
+        - loi des durées des quarts tirés (étape 10i) : ``settings.duration_sampling`` (``DurationSampling``) ;
         - sélection : le sélecteur de parents créé par le catalogue à partir de ``strategies.parent_selector``
           (étape 10i), par défaut ``TournamentSelector(settings.tournament_size)`` ; ``distant_pairs`` est abonné à
           ``dispatcher`` ; et ``UniformMutableSelector()`` ;
@@ -149,7 +153,7 @@ def build_block_memetic_config(
     else:
         local_solver = IdentityLocalSolver()
     initial_solver = local_solver if settings.local_search and settings.initial_local_search else None
-    initializer = RandomBlockInitializer(instance, encoding, initial_solver)
+    initializer = RandomBlockInitializer(instance, encoding, initial_solver, settings.duration_sampling)
     crossover = catalog.create(StrategyRoles.CROSSOVER, strategies.crossover, context)
     mutation = catalog.create(StrategyRoles.MUTATION, strategies.mutation, context)
     termination = catalog.create(StrategyRoles.TERMINATION, strategies.termination, context)

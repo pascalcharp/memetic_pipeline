@@ -2194,3 +2194,17 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Lecture** : ce n'est pas d'abord un manque de diversité, c'est une barrière de faisabilité. Les violations restantes sont surtout des quarts de durée hors bornes (13 à 24 sur 7 graines par série). Le croisement temporel les crée, et aucune mutation ne change la durée totale d'un quart. Un quart cassé coûte 10⁶, autant qu'une cellule quasi dure découverte : le GA s'arrête sur des compromis qu'aucun pas d'un seul gène n'améliore. La recherche locale du mémétique fait les pas coordonnés qui manquent : elle libère des employés entiers sous les contraintes dures (D11).
 
 **Données** : 42 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.
+
+## 2026-12-05 — Étape 10i : biais du tirage des quarts, option de tirage uniforme (Pascal et Claude)
+
+**Question de Pascal** : `random_gene` tire les durées puis le début ; ce qui est tiré après est plus contraint. Y a-t-il un biais favorable à certains quarts ?
+
+**Constat** : le début tiré en dernier ne biaise rien (sa plage ne dépend que de la longueur du quart). Le biais est dans la répartition des durées : après le minimum de 4 périodes par bloc, le surplus est distribué une période à la fois à un bloc tiré au hasard. La loi est multinomiale, symétrique entre les blocs, et concentrée autour de la répartition égale.
+- bench_4 : 33 714 structures valides (début et quatre durées) ; en 200 000 tirages, 35 % ne sortent jamais (les quarts déséquilibrés). Écart-type du premier bloc 1,5 contre 2,6 en tirage uniforme. La durée totale uniforme surreprésente aussi les quarts courts (11 % de 22 périodes contre 4 %).
+- Les quarts des meilleures solutions du mémétique (à l'optimum ou à 1 près) sont déséquilibrés : plus long bloc médian de 11 à 14,5 périodes. Leur répartition est 10 à 100 fois moins probable sous la référence qu'en tirage uniforme (médiane du rapport : 0,01 sur bench_3 et bench_5, 0,10 sur bench_4).
+
+**Implantation** : option `duration_sampling` de `RandomBlockInitializer` et d'`AssemblySettings` (`DurationSampling` : `"multinomial"`, la référence, par défaut ; `"uniform"`). Le tirage uniforme choisit la durée totale en proportion du nombre de structures qui l'ont, puis une répartition uniforme du surplus (« étoiles et barres »), puis le début. Le code de référence est inchangé (`multinomial_gene`) : les séries passées restent reproductibles.
+
+**Séries** : `bench{3..5}_ga_seul_uniforme_quarts_uniformes` et `bench{3..5}_ga_seul_temporel_quarts_uniformes`, 7 graines, réglages des témoins sauf le tirage.
+
+**Tests** (écrits par Claude) : 9 dans `tests/test_uniform_duration_sampling.py`. Les nombres de structures par durée totale égalent ceux d'une énumération vérifiée par `FeasibilityChecker` ; chaque tirage est faisable et dans l'ensemble énuméré ; durées totales dans la bonne proportion ; répartitions uniformes ; référence inchangée.
