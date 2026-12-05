@@ -33,6 +33,7 @@ from src.ga.operators import (
     LinearInterpolationCrossover,
     LinearOrderCrossover,
     MixedCrossover,
+    OnePointBlockCrossover,
     Mutation,
     OperatorDefaults,
     RandomGenomeCrossover,
@@ -79,6 +80,7 @@ class StrategyNames:
     GREEDY_COVERAGE: str = "greedy_coverage"
     TEMPORAL_CUT: str = "temporal_cut"
     GUIDED_CUT: str = "guided_cut"
+    ONE_POINT: str = "one_point"
     LINEAR_ORDER: str = "linear_order"
     LINEAR_INTERPOLATION: str = "linear_interpolation"
     CUT_BREAK: str = "cut_break"
@@ -279,6 +281,11 @@ def guided_cut_crossover(
         InvalidOperatorParameterError: si ``candidate_count < 1``, ou si ``align`` n'est pas un booléen.
     """
     return GuidedCutCrossover(context.instance, candidate_count=candidate_count, align=align)
+
+
+def one_point_crossover(context: BuildContext) -> OnePointBlockCrossover:
+    """``OnePointBlockCrossover`` : croisement en un point classique sur la suite de blocs, sans appariement."""
+    return OnePointBlockCrossover()
 
 
 def linear_order_crossover(context: BuildContext) -> LinearOrderCrossover:
@@ -570,6 +577,7 @@ CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.GREEDY_COVERAGE: greedy_coverage_crossover,
     StrategyNames.TEMPORAL_CUT: temporal_cut_crossover,
     StrategyNames.GUIDED_CUT: guided_cut_crossover,
+    StrategyNames.ONE_POINT: one_point_crossover,
     StrategyNames.LINEAR_ORDER: linear_order_crossover,
     StrategyNames.LINEAR_INTERPOLATION: linear_interpolation_crossover,
     StrategyNames.CUT_BREAK: cut_break_crossover,
