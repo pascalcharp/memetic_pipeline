@@ -12,7 +12,9 @@ Pour chaque génération ``g`` (une sur ``GENERATION_STEP``, et la dernière) et
 
     - ``min`` : médiane, sur les graines, du coût minimum de la population à la génération ``g``
       (``cost_statistics.total_min``) ;
-    - ``mean`` : médiane, sur les graines, du coût moyen de la population (``cost_statistics.total_mean``).
+    - ``mean`` : médiane, sur les graines, du coût moyen de la population (``cost_statistics.total_mean``) ;
+    - ``median`` : médiane, sur les graines, du coût médian de la population (``cost_statistics.total_median``),
+      moins sensible que la moyenne aux quelques individus infaisables (10⁶ par violation).
 
 Les coûts comptent 10⁶ par violation. Le coût moyen remonte à chaque restart, qui remplace la population par des
 individus aléatoires ; la médiane sur les graines atténue ces pics, les graines ne redémarrant pas aux mêmes
@@ -45,11 +47,13 @@ class ConvergenceConstants:
     COLUMN_TEMPLATE: str = "{statistic}_{crossover}"
     MIN_FIELD: str = "total_min"
     MEAN_FIELD: str = "total_mean"
+    MEDIAN_FIELD: str = "total_median"
     GENERATION_FIELD: str = "generation"
     COST_STATISTICS: str = "cost_statistics"
-    STATISTICS: tuple[tuple[str, str], ...] = (("min", MIN_FIELD), ("mean", MEAN_FIELD))
+    STATISTICS: tuple[tuple[str, str], ...] = (("min", MIN_FIELD), ("mean", MEAN_FIELD), ("median", MEDIAN_FIELD))
     ENCODING: str = "utf-8"
     MEAN_DECIMALS: int = 1
+    LINE_END: str = "\n"
 
 
 class ConvergenceMessages:
@@ -131,7 +135,7 @@ def instance_curves(instance: int, root: Path = ProjectPaths.EXPERIMENT_RESULTS_
 def write_table(rows: Sequence[dict[str, float]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding=ConvergenceConstants.ENCODING, newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator=ConvergenceConstants.LINE_END)
         writer.writeheader()
         writer.writerows(rows)
 
