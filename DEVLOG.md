@@ -2103,3 +2103,25 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Série** : `bench4_croisement_un_point`, 7 graines, 400 unités, réglages de `bench4_croisement_temporel` sauf le croisement. Prédiction : médiane d'environ 14, au plus 1 graine sur 7 à l'optimum.
 
 **Tests** (écrits par Claude) : 16 dans `tests/test_one_point_crossover.py` (suite de blocs et son inverse, tirage de la coupe, coupe dans un gène et entre deux gènes sur des parents construits, règle sur parents aléatoires, au plus un gène hybride, contrat, catalogue) ; `test_catalog` mis à jour.
+
+## 2026-12-05 — Étape 10i : témoin « GA seul » (Pascal et Claude)
+
+**Demande de Pascal** : aucune expérience ne montre ce que l'algorithme génétique fait sans l'aide du solveur. Idéalement, on voudrait montrer que le coût total minimum et moyen finit par s'approcher de l'optimum.
+
+**Implantation** :
+- `IdentityLocalSolver` : rend l'horaire reçu tel quel, avec l'issue `NO_SOLUTION`, rien de libéré et des statistiques vides.
+- Réglage `local_search` d'`AssemblySettings` (vrai par défaut). Faux, il remplace `MiniZincLocalSolver` par le solveur identité, et l'initialiseur ne reçoit aucun solveur, même si `initial_local_search` est vrai.
+- Le reste du moteur ne change pas. Les individus infaisables sont évalués avec les pénalités de 10⁶ par violation, et la sélection fait tout le travail. Le collecteur d'effort compte les appels, soit les individus évalués ; le temps déterministe reste « non rapporté ».
+
+**Pilote** (graine 0, population 100, NR = 50, NM = 50, sur le Mac) :
+- La vitesse : 3 000 générations en 1,5 à 3 minutes sans collecteurs ; 145 ms par génération sur bench_4 avec les collecteurs du pilote d'expériences.
+- Sans restart, la population converge vite : sur bench_4, `uniform_gene` reste à 14 violations après 2 000 générations, `temporal_cut` à 5.
+- Avec un restart après 100 générations sans amélioration, en 3 000 générations : bench_1 atteint l'optimum (94), bench_2 39 (optimum 38). bench_4 reste infaisable : une violation structurelle et une couverture de 65 avec `temporal_cut`, 2 à 4 violations avec `uniform_gene`. La mutation `activity` aide un peu `uniform_gene` (2 violations au lieu de 4) ; on garde `shift_start`, celle du mémétique.
+
+**Séries** : 2 croisements (`uniform_gene`, qui ne casse aucun quart, et `temporal_cut` sans appariement, celui du mémétique retenu) × 5 instances × 7 graines, 3 000 générations, restart après 100 générations sans amélioration.
+
+**Limite** : le GA seul ne dépense aucun temps déterministe ; il n'y a donc pas d'axe d'effort commun avec le mémétique. Le témoin montre où le GA seul plafonne, en générations et en individus évalués, pas une comparaison à effort égal.
+
+**Taille des résultats** : environ 1 Mo par 1 000 générations (surtout `cost_statistics` et l'effort par génération), soit environ 3 Mo par exécution et 200 Mo pour les 70.
+
+**Tests** (écrits par Claude) : 11 dans `tests/test_identity_local_solver.py` (solveur identité, réglage de l'assemblage, exécution complète sans MiniZinc sur bench_1 : chaque individu évalué sans effort, meilleur coût qui ne remonte jamais, reproductibilité).
