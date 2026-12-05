@@ -47,7 +47,7 @@ Rôle `initializer`, interface `PopulationInitializer[G]` (`src/ga/initializatio
 
 | Classe | Paramètres | Réf. |
 |---|---|---|
-| `RandomBlockInitializer` | `instance`, `encoding: BlockEncoding`, `local_solver: LocalSolver \| None = None` | ✅ avec `local_solver` (`AssemblySettings.initial_local_search = True`) |
+| `RandomBlockInitializer` | `instance`, `encoding: BlockEncoding`, `local_solver: LocalSolver \| None = None`, `duration_sampling` (`"multinomial"` par défaut, ou `"uniform"`, étape 10i) | ✅ avec `local_solver` (`AssemblySettings.initial_local_search = True`) |
 
 **`RandomBlockInitializer`**. Tire des génomes `BlockGenome` **structurellement faisables** : durées, amplitude, quart dans la plage utile, activités valides. Si `local_solver` est donné, chaque horaire tiré lui est passé, et l'individu est construit à partir de l'horaire rendu ; chaque appel est noté dans `searches` (la charge du solveur à l'initialisation est ainsi comptée, D10). Le même initialiseur sert au restart (`EliteRestart`).
 

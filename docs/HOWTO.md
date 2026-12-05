@@ -96,6 +96,7 @@ Paramètres de `settings` et valeurs par défaut (`AssemblyDefaults`, `src/memet
 | `hard_model_when_feasible` | booléen | `false` | ré-optimiser les individus faisables avec le modèle de référence (couverture dure) plutôt qu'avec le modèle assoupli (étape 10k) |
 | `free_search` | booléen | `false` | recherche libre de CP-SAT dans les sous-problèmes, au lieu de la recherche fixe (étape 10k) |
 | `local_search` | booléen | `true` | `false` : témoin « GA seul » (étape 10i), aucun appel au solveur (`IdentityLocalSolver`), même à l'initialisation ; arrêter avec `generation_limit`, puisque l'effort du solveur reste nul |
+| `duration_sampling` | texte | `"multinomial"` | loi des durées des quarts tirés à l'initialisation et au restart : `"multinomial"` (référence) ou `"uniform"` (chaque structure valide également probable, étape 10i) |
 
 **Choisir les stratégies** (`strategies`, catalogue `src/memetic/catalog.py`). Pour chaque rôle, le nom seul (forme courte) ou un objet avec le nom et les paramètres de la fabrique (forme objet) :
 
@@ -193,7 +194,7 @@ print(result.best.cost.total, result.generations, result.restarts)   # 94 4 1
 
 `result` est un `MemeticResult` : `best` (le meilleur individu : `best.genome`, `best.horaire`, `best.cost`), `population` (la population finale), `generations` et `restarts`.
 
-**Paramètres** (`AssemblySettings`) : `population_size`, `crossover_count` (NR), `mutation_count` (NM), `generations`, `master_seed`, `tournament_size`, `stagnation_generations`, `elite_count`, `neighborhood_size` (employés libérés par la recherche locale), `deterministic_time_units` (budget de CP-SAT par appel), `initial_local_search` (passer aussi les individus initiaux par le `LocalSolver`), `hard_model_when_feasible` (modèle de référence pour les individus faisables, étape 10k), `free_search` (recherche libre de CP-SAT, étape 10k), `local_search` (`false` : témoin « GA seul », étape 10i).
+**Paramètres** (`AssemblySettings`) : `population_size`, `crossover_count` (NR), `mutation_count` (NM), `generations`, `master_seed`, `tournament_size`, `stagnation_generations`, `elite_count`, `neighborhood_size` (employés libérés par la recherche locale), `deterministic_time_units` (budget de CP-SAT par appel), `initial_local_search` (passer aussi les individus initiaux par le `LocalSolver`), `hard_model_when_feasible` (modèle de référence pour les individus faisables, étape 10k), `free_search` (recherche libre de CP-SAT, étape 10k), `local_search` (`false` : témoin « GA seul », étape 10i), `duration_sampling` (`"multinomial"` ou `"uniform"`, étape 10i).
 
 **Reproductibilité** : même graine maître et mêmes paramètres ⇒ même résultat, à condition que CP-SAT reste en monothread sous limite déterministe (le cas de l'assemblage de référence).
 
