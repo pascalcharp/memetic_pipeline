@@ -1,0 +1,51 @@
+% Figure : encodage par blocs d'une solution à deux employés (section « Encodage des solutions »).
+% Préambule requis :
+%   \usepackage{tikz}
+%   \usetikzlibrary{decorations.pathreplacing, arrows.meta}
+%   \usepackage{float}  % pour [H]
+% Utilisation : \input{figure_encodage}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        gene/.style={draw, minimum width=1.65cm, minimum height=0.8cm, inner sep=1pt, font=\small, anchor=west},
+        start/.style={minimum width=1.0cm},
+        employee1/.style={gene, fill=gray!15},
+        employee2/.style={gene, fill=white},
+        brace/.style={decorate, decoration={brace, amplitude=6pt, raise=3pt}, thick},
+        pointer/.style={-{Stealth[length=2mm]}, thick},
+        note/.style={font=\small, align=center},
+    ]
+        % Le ruban : le gène de l'employé 1 (grisé), puis celui de l'employé 2.
+        \node[employee1, start] (c0) at (0, 0) {$t_1$};
+        \node[employee1] (c1) at (c0.east) {$(\alpha_{11}, \ell_{11})$};
+        \node[employee1] (c2) at (c1.east) {$(\alpha_{12}, \ell_{12})$};
+        \node[employee1] (c3) at (c2.east) {$(\alpha_{13}, \ell_{13})$};
+        \node[employee1] (c4) at (c3.east) {$(\alpha_{14}, \ell_{14})$};
+        \node[employee2, start] (c5) at (c4.east) {$t_2$};
+        \node[employee2] (c6) at (c5.east) {$(\alpha_{21}, \ell_{21})$};
+        \node[employee2] (c7) at (c6.east) {$(\alpha_{22}, \ell_{22})$};
+        \node[employee2] (c8) at (c7.east) {$(\alpha_{23}, \ell_{23})$};
+        \node[employee2] (c9) at (c8.east) {$(\alpha_{24}, \ell_{24})$};
+
+        % Trait plus épais entre les deux gènes.
+        \draw[very thick] (c4.north east) -- (c4.south east);
+
+        % Accolades : un gène par employé.
+        \draw[brace] (c0.north west) -- (c4.north east)
+            node[midway, above=10pt, note] {Gène de l'employé 1};
+        \draw[brace] (c5.north west) -- (c9.north east)
+            node[midway, above=10pt, note] {Gène de l'employé 2};
+
+        % Flèches vers deux symboles ; les légendes restent dans la largeur du ruban.
+        \draw[pointer] ([yshift=-10mm]c0.south) -- (c0.south);
+        \node[note, anchor=north west, align=left] at ([yshift=-10mm]c0.south west)
+            {Début du quart\\de l'employé 1};
+        \draw[pointer] ([yshift=-10mm]c7.south) -- (c7.south);
+        \node[note, anchor=north east, align=right] at ([yshift=-10mm]c9.south east)
+            {Deuxième bloc d'activité de l'employé 2 :\\activité $\alpha_{22}$ pendant $\ell_{22}$ périodes};
+    \end{tikzpicture}
+    \caption{Encodage par blocs d'une solution à deux employés. Le chromosome est la suite des gènes des employés. Le
+        gène de l'employé $i$ donne le début de son quart, $t_i$, puis l'activité $\alpha_{ij}$ et la durée
+        $\ell_{ij}$ de chacun de ses quatre blocs d'activité.}
+    \label{figure1}
+\end{figure}
