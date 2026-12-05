@@ -2184,3 +2184,13 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 - `bench{3..5}_ga_seul_pop500` : population 500, NR = NM = 250, 600 générations (les mêmes 450 000 individus évalués), restart après 20 générations sans amélioration (15 000 individus évalués, comme la base).
 
 **Tests** (écrits par Claude) : 9 dans `tests/test_mixed_mutation.py` ; `test_catalog` mis à jour.
+
+## 2026-12-05 — Étape 10i : résultats, pourquoi le GA seul plafonne (Pascal et Claude)
+
+**Séries** (serveur, commit `b162a5e`, 7 graines, bench_3 à bench_5) : `ga_seul_mutations` et `ga_seul_pop500`, contre `ga_seul_temporel`. Rapport : section 5 de `experiments/analysis/temoin_ga_seul.md`.
+
+**Résultats** : chaque levier améliore 5 graines sur 7 sur chaque instance, sans différence significative (p de 0,16 à 0,47) ; aucune des 42 exécutions ne devient faisable. La population de 500 garde 30 à 180 coûts distincts, contre 1 à 4, et plafonne au même niveau.
+
+**Lecture** : ce n'est pas d'abord un manque de diversité, c'est une barrière de faisabilité. Les violations restantes sont surtout des quarts de durée hors bornes (13 à 24 sur 7 graines par série). Le croisement temporel les crée, et aucune mutation ne change la durée totale d'un quart. Un quart cassé coûte 10⁶, autant qu'une cellule quasi dure découverte : le GA s'arrête sur des compromis qu'aucun pas d'un seul gène n'améliore. La recherche locale du mémétique fait les pas coordonnés qui manquent : elle libère des employés entiers sous les contraintes dures (D11).
+
+**Données** : 42 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.

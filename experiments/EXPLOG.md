@@ -31353,3 +31353,507 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 6000327** (infaisable) ; 3000 générations, 27 restart(s)
 - **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
 - Durée de l'exécution : 552.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s02
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s02_205534.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000021** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 426.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s00
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s00_205534.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000022** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 427.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s01
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s01_205534.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000026** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 427.6 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s04
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s04_205534.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000030** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 427.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s06
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s06_205534.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000025** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 428.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s03
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s03_205534.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000030** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 431.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_mutations_s05
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench3_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_mutations/bench3_ga_seul_mutations_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_mutations_s05_205534.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000026** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 434.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s00
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s00_205534.json`
+- Instance : bench_3 ; graine 0 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000068** (infaisable) ; 600 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 451.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s02
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s02_205534.json`
+- Instance : bench_3 ; graine 2 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000045** (infaisable) ; 600 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 456.4 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s04
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s04_205534.json`
+- Instance : bench_3 ; graine 4 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000028** (infaisable) ; 600 générations, 21 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 456.4 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s05
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s05_205534.json`
+- Instance : bench_3 ; graine 5 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000024** (infaisable) ; 600 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 457.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s03
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s03_205534.json`
+- Instance : bench_3 ; graine 3 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000058** (infaisable) ; 600 générations, 15 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 473.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s06
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s06_205534.json`
+- Instance : bench_3 ; graine 6 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000033** (infaisable) ; 600 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 484.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 20:55 — bench3_ga_seul_pop500_s01
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench3_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_pop500/bench3_ga_seul_pop500_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_pop500_s01_205534.json`
+- Instance : bench_3 ; graine 1 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000031** (infaisable) ; 600 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 491.2 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s00
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s00_210250.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000052** (infaisable) ; 3000 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 525.4 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s01
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s01_210250.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000085** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 525.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s05
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s05_210250.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000054** (infaisable) ; 3000 générations, 24 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 526.2 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s03
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s03_210250.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000066** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 530.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s06
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s06_210250.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000067** (infaisable) ; 3000 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 532.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s04
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s04_210250.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000073** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 536.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:02 — bench4_ga_seul_mutations_s02
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench4_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_mutations/bench4_ga_seul_mutations_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_mutations_s02_210250.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000051** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 538.3 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s04
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s04_210346.json`
+- Instance : bench_4 ; graine 4 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000073** (infaisable) ; 600 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 547.0 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s00
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s00_210346.json`
+- Instance : bench_4 ; graine 0 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000066** (infaisable) ; 600 générations, 12 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 560.2 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s01
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s01_210346.json`
+- Instance : bench_4 ; graine 1 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000072** (infaisable) ; 600 générations, 15 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 579.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s06
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s06_210346.json`
+- Instance : bench_4 ; graine 6 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000077** (infaisable) ; 600 générations, 17 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 583.0 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s05
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s05_210346.json`
+- Instance : bench_4 ; graine 5 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000077** (infaisable) ; 600 générations, 20 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 595.9 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s02
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s02_210346.json`
+- Instance : bench_4 ; graine 2 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000074** (infaisable) ; 600 générations, 15 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 615.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:03 — bench4_ga_seul_pop500_s03
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench4_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_pop500/bench4_ga_seul_pop500_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_pop500_s03_210346.json`
+- Instance : bench_4 ; graine 3 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000072** (infaisable) ; 600 générations, 14 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 618.8 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s03
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s03_211148.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000280** (infaisable) ; 3000 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 557.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s00
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s00_211148.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000268** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 561.2 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s04
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s04_211148.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000287** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 561.3 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s01
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s01_211148.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000290** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 563.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s05
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s05_211148.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000278** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 563.4 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s02
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s02_211148.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000282** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 564.7 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:11 — bench5_ga_seul_mutations_s06
+
+10i, témoin « GA seul », hypothèse des pas manquants (7 graines) : mutation mélangée (mixed : shift_start, activity, block_boundary, poids égaux), qui peut aussi changer une activité ou déplacer la frontière entre deux blocs ; sinon réglages de bench5_ga_seul_temporel (aucun appel au solveur, temporal_cut sans appariement, population 100, NR = 50, NM = 50, restart après 100 générations sans amélioration, 3 000 générations) ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_mutations/bench5_ga_seul_mutations_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_mutations_s06_211148.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `mixed` {"mutations": [{"name": "shift_start", "weight": 1.0}, {"name": "activity", "weight": 1.0}, {"name": "block_boundary", "weight": 1.0}]} ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000268** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 573.3 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s05
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s05_211405.json`
+- Instance : bench_5 ; graine 5 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000290** (infaisable) ; 600 générations, 18 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 574.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s04
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s04_211405.json`
+- Instance : bench_5 ; graine 4 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000309** (infaisable) ; 600 générations, 15 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 576.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s01
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s01_211405.json`
+- Instance : bench_5 ; graine 1 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000264** (infaisable) ; 600 générations, 13 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 578.0 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s06
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s06_211405.json`
+- Instance : bench_5 ; graine 6 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000316** (infaisable) ; 600 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 584.5 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s03
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s03_211405.json`
+- Instance : bench_5 ; graine 3 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000315** (infaisable) ; 600 générations, 15 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 597.2 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s02
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s02_211405.json`
+- Instance : bench_5 ; graine 2 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000281** (infaisable) ; 600 générations, 17 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 602.1 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`
+
+## 2026-12-05 21:14 — bench5_ga_seul_pop500_s00
+
+10i, témoin « GA seul », hypothèse de la diversité (7 graines) : population 500, NR = 250, NM = 250 (750 individus évalués par génération), 600 générations, soit les mêmes 450 000 individus évalués que bench5_ga_seul_temporel ; restart après 20 générations sans amélioration (15 000 individus évalués, comme 100 générations à population 100) ; sinon mêmes réglages (aucun appel au solveur, temporal_cut sans appariement, shift_start) ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_pop500/bench5_ga_seul_pop500_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_pop500_s00_211405.json`
+- Instance : bench_5 ; graine 0 ; population 500, NR = 250, NM = 250, 600 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000286** (infaisable) ; 600 générations, 19 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 605.7 s ; commit `b162a5e08995847ebe032c94633fbee1e0a2225b`

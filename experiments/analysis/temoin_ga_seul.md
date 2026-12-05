@@ -77,9 +77,35 @@ Le coût moyen dépend du temps écoulé depuis le dernier restart, qui remplace
 
 Il ne fait pas mieux que CP-SAT monothread complet, qui reste devant à effort égal sur les 5 instances (`rapport/results.tex`).
 
-## 5. Données
+## 5. Pourquoi le GA seul plafonne sur bench_3 à bench_5
 
-70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
+**Question de Pascal** : est-ce un manque de diversité, en particulier de la population initiale ? Avec `temporal_cut`, la population n'a plus que 1 à 4 coûts distincts à la fin : elle a bien convergé vers un mauvais optimum local. Deux hypothèses ont été testées, avec 7 graines sur bench_3 à bench_5 (serveur, commit `b162a5e`) :
+- **la diversité** : `ga_seul_pop500`, population 500 et 600 générations, soit les mêmes 450 000 individus évalués ; redémarrage après 20 générations sans amélioration ;
+- **les pas manquants** : `ga_seul_mutations`, une mutation qui tire au hasard entre `shift_start`, `activity` (change l'activité d'un bloc) et `block_boundary` (déplace la frontière entre deux blocs).
+
+### Meilleur coût après 450 000 individus évalués (médiane des graines)
+
+| Instance | Base (`ga_seul_temporel`) | Mutations mélangées | Population 500 |
+|---|---|---|---|
+| bench_3 | 3 v + 33 | 3 v + 21 (5 graines mieux, 2 moins bien, p = 0,47) | 2 v + 45 (5 / 2, p = 0,22) |
+| bench_4 | 3 v + 92 | 3 v + 85 (5 / 2, p = 0,30) | 3 v + 74 (5 / 2, p = 0,16) |
+| bench_5 | 6 v + 327 | 5 v + 287 (5 / 2, p = 0,27) | 5 v + 315 (5 / 2, p = 0,22) |
+
+Aucune des 42 exécutions ne devient faisable. Coûts distincts dans la population à la fin : 1 à 2 avec les mutations mélangées, 30 à 180 avec la population de 500.
+
+### Lecture
+
+**Les deux leviers aident un peu, aucun ne lève le plateau.** Chacun améliore 5 graines sur 7 sur chaque instance, sans qu'aucune différence soit significative. La population de 500 garde beaucoup de diversité (30 à 180 coûts distincts contre 1 à 4), et plafonne pourtant au même niveau : **la diversité n'est pas la cause principale.** Les mutations mélangées donnent un meilleur coût de couverture, mais autant de violations.
+
+**La cause est une barrière de faisabilité.** Les violations qui restent sont presque toutes des quarts dont la durée (fin − début) sort des bornes (13 à 24 sur 7 graines selon la série, puis quelques écarts trop courts entre pauses). Le croisement temporel les crée en raccordant le début d'un quart à la fin d'un autre. Aucune mutation ne change la durée totale d'un quart : `shift_start` le translate, `block_boundary` conserve la somme des durées, `activity` ne touche pas aux durées. Seul un croisement qui remplace le gène en entier peut réparer un tel quart, et il change alors la couverture ailleurs.
+
+Le coût pénalisé rend ces compromis stables. Un quart cassé coûte 10⁶, autant qu'une cellule quasi dure découverte. Sur bench_3 à bench_5, couvrir toutes les cellules avec des quarts valides demande de déplacer plusieurs quarts ensemble. Avec `uniform_gene`, qui ne casse aucun quart, le GA plafonne aussi, avec des cellules découvertes au lieu de quarts cassés. Le GA trouve des horaires qui échangent quelques violations contre une bonne couverture, puis aucun pas d'un seul gène n'améliore le coût.
+
+**Pour le rapport** : c'est exactement ce que la recherche locale apporte au mémétique. Elle libère des employés entiers et réoptimise ensemble leurs jalons et leurs activités sous les contraintes dures (D11). Elle fait donc d'un coup les pas coordonnés que le GA seul ne peut pas faire. La chute de bench_1 et bench_2 à bench_3 tient au nombre d'activités et d'employés : plus il y en a, plus la faisabilité demande de coordination.
+
+## 6. Données
+
+70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), et 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`),, **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
 
 La synthèse versionnée est dans `rapport/data/ga_seul_convergence_bench*.csv` : médianes sur les graines du coût minimum et du coût moyen de la population, une génération sur 5, pour les deux croisements. Elle vient de :
 
