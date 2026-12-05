@@ -93,6 +93,12 @@ class OperatorDefaults:
     # de témoin : chaque employé prend le début de son quart à un parent et la fin au même employé (même indice) de
     # l'autre, sans tenir compte de la ressemblance des quarts.
     TEMPORAL_ALIGN: bool = True
+    # GuidedCutCrossover : la coupe de chaque enfant est tirée parmi les GUIDED_CUT_CANDIDATE_COUNT coupes au meilleur
+    # score (coût du début pris au premier parent plus coût de la fin pris au second). Avec 1, la coupe est la meilleure ;
+    # avec le nombre de coupes possibles (43 sur bench_4), le tirage redevient uniforme. 4 garde environ le dixième des
+    # coupes de bench_4 et de bench_5.
+    GUIDED_CUT_CANDIDATE_COUNT: int = 4
+    MIN_GUIDED_CUT_CANDIDATE_COUNT: int = 1
 
     # CutBreakCrossover (témoin de temporal_cut) : nombre de quarts cassés par enfant parmi ceux qui chevauchent la
     # coupe. Calibration du 2026-12-02 : un enfant temporel libère en moyenne 7 (bench_4) à 10 (bench_5) variables de
@@ -1128,6 +1134,98 @@ class RandomGenomeCrossover(Crossover[BlockGenome]):
         for _ in range(OperatorDefaults.RANDOM_CROSSOVER_CHILD_COUNT):
             children.append(self.generator.random_genome(rng))
         return tuple(children)
+
+
+class GuidedCutCrossover(TemporalCutCrossover):
+    """Croisement temporel à coupe guidée par le coût (étape 10i).
+
+    Même croisement que ``TemporalCutCrossover`` à une coupe et raccord libre, mais la coupe n'est plus tirée
+    uniformément. Pour l'enfant qui prend le début de ``A`` et la fin de ``B``, la coupe ``t`` a pour score :
+
+        score(t) = somme des coûts de A aux périodes p < t  +  somme des coûts de B aux périodes p ≥ t
+
+    où le coût d'une période est ``CostEvaluator.period_costs`` (coût de couverture plus pénalités de couverture).
+    C'est une estimation du coût de couverture de l'enfant : loin de la coupe, sa couverture est celle d'un parent.
+    La coupe est tirée uniformément parmi les ``candidate_count`` coupes au plus petit score, et toutes celles qui
+    sont à égalité avec la dernière retenue : départager les égalités par la période pousserait la coupe vers un bord
+    de la journée, donc vers des enfants proches d'un parent. Les parents réparés coûtent peu, et beaucoup de coupes
+    ont le même score. L'enfant prend donc le meilleur début et la meilleure fin des deux parents, tout en
+    gardant une jonction localisée, que la recherche locale répare (``bench4_croisement_temporel.md``). Le guidage
+    choisit où l'on coupe, pas combien on casse : le raccord reste libre (le raccord propre perdait,
+    ``croisement_raccord_propre.md``).
+
+    Chaque enfant a sa propre coupe : le second enfant (début de ``B``, fin de ``A``) a son propre score. Avec une
+    coupe commune, le second enfant serait le pire des deux.
+
+    Limite connue : si un parent est meilleur que l'autre sur toute la journée, les meilleures coupes sont aux
+    bords, et les enfants sont proches de ce parent. ``candidate_count`` règle ce risque : plus il est grand, plus le
+    tirage se rapproche du tirage uniforme.
+
+    Rend deux enfants. Aléa : un tirage par enfant (``rng.choice``), le premier enfant d'abord.
+
+    Raises (``__init__``):
+        InvalidOperatorParameterError: si ``candidate_count < 1``, ou si ``align`` n'est pas un booléen.
+    Raises (``recombine``):
+        WrongParentCountError: si le nombre de parents n'est pas 2.
+        ParentLengthMismatchError: si les parents n'ont pas le même nombre de gènes.
+    """
+
+    def __init__(
+            self,
+            instance: ProblemInstance,
+            candidate_count: int = OperatorDefaults.GUIDED_CUT_CANDIDATE_COUNT,
+            align: bool = OperatorDefaults.TEMPORAL_ALIGN,
+    ) -> None:
+        if candidate_count < OperatorDefaults.MIN_GUIDED_CUT_CANDIDATE_COUNT:
+            raise InvalidOperatorParameterError(OperatorMessages.INVALID_CANDIDATE_COUNT.format(
+                operator=type(self).__name__, minimum=OperatorDefaults.MIN_GUIDED_CUT_CANDIDATE_COUNT,
+                value=candidate_count
+            ))
+        super().__init__(instance, align=align)
+        self.candidate_count = candidate_count
+        self.evaluator = CostEvaluator(instance)
+
+    def recombine(self, parents: Sequence[BlockGenome], rng: random.Random) -> tuple[BlockGenome, ...]:
+        first, second = self._valid_parents(parents)
+        if self.align:
+            second = self.alignment.aligned(first, second)
+        first_costs = self.period_costs(first)
+        second_costs = self.period_costs(second)
+        first_cut = self.draw_guided_cut(first_costs, second_costs, rng)
+        second_cut = self.draw_guided_cut(second_costs, first_costs, rng)
+        return self.cut_genomes(first, second, first_cut), self.cut_genomes(second, first, second_cut)
+
+    def period_costs(self, genome: BlockGenome) -> np.ndarray:
+        """Coût de chaque période de l'horaire de ``genome`` (la période p à l'indice ``p - 1``)."""
+        return self.evaluator.period_costs(self.encoding.decode(genome))
+
+    def candidate_cuts(self) -> range:
+        """Les coupes possibles, les mêmes que celles de ``draw_cut``."""
+        return range(self.instance.first_useful_period + OperatorDefaults.CUT_MARGIN,
+                     self.instance.last_useful_period + 1)
+
+    def cut_scores(self, before_costs: np.ndarray, after_costs: np.ndarray) -> dict[int, int]:
+        """Score de chaque coupe ``t`` : coûts de ``before`` aux périodes p < t plus coûts de ``after`` aux périodes
+        p ≥ t (tableaux de ``period_costs``)."""
+        scores: dict[int, int] = {}
+        for cut in self.candidate_cuts():
+            # La période p est à l'indice p - 1 : les périodes p < t sont les indices 0 à t - 2.
+            boundary = cut - ModelIndexing.FIRST_INDEX
+            scores[cut] = int(before_costs[:boundary].sum() + after_costs[boundary:].sum())
+        return scores
+
+    def best_cuts(self, before_costs: np.ndarray, after_costs: np.ndarray) -> list[int]:
+        """Les coupes dont le score ne dépasse pas celui de la ``candidate_count``-ième meilleure, dans l'ordre des
+        périodes. Il y en a au moins ``candidate_count`` (ou toutes, s'il y a moins de coupes), plus en cas
+        d'égalité."""
+        scores = self.cut_scores(before_costs, after_costs)
+        ranked_scores = sorted(scores.values())
+        threshold = ranked_scores[min(self.candidate_count, len(ranked_scores)) - 1]
+        return [cut for cut, score in scores.items() if score <= threshold]
+
+    def draw_guided_cut(self, before_costs: np.ndarray, after_costs: np.ndarray, rng: random.Random) -> int:
+        """La coupe d'un enfant, tirée uniformément parmi ``best_cuts``."""
+        return rng.choice(self.best_cuts(before_costs, after_costs))
 
 
 class CutBreakCrossover(Crossover[BlockGenome]):

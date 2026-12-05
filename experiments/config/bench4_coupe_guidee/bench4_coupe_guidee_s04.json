@@ -1,0 +1,48 @@
+{
+    "instance": "bench_4",
+    "description": "10i, s\u00e9rie courte (7 graines) : croisement temporel \u00e0 coupe guid\u00e9e par le co\u00fbt (guided_cut, coupe de chaque enfant tir\u00e9e parmi les 4 meilleures selon le co\u00fbt par p\u00e9riode des parents, \u00e9galit\u00e9s gard\u00e9es, sans appariement) ; sinon r\u00e9glages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, m\u00e9moire 0,9), recherche libre, arr\u00eat \u00e0 400 unit\u00e9s de temps d\u00e9terministe cumul\u00e9 (plafond 600 g\u00e9n\u00e9rations), sur le serveur ; \u00e0 comparer \u00e0 bench4_parents_distants (graines 0 \u00e0 6) ; graine 4.",
+    "settings": {
+        "population_size": 18,
+        "generations": 600,
+        "crossover_count": 3,
+        "mutation_count": 12,
+        "stagnation_generations": 10,
+        "neighborhood_size": 1,
+        "deterministic_time_units": 5.0,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "initial_local_search": true,
+        "master_seed": 4,
+        "free_search": true
+    },
+    "strategies": {
+        "crossover": {
+            "name": "guided_cut",
+            "parameters": {
+                "candidate_count": 4,
+                "align": false
+            }
+        },
+        "mutation": "shift_start",
+        "termination": {
+            "name": "effort_budget",
+            "parameters": {
+                "budget": 400.0,
+                "metric": "deterministic_time"
+            }
+        },
+        "neighborhood": {
+            "name": "adaptive",
+            "parameters": {
+                "reward_memory": 0.9
+            }
+        },
+        "parent_selector": {
+            "name": "distant_pairs",
+            "parameters": {
+                "min_distance": 0.1,
+                "align": false
+            }
+        }
+    }
+}

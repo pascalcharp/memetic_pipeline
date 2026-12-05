@@ -2068,3 +2068,23 @@ Sans appariement, la recherche locale reçoit un plus grand sous-problème, mais
 **Interprétation** : prédiction confirmée. LOX sur les employés est un croisement uniforme apparié à masque contigu, et il en a les résultats. Il s'ajoute aux contre-exemples de la thèse : un croisement qui mélange des quarts entiers disperse les défauts de couverture, et ne donne pas à la recherche locale le sous-problème localisé du croisement temporel.
 
 **Données** : 7 résultats dans `experiments/results/2026-12-04/`, entrées dans l'EXPLOG.
+
+## 2026-12-05 — Étape 10i : croisement temporel à coupe guidée par le coût (Pascal et Claude)
+
+**Demande de Pascal** : des idées de croisements qui pourraient battre `temporal_cut`. Parmi les propositions de Claude, Pascal a retenu la coupe guidée par le coût. La variante à deux coupes, aussi proposée, avait déjà été essayée sur bench_5 le 2026-12-02, sans gain (`bench5_croisement_temporel.md`).
+
+**Idée** : réunir les deux résultats positifs de l'étape. `greedy_coverage` montrait que l'information de coût élargit le rayon de réparation ; `temporal_cut` montrait qu'il faut une jonction localisée. Le guidage choisit **où** l'on coupe, pas **combien** on casse : le raccord reste libre, puisque le raccord propre perdait.
+
+**Implantation** : `GuidedCutCrossover` (`guided_cut`), sous-classe de `TemporalCutCrossover` à une coupe. Score d'une coupe `t` pour l'enfant « début de A, fin de B » : coût des périodes de A avant `t` plus coût des périodes de B à partir de `t` (`CostEvaluator.period_costs`, pénalités de couverture comprises). Chaque enfant a sa propre coupe : avec une coupe commune, le second enfant serait le pire des deux. La coupe est tirée parmi les `candidate_count` (4 par défaut) meilleures.
+
+**Correctif avant la série** : départager les égalités par la plus petite période poussait la coupe vers le début de la journée, donc vers des quasi-copies d'un parent. Or les parents réparés coûtent peu, et beaucoup de coupes sont à égalité. Toutes les coupes à égalité avec la dernière retenue entrent donc dans le tirage.
+
+**Contrôle hors ligne** (300 couples) :
+- sur parents aléatoires, dominés par les pénalités de 10⁶, 42 % de quasi-copies (à moins de 0,05 d'un parent) contre 18 % pour `temporal_cut` ;
+- sur 33 meilleurs horaires faisables de séries passées sur bench_4, 18 % contre 12 %, avec 6 coupes candidates en médiane.
+
+Risque connu : quand un parent domine sur toute la journée, la coupe va vers un bord. Les parents distants (`distant_pairs`) limitent ce risque dans les séries.
+
+**Séries** : `bench4_coupe_guidee` (7 graines, 400 unités) contre `bench4_parents_distants` ; `bench5_coupe_guidee_1000` et sa base `bench5_parents_distants_1000` (7 graines, 1 000 unités).
+
+**Tests** (écrits par Claude) : 25 dans `tests/test_guided_cut_crossover.py` (score d'une coupe sur des coûts construits, égalités gardées, tirage, enfants égaux aux coupes temporelles à leur propre coupe, variante appariée, contrat, catalogue) ; `test_catalog` mis à jour.

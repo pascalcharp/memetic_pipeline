@@ -1,0 +1,47 @@
+{
+    "instance": "bench_5",
+    "description": "10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon r\u00e9glages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS m\u00e9moire 0,9, recherche libre, arr\u00eat \u00e0 1 000 unit\u00e9s, plafond 800 g\u00e9n\u00e9rations), sur le serveur ; graine 3.",
+    "settings": {
+        "population_size": 18,
+        "generations": 800,
+        "crossover_count": 3,
+        "mutation_count": 12,
+        "stagnation_generations": 10,
+        "neighborhood_size": 1,
+        "deterministic_time_units": 5.0,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "initial_local_search": true,
+        "master_seed": 3,
+        "free_search": true
+    },
+    "strategies": {
+        "crossover": {
+            "name": "temporal_cut",
+            "parameters": {
+                "align": false
+            }
+        },
+        "mutation": "shift_start",
+        "termination": {
+            "name": "effort_budget",
+            "parameters": {
+                "budget": 1000.0,
+                "metric": "deterministic_time"
+            }
+        },
+        "neighborhood": {
+            "name": "adaptive",
+            "parameters": {
+                "reward_memory": 0.9
+            }
+        },
+        "parent_selector": {
+            "name": "distant_pairs",
+            "parameters": {
+                "min_distance": 0.1,
+                "align": false
+            }
+        }
+    }
+}
