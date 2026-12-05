@@ -2208,3 +2208,11 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Séries** : `bench{3..5}_ga_seul_uniforme_quarts_uniformes` et `bench{3..5}_ga_seul_temporel_quarts_uniformes`, 7 graines, réglages des témoins sauf le tirage.
 
 **Tests** (écrits par Claude) : 9 dans `tests/test_uniform_duration_sampling.py`. Les nombres de structures par durée totale égalent ceux d'une énumération vérifiée par `FeasibilityChecker` ; chaque tirage est faisable et dans l'ensemble énuméré ; durées totales dans la bonne proportion ; répartitions uniformes ; référence inchangée.
+
+## 2026-12-05 — Étape 10i : raccord propre dans le GA seul (Pascal et Claude)
+
+**Question de Pascal** : compenser le croisement temporel en ramenant la durée totale du quart dans ses bornes ?
+
+**Réponse** : le raccord propre (`junction = "clean"`, déjà codé) fait mieux qu'un ajustement de la durée. Il traite aussi les écarts trop courts entre pauses (environ un quart des violations restantes sur bench_5), et deux parents faisables donnent toujours des enfants faisables. Dans le GA seul, avec une initialisation qui ne tire que des quarts valides, plus aucun quart cassé n'apparaît.
+
+**Série** : `bench{3..5}_ga_seul_raccord_propre`, 7 graines, réglages de `ga_seul_temporel` sauf `junction`. Configuration seulement, sans code.
