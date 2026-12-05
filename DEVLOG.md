@@ -2159,3 +2159,11 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 - Compilée avec TeX Live 2026 (image Docker locale, pgfplots ajouté) dans le gabarit du rapport, sans erreur ni débordement. Deux pièges : les coûts de 10⁶ et plus dépassent les dimensions de TeX sur un axe linéaire (d'où `restrict y to domain`) ; la case de la légende, un axe caché, héritait des graduations 0 à 3 000 et doit garder la même plage en x (« Dimension too large »).
 
 **Tests** (écrits par Claude) : 7 dans `tests/test_export_ga_seul_convergence.py`.
+
+## 2026-12-05 — Rapport : figure du témoin « GA seul » réduite au coût minimum (Pascal et Claude)
+
+**Question de Pascal** : le coût médian de la population serait-il plus parlant que le coût moyen ? Sinon, ne garder que le coût minimum.
+
+**Constat** : non. Sur bench_2, le coût médian dépasse 10⁶ dans 12 % des générations après la 50ᵉ ; quand il reste faisable, il saute entre 40 et 68 au rythme des redémarrages. Sur bench_1, il ressemble au coût moyen. Aucun des deux ne montre la convergence.
+
+**Décision** : la figure (`rapport/figure_ga_seul.tex`) ne trace plus que le coût minimum de la population, avec l'optimum et la zone infaisable. Les CSV gardent le coût moyen et ajoutent le coût médian (`export_ga_seul_convergence.py`, fins de ligne Unix).
