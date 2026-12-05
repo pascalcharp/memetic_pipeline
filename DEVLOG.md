@@ -2138,3 +2138,24 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Croisement en un point** (rapport `experiments/analysis/bench4_croisement_un_point.md`, commit `9856b46`, 7 graines) : prédiction confirmée. Médiane 16 à 400 unités, une graine sur 7 à l'optimum, au niveau des croisements uniformes ; moins bien que le croisement temporel sur 5 graines, mieux sur aucune (p = 0,063). Enfants réparés à 38 % contre 78 % pour le croisement temporel. Le croisement temporel est le croisement en un point de la linéarisation « temps d'abord » : c'est l'ordre des gènes qui fait la différence.
 
 **Données** : 35 résultats dans `experiments/results/2026-12-05/`. Les entrées de l'EXPLOG seront rapatriées avec celles du témoin « GA seul », en cours sur le serveur.
+
+## 2026-12-05 — Étape 10i : résultats du témoin « GA seul » et figure de convergence (Pascal et Claude)
+
+**Séries** : 2 croisements × 5 instances × 7 graines, 3 000 générations (serveur, commit `5759e55`). Rapport : `experiments/analysis/temoin_ga_seul.md`.
+
+**Résultats**
+- bench_1 et bench_2 : toutes les graines finissent à 1 à 3 de l'optimum, et 10 exécutions sur 28 l'atteignent. Le coût moyen de la population suit le minimum (bench_1 : 99 pour 94 ; bench_2 : 45 pour 38, avec `temporal_cut`).
+- bench_3 à bench_5 : jamais faisables. Le meilleur progresse encore, lentement (bench_4 : de 4 à 3 violations entre les générations 1 000 et 3 000).
+- Violations restantes : des quarts cassés avec `temporal_cut` (la mutation `shift_start` ne les répare pas), des cellules découvertes avec `uniform_gene`.
+- Individus évalués pour l'optimum de bench_1 et bench_2 : 85 000 à 450 000 pour le GA seul, contre 36 (médiane) pour le mémétique. Pas à effort égal, chaque individu du mémétique coûtant un appel au solveur.
+
+**Cadrage pour le rapport** : l'hybride fait mieux que chacune de ses composantes seule (GA seul, recherche locale seule), pas mieux que CP-SAT monothread complet.
+
+**Décision de Pascal** : les 70 résultats bruts (186 Mo) restent hors du dépôt, sur le serveur et sur le Mac ; `.gitignore` les exclut. La synthèse versionnée est `rapport/data/ga_seul_convergence_bench*.csv` (`experiments/analysis/export_ga_seul_convergence.py`).
+
+**Figure** (demande de Pascal) : `rapport/figure_ga_seul.tex`, pgfplots, coût minimum et coût moyen superposés, médianes sur 7 graines, croisement temporel.
+- En haut, bench_1 et bench_2 en échelle linéaire restreinte aux horaires faisables. Le coût moyen est interrompu là où il dépasse 10⁶ : un seul individu infaisable sur 100 y ajoute 10⁴, et chaque redémarrage réintroduit des individus aléatoires presque tous infaisables.
+- En bas, bench_3 à bench_5 en échelle logarithmique, la zone infaisable grisée.
+- Compilée avec TeX Live 2026 (image Docker locale, pgfplots ajouté) dans le gabarit du rapport, sans erreur ni débordement. Deux pièges : les coûts de 10⁶ et plus dépassent les dimensions de TeX sur un axe linéaire (d'où `restrict y to domain`) ; la case de la légende, un axe caché, héritait des graduations 0 à 3 000 et doit garder la même plage en x (« Dimension too large »).
+
+**Tests** (écrits par Claude) : 7 dans `tests/test_export_ga_seul_convergence.py`.

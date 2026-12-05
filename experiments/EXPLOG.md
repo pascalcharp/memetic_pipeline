@@ -30177,3 +30177,1179 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 11** (faisable) ; 297 générations, 23 restart(s)
 - **Effort cumulé du solveur** : 5755 appels ; failures 364421 ; propagations 649257260 ; nodes non rapporté ; temps déterministe 400.392 ; temps de résolution 433.7 s (non déterministe)
 - Durée de l'exécution : 2327.2 s ; commit `25904e342f02711d3c2bbacf2241d8d0a8f411d0`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s05
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 5.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s05_180556.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 563226 ; propagations 706012014 ; nodes non rapporté ; temps déterministe 407.704 ; temps de résolution 886.4 s (non déterministe)
+- Durée de l'exécution : 1065.6 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s01
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 1.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s01_180556.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 24 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 467 appels ; failures 558621 ; propagations 737270946 ; nodes non rapporté ; temps déterministe 402.31 ; temps de résolution 855.7 s (non déterministe)
+- Durée de l'exécution : 1076.3 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s00
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 0.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s00_180556.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 570929 ; propagations 725287667 ; nodes non rapporté ; temps déterministe 416.275 ; temps de résolution 901.1 s (non déterministe)
+- Durée de l'exécution : 1077.0 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s04
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 4.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s04_180556.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 583824 ; propagations 725421799 ; nodes non rapporté ; temps déterministe 415.05 ; temps de résolution 891.8 s (non déterministe)
+- Durée de l'exécution : 1079.9 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s02
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 2.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s02_180556.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 561412 ; propagations 722246347 ; nodes non rapporté ; temps déterministe 408.001 ; temps de résolution 907.9 s (non déterministe)
+- Durée de l'exécution : 1092.7 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s03
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 3.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s03_180556.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 503 appels ; failures 605619 ; propagations 788873250 ; nodes non rapporté ; temps déterministe 409.118 ; temps de résolution 888.3 s (non déterministe)
+- Durée de l'exécution : 1124.7 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench4_coupe_guidee_s06
+
+10i, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, coupe de chaque enfant tirée parmi les 4 meilleures selon le coût par période des parents, égalités gardées, sans appariement) ; sinon réglages de bench4_parents_distants (distant_pairs, min_distance 0,10), NR = 3, NM = 12, base ALNS (adaptive, mémoire 0,9), recherche libre, arrêt à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_parents_distants (graines 0 à 6) ; graine 6.
+
+- Configuration : `experiments/config/bench4_coupe_guidee/bench4_coupe_guidee_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_coupe_guidee_s06_180556.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 10** (faisable) ; 20 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 395 appels ; failures 558040 ; propagations 733715511 ; nodes non rapporté ; temps déterministe 418.14 ; temps de résolution 940.8 s (non déterministe)
+- Durée de l'exécution : 1127.8 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s05
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 5.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s05_180556.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 276** (faisable) ; 33 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 629 appels ; failures 602883 ; propagations 1623896174 ; nodes non rapporté ; temps déterministe 1015.983 ; temps de résolution 1728.3 s (non déterministe)
+- Durée de l'exécution : 2063.6 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s04
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 4.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s04_180556.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 271** (faisable) ; 39 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 720 appels ; failures 533634 ; propagations 1601350350 ; nodes non rapporté ; temps déterministe 1005.413 ; temps de résolution 1719.8 s (non déterministe)
+- Durée de l'exécution : 2098.5 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s06
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 6.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s06_180556.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 271** (faisable) ; 39 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 754 appels ; failures 608417 ; propagations 1722492757 ; nodes non rapporté ; temps déterministe 1017.676 ; temps de résolution 1713.4 s (non déterministe)
+- Durée de l'exécution : 2109.2 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s03
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 3.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s03_180556.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 275** (faisable) ; 38 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 736 appels ; failures 685544 ; propagations 1619867839 ; nodes non rapporté ; temps déterministe 1016.654 ; temps de résolution 1777.3 s (non déterministe)
+- Durée de l'exécution : 2154.6 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s01
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 1.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s01_180556.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 273** (faisable) ; 41 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 756 appels ; failures 590398 ; propagations 1615858457 ; nodes non rapporté ; temps déterministe 1009.893 ; temps de résolution 1785.0 s (non déterministe)
+- Durée de l'exécution : 2175.9 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s02
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 2.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s02_180556.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 269** (faisable) ; 39 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 720 appels ; failures 689746 ; propagations 1533134782 ; nodes non rapporté ; temps déterministe 1004.959 ; temps de résolution 1828.7 s (non déterministe)
+- Durée de l'exécution : 2204.3 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s01
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 1.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s01_180556.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 273** (faisable) ; 43 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 826 appels ; failures 674949 ; propagations 1634899155 ; nodes non rapporté ; temps déterministe 1005.929 ; temps de résolution 1781.9 s (non déterministe)
+- Durée de l'exécution : 2206.7 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s00
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 0.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s00_180556.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 273** (faisable) ; 39 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 720 appels ; failures 657148 ; propagations 1589114523 ; nodes non rapporté ; temps déterministe 1030.763 ; temps de résolution 1835.7 s (non déterministe)
+- Durée de l'exécution : 2211.3 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s04
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 4.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s04_180556.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 268** (faisable) ; 45 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 845 appels ; failures 669590 ; propagations 1527248144 ; nodes non rapporté ; temps déterministe 1005.88 ; temps de résolution 1786.8 s (non déterministe)
+- Durée de l'exécution : 2214.7 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s02
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 2.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s02_180556.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 275** (faisable) ; 38 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 736 appels ; failures 800596 ; propagations 1568790211 ; nodes non rapporté ; temps déterministe 1024.694 ; temps de résolution 1853.9 s (non déterministe)
+- Durée de l'exécution : 2234.2 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s05
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 5.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s05_180556.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 276** (faisable) ; 43 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 809 appels ; failures 726335 ; propagations 1650358470 ; nodes non rapporté ; temps déterministe 1008.558 ; temps de résolution 1830.3 s (non déterministe)
+- Durée de l'exécution : 2247.3 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s00
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 0.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s00_180556.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 272** (faisable) ; 47 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 881 appels ; failures 663267 ; propagations 1664966590 ; nodes non rapporté ; temps déterministe 1023.921 ; temps de résolution 1811.7 s (non déterministe)
+- Durée de l'exécution : 2260.0 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_parents_distants_1000_s03
+
+10i, bench_5, base de bench5_coupe_guidee_1000 (7 graines) : configuration retenue sur bench_4, temporal_cut sans appariement et parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; graine 3.
+
+- Configuration : `experiments/config/bench5_parents_distants_1000/bench5_parents_distants_1000_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_parents_distants_1000_s03_180556.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 273** (faisable) ; 49 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 917 appels ; failures 760612 ; propagations 1637824316 ; nodes non rapporté ; temps déterministe 1005.756 ; temps de résolution 1820.5 s (non déterministe)
+- Durée de l'exécution : 2284.8 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:05 — bench5_coupe_guidee_1000_s06
+
+10i, bench_5, série courte (7 graines) : croisement temporel à coupe guidée par le coût (guided_cut, 4 meilleures coupes, égalités gardées, sans appariement), parents distants (distant_pairs, min_distance 0,10) ; sinon réglages de bench5_croisement_temporel_1000 (NR = 3, NM = 12, ALNS mémoire 0,9, recherche libre, arrêt à 1 000 unités, plafond 800 générations), sur le serveur ; à comparer à bench5_parents_distants_1000 ; graine 6.
+
+- Configuration : `experiments/config/bench5_coupe_guidee_1000/bench5_coupe_guidee_1000_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_coupe_guidee_1000_s06_180556.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 3, NM = 12, 800 générations
+- Stratégies : crossover `guided_cut` {"candidate_count": 4, "align": false} ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `distant_pairs` {"min_distance": 0.1, "align": false}
+- **Coût obtenu : 270** (faisable) ; 51 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 970 appels ; failures 814964 ; propagations 1511966068 ; nodes non rapporté ; temps déterministe 1020.873 ; temps de résolution 1878.4 s (non déterministe)
+- Durée de l'exécution : 2365.7 s ; commit `63a721509ecb3a198473dd887730cb6af9350a74`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s04
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 4.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s04_182413.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 16** (faisable) ; 141 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2709 appels ; failures 587907 ; propagations 828373350 ; nodes non rapporté ; temps déterministe 400.532 ; temps de résolution 785.4 s (non déterministe)
+- Durée de l'exécution : 1828.5 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s00
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 0.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s00_182413.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 140 générations, 8 restart(s)
+- **Effort cumulé du solveur** : 2674 appels ; failures 578876 ; propagations 795927907 ; nodes non rapporté ; temps déterministe 401.853 ; temps de résolution 802.5 s (non déterministe)
+- Durée de l'exécution : 1833.8 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s03
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 3.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s03_182413.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 17** (faisable) ; 148 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2835 appels ; failures 557130 ; propagations 790727745 ; nodes non rapporté ; temps déterministe 400.258 ; temps de résolution 767.9 s (non déterministe)
+- Durée de l'exécution : 1861.0 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s06
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 6.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s06_182413.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 144 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2763 appels ; failures 575417 ; propagations 785932638 ; nodes non rapporté ; temps déterministe 406.936 ; temps de résolution 803.9 s (non déterministe)
+- Durée de l'exécution : 1866.0 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s02
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 2.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s02_182413.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 14** (faisable) ; 153 générations, 9 restart(s)
+- **Effort cumulé du solveur** : 2925 appels ; failures 527742 ; propagations 799098806 ; nodes non rapporté ; temps déterministe 400.068 ; temps de résolution 786.1 s (non déterministe)
+- Durée de l'exécution : 1903.7 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s05
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 5.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s05_182413.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 17** (faisable) ; 155 générations, 10 restart(s)
+- **Effort cumulé du solveur** : 2978 appels ; failures 534285 ; propagations 787592984 ; nodes non rapporté ; temps déterministe 402.083 ; temps de résolution 798.0 s (non déterministe)
+- Durée de l'exécution : 1924.9 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 18:24 — bench4_croisement_un_point_s01
+
+10i, série courte (7 graines) : croisement en un point classique sur la suite de blocs (one_point, génome lu employé après employé : début puis quatre blocs ; coupe uniforme, sans appariement) (NR = 3, NM = 12, soit 18 enfants par génération) ; réglages de bench4_croisement_temporel sauf le croisement : base ALNS (adaptive, mémoire de la récompense 0,9), recherche libre, arrêtée à 400 unités de temps déterministe cumulé (plafond 600 générations), sur le serveur ; à comparer à bench4_croisement_temporel (un point « temps d'abord »), bench4_croisement_lox, uniform_gene et bench4_sans_croisement ; prédiction : comme uniform_gene ; graine 1.
+
+- Configuration : `experiments/config/bench4_croisement_un_point/bench4_croisement_un_point_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_croisement_un_point_s01_182413.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 3, NM = 12, 600 générations
+- Stratégies : crossover `one_point` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 18** (faisable) ; 160 générations, 11 restart(s)
+- **Effort cumulé du solveur** : 3085 appels ; failures 550048 ; propagations 792755069 ; nodes non rapporté ; temps déterministe 400.879 ; temps de résolution 796.9 s (non déterministe)
+- Durée de l'exécution : 1955.8 s ; commit `9856b464ecb0126af536bc4c6a40dd7ba6c50b8c`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s00_190215.json`
+- Instance : bench_1 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 94** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 181.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s06_190215.json`
+- Instance : bench_1 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 181.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s04_190215.json`
+- Instance : bench_1 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 181.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s02_190215.json`
+- Instance : bench_1 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 182.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s03_190215.json`
+- Instance : bench_1 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 182.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s05_190215.json`
+- Instance : bench_1 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 94** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 182.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_uniforme_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench1_ga_seul_uniforme/bench1_ga_seul_uniforme_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_uniforme_s01_190215.json`
+- Instance : bench_1 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 183.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s01_190215.json`
+- Instance : bench_1 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 188.2 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s04_190215.json`
+- Instance : bench_1 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 97** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 189.2 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s00_190215.json`
+- Instance : bench_1 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 94** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 189.8 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s05_190215.json`
+- Instance : bench_1 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 96** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 190.8 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s06_190215.json`
+- Instance : bench_1 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 191.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s02_190215.json`
+- Instance : bench_1 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 94** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 193.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:02 — bench1_ga_seul_temporel_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench1, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench1_ga_seul_temporel/bench1_ga_seul_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench1_ga_seul_temporel_s03_190215.json`
+- Instance : bench_1 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 95** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 193.8 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s05_190519.json`
+- Instance : bench_2 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 38** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 209.8 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s01_190519.json`
+- Instance : bench_2 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 210.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s02_190519.json`
+- Instance : bench_2 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 38** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 210.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s03_190519.json`
+- Instance : bench_2 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 210.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s04_190519.json`
+- Instance : bench_2 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 210.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s06_190519.json`
+- Instance : bench_2 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 211.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_uniforme_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench2_ga_seul_uniforme/bench2_ga_seul_uniforme_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_uniforme_s00_190519.json`
+- Instance : bench_2 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 212.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s00_190529.json`
+- Instance : bench_2 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 38** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 222.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s04_190529.json`
+- Instance : bench_2 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 38** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 224.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s01_190529.json`
+- Instance : bench_2 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 224.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s05_190529.json`
+- Instance : bench_2 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 225.4 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s02_190529.json`
+- Instance : bench_2 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 38** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 225.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s03_190529.json`
+- Instance : bench_2 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 38** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 226.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:05 — bench2_ga_seul_temporel_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench2, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench2_ga_seul_temporel/bench2_ga_seul_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench2_ga_seul_temporel_s06_190529.json`
+- Instance : bench_2 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 230.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s02_190851.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000085** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 397.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s06_190851.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000082** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 398.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s03_190851.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000069** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 402.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s04_190851.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000084** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 403.4 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s05_190851.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000083** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 403.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s00_190851.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000075** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 404.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:08 — bench3_ga_seul_uniforme_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_uniforme/bench3_ga_seul_uniforme_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_uniforme_s01_190851.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000086** (faisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 404.8 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s05_190920.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000050** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 412.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s03_190920.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000034** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 414.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s06_190920.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000037** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 417.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s00_190920.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000033** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 421.4 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s04_190920.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000053** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 423.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s02_190920.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000070** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 423.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:09 — bench3_ga_seul_temporel_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench3, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_temporel/bench3_ga_seul_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench3_ga_seul_temporel_s01_190920.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000044** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 430.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s03_191537.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 1000152** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 489.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s04_191537.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000140** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 495.5 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s05_191537.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000117** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 497.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s02_191537.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000130** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 497.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s00_191537.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000160** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 498.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s06_191537.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 8000176** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 502.8 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:15 — bench4_ga_seul_uniforme_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_uniforme/bench4_ga_seul_uniforme_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_uniforme_s01_191537.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000157** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 505.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s02_191631.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 2000101** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 518.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s06_191631.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000080** (infaisable) ; 3000 générations, 25 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 520.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s03_191631.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000056** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 521.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s00_191631.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000082** (infaisable) ; 3000 générations, 24 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 524.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s04_191631.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000092** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 527.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s05_191631.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000082** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 528.4 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:16 — bench4_ga_seul_temporel_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench4, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_temporel/bench4_ga_seul_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench4_ga_seul_temporel_s01_191631.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 4000100** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 533.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s01_192403.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 10000360** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 508.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s00_192403.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 10000346** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 508.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s02_192403.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 9000369** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 510.4 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s05_192403.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 10000343** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 510.5 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s06_192403.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 10000391** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 513.3 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s03_192403.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000387** (infaisable) ; 3000 générations, 29 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 515.5 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:24 — bench5_ga_seul_uniforme_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement uniform_gene, ne casse aucun quart ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_uniforme/bench5_ga_seul_uniforme_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_uniforme_s04_192403.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `uniform_gene` ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 9000350** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 523.2 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s03
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s03.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s03_192525.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000284** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 533.1 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s00
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s00.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s00_192525.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 3000290** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 536.6 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s01
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s01.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s01_192525.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000294** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 543.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s05
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s05.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s05_192525.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 5000267** (infaisable) ; 3000 générations, 24 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 544.7 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s06
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s06.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s06_192525.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000303** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 549.0 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s02
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s02.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s02_192525.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 7000294** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 552.2 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
+
+## 2026-12-05 19:25 — bench5_ga_seul_temporel_s04
+
+10i, témoin « GA seul » (7 graines) : aucun appel au solveur (local_search = false, IdentityLocalSolver ; initialisation aléatoire sans recherche locale), coût évalué avec les pénalités de 10⁶ par violation ; croisement temporal_cut sans appariement, le croisement du mémétique retenu ; mutation shift_start ; population 100, NR = 50, NM = 50 (150 individus évalués par génération), tournoi 2, restart après 100 générations sans amélioration (élite 1), arrêt à 3 000 générations ; sur le serveur ; à comparer au mémétique (bench5, croisement temporel) et à l'optimum ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_temporel/bench5_ga_seul_temporel_s04.json`
+- Résultats : `experiments/results/2026-12-05/bench5_ga_seul_temporel_s04_192525.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `tournament`
+- **Coût obtenu : 6000327** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 552.9 s ; commit `5759e55c3dd39c6a1ae11df41162c948ce9694d7`
