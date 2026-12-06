@@ -1,0 +1,32 @@
+{
+    "instance": "bench_4",
+    "description": "10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 4.",
+    "settings": {
+        "population_size": 100,
+        "generations": 3000,
+        "crossover_count": 50,
+        "mutation_count": 50,
+        "stagnation_generations": 100,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "master_seed": 4,
+        "initial_local_search": false,
+        "local_search": false
+    },
+    "strategies": {
+        "crossover": {
+            "name": "temporal_cut",
+            "parameters": {
+                "align": false,
+                "junction": "clean"
+            }
+        },
+        "mutation": "shift_start",
+        "parent_selector": {
+            "name": "complementary_pairs",
+            "parameters": {
+                "candidate_count": 4
+            }
+        }
+    }
+}
