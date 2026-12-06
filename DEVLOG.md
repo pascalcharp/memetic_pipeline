@@ -2248,3 +2248,9 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Constat** : le ratio NR/NM = 3/12 des séries `temporal_cut` vient des essais de Mély (bench_2 à bench_4), faits avec `uniform_gene`, croisement que la série sans croisement bat. Il n'a jamais été validé pour le croisement temporel.
 
 **Séries** (décision de Pascal) : `bench4_ratio_temporel_{6_6,8_2}` et `bench5_ratio_temporel_{6_6,8_2}_1000`, 7 graines, mêmes réglages et budgets que les références 3/12. Les références atteignent leur budget bien avant le plafond de générations (bench_4 : 36 à 66 générations sur 600 ; bench_5 : 64 à 71 sur 800). Configurations seulement, sans code.
+
+## 2026-12-06 — Étape 10i : figure du croisement temporel, raccord libre et raccord propre (Pascal et Claude)
+
+**Demande de Pascal** : illustrer `temporal_cut` avec et sans raccord propre, dans le style de `figure_encodage.tex`. Fichier : `rapport/images/figure_croisement_temporel.tex` (TikZ ; préambule : bibliothèque `patterns` en plus de celles de la figure d'encodage).
+
+**Exemple** : réel, vérifié avec `TemporalCutCrossover` sur bench_4 (coupe à la période 16, sans appariement). Le raccord libre donne un bloc 2 de 3 périodes (violation de l'écart pause 1 – dîner) ; le raccord propre prend la pause 1 au parent 2 et le quart redevient faisable. Choix d'une violation d'écart plutôt que de durée du quart : avec une seule coupe, un quart trop long ou trop court ne se répare qu'en copiant un parent entier (le début vient toujours du premier parent, la fin du second), ce qui illustre mal le raccord propre.
