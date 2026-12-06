@@ -26,6 +26,8 @@ class MemeticDefaults:
     MIN_POPULATION_SIZE: int = 1
     # NR et NM peuvent être nuls séparément (pas de croisement, ou pas de mutation), mais pas tous les deux.
     MIN_OPERATION_COUNT: int = 0
+    IMMIGRANT_COUNT: int = 0
+    MIN_IMMIGRANT_COUNT: int = 0
 
 
 class MemeticMessages:
@@ -53,7 +55,9 @@ class MemeticConfig[G]:
     - ``master_seed`` est la graine dont dérivent toutes les graines des tâches (D7) ;
     - ``dispatcher`` diffuse les événements de D8 ; par défaut, un hub sans collecteur (rien n'est mesuré). Le moteur
       le ferme à la fin de ``run`` ;
-    - ``convergence`` garde un état d'une génération à l'autre : utiliser une configuration par exécution.
+    - ``convergence`` garde un état d'une génération à l'autre : utiliser une configuration par exécution ;
+    - ``immigrant_count`` (étape 10i) est le nombre d'individus neufs, tirés par ``initializer``, ajoutés à chaque
+      génération avant ``SelectPop`` ; 0 par défaut (aucun immigrant).
     """
 
     encoding: Encoding[G]
@@ -74,6 +78,7 @@ class MemeticConfig[G]:
     master_seed: int
     dispatcher: ObservationHub = field(default_factory=ObservationHub)
     executor: Executor = field(default_factory=SequentialExecutor)
+    immigrant_count: int = MemeticDefaults.IMMIGRANT_COUNT
 
     def validate(self) -> None:
         """Vérifie les paramètres et l'assemblage, avant toute exécution.
@@ -112,6 +117,10 @@ class MemeticConfig[G]:
 
         _operation_count_validation("mutation_count", self.mutation_count)
         _operation_count_validation("crossover_count", self.crossover_count)
+        if self.immigrant_count < MemeticDefaults.MIN_IMMIGRANT_COUNT:
+            raise InvalidMemeticConfigError(MemeticMessages.INVALID_OPERATION_COUNT.format(
+                name="immigrant_count", minimum=MemeticDefaults.MIN_IMMIGRANT_COUNT, value=self.immigrant_count
+            ))
 
         no_crossover = self.crossover_count == MemeticDefaults.MIN_OPERATION_COUNT
         no_mutation = self.mutation_count == MemeticDefaults.MIN_OPERATION_COUNT

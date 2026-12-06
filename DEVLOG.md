@@ -2300,3 +2300,15 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Résultat** : aucun effet significatif. Le sélecteur trouve un partenaire complémentaire pour 88 à 98 % des couples, mais bench_3 : 4 graines mieux, 3 pire (p = 0,94) ; bench_4 : 1 / 6 (p = 0,27) ; bench_5 : 3 / 4 (p = 0,69). Une graine de bench_5 devient faisable (coût 328), la première du GA seul sur cette instance ; d'autres perdent la faisabilité. Avec la mesure dans le mémétique, conclusion : la complémentarité des parents n'est pas le facteur limitant ; le plateau tient à la diversité.
 
 **Données** : 21 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.
+
+## 2026-12-06 — Étape 10i : restart continu (structure par âge, d'après ALPS) dans le GA seul (Pascal et Claude)
+
+**Idée de Pascal** : répartir l'effort des restarts sur toutes les générations au lieu de restarts brutaux.
+
+**Conception** : l'effort des restarts du GA seul est petit (environ 27 restarts de 99 individus en 3 000 générations, moins d'un individu neuf par génération). Le piège est la sélection élitiste : un immigrant aléatoire (environ 10⁷) est éliminé dès son arrivée par une population vers 10⁶. D'après ALPS (Hornby, GECCO 2006) : âge de lignée (`Individu.birth`, hors égalité ; un enfant hérite de la lignée la plus ancienne de ses parents), immigrants à chaque génération (`MemeticConfig.immigrant_count`, flux de graines `IMMIGRATION`, origine `immigration`), places réservées aux jeunes lignées (`AgeLayeredSurvivorSelector`, appelé par `SurvivorSelector.select_at` avec la génération courante).
+
+**Pilote** (bench_4, 3 graines, 600 générations, local) : avec la seule sélection des survivants par âge, nettement pire (5 à 8 violations contre 0 à 3). Cause : un jeune perd presque tous ses tournois de parents contre la population mûre ; la couche jeune survit sans se reproduire. D'où le sélecteur de parents `age_layered_tournament` (`AgeLayeredTournamentSelector`) : une part `young_share` des couples est tirée parmi les jeunes. Mieux (2 à 5 violations), mais toujours derrière la référence ; variantes essayées sans gain net (couples jeune × population : 2 à 5 ; âge maximal 50 : 2 à 7).
+
+**Compatibilité** : sans immigrant ni place jeune, rien ne change ; une exécution du GA seul (`bench3_ga_seul_raccord_propre`, graine 2) redonne exactement les 300 premières générations enregistrées. Tests (écrits par Claude) : 27 dans `tests/test_age_layered_population.py` ; suite complète verte.
+
+**Séries** : `bench{3..5}_ga_seul_alps`, 7 graines, contre `bench{3..5}_ga_seul_raccord_propre`, à nombre d'individus évalués égal (155 par génération avec les immigrants, contre 150).

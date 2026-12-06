@@ -1,0 +1,36 @@
+{
+    "instance": "bench_3",
+    "description": "10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 4.",
+    "settings": {
+        "population_size": 100,
+        "generations": 3000,
+        "crossover_count": 50,
+        "mutation_count": 50,
+        "stagnation_generations": 3001,
+        "tournament_size": 2,
+        "elite_count": 1,
+        "master_seed": 4,
+        "initial_local_search": false,
+        "local_search": false,
+        "immigrant_count": 5,
+        "young_slots": 30,
+        "young_max_age": 20
+    },
+    "strategies": {
+        "crossover": {
+            "name": "temporal_cut",
+            "parameters": {
+                "align": false,
+                "junction": "clean"
+            }
+        },
+        "mutation": "shift_start",
+        "parent_selector": {
+            "name": "age_layered_tournament",
+            "parameters": {
+                "young_share": 0.3,
+                "max_age": 20
+            }
+        }
+    }
+}

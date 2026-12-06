@@ -44,7 +44,7 @@ from src.ga.operators import (
     UniformGeneCrossover,
 )
 from src.ga.registry import OperatorRegistry
-from src.ga.selection import ParentSelector, TournamentSelector
+from src.ga.selection import AgeLayeredTournamentSelector, ParentSelector, SelectionDefaults, TournamentSelector
 from src.memetic.adaptive import AdaptiveDefaults, AdaptiveNeighborhood
 from src.memetic.local_search import (
     Neighborhood,
@@ -107,6 +107,7 @@ class StrategyNames:
     TOURNAMENT: str = "tournament"
     DISTANT_PAIRS: str = "distant_pairs"
     COMPLEMENTARY_PAIRS: str = "complementary_pairs"
+    AGE_LAYERED_TOURNAMENT: str = "age_layered_tournament"
 
 
 class StrategyKeys:
@@ -627,6 +628,25 @@ def complementary_pairs_parent_selector(
     return selector
 
 
+def age_layered_tournament_parent_selector(
+        context: BuildContext,
+        young_share: float = SelectionDefaults.YOUNG_SHARE,
+        max_age: int = SelectionDefaults.YOUNG_MAX_AGE,
+) -> AgeLayeredTournamentSelector:
+    """``AgeLayeredTournamentSelector`` avec la taille de tournoi de l'assemblage. ``max_age`` doit suivre
+    ``AssemblySettings.young_max_age`` (la même définition de la jeunesse pour la sélection des parents et des
+    survivants).
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de taille de tournoi.
+        InvalidSelectionParameterError: si ``young_share`` ou ``max_age`` est invalide.
+    """
+    return AgeLayeredTournamentSelector(
+        required_tournament_size(context, StrategyNames.AGE_LAYERED_TOURNAMENT), young_share=young_share,
+        max_age=max_age,
+    )
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
@@ -661,6 +681,7 @@ PARENT_SELECTOR_FACTORIES: dict[str, Callable[..., ParentSelector]] = {
     StrategyNames.TOURNAMENT: tournament_parent_selector,
     StrategyNames.DISTANT_PAIRS: distant_pairs_parent_selector,
     StrategyNames.COMPLEMENTARY_PAIRS: complementary_pairs_parent_selector,
+    StrategyNames.AGE_LAYERED_TOURNAMENT: age_layered_tournament_parent_selector,
 }
 
 

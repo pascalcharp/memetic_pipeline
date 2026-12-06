@@ -14,8 +14,11 @@ Déroulement d'une exécution (``run``) :
            P = P + enfants ;
         b. lot NM : tirer d'un coup les NM individus à muter dans P (``mutable_selector``), puis NM tâches, chacune :
            ``mutation.mutate`` sur le génome, puis comme en a. ;
-        c. ``survivor_selector.select`` sur parents + nouveaux, ramenée à ``population_size`` ; émettre
+        c. ``survivor_selector.select_at`` sur parents + nouveaux, ramenée à ``population_size`` ; émettre
            ``GenerationEnded`` ;
+        b'. immigration (étape 10i, si ``immigrant_count`` > 0) : ``initializer.initialize`` tire
+           ``immigrant_count`` individus neufs, évalués, nés à cette génération ; émettre un ``LocalSearchDone`` par
+           recherche locale de l'initialiseur, puis un ``IndividualCreated`` par immigrant (origine ``IMMIGRATION``) ;
         d. si ``convergence.has_converged`` : émettre ``Converged`` ; ``restart.restart`` ; émettre un
            ``LocalSearchDone`` par recherche locale du restart, puis un ``IndividualCreated`` par nouvel individu
            (origine ``RESTART``) ; ``convergence.reset()`` ; émettre ``Restarted`` ;
@@ -25,6 +28,9 @@ Les tâches d'un lot passent par ``config.executor.map``. Elles ne lisent que le
 génome déjà tirés, graine) et rendent leurs enfants sans rien modifier ni émettre : chaque tâche a son propre
 ``random.Random`` (``derive_task_seeds``, D7), et les événements sont émis depuis le fil principal, après chaque lot
 (D8). Le résultat ne dépend donc pas de l'ordre d'exécution des tâches.
+
+Âge de lignée (étape 10i) : un enfant naît avec le ``birth`` le plus ancien de ses parents (``Individu.birth``) ; un
+individu de l'initialisation, du restart ou de l'immigration, avec sa génération de création.
 """
 
 import random
@@ -73,6 +79,7 @@ class CrossoverTask[G]:
 
     parents: tuple[G, ...]
     seed: int
+    birth: int = EngineConstants.INITIAL_GENERATION
 
 
 @dataclass(frozen=True)
@@ -81,6 +88,7 @@ class MutationTask[G]:
 
     genome: G
     seed: int
+    birth: int = EngineConstants.INITIAL_GENERATION
 
 
 @dataclass(frozen=True)
@@ -129,8 +137,12 @@ class Memetic[G]:
             generation += 1
             population = population + self.crossover_batch(population, generation)
             population = population + self.mutation_batch(population, generation)
-            population = self.config.survivor_selector.select(
-                population, self.config.population_size, self.single_task_rng(generation, SeedStreams.SURVIVOR_SELECTION)
+            population = population + self.immigration_batch(generation)
+            population = self.config.survivor_selector.select_at(
+                population,
+                self.config.population_size,
+                self.single_task_rng(generation, SeedStreams.SURVIVOR_SELECTION),
+                generation,
             )
             hub.emit(GenerationEnded(generation=generation, population=population))
 
@@ -138,11 +150,12 @@ class Memetic[G]:
                 hub.emit(Converged(generation=generation))
                 restart = self.config.restart.restart(population, self.single_task_rng(generation, SeedStreams.RESTART))
                 self.publish_outside_searches(restart.searches, generation, Origins.RESTART)
-                for individual in restart.newcomers:
+                newcomers = tuple(individual.with_birth(generation) for individual in restart.newcomers)
+                for individual in newcomers:
                     hub.emit(IndividualCreated(
                         generation=generation, origin=Origins.RESTART.value, operator=None, individual=individual
                     ))
-                population = restart.population
+                population = restart.elite + newcomers
                 self.config.convergence.reset()
                 restarts += 1
                 hub.emit(Restarted(generation=generation, population=population))
@@ -188,7 +201,11 @@ class Memetic[G]:
         parent_genomes = [parent.genome for parent in parents]
         seeds = derive_task_seeds(self.config.master_seed, generation, SeedStreams.CROSSOVER)
         tasks = [
-            CrossoverTask(parents=tuple(parent_genomes[start:start + parent_count]), seed=next(seeds))
+            CrossoverTask(
+                parents=tuple(parent_genomes[start:start + parent_count]),
+                seed=next(seeds),
+                birth=min(parent.birth for parent in parents[start:start + parent_count]),
+            )
             for start in range(0, crossover_count * parent_count, parent_count)
         ]
         children_by_task = self.config.executor.map(self.run_crossover_task, tasks)
@@ -204,9 +221,29 @@ class Memetic[G]:
             population, mutation_count, self.single_task_rng(generation, SeedStreams.MUTABLE_SELECTION)
         )
         seeds = derive_task_seeds(self.config.master_seed, generation, SeedStreams.MUTATION)
-        tasks = [MutationTask(genome=individual.genome, seed=next(seeds)) for individual in selected]
+        tasks = [MutationTask(genome=individual.genome, seed=next(seeds), birth=individual.birth)
+                 for individual in selected]
         children = self.config.executor.map(self.run_mutation_task, tasks)
         return self.publish(children, generation, Origins.MUTATION)
+
+    def immigration_batch(self, generation: int) -> tuple[Individu[G], ...]:
+        """Les ``immigrant_count`` immigrants de la génération (étape 10i), évalués et nés à cette génération ; émet un
+        ``LocalSearchDone`` par recherche locale de l'initialiseur, puis un ``IndividualCreated`` par immigrant."""
+        immigrant_count = self.config.immigrant_count
+        if immigrant_count == 0:
+            return ()
+        rng = self.single_task_rng(generation, SeedStreams.IMMIGRATION)
+        initialization = self.config.initializer.initialize(immigrant_count, rng)
+        immigrants = tuple(
+            individual.with_cost(self.config.evaluator.evaluate(individual.horaire)).with_birth(generation)
+            for individual in initialization.individuals
+        )
+        self.publish_outside_searches(initialization.searches, generation, Origins.IMMIGRATION)
+        for individual in immigrants:
+            self.config.dispatcher.emit(IndividualCreated(
+                generation=generation, origin=Origins.IMMIGRATION.value, operator=None, individual=individual
+            ))
+        return immigrants
 
     def publish(
             self, children: Sequence[ImprovedChild[G]], generation: int, origin: Origins
@@ -266,7 +303,7 @@ class Memetic[G]:
         children = self.config.crossover.recombine_focused(task.parents, rng)
         parents = tuple(self.config.encoding.decode(parent) for parent in task.parents)
         return tuple(
-            self.improve(child.genome, rng, parents, child.operator, child.focus) for child in children
+            self.improve(child.genome, rng, parents, child.operator, child.focus, task.birth) for child in children
         )
 
     def run_mutation_task(self, task: MutationTask[G]) -> ImprovedChild[G]:
@@ -274,7 +311,8 @@ class Memetic[G]:
         rng = random.Random(task.seed)
         mutant = self.config.mutation.mutate(task.genome, rng)
         return self.improve(
-            mutant, rng, (self.config.encoding.decode(task.genome),), type(self.config.mutation).__name__
+            mutant, rng, (self.config.encoding.decode(task.genome),), type(self.config.mutation).__name__,
+            birth=task.birth,
         )
 
     def improve(
@@ -284,12 +322,14 @@ class Memetic[G]:
             parents: tuple[Horaire, ...],
             operator: str,
             focus: Release | None = None,
+            birth: int = EngineConstants.INITIAL_GENERATION,
     ) -> ImprovedChild[G]:
         """Décode ``genome``, l'évalue (coût avant), le passe au ``LocalSolver``, ré-encode l'horaire rendu et
         l'évalue (coût après). ``parents`` et ``operator`` sont gardés pour les événements.
 
         Sans ``focus``, la recherche locale habituelle (``LocalSolver.improve``) ; avec ``focus``, la recherche dans
-        ce voisinage imposé (``LocalSolver.improve_focused``, étape 10i)."""
+        ce voisinage imposé (``LocalSolver.improve_focused``, étape 10i). L'enfant naît avec ``birth``, la lignée la
+        plus ancienne de ses parents."""
         encoding = self.config.encoding
         evaluator = self.config.evaluator
         horaire = encoding.decode(genome)
@@ -299,7 +339,7 @@ class Memetic[G]:
         else:
             search = self.config.local_solver.improve_focused(horaire, rng, focus)
         individual = Individu.from_genome(encoding.encode(search.horaire), encoding)
-        individual = individual.with_cost(evaluator.evaluate(individual.horaire))
+        individual = individual.with_cost(evaluator.evaluate(individual.horaire)).with_birth(birth)
         return ImprovedChild(search=search, cost_before=cost_before, individual=individual, parents=parents,
                              horaire_before=horaire, operator=operator)
 

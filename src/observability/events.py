@@ -52,6 +52,8 @@ class Origins(str, Enum):
     CROSSOVER = "crossover"
     MUTATION = "mutation"
     RESTART = "restart"
+    # Étape 10i : individus neufs injectés à chaque génération (MemeticConfig.immigrant_count).
+    IMMIGRATION = "immigration"
 
     def __str__(self):
         return self.value
