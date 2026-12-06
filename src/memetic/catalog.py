@@ -54,6 +54,7 @@ from src.memetic.local_search import (
     TimeWindowNeighborhood,
     WindowChoices,
 )
+from src.memetic.complementary import ComplementaryDefaults, ComplementaryPairSelector
 from src.memetic.pairing import DistantPairSelector, PairingDefaults
 from src.memetic.termination import EffortBudget, EffortMetrics, GenerationLimit, TerminationCriterion
 from src.observability.hub import ObservationHub
@@ -101,9 +102,11 @@ class StrategyNames:
     RANDOM_EMPLOYEES: str = "random_employees"
     TIME_WINDOW: str = "time_window"
     ADAPTIVE: str = "adaptive"
-    # Sélection des parents (étape 10i) : le tournoi de référence, et l'interdiction de l'inceste
+    # Sélection des parents (étape 10i) : le tournoi de référence, l'interdiction de l'inceste, et l'accouplement
+    # complémentaire
     TOURNAMENT: str = "tournament"
     DISTANT_PAIRS: str = "distant_pairs"
+    COMPLEMENTARY_PAIRS: str = "complementary_pairs"
 
 
 class StrategyKeys:
@@ -601,6 +604,29 @@ def distant_pairs_parent_selector(
     return selector
 
 
+def complementary_pairs_parent_selector(
+        context: BuildContext,
+        candidate_count: int = ComplementaryDefaults.CANDIDATE_COUNT,
+) -> ComplementaryPairSelector:
+    """``ComplementaryPairSelector`` autour du tournoi de l'assemblage, sur l'instance du contexte, abonné au hub du
+    contexte pour publier ses totaux à chaque génération.
+
+    Raises:
+        MissingBuildContextError: si le contexte n'a pas de hub ou pas de taille de tournoi.
+        InvalidComplementaryParameterError: si ``candidate_count`` est invalide.
+    """
+    if context.dispatcher is None:
+        raise MissingBuildContextError(CatalogMessages.MISSING_CONTEXT.format(
+            name=StrategyNames.COMPLEMENTARY_PAIRS, field="dispatcher"
+        ))
+    base = TournamentSelector(required_tournament_size(context, StrategyNames.COMPLEMENTARY_PAIRS))
+    selector: ComplementaryPairSelector = ComplementaryPairSelector(
+        base, context.instance, candidate_count=candidate_count
+    )
+    context.dispatcher.subscribe(selector)
+    return selector
+
+
 CROSSOVER_FACTORIES: dict[str, Callable[..., Crossover]] = {
     StrategyNames.UNIFORM_GENE: uniform_gene_crossover,
     StrategyNames.ALIGNED_UNIFORM: aligned_uniform_crossover,
@@ -634,6 +660,7 @@ NEIGHBORHOOD_FACTORIES: dict[str, Callable[..., Neighborhood]] = {
 PARENT_SELECTOR_FACTORIES: dict[str, Callable[..., ParentSelector]] = {
     StrategyNames.TOURNAMENT: tournament_parent_selector,
     StrategyNames.DISTANT_PAIRS: distant_pairs_parent_selector,
+    StrategyNames.COMPLEMENTARY_PAIRS: complementary_pairs_parent_selector,
 }
 
 
