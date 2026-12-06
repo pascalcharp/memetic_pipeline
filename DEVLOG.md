@@ -2274,3 +2274,13 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 ## 2026-12-06 — Rapport : « germe » au lieu de « graine » (Pascal et Claude)
 
 **Décision de Pascal** : dans le rapport, une graine aléatoire s'appelle un « germe » ; « graine » a une connotation vulgaire au Québec et pourrait distraire. Remplacé dans `rapport/results.tex`, `rapport/description_strategies.tex` et `rapport/images/figure_ga_seul.tex`, accords au masculin compris. Les documents du dépôt (DEVLOG, analyses, configurations) gardent « graine ».
+
+## 2026-12-06 — Étape 10i : résultats du nombre d'enfants par génération avec temporal_cut (Pascal et Claude)
+
+**Séries** (serveur, commit `a227ad7`, 28 exécutions en une vague) : `bench4_lambda_temporel_{6_24,12_48}` et `bench5_lambda_temporel_{6_24,12_48}_1000`, contre les références 3/12 (18 enfants). Rapport : `experiments/analysis/enfants_par_generation_temporel.md`.
+
+**Résultat** : plus d'enfants par génération, c'est plus lent, jamais mieux. bench_4 : pire sur 6 ou 7 graines sur 7 à 100 et 200 unités (p de 0,016 à 0,031) ; 5, 4 et 2 graines à l'optimum à 400 unités pour 18, 36 et 72 enfants. bench_5 : 6/24 sans écart significatif ; 12/48 pire sur 7 graines sur 7 jusqu'à 500 unités (p = 0,016).
+
+**Diversité** : elle baisse au lieu de monter. Coûts distincts dans la population : 8 à la référence, 5 à 6 avec plus d'enfants (sélection de 18 parmi 54 ou 90). Restarts : 3 à la référence, 0 ou 1 (générations plus coûteuses, stagnation de 10 générations rarement atteinte).
+
+**Lecture** : sur les deux leviers (ratio et nombre d'enfants), la référence 3/12 avec 18 enfants reste le meilleur réglage testé.
