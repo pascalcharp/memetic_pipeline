@@ -4,8 +4,9 @@
 %   parent 2 : (7, 12, 17, 27, 35), activités (B, C, A, D) ;
 %   raccord libre  : (4, 13, 17, 27, 35), activités (C, A, A, D) : bloc 2 de 3 périodes, infaisable ;
 %   raccord propre : (4, 12, 17, 27, 35), activités (C, C, A, D) : pause 1 prise au parent 2, faisable.
-% Style repris de figure_encodage.tex : parent 1 grisé, parent 2 blanc ; chaque case de l'enfant garde la couleur
-% du parent qui l'a fournie.
+% Style repris de figure_encodage.tex : activités du parent 1 grisées, du parent 2 blanches ; pauses et dîner dans
+% un grisé plus foncé (foncé : parent 1 ; moyen : parent 2). Chaque case de l'enfant garde la couleur du parent qui
+% l'a fournie.
 % Préambule requis :
 %   \usepackage{tikz}
 %   \usetikzlibrary{decorations.pathreplacing, arrows.meta, patterns}
@@ -17,7 +18,11 @@
         x=0.33cm, y=1cm,
         parent1/.style={draw, fill=gray!15},
         parent2/.style={draw, fill=white},
-        repos/.style={postaction={pattern=north east lines, pattern color=gray!70}},
+        % Pauses et dîner : grisé plus foncé que les activités (ce ne sont pas des activités), plus foncé pour le
+        % parent 1 que pour le parent 2, pour qu'on voie de quel parent vient chaque pause de l'enfant.
+        pause1/.style={draw, fill=gray!60},
+        pause2/.style={draw, fill=gray!35},
+        repos/.style={postaction={pattern=north east lines, pattern color=black!60}},
         fautif/.style={draw=red!70!black, line width=1.6pt},
         brace/.style={decorate, decoration={brace, amplitude=6pt, raise=3pt}, thick},
         pointer/.style={-{Stealth[length=2mm]}, thick},
@@ -43,42 +48,42 @@
         % Parent 1 (jalons 4, 13, 21, 31, 38).
         \node[rangee] at (-0.6, 5.0) {Parent 1};
         \blocCT{4.65}{4}{12}{C}{parent1}
-        \reposCT{4.65}{13}{13}{parent1}
+        \reposCT{4.65}{13}{13}{pause1}
         \blocCT{4.65}{14}{20}{A}{parent1}
-        \reposCT{4.65}{21}{24}{parent1}
+        \reposCT{4.65}{21}{24}{pause1}
         \blocCT{4.65}{25}{30}{B}{parent1}
-        \reposCT{4.65}{31}{31}{parent1}
+        \reposCT{4.65}{31}{31}{pause1}
         \blocCT{4.65}{32}{38}{D}{parent1}
 
         % Parent 2 (jalons 7, 12, 17, 27, 35).
         \node[rangee] at (-0.6, 4.0) {Parent 2};
         \blocCT{3.65}{7}{11}{B}{parent2}
-        \reposCT{3.65}{12}{12}{parent2}
+        \reposCT{3.65}{12}{12}{pause2}
         \blocCT{3.65}{13}{16}{C}{parent2}
-        \reposCT{3.65}{17}{20}{parent2}
+        \reposCT{3.65}{17}{20}{pause2}
         \blocCT{3.65}{21}{26}{A}{parent2}
-        \reposCT{3.65}{27}{27}{parent2}
+        \reposCT{3.65}{27}{27}{pause2}
         \blocCT{3.65}{28}{35}{D}{parent2}
 
         % Enfant, raccord libre : début et pause 1 du parent 1 (avant la coupe), le reste du parent 2.
         \node[rangee] at (-0.6, 2.35) {Enfant,\\raccord libre};
         \blocCT{2.0}{4}{12}{C}{parent1}
-        \reposCT{2.0}{13}{13}{parent1}
+        \reposCT{2.0}{13}{13}{pause1}
         \blocCT{2.0}{14}{16}{A}{parent1}
-        \reposCT{2.0}{17}{20}{parent2}
+        \reposCT{2.0}{17}{20}{pause2}
         \blocCT{2.0}{21}{26}{A}{parent2}
-        \reposCT{2.0}{27}{27}{parent2}
+        \reposCT{2.0}{27}{27}{pause2}
         \blocCT{2.0}{28}{35}{D}{parent2}
         \draw[fautif] (13, 2.0) rectangle (16, 2.7);
 
         % Enfant, raccord propre : la pause 1 vient du parent 2, le bloc 2 retrouve ses 4 périodes.
         \node[rangee] at (-0.6, 0.35) {Enfant,\\raccord propre};
         \blocCT{0.0}{4}{11}{C}{parent1}
-        \reposCT{0.0}{12}{12}{parent2}
+        \reposCT{0.0}{12}{12}{pause2}
         \blocCT{0.0}{13}{16}{C}{parent2}
-        \reposCT{0.0}{17}{20}{parent2}
+        \reposCT{0.0}{17}{20}{pause2}
         \blocCT{0.0}{21}{26}{A}{parent2}
-        \reposCT{0.0}{27}{27}{parent2}
+        \reposCT{0.0}{27}{27}{pause2}
         \blocCT{0.0}{28}{35}{D}{parent2}
 
         % Notes sous les enfants.
@@ -91,8 +96,9 @@
     \end{tikzpicture}
     \caption{Croisement temporel sur le quart d'un employé, coupe à la période $t = 16$. Chaque jalon du quart (début,
         pause 1, dîner, pause 2, fin) vient du parent 1 s'il tombe avant la coupe, du parent 2 sinon ; chaque bloc
-        prend l'activité (A à D) du parent qui fournit le jalon où il commence. Les pauses et le dîner sont hachurés ;
-        chaque case garde la couleur du parent qui l'a fournie. Le raccord libre peut donner un quart infaisable,
+        prend l'activité (A à D) du parent qui fournit le jalon où il commence. Les pauses et le dîner, qui ne sont pas des
+        activités, sont en gris foncé hachuré (plus foncé pour le parent 1) ; chaque case garde la teinte du parent qui
+        l'a fournie. Le raccord libre peut donner un quart infaisable,
         ici un bloc trop court. Le raccord propre le remplace par le découpage faisable qui change le moins de jalons
         de parent : ici, la pause 1 seule.}
     \label{fig:croisement_temporel}
