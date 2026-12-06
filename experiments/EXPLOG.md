@@ -32613,3 +32613,339 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 62** (faisable) ; 3000 générations, 28 restart(s)
 - **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
 - Durée de l'exécution : 721.2 s ; commit `44df908363584967414f7753d8bccd6a2e329b7d`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s06
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s06_135001.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 342 appels ; failures 610660 ; propagations 776834043 ; nodes non rapporté ; temps déterministe 408.45 ; temps de résolution 1017.1 s (non déterministe)
+- Durée de l'exécution : 1199.7 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s02
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s02_135001.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 13** (faisable) ; 17 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 324 appels ; failures 626336 ; propagations 764760182 ; nodes non rapporté ; temps déterministe 406.382 ; temps de résolution 1033.6 s (non déterministe)
+- Durée de l'exécution : 1206.0 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s03
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s03_135001.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 19 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 377 appels ; failures 603005 ; propagations 724380270 ; nodes non rapporté ; temps déterministe 405.549 ; temps de résolution 1054.0 s (non déterministe)
+- Durée de l'exécution : 1251.0 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s04
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s04_135001.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 15** (faisable) ; 23 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 449 appels ; failures 604538 ; propagations 703516510 ; nodes non rapporté ; temps déterministe 403.065 ; temps de résolution 1037.2 s (non déterministe)
+- Durée de l'exécution : 1269.3 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s00
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s00_135001.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 28 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 522 appels ; failures 586843 ; propagations 729691808 ; nodes non rapporté ; temps déterministe 401.176 ; temps de résolution 1012.2 s (non déterministe)
+- Durée de l'exécution : 1282.9 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s01
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s01_135001.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 25 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 485 appels ; failures 615247 ; propagations 782393602 ; nodes non rapporté ; temps déterministe 412.97 ; temps de résolution 1052.5 s (non déterministe)
+- Durée de l'exécution : 1305.4 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s01
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s01_135001.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 30 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 575 appels ; failures 655711 ; propagations 811657297 ; nodes non rapporté ; temps déterministe 428.788 ; temps de résolution 1061.6 s (non déterministe)
+- Durée de l'exécution : 1357.0 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s00
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s00_135001.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 34 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 647 appels ; failures 578129 ; propagations 744906575 ; nodes non rapporté ; temps déterministe 401.108 ; temps de résolution 1037.5 s (non déterministe)
+- Durée de l'exécution : 1367.8 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s02
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s02_135001.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 33 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 629 appels ; failures 586306 ; propagations 778878794 ; nodes non rapporté ; temps déterministe 416.639 ; temps de résolution 1041.7 s (non déterministe)
+- Durée de l'exécution : 1368.4 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s05
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s05_135001.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 39 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 754 appels ; failures 609506 ; propagations 762308372 ; nodes non rapporté ; temps déterministe 401.164 ; temps de résolution 1018.4 s (non déterministe)
+- Durée de l'exécution : 1407.3 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s04
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s04_135001.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 35 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 682 appels ; failures 609804 ; propagations 756690766 ; nodes non rapporté ; temps déterministe 431.445 ; temps de résolution 1066.2 s (non déterministe)
+- Durée de l'exécution : 1415.4 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_8_2_s03
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_8_2/bench4_ratio_temporel_8_2_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_8_2_s03_135001.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 8, NM = 2, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 34 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 647 appels ; failures 624308 ; propagations 790777486 ; nodes non rapporté ; temps déterministe 452.495 ; temps de résolution 1105.8 s (non déterministe)
+- Durée de l'exécution : 1437.5 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s05
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s05_135001.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 46 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 863 appels ; failures 573692 ; propagations 735243486 ; nodes non rapporté ; temps déterministe 414.196 ; temps de résolution 1017.6 s (non déterministe)
+- Durée de l'exécution : 1459.2 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench4_ratio_temporel_6_6_s06
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (NR = 3, NM = 12) tronqué, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench4_ratio_temporel_6_6/bench4_ratio_temporel_6_6_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ratio_temporel_6_6_s06_135001.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 6, NM = 6, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 43 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 826 appels ; failures 612297 ; propagations 822877711 ; nodes non rapporté ; temps déterministe 433.843 ; temps de résolution 1060.2 s (non déterministe)
+- Durée de l'exécution : 1477.6 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s00
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s00_135001.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 272** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 503 appels ; failures 742475 ; propagations 1438985089 ; nodes non rapporté ; temps déterministe 1005.955 ; temps de résolution 1917.9 s (non déterministe)
+- Durée de l'exécution : 2163.4 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s06
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s06_135001.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 270** (faisable) ; 34 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 647 appels ; failures 762383 ; propagations 1420775677 ; nodes non rapporté ; temps déterministe 1013.378 ; temps de résolution 1920.1 s (non déterministe)
+- Durée de l'exécution : 2215.8 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s01
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s01_135001.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 274** (faisable) ; 31 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 593 appels ; failures 820551 ; propagations 1439485427 ; nodes non rapporté ; temps déterministe 1008.91 ; temps de résolution 1983.1 s (non déterministe)
+- Durée de l'exécution : 2280.7 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s03
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s03_135001.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 270** (faisable) ; 38 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 719 appels ; failures 805822 ; propagations 1349931532 ; nodes non rapporté ; temps déterministe 1011.28 ; temps de résolution 1960.7 s (non déterministe)
+- Durée de l'exécution : 2287.5 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s05
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s05_135001.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 273** (faisable) ; 35 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 665 appels ; failures 831651 ; propagations 1445831312 ; nodes non rapporté ; temps déterministe 1024.399 ; temps de résolution 1989.7 s (non déterministe)
+- Durée de l'exécution : 2298.5 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s00
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s00_135001.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 269** (faisable) ; 48 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 899 appels ; failures 754117 ; propagations 1388416344 ; nodes non rapporté ; temps déterministe 1000.95 ; temps de résolution 1902.4 s (non déterministe)
+- Durée de l'exécution : 2308.3 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s02
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s02_135001.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 270** (faisable) ; 46 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 863 appels ; failures 802262 ; propagations 1424077578 ; nodes non rapporté ; temps déterministe 1006.039 ; temps de résolution 1923.2 s (non déterministe)
+- Durée de l'exécution : 2315.8 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s04
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s04_135001.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 272** (faisable) ; 35 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 665 appels ; failures 923624 ; propagations 1480256255 ; nodes non rapporté ; temps déterministe 1004.429 ; temps de résolution 2008.5 s (non déterministe)
+- Durée de l'exécution : 2321.6 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s04
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s04_135001.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 273** (faisable) ; 40 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 755 appels ; failures 829320 ; propagations 1519869766 ; nodes non rapporté ; temps déterministe 1003.869 ; temps de résolution 1969.8 s (non déterministe)
+- Durée de l'exécution : 2325.0 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s06
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s06_135001.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 271** (faisable) ; 45 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 845 appels ; failures 811447 ; propagations 1483373447 ; nodes non rapporté ; temps déterministe 1012.586 ; temps de résolution 1957.3 s (non déterministe)
+- Durée de l'exécution : 2340.4 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_8_2_1000_s02
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 8, NM = 2, soit 18 enfants par génération dont presque tous issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_8_2_1000/bench5_ratio_temporel_8_2_1000_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_8_2_1000_s02_135001.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 8, NM = 2, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 273** (faisable) ; 32 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 611 appels ; failures 919890 ; propagations 1565286424 ; nodes non rapporté ; temps déterministe 1048.654 ; temps de résolution 2070.0 s (non déterministe)
+- Durée de l'exécution : 2355.3 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s05
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s05_135001.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 269** (faisable) ; 54 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1007 appels ; failures 799304 ; propagations 1460924959 ; nodes non rapporté ; temps déterministe 1011.271 ; temps de résolution 1893.2 s (non déterministe)
+- Durée de l'exécution : 2379.2 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s01
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s01_135001.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 271** (faisable) ; 47 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 881 appels ; failures 869651 ; propagations 1497900018 ; nodes non rapporté ; temps déterministe 1002.888 ; temps de résolution 1997.0 s (non déterministe)
+- Durée de l'exécution : 2394.3 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 13:50 — bench5_ratio_temporel_6_6_1000_s03
+
+10i, ratio croisements/mutations avec temporal_cut (question de Pascal, 2026-12-06) : NR = 6, NM = 6, soit 18 enfants par génération dont deux tiers issus d'un croisement ; le ratio 3/12 des séries temporal_cut vient des essais de Mély, faits avec uniform_gene ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (NR = 3, NM = 12), mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench5_ratio_temporel_6_6_1000/bench5_ratio_temporel_6_6_1000_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ratio_temporel_6_6_1000_s03_135001.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 6, NM = 6, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 273** (faisable) ; 44 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 844 appels ; failures 808672 ; propagations 1520655442 ; nodes non rapporté ; temps déterministe 1054.413 ; temps de résolution 2007.3 s (non déterministe)
+- Durée de l'exécution : 2403.9 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
