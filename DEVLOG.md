@@ -2254,3 +2254,13 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Demande de Pascal** : illustrer `temporal_cut` avec et sans raccord propre, dans le style de `figure_encodage.tex`. Fichier : `rapport/images/figure_croisement_temporel.tex` (TikZ ; préambule : bibliothèque `patterns` en plus de celles de la figure d'encodage).
 
 **Exemple** : réel, vérifié avec `TemporalCutCrossover` sur bench_4 (coupe à la période 16, sans appariement). Le raccord libre donne un bloc 2 de 3 périodes (violation de l'écart pause 1 – dîner) ; le raccord propre prend la pause 1 au parent 2 et le quart redevient faisable. Choix d'une violation d'écart plutôt que de durée du quart : avec une seule coupe, un quart trop long ou trop court ne se répare qu'en copiant un parent entier (le début vient toujours du premier parent, la fin du second), ce qui illustre mal le raccord propre.
+
+## 2026-12-06 — Étape 10i : résultats du ratio croisements/mutations avec temporal_cut (Pascal et Claude)
+
+**Séries** (serveur, commit `b02c337`, 28 exécutions en une vague) : `bench4_ratio_temporel_{6_6,8_2}` et `bench5_ratio_temporel_{6_6,8_2}_1000`, contre les références 3/12. Rapport : `experiments/analysis/ratio_temporel.md`.
+
+**Résultat** : à effort égal, 3/12 mène nettement au début (6/6 et 8/2 pires sur 6 ou 7 graines sur 7 à 100 et 200 unités sur bench_4, à 250 et 500 unités sur bench_5 ; p de 0,016 à 0,047). En fin de budget, l'écart n'est plus significatif, sans que les autres ratios dépassent jamais la référence. bench_4 : 5 graines sur 7 à l'optimum en 3/12, 3 sur 7 en 6/6 et en 8/2.
+
+**Explication** : un enfant de `temporal_cut` coûte environ 6 fois plus d'effort qu'un mutant (bench_4 : 1,02 unité contre 0,16 ; bench_5 : 1,82 contre 0,30, moindres carrés sur les trois ratios). Le même budget achète deux fois moins de générations à 8/2 qu'à 3/12.
+
+**Lecture** : la conclusion de Mély (moins de croisements) tient aussi pour le croisement temporel, mais pour une autre raison : `uniform_gene` nuisait, `temporal_cut` aide mais coûte cher. Le croisement n'est pas sous-exploité. Restent non testés : moins de croisements que 3/12, et plus d'enfants par génération à part constante.
