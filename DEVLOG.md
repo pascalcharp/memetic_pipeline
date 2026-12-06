@@ -2270,3 +2270,7 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Décision de Pascal** : tester le second levier, plus d'enfants par génération à part de croisements constante (« plus d'enfants, plus de diversité »).
 
 **Séries** : `bench4_lambda_temporel_{6_24,12_48}` et `bench5_lambda_temporel_{6_24,12_48}_1000`, 7 graines, mêmes réglages et budgets que les références 3/12 sauf NR et NM (36 et 72 enfants par génération au lieu de 18). Configurations seulement, sans code. Effet confondu signalé : la stagnation de 10 générations représente plus d'effort quand les générations sont plus grosses.
+
+## 2026-12-06 — Rapport : « germe » au lieu de « graine » (Pascal et Claude)
+
+**Décision de Pascal** : dans le rapport, une graine aléatoire s'appelle un « germe » ; « graine » a une connotation vulgaire au Québec et pourrait distraire. Remplacé dans `rapport/results.tex`, `rapport/description_strategies.tex` et `rapport/images/figure_ga_seul.tex`, accords au masculin compris. Les documents du dépôt (DEVLOG, analyses, configurations) gardent « graine ».
