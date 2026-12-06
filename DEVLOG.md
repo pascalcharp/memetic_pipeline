@@ -2264,3 +2264,9 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Explication** : un enfant de `temporal_cut` coûte environ 6 fois plus d'effort qu'un mutant (bench_4 : 1,02 unité contre 0,16 ; bench_5 : 1,82 contre 0,30, moindres carrés sur les trois ratios). Le même budget achète deux fois moins de générations à 8/2 qu'à 3/12.
 
 **Lecture** : la conclusion de Mély (moins de croisements) tient aussi pour le croisement temporel, mais pour une autre raison : `uniform_gene` nuisait, `temporal_cut` aide mais coûte cher. Le croisement n'est pas sous-exploité. Restent non testés : moins de croisements que 3/12, et plus d'enfants par génération à part constante.
+
+## 2026-12-06 — Étape 10i : nombre d'enfants par génération avec temporal_cut (Pascal et Claude)
+
+**Décision de Pascal** : tester le second levier, plus d'enfants par génération à part de croisements constante (« plus d'enfants, plus de diversité »).
+
+**Séries** : `bench4_lambda_temporel_{6_24,12_48}` et `bench5_lambda_temporel_{6_24,12_48}_1000`, 7 graines, mêmes réglages et budgets que les références 3/12 sauf NR et NM (36 et 72 enfants par génération au lieu de 18). Configurations seulement, sans code. Effet confondu signalé : la stagnation de 10 générations représente plus d'effort quand les générations sont plus grosses.

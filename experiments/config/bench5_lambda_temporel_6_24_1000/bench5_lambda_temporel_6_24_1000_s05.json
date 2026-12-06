@@ -1,0 +1,35 @@
+{
+  "instance": "bench_5",
+  "description": "10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 5.",
+  "settings": {
+    "population_size": 18,
+    "generations": 800,
+    "crossover_count": 6,
+    "mutation_count": 24,
+    "stagnation_generations": 10,
+    "neighborhood_size": 1,
+    "deterministic_time_units": 5.0,
+    "tournament_size": 2,
+    "elite_count": 1,
+    "initial_local_search": true,
+    "master_seed": 5,
+    "free_search": true
+  },
+  "strategies": {
+    "crossover": "temporal_cut",
+    "mutation": "shift_start",
+    "termination": {
+      "name": "effort_budget",
+      "parameters": {
+        "budget": 1000.0,
+        "metric": "deterministic_time"
+      }
+    },
+    "neighborhood": {
+      "name": "adaptive",
+      "parameters": {
+        "reward_memory": 0.9
+      }
+    }
+  }
+}
