@@ -37,6 +37,9 @@ class SeedStreams(Enum):
     MUTATION = 4
     SURVIVOR_SELECTION = 5
     RESTART = 6
+    # Étape 10i : immigrants de chaque génération (structure par âge). Flux à part : les autres tirages, et donc les
+    # exécutions sans immigrants, sont inchangés.
+    IMMIGRATION = 7
 
 
 def derive_task_seeds(master_seed: int, generation: int, stream: SeedStreams) -> Iterator[int]:

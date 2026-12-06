@@ -15,10 +15,17 @@ from dataclasses import dataclass
 
 from src.ga.chromosome import BlockGenome, BlockEncoding
 from src.ga.initialization import DurationSampling, RandomBlockInitializer
-from src.ga.population import PopulationDefaults, PlusSurvivorSelector, StagnationCriterion, EliteRestart
+from src.ga.population import (
+    AgeLayeredSurvivorSelector,
+    EliteRestart,
+    PlusSurvivorSelector,
+    PopulationDefaults,
+    StagnationCriterion,
+    SurvivorSelector,
+)
 from src.ga.selection import SelectionDefaults, UniformMutableSelector
 from src.memetic.catalog import BuildContext, StrategyCatalog, StrategyChoices, StrategyRoles
-from src.memetic.config import MemeticConfig
+from src.memetic.config import MemeticConfig, MemeticDefaults
 from src.memetic.executor import SequentialExecutor
 from src.memetic.local_search import IdentityLocalSolver, LocalSolver, MiniZincLocalSolver, NeighborhoodDefaults
 from src.memetic.solver import SolverDefaults, CpSatAdapter, SolverOptions, DeterministicTimeLimit, ModelVariants
@@ -51,6 +58,11 @@ class AssemblyDefaults:
     LOCAL_SEARCH: bool = True
     # Étape 10i : loi des durées des quarts tirés à l'initialisation et au restart (DurationSampling).
     DURATION_SAMPLING: str = DurationSampling.MULTINOMIAL
+    # Étape 10i, structure par âge (d'après ALPS) : immigrants par génération, places réservées aux jeunes lignées
+    # (0 : PlusSurvivorSelector) et âge maximal d'une jeune lignée.
+    IMMIGRANT_COUNT: int = MemeticDefaults.IMMIGRANT_COUNT
+    YOUNG_SLOTS: int = PopulationDefaults.YOUNG_SLOTS
+    YOUNG_MAX_AGE: int = PopulationDefaults.YOUNG_MAX_AGE
 
 
 @dataclass(frozen=True)
@@ -78,6 +90,9 @@ class AssemblySettings:
     free_search: bool = AssemblyDefaults.FREE_SEARCH
     local_search: bool = AssemblyDefaults.LOCAL_SEARCH
     duration_sampling: str = AssemblyDefaults.DURATION_SAMPLING
+    immigrant_count: int = AssemblyDefaults.IMMIGRANT_COUNT
+    young_slots: int = AssemblyDefaults.YOUNG_SLOTS
+    young_max_age: int = AssemblyDefaults.YOUNG_MAX_AGE
 
 
 def build_block_memetic_config(
@@ -109,8 +124,11 @@ def build_block_memetic_config(
           ``dispatcher`` ; et ``UniformMutableSelector()`` ;
         - variation : créés par le catalogue (``StrategyCatalog``) à partir de ``strategies`` ; par défaut
           ``UniformGeneCrossover()`` et ``ShiftStartMutation(instance)`` ;
-        - population : ``PlusSurvivorSelector()``, ``StagnationCriterion(settings.stagnation_generations)``,
-          ``EliteRestart(initializer, evaluator, settings.elite_count)`` ;
+        - population : ``PlusSurvivorSelector()``, ou, si ``settings.young_slots`` > 0 (structure par âge, étape 10i),
+          ``AgeLayeredSurvivorSelector(settings.young_slots, settings.young_max_age)`` ;
+          ``StagnationCriterion(settings.stagnation_generations)``,
+          ``EliteRestart(initializer, evaluator, settings.elite_count)`` ; ``settings.immigrant_count`` immigrants
+          par génération (``MemeticConfig.immigrant_count``) ;
         - arrêt : créé par le catalogue à partir de ``strategies.termination`` ; par défaut
           ``GenerationLimit(settings.generations)`` ; ``effort_budget`` (étape 10k) est abonné à ``dispatcher`` et
           plafonné à ``settings.generations`` ;
@@ -168,7 +186,7 @@ def build_block_memetic_config(
         mutation=mutation,
         local_solver=local_solver,
         evaluator=evaluator,
-        survivor_selector=PlusSurvivorSelector(),
+        survivor_selector=survivor_selector(settings),
         convergence=StagnationCriterion(settings.stagnation_generations),
         restart=EliteRestart(initializer=initializer, evaluator=evaluator, elite_count=settings.elite_count),
         termination=termination,
@@ -177,5 +195,18 @@ def build_block_memetic_config(
         mutation_count=settings.mutation_count,
         master_seed=settings.master_seed,
         dispatcher=dispatcher,
-        executor=SequentialExecutor()
+        executor=SequentialExecutor(),
+        immigrant_count=settings.immigrant_count,
     )
+
+
+def survivor_selector(settings: AssemblySettings) -> SurvivorSelector:
+    """``AgeLayeredSurvivorSelector`` si des places sont réservées aux jeunes, ``PlusSurvivorSelector`` sinon.
+
+    Raises:
+        InvalidPopulationParameterError: si ``settings.young_slots`` est négatif ou ``settings.young_max_age``
+            invalide (avec des places réservées).
+    """
+    if settings.young_slots == PopulationDefaults.YOUNG_SLOTS:
+        return PlusSurvivorSelector()
+    return AgeLayeredSurvivorSelector(settings.young_slots, settings.young_max_age)

@@ -344,10 +344,11 @@ class TestParentSelectorCatalog(unittest.TestCase):
                                     tournament_size=TOURNAMENT_SIZE)
         self.catalog = StrategyCatalog()
 
-    def test_givenCatalog_whenListingNames_thenTournamentDistantAndComplementaryPairs(self) -> None:
+    def test_givenCatalog_whenListingNames_thenAllParentSelectors(self) -> None:
         self.assertIn(StrategyRoles.PARENT_SELECTOR, self.catalog.roles())
         self.assertEqual(set(self.catalog.names(StrategyRoles.PARENT_SELECTOR)),
-                         {StrategyNames.TOURNAMENT, StrategyNames.DISTANT_PAIRS, StrategyNames.COMPLEMENTARY_PAIRS})
+                         {StrategyNames.TOURNAMENT, StrategyNames.DISTANT_PAIRS, StrategyNames.COMPLEMENTARY_PAIRS,
+                          StrategyNames.AGE_LAYERED_TOURNAMENT})
 
     def test_givenNoChoice_whenBuildingChoices_thenTournamentByDefault(self) -> None:
         self.assertEqual(CatalogDefaults.PARENT_SELECTOR, StrategyNames.TOURNAMENT)

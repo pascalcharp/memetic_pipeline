@@ -42,6 +42,13 @@ class PopulationDefaults:
     RESTART_ELITE_COUNT: int = 1
     MIN_RESTART_ELITE_COUNT: int = 1
 
+    # Structure par âge (étape 10i, d'après ALPS) : places réservées aux jeunes lignées, et âge au-delà duquel une
+    # lignée n'est plus jeune. 0 place : pas de structure par âge (PlusSurvivorSelector).
+    YOUNG_SLOTS: int = 0
+    MIN_YOUNG_SLOTS: int = 1
+    YOUNG_MAX_AGE: int = 20
+    MIN_YOUNG_MAX_AGE: int = 1
+
 
 class PopulationMessages:
     """Gabarits des messages d'erreur de la gestion de la population."""
@@ -54,6 +61,8 @@ class PopulationMessages:
         "L'élite gardée au restart ({elite_count} individus) dépasse la taille de la population ({size})."
     )
     INVALID_STAGNATION_POPULATION: str = "La population ne doit pas être vide."
+    INVALID_YOUNG_SLOTS: str = "Le nombre de places réservées aux jeunes doit être un entier d'au moins {minimum} ; trouvé {value!r}."
+    INVALID_YOUNG_MAX_AGE: str = "L'âge maximal d'une jeune lignée doit être un entier d'au moins {minimum} ; trouvé {value!r}."
 
 
 class PopulationError(Exception):
@@ -82,6 +91,14 @@ class SurvivorSelector[G](ABC):
         Raises:
             voir ``src.ga.selection.check_selectable`` (taille invalide, population vide, individu non évalué).
         """
+
+    def select_at(
+            self, population: Sequence[Individu[G]], size: int, rng: random.Random, generation: int
+    ) -> tuple[Individu[G], ...]:
+        """Comme ``select``, à la génération ``generation`` : c'est l'appel du moteur. Seuls les sélecteurs qui
+        tiennent compte de l'âge des individus (``AgeLayeredSurvivorSelector``) se servent de ``generation`` ; les
+        autres rendent ``select``."""
+        return self.select(population, size, rng)
 
 
 class ConvergenceCriterion[G](ABC):
@@ -196,6 +213,81 @@ class DeathPenaltySurvivorSelector[G](SurvivorSelector[G]):
             population, key=lambda individu: (not individu.cost.is_feasible, individu.cost.total)
         )
         return _distinct_by_cost(ordered, size, fill_duplicates=True)
+
+
+class AgeLayeredSurvivorSelector[G](SurvivorSelector[G]):
+    """(μ+λ) à deux couches d'âge (étape 10i), d'après ALPS (Hornby, GECCO 2006) : un « restart continu ».
+
+    Un individu est jeune à la génération ``g`` si l'âge de sa lignée, ``g - birth``, est inférieur à ``max_age``.
+    Les survivants sont :
+        1. les ``young_slots`` meilleurs jeunes distincts (moins s'il y en a moins) ;
+        2. puis les meilleurs individus distincts restants, de tout âge, jusqu'à ``size`` ;
+        3. s'il manque encore des individus, des doublons, dans l'ordre des coûts (comme ``PlusSurvivorSelector``).
+    Ils sont rendus par coût croissant (tri stable).
+
+    Sans ces places, un individu neuf (immigrant, ``MemeticConfig.immigrant_count``) est éliminé dès son arrivée par
+    une population plus mûre : les places réservées le laissent mûrir, avec ses descendants, ``max_age`` générations.
+    Un enfant hérite de la lignée la plus ancienne de ses parents (``Individu.birth``) : les descendants de l'élite
+    ne sont pas jeunes.
+
+    ``select`` (sans génération) prend pour génération courante la naissance la plus récente de la population.
+    """
+
+    def __init__(
+            self,
+            young_slots: int,
+            max_age: int = PopulationDefaults.YOUNG_MAX_AGE,
+    ) -> None:
+        """
+        Raises:
+            InvalidPopulationParameterError: si ``young_slots < 1`` ou ``max_age < 1``, ou s'ils ne sont pas des
+                entiers.
+        """
+        if not _is_integer_at_least(young_slots, PopulationDefaults.MIN_YOUNG_SLOTS):
+            raise InvalidPopulationParameterError(PopulationMessages.INVALID_YOUNG_SLOTS.format(
+                minimum=PopulationDefaults.MIN_YOUNG_SLOTS, value=young_slots
+            ))
+        if not _is_integer_at_least(max_age, PopulationDefaults.MIN_YOUNG_MAX_AGE):
+            raise InvalidPopulationParameterError(PopulationMessages.INVALID_YOUNG_MAX_AGE.format(
+                minimum=PopulationDefaults.MIN_YOUNG_MAX_AGE, value=max_age
+            ))
+        self.young_slots = young_slots
+        self.max_age = max_age
+
+    def select(self, population: Sequence[Individu[G]], size: int, rng: random.Random) -> tuple[Individu[G], ...]:
+        """``select_at`` à la naissance la plus récente de la population.
+
+        Raises:
+            voir ``src.ga.selection.check_selectable``.
+        """
+        check_selectable(population, size)
+        return self.select_at(population, size, rng, max(individu.birth for individu in population))
+
+    def select_at(
+            self, population: Sequence[Individu[G]], size: int, rng: random.Random, generation: int
+    ) -> tuple[Individu[G], ...]:
+        """Les ``size`` survivants à la génération ``generation``, comme le décrit la classe.
+
+        Raises:
+            voir ``src.ga.selection.check_selectable``.
+        """
+        check_selectable(population, size)
+        ordered: list[Individu[G]] = sorted(population, key=lambda individu: individu.cost.total)
+        young = [individu for individu in ordered if generation - individu.birth < self.max_age]
+        survivors = list(_distinct_by_cost(young, min(self.young_slots, size)))
+        others = [individu for individu in ordered if individu not in survivors]
+        survivors.extend(_distinct_by_cost(others, size - len(survivors)))
+        # Moins de ``size`` génomes distincts : on complète avec les exemplaires écartés, dans l'ordre des coûts.
+        discarded = list(ordered)
+        for individu in survivors:
+            discarded.remove(individu)
+        survivors.extend(discarded[:size - len(survivors)])
+        return tuple(sorted(survivors, key=lambda individu: individu.cost.total))
+
+
+def _is_integer_at_least(value: object, minimum: int) -> bool:
+    """Vrai si ``value`` est un entier (pas un booléen) au moins égal à ``minimum``."""
+    return isinstance(value, int) and not isinstance(value, bool) and value >= minimum
 
 
 class StagnationCriterion[G](ConvergenceCriterion[G]):
