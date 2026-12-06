@@ -33285,3 +33285,255 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 272** (faisable) ; 18 générations, 0 restart(s)
 - **Effort cumulé du solveur** : 1314 appels ; failures 835115 ; propagations 1504745691 ; nodes non rapporté ; temps déterministe 1010.77 ; temps de résolution 2007.2 s (non déterministe)
 - Durée de l'exécution : 2600.7 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s01
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s01_171849.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 52** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 573.1 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s04
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s04_171849.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 35** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 579.4 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s05
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s05_171849.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000043** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 662.9 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s06
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s06_171849.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000052** (infaisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 666.7 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s04
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s04_171849.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000070** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 690.8 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s03
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s03_171849.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 51** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 695.0 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s02
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s02_171849.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 3000336** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 700.0 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s01
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s01_171849.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 63** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 708.2 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s06
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s06_171849.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 2000331** (infaisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 712.6 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s00
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s00_171849.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 39** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 719.2 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s02
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s02_171849.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 43** (faisable) ; 3000 générations, 28 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 737.5 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s00
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s00_171849.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000074** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 742.2 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s05
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s05_171849.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000329** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 760.9 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s02
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s02_171849.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000076** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 763.0 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench3_ga_seul_complementaire_s03
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_complementaire/bench3_ga_seul_complementaire_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_complementaire_s03_171849.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 4000038** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 765.7 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s00
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s00_171849.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 328** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 775.3 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s05
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s05_171849.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 68** (faisable) ; 3000 générations, 26 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 810.5 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s01
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s01_171849.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000326** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 820.4 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench4_ga_seul_complementaire_s06
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_complementaire/bench4_ga_seul_complementaire_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_complementaire_s06_171849.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000080** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 834.7 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s03
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s03_171849.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 1000342** (faisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 874.3 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 17:18 — bench5_ga_seul_complementaire_s04
+
+10i, témoin « GA seul » avec accouplement complémentaire (question de Pascal, 2026-12-06) : le second parent est, parmi 4 candidats tirés par tournoi, celui dont l'enfant prédit (début d'un parent, fin de l'autre, meilleure coupe) bat le plus le meilleur des deux parents ; repli sur le premier candidat sinon ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_complementaire/bench5_ga_seul_complementaire_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_complementaire_s04_171849.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `complementary_pairs` {"candidate_count": 4}
+- **Coût obtenu : 3000328** (infaisable) ; 3000 générations, 27 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 898.5 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`

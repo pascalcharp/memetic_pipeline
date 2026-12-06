@@ -135,9 +135,27 @@ Le raccord propre ne laisse aucune violation structurelle : il ne reste que des 
 
 **Le tirage uniforme aide quand les quarts viennent de l'initialisation.** `uniform_gene` ne fait que recombiner des quarts entiers : il ne peut composer un horaire qu'avec les quarts tirés au départ et aux redémarrages. Lui donner les quarts déséquilibrés des bonnes solutions l'améliore nettement sur bench_5. Avec le raccord libre, le tirage ne change rien : les quarts cassés dominent.
 
-## 7. Données
+## 7. Accouplement complémentaire
 
-70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`) et 63 pour la section 6 (`bench{3..5}_ga_seul_{uniforme,temporel}_quarts_uniformes_s*`, `bench{3..5}_ga_seul_raccord_propre_s*`),, **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
+**Question** (Pascal, 2026-12-06) : le rejeu des graines faisables montre que le croisement comble les trous de couverture de deux parents complémentaires. Choisir les partenaires selon cette complémentarité aide-t-il le GA seul ?
+
+**Séries** : `bench{3..5}_ga_seul_complementaire`, 7 graines, serveur, commit `ceca7a4`. Réglages de `bench{3..5}_ga_seul_raccord_propre` sauf le sélecteur de parents : `complementary_pairs` (`ComplementaryPairSelector`, 4 candidats). Le second parent est le candidat dont l'enfant prédit (coûts par période d'un parent avant la coupe, de l'autre après, meilleure coupe) bat le plus le meilleur des deux parents.
+
+Le levier est bien engagé : un candidat complémentaire est trouvé pour 88 % des couples sur bench_3, 98 % sur bench_4 et bench_5 (replis : 11,8 %, 1,7 %, 1,5 %). Le nombre de restarts ne change pas (26 à 28).
+
+| Instance (optimum) | Référence, raccord propre | Accouplement complémentaire | Mieux / pire (coût pénalisé) | p |
+|---|---|---|---|---:|
+| bench_3 (16) | 52 ; 5/7 faisables (45 à 54) | 52 ; 4/7 faisables (35 à 52) | 4 / 3 | 0,94 |
+| bench_4 (10) | 86 ; 4/7 faisables (53 à 86) | 1 v + 70 ; 3/7 faisables (51 à 68) | 1 / 6 | 0,27 |
+| bench_5 (267) | 2 v + 313 ; 0/7 faisables | 1 v + 342 ; **1/7 faisable (328)** | 3 / 4 | 0,69 |
+
+Médianes à 450 000 individus évalués. Violations restantes, graine par graine, sans écart significatif : bench_5, 11 violations en tout contre 18 (p = 0,5) ; bench_3, 6 contre 7 ; bench_4, 4 contre 4.
+
+**Lecture** : aucun effet significatif. Les graines faisables de bench_3 finissent un peu plus bas (35 à 52 contre 45 à 54), et une graine de bench_5 devient faisable, la première du GA seul sur cette instance, mais d'autres graines perdent la faisabilité ; bench_4 penche plutôt du mauvais côté. Choisir des partenaires complémentaires ne suffit pas : comme dans le mémétique, où la mesure montrait que les paires complémentaires abondent et que la jonction coûte plus que le gain prédit, la complémentarité « bon matin, bon après-midi » n'est pas ce qui manque. Le plateau tient à la diversité, que seuls les restarts renouvellent.
+
+## 8. Données
+
+70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`) et 63 pour la section 6 (`bench{3..5}_ga_seul_{uniforme,temporel}_quarts_uniformes_s*`, `bench{3..5}_ga_seul_raccord_propre_s*`) et 21 pour la section 7 (`bench{3..5}_ga_seul_complementaire_s*`), **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
 
 La synthèse versionnée est dans `rapport/data/ga_seul_convergence_bench*.csv` : médianes sur les graines du coût minimum et du coût moyen de la population, une génération sur 5, pour les deux croisements. Elle vient de :
 
