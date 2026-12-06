@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Paquets standard ---
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm} 
+\usepackage{booktabs} 
+\usepackage{geometry} 
+\geometry{margin=2.5cm}
+
+\usepackage{booktabs} 
+\usepackage{multirow} 
+\usepackage[labelfont=bf, textfont=it, font=small, labelsep=period]{caption}
+\usepackage{float} % pour l'option [H] (forcer l'emplacement des flottants)
+
+% Contrôle fin du \maketitle (réduire la place prise par le titre/auteurs/date)
+\usepackage{titling}
+\setlength{\droptitle}{-1.2cm}
+\pretitle{\centering\large\bfseries}
+\posttitle{\par\vskip -0.6em}
+\preauthor{\centering\normalsize}
+\postauthor{\par\vskip -0.6em}
+\predate{\centering\small}
+\postdate{\par\vskip -1.0em}
+
+% Pseudocode / algorithmes
+\usepackage[ruled,vlined]{algorithm2e}
+
+% Verbatim avec espacement entre caractères (letterspacing)
+\usepackage{microtype}
+\usepackage{fancyvrb}
+\SetTracking{encoding=*}{200} % ajustez (0--200 typiquement)
+\DefineVerbatimEnvironment{SpacedVerbatim}{Verbatim}{formatcom=\lsstyle, fontsize=\small}
+
+\usepackage{enumitem}
+\setlist[itemize]{itemsep=1em}
+
+% Bibliographie (biblatex)
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+
+\setlength{\parindent}{0pt}   % pas d'indentation
+\setlength{\parskip}{0.5\baselineskip} % espace entre paragraphes
+
+% --- Global (préambule) ---
+\setlength{\abovecaptionskip}{8pt} % espace au-dessus de la légende
+\setlength{\belowcaptionskip}{6pt} % espace entre légende et table 
+
+
+
+% --- Informations du document ---
+\title{Proposition de projet de session pour le cours IFT-4001: utilisation d'un algorithme mémétique pour la résolution d'un problème d'horaire}
+\author{%
+\begin{tabular}{@{}l l@{\hspace{1.5cm}} l l@{}}
+Pascal Charpentier & NI: 111\,283\,256 & Tristan Perreault & NI: 537\,233\,024\\
+Xavier Legault     & NI: 537\,014\,266 & Mély Fillion     & NI: 537\,152\,460\\
+\end{tabular}%
+}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Position du problème}
+
+Le travail de session proposé ici s'inspire du premier travail pratique du cours.  Dans celui-ci, on a proposé un modèle de programmation par contrainte, développé avec \texttt{minizinc} destiné à résoudre un problème de confection d'horaire pour les employés d'une boutique.  Le modèle obtenu a permis d'obtenir des solutions optimales avec des temps dont la médiane était environ une minute à l'aide du solveur \texttt{CP-SAT}.
+
+Nous proposons donc d'explorer si l'utilisation d'un algorithme évolutionnaire pourrait permettre d'atteindre de meilleures performances.
+
+L'approche proposée consiste à faire alterner un algorithme génétique, utilisant des opérateurs de croisement et de mutations, avec des phases de recherche locale, utilisant notre solveur \texttt{CP-SAT}.  On cherche ainsi à éviter de bloquer le solveur trop longtemps sur des optima locaux: les croisements et mutations agissent comme une recherche globale, les candidats sont ensuite affinés par un appel limité au solveur.
+
+Nous chercherons donc à déterminer si cette approche permet d'obtenir plus rapidement des solutions que l'utilisation du solveur seul.
+
+\section{Algorithme proposé}
+\begin{algorithm}[H]
+\caption{Algorithme mémétique \textsc{Memetic}$(N_R, N_M)$ (d'après Krasnogor)}
+\KwIn{$N_R$ : nombre de recombinaisons ; $N_M$ : nombre de mutations}
+\KwData{Population $P$}
+\BlankLine
+Initialiser la population $P$\;
+\While{\textbf{non} terminé$(P)$}{
+    \For{$j \leftarrow 1$ \KwTo $N_R$}{
+        $\mathit{Parents} \leftarrow \textsc{SelectParent}(P)$\;
+        $\mathit{Enfants} \leftarrow \textsc{Recombine}(\mathit{Parents})$\;
+        $\mathit{Enfants} \leftarrow \textsc{SolveurLocal}(\mathit{Enfants})$\;
+        \textsc{Evaluer}$(\mathit{Enfants})$\;
+        $P \leftarrow P \cup \mathit{Enfants}$\;
+    }
+    \For{$j \leftarrow 1$ \KwTo $N_M$}{
+        $i \leftarrow \textsc{SelectMutable}(P)$\;
+        \textsc{Mute}$(i)$\;
+        $i \leftarrow \textsc{SolveurLocal}(i)$\;
+        \textsc{Evaluer}$(i)$\;
+        $P \leftarrow P \cup \{i\}$\;
+    }
+    $P \leftarrow \textsc{SelectPop}(P)$\;
+    \If{$P$ a convergé}{
+        $P \leftarrow \textsc{Restart}(P)$\;
+    }
+}
+\end{algorithm}
+
+% Si vous n'avez pas encore de citation dans le texte, la bibliographie sera vide.
+% Option A (recommandée): citez au moins une référence, par ex. \cite{goldberg1989genetic}
+% Option B: afficher toutes les entrées du .bib même si elles ne sont pas citées:
+%\nocite{*}
+
+%\printbibliography
+
+
+
+\end{document}

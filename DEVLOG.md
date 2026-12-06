@@ -2322,3 +2322,9 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Lecture** : la diversité seule n'est pas le levier. Le restart brutal réunit l'élite et une population entièrement neuve, et c'est ce brassage concentré qui produit les franchissements (rejeu du 2026-12-06) ; étalé, l'apport neuf se dilue. Le code (lignée, immigrants, sélections par âge) reste disponible, inactif par défaut.
 
 **Données** : 21 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.
+
+## 2026-12-06 — Rapport : version finale versionnée (Pascal et Claude)
+
+**Contenu** : `rapport/ift4001_projet/` (rapport, annexe des stratégies, bibliographie, données des figures), téléchargé d'Overleaf puis révisé avec Pascal : huit inexactitudes corrigées (appariement des employés, taille des voisinages en variables, tournoi avec remise, légende de la calibration, référence ALNS, bibliographie vérifiée, borne de coût ≤, figure du croisement à jour) ; résumé réécrit, auteurs en liste ; pseudocodes et calibration en annexes ; redondances entre résultats, discussion et conclusion élaguées ; section hors pagination sur le code source et l'usage d'un modèle de langage. Corps du texte ramené de 13 à 10 pages (compilation dans l'image `texlive-pgfplots:local`).
+
+**Versionnement** : sources seulement ; les fichiers produits par la compilation (dont le PDF) sont exclus par `.gitignore`.
