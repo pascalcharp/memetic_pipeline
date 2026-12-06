@@ -2228,3 +2228,13 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Lecture** : la barrière était bien la casse que rien ne répare sans solveur. Le même opérateur s'inverse selon la présence de la recherche locale : dans le mémétique, le raccord propre perdait (bench_4 : 12 contre 10), parce que la casse y donne à la recherche locale son grand sous-problème. Illustration nette de la thèse du rapport.
 
 **Données** : 63 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.
+
+## 2026-12-06 — Étape 10i : raccord propre dans la figure de convergence du GA seul (Pascal et Claude)
+
+**Demande de Pascal** : ajouter la courbe du raccord propre à la figure de convergence ; Pascal réimporte les CSV dans Overleaf et ajuste la légende au besoin.
+
+**Export** : `export_ga_seul_convergence.py` ajoute le croisement `raccord_propre` sur bench_3 à bench_5, là où sa série existe (`crossovers_for`). Les CSV de bench_3 à bench_5 gagnent trois colonnes (`min_`, `mean_`, `median_raccord_propre`) ; les colonnes existantes et les CSV de bench_1 et bench_2 sont inchangés.
+
+**Figure** : `rapport/figure_ga_seul.tex` trace le coût minimum du raccord propre en orange sur la rangée du bas ; légende et légende de figure mises à jour. On y voit la courbe passer sous la zone infaisable sur bench_3 (vers la génération 2 200) et bench_4 (vers 1 400), et rester au-dessus sur bench_5.
+
+**Tests** (écrits par Claude) : un test de plus dans `tests/test_export_ga_seul_convergence.py` (le raccord propre n'est exporté que sur bench_3 à bench_5).

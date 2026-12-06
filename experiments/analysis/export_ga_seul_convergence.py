@@ -4,11 +4,13 @@ Usage, depuis la racine du dépôt :
 
     python -m experiments.analysis.export_ga_seul_convergence
 
-Les 70 fichiers de résultats du témoin (``bench{1..5}_ga_seul_{uniforme,temporel}``, environ 2,7 Mo chacun) restent
+Les 91 fichiers de résultats du témoin (``bench{1..5}_ga_seul_{uniforme,temporel}`` et
+``bench{3..5}_ga_seul_raccord_propre``, environ 2,7 Mo chacun) restent
 hors du dépôt, sur le serveur et sur le Mac de Pascal. Ce script en tire une synthèse légère, versionnée, que la
 figure du rapport lit (pgfplots) : un fichier CSV par instance, dans ``rapport/data/``.
 
-Pour chaque génération ``g`` (une sur ``GENERATION_STEP``, et la dernière) et chaque croisement :
+Pour chaque génération ``g`` (une sur ``GENERATION_STEP``, et la dernière) et chaque croisement (le croisement temporel
+avec raccord propre, ``raccord_propre``, n'a été lancé que sur bench_3 à bench_5) :
 
     - ``min`` : médiane, sur les graines, du coût minimum de la population à la génération ``g``
       (``cost_statistics.total_min``) ;
@@ -37,6 +39,8 @@ class ConvergenceConstants:
 
     INSTANCES: tuple[int, ...] = (1, 2, 3, 4, 5)
     CROSSOVERS: tuple[str, ...] = ("temporel", "uniforme")
+    CLEAN_JUNCTION: str = "raccord_propre"
+    CLEAN_JUNCTION_INSTANCES: tuple[int, ...] = (3, 4, 5)
     SERIES_TEMPLATE: str = "bench{instance}_ga_seul_{crossover}"
     RESULTS_GLOB_TEMPLATE: str = "**/{series}_s*.json"
     SEEDS: tuple[int, ...] = tuple(range(7))
@@ -120,10 +124,17 @@ def instance_table(curves: dict[str, list[float]]) -> list[dict[str, float]]:
     return rows
 
 
+def crossovers_for(instance: int) -> tuple[str, ...]:
+    """Les croisements exportés pour ``instance`` : le raccord propre s'ajoute là où sa série existe."""
+    if instance in ConvergenceConstants.CLEAN_JUNCTION_INSTANCES:
+        return ConvergenceConstants.CROSSOVERS + (ConvergenceConstants.CLEAN_JUNCTION,)
+    return ConvergenceConstants.CROSSOVERS
+
+
 def instance_curves(instance: int, root: Path = ProjectPaths.EXPERIMENT_RESULTS_DIR) -> dict[str, list[float]]:
-    """Les courbes médianes (coût minimum et coût moyen) des deux croisements pour ``instance``."""
+    """Les courbes médianes (coût minimum, moyen et médian) des croisements de ``instance``."""
     curves: dict[str, list[float]] = {}
-    for crossover in ConvergenceConstants.CROSSOVERS:
+    for crossover in crossovers_for(instance):
         series = ConvergenceConstants.SERIES_TEMPLATE.format(instance=instance, crossover=crossover)
         runs = load_runs(series, root)
         for statistic, field in ConvergenceConstants.STATISTICS:

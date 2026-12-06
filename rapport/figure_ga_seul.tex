@@ -1,4 +1,5 @@
-% Figure : convergence du témoin « GA seul » (sans solveur), croisement temporel, bench_1 à bench_5 :
+% Figure : convergence du témoin « GA seul » (sans solveur), croisement temporel, bench_1 à bench_5, avec le
+% raccord propre en seconde courbe sur bench_3 à bench_5 (seules instances où sa série a été lancée) :
 % coût minimum de la population (le coût moyen et le coût médian, dominés par les pénalités après chaque
 % redémarrage, ne montraient pas la convergence ; ils restent dans les CSV).
 % Données : rapport/data/ga_seul_convergence_bench*.csv, produites par
@@ -11,6 +12,7 @@
 %   \usepackage{float}  % pour [H]
 % Utilisation : \input{figure_ga_seul}
 \definecolor{courbemin}{HTML}{257DE0}
+\definecolor{courbepropre}{HTML}{E0782A}
 \definecolor{optimum}{HTML}{191919}
 \colorlet{infaisable}{gray!12}
 \begin{figure}[H]
@@ -46,7 +48,9 @@
             \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {38};
             \nextgroupplot[hide axis, ymin=0, ymax=1, legend to name=legendegaseul, legend columns=1]
             \addlegendimage{courbemin}
-            \addlegendentry{Coût minimum de la population}
+            \addlegendentry{Raccord libre (référence)}
+            \addlegendimage{courbepropre}
+            \addlegendentry{Raccord propre (bench\_3 à 5)}
             \addlegendimage{optimum, dashed, line width=0.7pt}
             \addlegendentry{Optimum prouvé}
             \addlegendimage{area legend, fill=infaisable, draw=gray!50}
@@ -55,16 +59,19 @@
                            ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false, ylabel={Coût (échelle log.)}]
             \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
             \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench3.csv};
+            \addplot[courbepropre] table[x=generation, y=min_raccord_propre, col sep=comma] {data/ga_seul_convergence_bench3.csv};
             \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {16};
             \nextgroupplot[title={bench\_4 (optimum 10)}, ymode=log, ymin=5, ymax=1e8,
                            ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false]
             \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
             \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench4.csv};
+            \addplot[courbepropre] table[x=generation, y=min_raccord_propre, col sep=comma] {data/ga_seul_convergence_bench4.csv};
             \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {10};
             \nextgroupplot[title={bench\_5 (optimum 267)}, ymode=log, ymin=5, ymax=1e8,
                            ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false]
             \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
             \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench5.csv};
+            \addplot[courbepropre] table[x=generation, y=min_raccord_propre, col sep=comma] {data/ga_seul_convergence_bench5.csv};
             \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {267};
         \end{groupplot}
         % La légende occupe la troisième case de la première rangée.
@@ -75,6 +82,7 @@
         meilleur individu de la population, médiane sur 7 graines. En haut, bench\_1 et bench\_2, en échelle linéaire
         restreinte aux horaires faisables : le coût descend jusqu'à l'optimum ou tout près. En bas, bench\_3 à
         bench\_5, en échelle logarithmique : le coût compte $10^6$ par violation, et le meilleur horaire reste dans la
-        zone infaisable (grisée) après 3\,000 générations.}
+        zone infaisable (grisée) après 3\,000 générations avec le raccord libre ; avec le raccord propre (orange), il
+        en sort sur bench\_3 et bench\_4.}
     \label{fig:ga_seul}
 \end{figure}
