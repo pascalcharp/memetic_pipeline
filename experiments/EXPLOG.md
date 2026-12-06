@@ -32949,3 +32949,339 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 273** (faisable) ; 44 générations, 2 restart(s)
 - **Effort cumulé du solveur** : 844 appels ; failures 808672 ; propagations 1520655442 ; nodes non rapporté ; temps déterministe 1054.413 ; temps de résolution 2007.3 s (non déterministe)
 - Durée de l'exécution : 2403.9 s ; commit `b02c33765ae1b7c01bf98150224bc6e5fce9c0b4`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s04
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s04_144341.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 9 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 666 appels ; failures 572865 ; propagations 707747496 ; nodes non rapporté ; temps déterministe 403.968 ; temps de résolution 989.9 s (non déterministe)
+- Durée de l'exécution : 1331.0 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s03
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s03_144341.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 8 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 594 appels ; failures 569721 ; propagations 703580548 ; nodes non rapporté ; temps déterministe 400.98 ; temps de résolution 1030.6 s (non déterministe)
+- Durée de l'exécution : 1334.7 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s04
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s04_144341.json`
+- Instance : bench_4 ; graine 4 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 791 appels ; failures 603281 ; propagations 770032423 ; nodes non rapporté ; temps déterministe 430.351 ; temps de résolution 1045.0 s (non déterministe)
+- Durée de l'exécution : 1449.8 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s02
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s02_144341.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 10 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 738 appels ; failures 620207 ; propagations 776706898 ; nodes non rapporté ; temps déterministe 417.99 ; temps de résolution 1077.6 s (non déterministe)
+- Durée de l'exécution : 1456.8 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s02
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s02_144341.json`
+- Instance : bench_4 ; graine 2 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 23 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 863 appels ; failures 553970 ; propagations 695676241 ; nodes non rapporté ; temps déterministe 401.068 ; temps de résolution 1020.8 s (non déterministe)
+- Durée de l'exécution : 1461.6 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s00
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s00_144341.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 12 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 882 appels ; failures 582521 ; propagations 755352842 ; nodes non rapporté ; temps déterministe 405.376 ; temps de résolution 1028.8 s (non déterministe)
+- Durée de l'exécution : 1478.2 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s00
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s00_144341.json`
+- Instance : bench_4 ; graine 0 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 11** (faisable) ; 26 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 971 appels ; failures 559303 ; propagations 717461806 ; nodes non rapporté ; temps déterministe 401.508 ; temps de résolution 1022.5 s (non déterministe)
+- Durée de l'exécution : 1514.3 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s01
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s01_144341.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 30 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1115 appels ; failures 567841 ; propagations 735885292 ; nodes non rapporté ; temps déterministe 407.286 ; temps de résolution 1004.9 s (non déterministe)
+- Durée de l'exécution : 1564.8 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s06
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s06_144341.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 30 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1115 appels ; failures 559253 ; propagations 734331198 ; nodes non rapporté ; temps déterministe 419.469 ; temps de résolution 1040.1 s (non déterministe)
+- Durée de l'exécution : 1600.8 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s05
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s05_144341.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 17 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1242 appels ; failures 560044 ; propagations 778117535 ; nodes non rapporté ; temps déterministe 403.875 ; temps de résolution 1023.5 s (non déterministe)
+- Durée de l'exécution : 1637.9 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s03
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s03_144341.json`
+- Instance : bench_4 ; graine 3 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 36 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1331 appels ; failures 504152 ; propagations 682756368 ; nodes non rapporté ; temps déterministe 401.627 ; temps de résolution 978.4 s (non déterministe)
+- Durée de l'exécution : 1637.9 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_6_24_s05
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_6_24/bench4_lambda_temporel_6_24_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_6_24_s05_144341.json`
+- Instance : bench_4 ; graine 5 ; population 18, NR = 6, NM = 24, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 42 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1547 appels ; failures 495628 ; propagations 693105463 ; nodes non rapporté ; temps déterministe 400.067 ; temps de résolution 994.6 s (non déterministe)
+- Durée de l'exécution : 1734.1 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s01
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s01_144341.json`
+- Instance : bench_4 ; graine 1 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 10** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1547 appels ; failures 553287 ; propagations 722152823 ; nodes non rapporté ; temps déterministe 442.428 ; temps de résolution 1057.8 s (non déterministe)
+- Durée de l'exécution : 1815.3 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench4_lambda_temporel_12_48_s06
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench4_croisement_temporel ; à comparer à bench4_croisement_temporel (3/12, 18 enfants), mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench4_lambda_temporel_12_48/bench4_lambda_temporel_12_48_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench4_lambda_temporel_12_48_s06_144341.json`
+- Instance : bench_4 ; graine 6 ; population 18, NR = 12, NM = 48, 600 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 400.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 12** (faisable) ; 21 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1547 appels ; failures 586277 ; propagations 795738999 ; nodes non rapporté ; temps déterministe 482.704 ; temps de résolution 1087.5 s (non déterministe)
+- Durée de l'exécution : 1837.9 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s06
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s06_144341.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 274** (faisable) ; 27 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1007 appels ; failures 786089 ; propagations 1443500016 ; nodes non rapporté ; temps déterministe 1001.234 ; temps de résolution 1933.2 s (non déterministe)
+- Durée de l'exécution : 2412.2 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s02
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s02_144341.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 268** (faisable) ; 15 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1098 appels ; failures 713150 ; propagations 1553709378 ; nodes non rapporté ; temps déterministe 1023.543 ; temps de résolution 1891.2 s (non déterministe)
+- Durée de l'exécution : 2421.0 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s00
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s00_144341.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 271** (faisable) ; 16 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1170 appels ; failures 710002 ; propagations 1390997035 ; nodes non rapporté ; temps déterministe 1024.526 ; temps de résolution 1914.3 s (non déterministe)
+- Durée de l'exécution : 2450.2 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s05
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s05_144341.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 275** (faisable) ; 14 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1026 appels ; failures 784970 ; propagations 1429773900 ; nodes non rapporté ; temps déterministe 1007.562 ; temps de résolution 1965.5 s (non déterministe)
+- Durée de l'exécution : 2459.7 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s06
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s06_144341.json`
+- Instance : bench_5 ; graine 6 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 272** (faisable) ; 15 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1098 appels ; failures 813347 ; propagations 1427153293 ; nodes non rapporté ; temps déterministe 1001.808 ; temps de résolution 1985.4 s (non déterministe)
+- Durée de l'exécution : 2501.0 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s03
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s03_144341.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 271** (faisable) ; 36 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1331 appels ; failures 755862 ; propagations 1408858062 ; nodes non rapporté ; temps déterministe 1035.352 ; temps de résolution 1896.4 s (non déterministe)
+- Durée de l'exécution : 2522.1 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s04
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s04_144341.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 271** (faisable) ; 36 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1331 appels ; failures 714442 ; propagations 1447922437 ; nodes non rapporté ; temps déterministe 1012.121 ; temps de résolution 1894.3 s (non déterministe)
+- Durée de l'exécution : 2522.4 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s05
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s05_144341.json`
+- Instance : bench_5 ; graine 5 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 271** (faisable) ; 37 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1367 appels ; failures 804547 ; propagations 1400844622 ; nodes non rapporté ; temps déterministe 1018.106 ; temps de résolution 1898.1 s (non déterministe)
+- Durée de l'exécution : 2542.0 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s00
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s00_144341.json`
+- Instance : bench_5 ; graine 0 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 275** (faisable) ; 35 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1312 appels ; failures 883277 ; propagations 1479734818 ; nodes non rapporté ; temps déterministe 1016.437 ; temps de résolution 1954.1 s (non déterministe)
+- Durée de l'exécution : 2564.1 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s04
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s04_144341.json`
+- Instance : bench_5 ; graine 4 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 273** (faisable) ; 16 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1170 appels ; failures 843591 ; propagations 1465478845 ; nodes non rapporté ; temps déterministe 1051.123 ; temps de résolution 2006.0 s (non déterministe)
+- Durée de l'exécution : 2564.9 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s02
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s02_144341.json`
+- Instance : bench_5 ; graine 2 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 268** (faisable) ; 40 générations, 1 restart(s)
+- **Effort cumulé du solveur** : 1475 appels ; failures 808312 ; propagations 1408808875 ; nodes non rapporté ; temps déterministe 1018.59 ; temps de résolution 1864.0 s (non déterministe)
+- Durée de l'exécution : 2570.8 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s01
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s01_144341.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 269** (faisable) ; 19 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1386 appels ; failures 801450 ; propagations 1439646185 ; nodes non rapporté ; temps déterministe 1004.353 ; temps de résolution 1950.2 s (non déterministe)
+- Durée de l'exécution : 2578.8 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_6_24_1000_s01
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 6, NM = 24, soit 36 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_6_24_1000/bench5_lambda_temporel_6_24_1000_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_6_24_1000_s01_144341.json`
+- Instance : bench_5 ; graine 1 ; population 18, NR = 6, NM = 24, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 269** (faisable) ; 38 générations, 2 restart(s)
+- **Effort cumulé du solveur** : 1420 appels ; failures 752537 ; propagations 1524490599 ; nodes non rapporté ; temps déterministe 1025.078 ; temps de résolution 1914.4 s (non déterministe)
+- Durée de l'exécution : 2598.0 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
+
+## 2026-12-06 14:43 — bench5_lambda_temporel_12_48_1000_s03
+
+10i, nombre d'enfants par génération avec temporal_cut (décision de Pascal, 2026-12-06 : plus d'enfants, plus de diversité) : NR = 12, NM = 48, soit 72 enfants par génération pour une population de 18, dont un tiers issus d'un croisement comme la référence ; sinon réglages de bench5_croisement_temporel_1000 ; à comparer à bench5_croisement_temporel_1000 (3/12, 18 enfants), mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench5_lambda_temporel_12_48_1000/bench5_lambda_temporel_12_48_1000_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench5_lambda_temporel_12_48_1000_s03_144341.json`
+- Instance : bench_5 ; graine 3 ; population 18, NR = 12, NM = 48, 800 générations
+- Stratégies : crossover `temporal_cut` ; mutation `shift_start` ; termination `effort_budget` {"budget": 1000.0, "metric": "deterministic_time"} ; neighborhood `adaptive` {"reward_memory": 0.9} ; parent_selector `tournament`
+- **Coût obtenu : 272** (faisable) ; 18 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 1314 appels ; failures 835115 ; propagations 1504745691 ; nodes non rapporté ; temps déterministe 1010.77 ; temps de résolution 2007.2 s (non déterministe)
+- Durée de l'exécution : 2600.7 s ; commit `a227ad7542d04b4501cd8d96bb08c472d47046c3`
