@@ -2312,3 +2312,13 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Compatibilité** : sans immigrant ni place jeune, rien ne change ; une exécution du GA seul (`bench3_ga_seul_raccord_propre`, graine 2) redonne exactement les 300 premières générations enregistrées. Tests (écrits par Claude) : 27 dans `tests/test_age_layered_population.py` ; suite complète verte.
 
 **Séries** : `bench{3..5}_ga_seul_alps`, 7 graines, contre `bench{3..5}_ga_seul_raccord_propre`, à nombre d'individus évalués égal (155 par génération avec les immigrants, contre 150).
+
+## 2026-12-06 — Étape 10i : résultats du restart continu (ALPS) dans le GA seul (Pascal et Claude)
+
+**Séries** (serveur, commit `d85114a`) : `bench{3..5}_ga_seul_alps`, 7 graines, contre `bench{3..5}_ga_seul_raccord_propre`, à 450 000 individus évalués (immigrants compris). Rapport : section 8 de `experiments/analysis/temoin_ga_seul.md`.
+
+**Résultat** : nettement pire. bench_3 : 1 graine faisable sur 7 contre 5 (6 graines pires, p = 0,22) ; bench_4 : aucune faisable contre 4, 7 graines pires (p = 0,016) ; bench_5 : 7 graines pires (p = 0,016), 51 violations restantes en tout contre 18. La population est pourtant deux fois plus diverse (25 à 29 coûts distincts contre 10 à 15).
+
+**Lecture** : la diversité seule n'est pas le levier. Le restart brutal réunit l'élite et une population entièrement neuve, et c'est ce brassage concentré qui produit les franchissements (rejeu du 2026-12-06) ; étalé, l'apport neuf se dilue. Le code (lignée, immigrants, sélections par âge) reste disponible, inactif par défaut.
+
+**Données** : 21 résultats hors du dépôt (`.gitignore`), entrées dans l'EXPLOG.

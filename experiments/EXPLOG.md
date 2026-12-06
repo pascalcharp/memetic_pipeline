@@ -33537,3 +33537,255 @@ Témoin CP-SAT portefeuille monothread déterministe (interleave), bench_2, pali
 - **Coût obtenu : 3000328** (infaisable) ; 3000 générations, 27 restart(s)
 - **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
 - Durée de l'exécution : 898.5 s ; commit `ceca7a46eeb69e5ae65399806c8f002ccd17f7d0`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s04
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s04_180405.json`
+- Instance : bench_3 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 1000051** (faisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 470.2 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s01
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s01_180405.json`
+- Instance : bench_3 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 60** (faisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 497.5 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s03
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s03_180405.json`
+- Instance : bench_3 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 1000037** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 511.8 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s06
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s06_180405.json`
+- Instance : bench_3 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 3000058** (faisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 556.2 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s04
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s04_180405.json`
+- Instance : bench_4 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 3000087** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 567.9 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s02
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s02_180405.json`
+- Instance : bench_4 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 3000082** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 576.8 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s05
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s05_180405.json`
+- Instance : bench_3 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 1000076** (faisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 579.4 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s01
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s01_180405.json`
+- Instance : bench_4 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 3000078** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 589.7 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s02
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s02_180405.json`
+- Instance : bench_5 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 3000331** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 608.7 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s01
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 1.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s01.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s01_180405.json`
+- Instance : bench_5 ; graine 1 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 6000328** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 618.8 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s06
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s06_180405.json`
+- Instance : bench_5 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 14000326** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 624.8 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s05
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s05_180405.json`
+- Instance : bench_4 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 4000097** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 629.9 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s02
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 2.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s02.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s02_180405.json`
+- Instance : bench_3 ; graine 2 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 4000045** (faisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 634.2 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench3_ga_seul_alps_s00
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench3_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench3_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench3_ga_seul_alps/bench3_ga_seul_alps_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench3_ga_seul_alps_s00_180405.json`
+- Instance : bench_3 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 4000052** (faisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 655.3 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s03
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s03_180405.json`
+- Instance : bench_5 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 9000337** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 658.5 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s06
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 6.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s06.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s06_180405.json`
+- Instance : bench_4 ; graine 6 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 1000110** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 679.0 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s00
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s00_180405.json`
+- Instance : bench_5 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 7000315** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 685.6 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s05
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 5.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s05.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s05_180405.json`
+- Instance : bench_5 ; graine 5 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 7000330** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 706.4 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench5_ga_seul_alps_s04
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench5_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench5_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 4.
+
+- Configuration : `experiments/config/bench5_ga_seul_alps/bench5_ga_seul_alps_s04.json`
+- Résultats : `experiments/results/2026-12-06/bench5_ga_seul_alps_s04_180405.json`
+- Instance : bench_5 ; graine 4 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 5000319** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 707.1 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s00
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 0.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s00.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s00_180405.json`
+- Instance : bench_4 ; graine 0 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 2000125** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 720.2 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`
+
+## 2026-12-06 18:04 — bench4_ga_seul_alps_s03
+
+10i, témoin « GA seul » avec restart continu (structure par âge d'après ALPS ; décision de Pascal, 2026-12-06) : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations, 30 % des couples de parents tirés parmi les jeunes, aucun restart ; sinon réglages de bench4_ga_seul_raccord_propre (temporal_cut sans appariement, raccord propre) ; à comparer à bench4_ga_seul_raccord_propre à nombre d'individus évalués égal, mêmes graines ; graine 3.
+
+- Configuration : `experiments/config/bench4_ga_seul_alps/bench4_ga_seul_alps_s03.json`
+- Résultats : `experiments/results/2026-12-06/bench4_ga_seul_alps_s03_180405.json`
+- Instance : bench_4 ; graine 3 ; population 100, NR = 50, NM = 50, 3000 générations
+- Stratégies : crossover `temporal_cut` {"align": false, "junction": "clean"} ; mutation `shift_start` ; termination `generation_limit` ; neighborhood `random_employees` ; parent_selector `age_layered_tournament` {"young_share": 0.3, "max_age": 20}
+- **Coût obtenu : 5000121** (infaisable) ; 3000 générations, 0 restart(s)
+- **Effort cumulé du solveur** : 450000 appels ; failures non rapporté ; propagations non rapporté ; nodes non rapporté ; temps déterministe non rapporté ; temps de résolution non rapporté s (non déterministe)
+- Durée de l'exécution : 756.1 s ; commit `d85114a5222c08b235d4ae307c43da1067de3d20`

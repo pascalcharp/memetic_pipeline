@@ -153,9 +153,31 @@ Médianes à 450 000 individus évalués. Violations restantes, graine par grain
 
 **Lecture** : aucun effet significatif. Les graines faisables de bench_3 finissent un peu plus bas (35 à 52 contre 45 à 54), et une graine de bench_5 devient faisable, la première du GA seul sur cette instance, mais d'autres graines perdent la faisabilité ; bench_4 penche plutôt du mauvais côté. Choisir des partenaires complémentaires ne suffit pas : comme dans le mémétique, où la mesure montrait que les paires complémentaires abondent et que la jonction coûte plus que le gain prédit, la complémentarité « bon matin, bon après-midi » n'est pas ce qui manque. Le plateau tient à la diversité, que seuls les restarts renouvellent.
 
-## 8. Données
+## 8. Restart continu (structure par âge, d'après ALPS)
 
-70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`) et 63 pour la section 6 (`bench{3..5}_ga_seul_{uniforme,temporel}_quarts_uniformes_s*`, `bench{3..5}_ga_seul_raccord_propre_s*`) et 21 pour la section 7 (`bench{3..5}_ga_seul_complementaire_s*`), **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
+**Question** (Pascal, 2026-12-06) : répartir l'effort des restarts sur toutes les générations, au lieu de restarts brutaux ?
+
+**Séries** : `bench{3..5}_ga_seul_alps`, 7 graines, serveur, commit `d85114a`. Réglages de `bench{3..5}_ga_seul_raccord_propre`, sauf : 5 immigrants par génération, 30 places sur 100 réservées aux lignées de moins de 20 générations (`AgeLayeredSurvivorSelector`), 30 % des couples de parents tirés parmi les jeunes (`age_layered_tournament`), aucun restart. Comparaison à 450 000 individus évalués, immigrants compris (155 individus par génération contre 150).
+
+| Instance (optimum) | Référence, restarts brutaux | Restart continu (ALPS) | Mieux / pire | p |
+|---|---|---|---|---:|
+| bench_3 (16) | 52 ; 5/7 faisables | 1 v + 76 ; 1/7 faisable | 1 / 6 | 0,22 |
+| bench_4 (10) | 86 ; 4/7 faisables | 3 v + 82 ; 0/7 faisable | 0 / 7 | 0,016 |
+| bench_5 (267) | 2 v + 313 ; 0/7 | 7 v + 315 ; 0/7 | 0 / 7 | 0,016 |
+
+Violations restantes, total sur les 7 graines : bench_3, 14 contre 7 ; bench_4, 21 contre 4 ; bench_5, 51 contre 18.
+
+| Instance | Coûts distincts dans la population (moyenne sur les générations, médiane sur les graines) | Restarts |
+|---|---|---|
+| bench_3 | 24,6 contre 10,2 | 0 contre 27 à 28 |
+| bench_4 | 28,6 contre 14,7 | 0 contre 26 à 28 |
+| bench_5 | 25,3 contre 10,5 | 0 contre 22 à 28 |
+
+**Lecture** : le restart continu fait nettement moins bien que les restarts brutaux (pire sur 7 graines sur 7 sur bench_4 et bench_5), alors que la population est deux fois plus diverse. La diversité seule n'est donc pas le levier. Le restart brutal réunit d'un coup l'élite et une population entièrement neuve, qui évoluent ensemble ; le rejeu des graines faisables (DEVLOG, 2026-12-06) montre que c'est ce brassage concentré, 6 à 10 générations après le restart, qui produit les franchissements. Étalé, l'apport neuf (5 immigrants par génération) se dilue : les jeunes lignées mûrissent dans une couche de 30 places, sans jamais former une population neuve assez grande pour combler les trous de l'élite. Le pilote l'annonçait (bench_4, 600 générations) ; à 3 000 générations, l'écart se creuse.
+
+## 9. Données
+
+70 résultats (`bench{1..5}_ga_seul_{uniforme,temporel}_s*`, environ 2,7 Mo chacun, 186 Mo en tout), 42 pour la section 5 (`bench{3..5}_ga_seul_{mutations,pop500}_s*`) et 63 pour la section 6 (`bench{3..5}_ga_seul_{uniforme,temporel}_quarts_uniformes_s*`, `bench{3..5}_ga_seul_raccord_propre_s*`) 21 pour la section 7 (`bench{3..5}_ga_seul_complementaire_s*`) et 21 pour la section 8 (`bench{3..5}_ga_seul_alps_s*`), **gardés hors du dépôt** par décision de Pascal (2026-12-05) : sur le serveur (`experiments/results/2026-12-05/`) et sur le Mac de Pascal ; `.gitignore` les exclut. Leurs entrées sont dans l'EXPLOG.
 
 La synthèse versionnée est dans `rapport/data/ga_seul_convergence_bench*.csv` : médianes sur les graines du coût minimum et du coût moyen de la population, une génération sur 5, pour les deux croisements. Elle vient de :
 
