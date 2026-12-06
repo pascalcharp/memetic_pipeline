@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Paquets standard ---
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[useregional]{datetime2} % dates en français
+\DTMsetdatestyle{french}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsthm} 
+\usepackage{booktabs} 
+\usepackage{geometry} 
+\usepackage{array} % for >{\small} in tabular
+\usepackage{algorithm} % environnement flottant algorithm (\floatname, \caption, \label)
+\usepackage{algpseudocode} % pseudocode (charge algorithmicx)
+\geometry{margin=2.5cm}
+
+\usepackage{booktabs} 
+\usepackage{multirow} 
+\usepackage[labelfont=bf, textfont=it, font=small, labelsep=period]{caption}
+\usepackage{float} % pour l'option [H] (forcer l'emplacement des flottants)
+
+% Contrôle fin du \maketitle (réduire la place prise par le titre/auteurs/date)
+\usepackage{titling}
+\setlength{\droptitle}{-1.2cm}
+\pretitle{\centering\large\bfseries}
+\posttitle{\par\vskip -0.6em}
+\preauthor{\centering\normalsize}
+\postauthor{\par\vskip -0.6em}
+\predate{\centering\small}
+\postdate{\par\vskip -1.0em}
+
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing, arrows.meta, patterns}
+\usepackage{float}  % pour [H]
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+% Pseudocode / algorithmes : algorithm + algpseudocode (plus haut).
+% Ne pas charger algorithm2e : il redéfinit \For, \ForAll, \If, etc. et casse algpseudocode.
+
+% Verbatim avec espacement entre caractères (letterspacing)
+\usepackage{microtype}
+\usepackage{fancyvrb}
+\SetTracking{encoding=*}{200} % ajustez (0--200 typiquement)
+\DefineVerbatimEnvironment{SpacedVerbatim}{Verbatim}{formatcom=\lsstyle, fontsize=\small}
+
+\usepackage{enumitem}
+\setlist[itemize]{itemsep=0pt, topsep=2pt}
+
+% Bibliographie (biblatex)
+\usepackage{url}
+\usepackage[backend=biber,style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+
+\setlength{\parindent}{0pt}   % paragraphes sans indentation (noindent)
+\setlength{\parskip}{0.3\baselineskip} % petit espace entre paragraphes
+
+% --- Global (préambule) ---
+\setlength{\abovecaptionskip}{8pt} % espace au-dessus de la légende
+\setlength{\belowcaptionskip}{6pt} % espace entre légende et table 
+
+\floatname{algorithm}{Algorithme}
+\algrenewcommand\algorithmicrequire{\textbf{Entrée :}}
+\algrenewcommand\algorithmicensure{\textbf{Sortie :}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tout}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicfunction{\textbf{fonction}}
+
+
+% --- Informations du document ---
+\title{Faisabilité de l'utilisation d'un algorithme génétique pour la résolution d'un problème d'horaires}
+\author{%
+Pascal Charpentier (111\,283\,256)\\
+Mély Fillion (537\,152\,460)\\
+Xavier Legault (537\,014\,266)\\
+Tristan Perreault (537\,233\,024)%
+}
+\date{\DTMtoday}
+
+\begin{document}
+
+% --- Page couverture ---
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+
+  {\Large\bfseries \thetitle\par}
+  \vspace{1cm}
+
+  {\theauthor\par}
+
+  \vfill
+
+  \begin{abstract}
+    Ce travail de validation de concept évalue un algorithme mémétique pour la confection des horaires des employés d'une boutique : un algorithme génétique dont chaque enfant est réparé et amélioré par une recherche locale à grand voisinage, résolue par CP-SAT. Deux questions sont posées : les opérateurs génétiques orientent-ils la recherche mieux qu'une exploration aléatoire, et l'approche épargne-t-elle de l'effort au solveur ? L'effort est mesuré en temps déterministe de CP-SAT, sur cinq instances de taille croissante.
+
+    Sans solveur, l'algorithme génétique atteint l'optimum, ou s'en approche, sur les deux plus petites instances, mais peine à produire des horaires faisables sur les plus grandes. Avec le solveur, un croisement temporel et un choix adaptatif des voisinages, le mémétique atteint l'optimum prouvé sur quatre instances et s'en approche à une unité près sur la cinquième ; sur bench\_2, il fait nettement mieux qu'une exploration aléatoire au même nombre d'appels au solveur. Il ne réduit toutefois pas l'effort de résolution par rapport à CP-SAT utilisé seul : sur ces instances, les gains ne justifient pas la complexité supplémentaire de l'approche.
+  \end{abstract}
+
+  \vfill
+
+  {\small \thedate\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\section{Introduction}
+
+La confection d'horaires d'employés est un problème de satisfaction de contraintes pour lequel sont employés des solveurs bien connus, comme CP-SAT.  Bien que ces solveurs soient très performants, pour des instances complexes, le temps de résolution et l'effort du solveur croissent rapidement.
+
+L'utilisation de métaheuristiques est une stratégie courante pour améliorer les performances du solveur: elle vise à proposer des solutions initiales au solveur afin d'orienter sa recherche locale.
+
+L'une de ces métaheuristiques est la classe des algorithmes génétiques: ceux-ci permettent une exploration globale de l'espace des solutions en simulant le processus de sélection naturelle.  Chaque solution est un individu, et plus l'individu est associé à un coût favorable, plus il a des chances de propager ses gènes.
+
+Le présent travail vise à répondre à la question suivante: y a-t-il un intérêt à utiliser un algorithme génétique afin d'appuyer le travail d'un solveur conventionnel pour la résolution de problèmes de génération d'horaires.
+
+\section{Description du problème}
+
+\subsection{Position du problème}
+
+Une boutique doit assigner des employés à ses diverses activités au cours d'une journée.  Pour cette journée, qui est divisée en plages horaires de $15$ minutes, on dispose d'une liste d'employés disponibles, et de tâches à accomplir.  On dispose également d'un répertoire du nombre d'employés requis pour chaque tâche, à chacune des plages horaires, ou période.
+
+La grille horaire de la boutique doit respecter les contraintes suivantes:
+
+{\small
+\begin{itemize}
+    \item Chaque employé doit bénéficier, au cours de la journée, de deux pauses d'une période chacune, et d'un dîner de $4$ périodes.
+    \item Chaque employé doit travailler au-moins $6$ heures, mais au plus $8$ heures, au cours de la journée, ces heures incluent les pauses, mais excluent le dîner.
+    \item Il doit y avoir un bloc continu d'une activité quelconque d'au-moins $4$ périodes avant la première pause, entre la première pause et le dîner, entre le dîner et la seconde pause, ainsi qu'après la seconde pause.
+    \item Les changements d'activités ne sont permis qu'avant et après une pause, ou le dîner.
+    \item Si une activité requiert au-moins un employé pour une période, alors au-moins un employé doit être affecté à ce travail lors de cette période.
+    \item Si aucune activité ne requiert au-moins un employé, lors d'une période, la boutique est fermée, et aucun employé ne doit être présent.
+\end{itemize}
+\par}
+
+On dispose aussi, dans les données du problème, d'une liste des coûts unitaires associés à une carence, ou un surplus d'employé.  Si, lors d'une période, le nombre d'employés assignés à une tâche est inférieur au nombre requis, ceci entraîne un coût de carence égal au nombre d'employés manquants multiplié par le coût unitaire de carence, pour cette tâche, et cette période.  Un coût de surplus d'employé est défini de manière correspondante.
+
+\subsection{Modélisation du problème}
+
+% Notation du modèle : paramètres, ensembles d'indices et variables de décision, en ordre d'apparition.
+% Troisième colonne en \small pour tenir dans la marge (paquet array).
+% Deuxième colonne : « \in » donne le domaine d'un paramètre ou d'une variable, « = » définit un ensemble.
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{|l l p{7.6cm}|}
+    \hline
+    Symbole & Domaine ou définition & Description \\
+    \hline
+    \multicolumn{3}{|l|}{\textit{Paramètres structurels}} \\[2pt]
+    $N_e$ & $\in \mathbb{N}^{*}$ & Nombre d'employés \\
+    $N_a$ & $\in \mathbb{N}^{*}$ & Nombre d'activités \\
+    $N_p$ & $\in \mathbb{N}^{*}$ & Nombre de périodes de 15 minutes de la journée \\
+    $p_{\min}$ & $\in \{1,\dots,N_p\}$ & Première période dont les données ne sont pas toutes nulles \\
+    $p_{\max}$ & $\in \{1,\dots,N_p\}$ & Dernière période dont les données ne sont pas toutes nulles \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Ensembles d'indices}} \\[2pt]
+    $E$ & $= \{1,\dots,N_e\}$ & Employés \\
+    $A$ & $= \{1,\dots,N_a\}$ & Activités \\
+    $P$ & $= \{1,\dots,N_p\}$ & Périodes de la journée \\
+    $P_u$ & $= \{p_{\min},\dots,p_{\max}\}$ & Périodes utiles \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Paramètres vectoriels, pour $p \in P$ et $a \in A$}} \\[2pt]
+    $d$ & $\in \{0,\dots,N_e\}^{P \times A}$ & Demande : nombre d'employés souhaité sur l'activité $a$ à la période $p$ \\
+    $c^{+}$ & $\in \mathbb{N}^{P \times A}$ & Surcoût de chaque employé en trop sur l'activité $a$ à la période $p$ \\
+    $c^{-}$ & $\in \mathbb{N}^{P \times A}$ & Sous-coût de chaque employé manquant sur l'activité $a$ à la période $p$ \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Variables de décision, pour $e \in E$ et $k \in \{1,\dots,4\}$}} \\[2pt]
+    $t$ & $\in \{p_{\min},\dots,p_{\max} - 27\}^{E}$ & Période de début du quart de l'employé $e$ \\
+    $\alpha$ & $\in A^{E \times \{1,\dots,4\}}$ & Activité du bloc $k$ du quart de l'employé $e$ \\
+    $\ell$ & $\in \{4,\dots,18\}^{E \times \{1,\dots,4\}}$ & Durée, en périodes, du bloc $k$ du quart de l'employé $e$ \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Expression dérivée, pour $p \in P_u$ et $a \in A$}} \\[2pt]
+    $n$ & $\in \{0,\dots,N_e\}^{P_u \times A}$ & Nombre d'employés affectés à l'activité $a$ à la période $p$ \\
+    \hline
+  \end{tabular}
+  \caption{Notation du modèle.}
+  \label{tab:notation-modele}
+\end{table}
+
+% Contraintes du modèle : structurelles (un seul quart) et de couverture (lie les employés entre eux).
+Les contraintes du modèle sont regroupées dans la table~\ref{tab:contraintes}. Les contraintes structurelles $\chi_{1}$ à $\chi_{6}$ portent sur le quart d'un seul employé ; la contrainte de couverture $\chi_{7}$ est la seule qui lie les employés entre eux.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{|l l l|}
+    \hline
+    Contrainte & Expression & Description \\
+    \hline
+    \multicolumn{3}{|l|}{\textit{Contraintes structurelles, pour $e \in E$}} \\[2pt]
+    $\chi_{1}$ & $\pi^{1}_{e} = t_{e} + \ell_{e,1}$ & Période de la première pause \\
+    $\chi_{2}$ & $\mu_{e} = \pi^{1}_{e} + 1 + \ell_{e,2}$ & Première période du dîner \\
+    $\chi_{3}$ & $\pi^{2}_{e} = \mu_{e} + 4 + \ell_{e,3}$ & Période de la seconde pause \\
+    $\chi_{4}$ & $f_{e} = \pi^{2}_{e} + \ell_{e,4}$ & Dernière période travaillée \\
+    $\chi_{5}$ & $22 \le \sum_{k=1}^{4} \ell_{e,k} \le 30$ & Étendue du quart \\
+    $\chi_{6}$ & $f_{e} \le p_{\max}$ & Fin du quart dans la plage utile \\[6pt]
+    \multicolumn{3}{|l|}{\textit{Contrainte de couverture, pour $p \in P_u$ et $a \in A$ tels que $d_{p,a} > 0$}} \\[2pt]
+    $\chi_{7}$ & $n_{p,a} \ge 1$ & Au moins un employé sur chaque activité demandée \\
+    \hline
+  \end{tabular}
+  \caption{Contraintes du modèle.}
+  \label{tab:contraintes}
+\end{table}
+Les jalons se déduisent du début et des durées des blocs ; la pause dure une période et le dîner, quatre. La contrainte $\chi_{5}$ borne l'étendue du quart : $f_{e} - t_{e} = \sum_{k} \ell_{e,k} + 5$ doit valoir de 27 à 35. Le quart couvre alors de 28 à 36 périodes, bornes incluses : de 6 à 8 heures payées (pauses comprises), plus l'heure du dîner. La contrainte $\chi_{6}$ garde le quart dans la plage utile ; le début y est déjà par son domaine. Chaque bloc dure au moins une heure (4 périodes) : c'est le domaine de $\ell$, sans contrainte de plus.
+
+Le nombre $n_{p,a}$ (table~\ref{tab:notation-modele}) se calcule à partir des jalons. Le bloc $k$ de l'employé $e$ occupe les périodes de l'intervalle $I_{e,k}$ :
+\[
+  I_{e,1} = [t_{e},\, \pi^{1}_{e} - 1], \quad
+  I_{e,2} = [\pi^{1}_{e} + 1,\, \mu_{e} - 1], \quad
+  I_{e,3} = [\mu_{e} + 4,\, \pi^{2}_{e} - 1], \quad
+  I_{e,4} = [\pi^{2}_{e} + 1,\, f_{e}],
+\]
+et
+\[
+  n_{p,a} = \sum_{e \in E} \sum_{k=1}^{4} \bigl[\, p \in I_{e,k} \,\bigr] \, \bigl[\, \alpha_{e,k} = a \,\bigr],
+\]
+où $[\cdot]$ vaut 1 si la condition est vraie et 0 sinon.
+
+% Fonction de coût et problème d'optimisation (modèle de référence, couverture dure).
+Le coût d'un horaire pénalise, sur chaque période utile et chaque activité, chaque employé manquant par le sous-coût et chaque employé en trop par le surcoût :
+\begin{equation}
+  Z = \sum_{p \in P_u} \sum_{a \in A} \Bigl( c^{-}_{p,a} \max\bigl(0,\, d_{p,a} - n_{p,a}\bigr) + c^{+}_{p,a} \max\bigl(0,\, n_{p,a} - d_{p,a}\bigr) \Bigr).
+  \label{eq:cout}
+\end{equation}
+Le problème consiste à trouver $t$, $\alpha$ et $\ell$ qui minimisent $Z$ sous les contraintes $\chi_{1}$ à $\chi_{7}$ :
+\[
+  \min_{t,\, \alpha,\, \ell} \; Z \quad \text{sous } \chi_{1}, \dots, \chi_{7}.
+\]
+Pour chaque couple $(p, a)$, au plus un des deux termes est non nul : la couverture est soit insuffisante, soit excessive, soit exacte.
+
+\section{Algorithme mémétique}
+
+Un algorithme génétique fait évoluer une population de solutions encodées sous forme de chromosomes : à chaque génération, des parents choisis de préférence parmi les solutions de plus faible coût sont croisés et mutés pour produire des enfants, et les meilleurs individus survivent~\cite{whitley2012survey}. Un algorithme mémétique y ajoute une recherche locale qui affine chaque enfant~\cite{krasnogor2005tutorial} : ici, un appel limité au solveur CP-SAT. Le génétique échantillonne l'espace des solutions globalement ; le solveur les améliore localement.
+
+\subsection{Encodage des solutions}
+
+Une solution est encodée directement, par blocs. La structure rigide du problème entraîne que pour chaque employé, le quart de travail peut être entièrement décrit par les variables suivantes: 
+\begin{equation}
+    \langle t_i, (\alpha_{i1}, \ell_{i1}), (\alpha_{i2}, \ell_{i2}),(\alpha_{i3}, \ell_{i3}), (\alpha_{i4}, \ell_{i4})\rangle \qquad \forall i \in E
+\end{equation}
+Soient le début du quart de l'employé, et la suite de chacune des activités auxquelles il sera affectée, et la durée de chacune.
+
+On encode donc une solution par une suite de ces séquences, une pour chaque employé, tel qu'illustré à la figure \ref{figure1}.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        gene/.style={draw, minimum width=1.65cm, minimum height=0.8cm, inner sep=1pt, font=\small, anchor=west},
+        start/.style={minimum width=1.0cm},
+        employee1/.style={gene, fill=gray!15},
+        employee2/.style={gene, fill=white},
+        brace/.style={decorate, decoration={brace, amplitude=6pt, raise=3pt}, thick},
+        pointer/.style={-{Stealth[length=2mm]}, thick},
+        note/.style={font=\small, align=center},
+    ]
+        % Le ruban : le gène de l'employé 1 (grisé), puis celui de l'employé 2.
+        \node[employee1, start] (c0) at (0, 0) {$t_1$};
+        \node[employee1] (c1) at (c0.east) {$(\alpha_{11}, \ell_{11})$};
+        \node[employee1] (c2) at (c1.east) {$(\alpha_{12}, \ell_{12})$};
+        \node[employee1] (c3) at (c2.east) {$(\alpha_{13}, \ell_{13})$};
+        \node[employee1] (c4) at (c3.east) {$(\alpha_{14}, \ell_{14})$};
+        \node[employee2, start] (c5) at (c4.east) {$t_2$};
+        \node[employee2] (c6) at (c5.east) {$(\alpha_{21}, \ell_{21})$};
+        \node[employee2] (c7) at (c6.east) {$(\alpha_{22}, \ell_{22})$};
+        \node[employee2] (c8) at (c7.east) {$(\alpha_{23}, \ell_{23})$};
+        \node[employee2] (c9) at (c8.east) {$(\alpha_{24}, \ell_{24})$};
+
+        % Trait plus épais entre les deux gènes.
+        \draw[very thick] (c4.north east) -- (c4.south east);
+
+        % Accolades : un gène par employé.
+        \draw[brace] (c0.north west) -- (c4.north east)
+            node[midway, above=10pt, note] {Gène de l'employé 1};
+        \draw[brace] (c5.north west) -- (c9.north east)
+            node[midway, above=10pt, note] {Gène de l'employé 2};
+
+        % Flèches vers deux symboles ; les légendes restent dans la largeur du ruban.
+        \draw[pointer] ([yshift=-10mm]c0.south) -- (c0.south);
+        \node[note, anchor=north west, align=left] at ([yshift=-10mm]c0.south west)
+            {Début du quart\\de l'employé 1};
+        \draw[pointer] ([yshift=-10mm]c7.south) -- (c7.south);
+        \node[note, anchor=north east, align=right] at ([yshift=-10mm]c9.south east)
+            {Deuxième bloc d'activité de l'employé 2 :\\activité $\alpha_{22}$ pendant $\ell_{22}$ périodes};
+    \end{tikzpicture}
+    \caption{Encodage par blocs d'une solution à deux employés. Le chromosome est la suite des gènes des employés. Le
+        gène de l'employé $i$ donne le début de son quart, $t_i$, puis l'activité $\alpha_{ij}$ et la durée
+        $\ell_{ij}$ de chacun de ses quatre blocs d'activité.}
+    \label{figure1}
+\end{figure}
+
+\subsection{Boucle principale}
+
+L'algorithme mémétique fonctionne comme suit: une population initiale $\mathcal{P}$ est initialisée avec $\mu$ individus générés aléatoirement. À chaque itération, $N_R$ paires de parents sont tirées dans la population, par une stratégie qui favorise les individus de plus faible coût.
+
+Chaque paire de parents tirée engendre un certain nombre d'enfants, deux dans notre cas, par le biais d'une opération de croisement.  Chacun de ces enfants est passé au solveur afin qu'il répare la faisabilité de l'enfant, ou  qu'il en améliore le coût, si l'enfant est déjà faisable.
+
+Après cette étape de croisement, $N_M$ individus de la population augmentée sont choisis aléatoirement pour subir une mutation.  Chaque individu muté est ensuite passé au solveur afin d'être aussi réparé ou amélioré.
+
+La population augmentée est ramenée à son effectif initial par une stratégie de sélection des meilleurs individus: parents, enfants et individus mutés.  Si le meilleur coût de la population stagne, la population est réinitialisée ; sinon, on passe au cycle suivant. Le pseudocode est donné à l'algorithme~\ref{alg:memetique}, en annexe~\ref{annexe:strategies}.
+
+\subsection{Initialisation et redémarrages}
+
+La stratégie d'initialisation est entièrement aléatoire: chaque gène, correspondant à un employé est construit en lui attribuant d'abord une durée parmi les valeurs possibles.  En fonction de cette durée totale, chacun des blocs d'activité reçoit une activité et une durée correspondant au minimum accepté.  Le temps excédentaire à allouer est ensuite réparti aléatoirement entre les 4 blocs.  En dernier, un début de quart est tiré, en respectant la contrainte d'ouverture de la boutique.
+
+Chaque quart tiré respecte les contraintes structurelles $\chi_{1}$ à $\chi_{6}$, par contre la contrainte de couverture n'est pas nécessairement respectée. 
+
+\subsection{Sélections}
+
+La sélection des parents se fait par tournoi~\cite{whitley2012survey} de taille $k = 2$ : on tire $k$ individus uniformément dans la population, avec remise, et celui de plus faible coût devient parent. Chaque parent est tiré par un tournoi indépendant, dans la même population : un individu peut gagner plusieurs tournois, et donc être parent plusieurs fois dans une même génération, voire deux fois dans le même couple.
+
+La stratégie de sélection des survivants est simple: on prend les $\mu$ meilleurs individus distincts de la population combinée parents-enfants, et ceux-ci constituent la nouvelle génération.  Si la population combinée contient moins de $\mu$ individus distincts, on comble le manque avec les meilleurs doublons.
+
+\subsection{Mutations}
+
+La mutation décale le début du quart d'un employé tiré au hasard de 1 à 3 périodes, vers l'avant ou vers l'arrière, sans changer ses durées ni ses activités ; le quart reste dans la plage d'ouverture (algorithme~\ref{alg:mutation}, annexe~\ref{annexe:strategies}).
+
+\subsection{Croisements}
+
+Le croisement retenu pour notre algorithme est un croisement à point unique, analogue au classique \textit{single point crossover}~\cite{goldberg1989genetic}, mais la coupe est un instant de l'horaire plutôt qu'une position dans le chromosome, comme dans l'opérateur THX de Lin et al.~\cite{lin1997thx} pour l'ordonnancement d'atelier.  Une période est choisie aléatoirement comme point de coupure, et chaque enfant hérite du début du quart de l'un des parents, et de la fin du quart de l'autre parent, et vice-versa, produisant donc deux enfants par croisement.  Cette opération est réalisée simultanément sur tous les employés des parents, les employés à croiser étant appariés avec l'algorithme hongrois.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        x=0.30cm, y=0.8cm,
+        parent1/.style={draw, fill=gray!15},
+        parent2/.style={draw, fill=white},
+        % Pauses et dîner : grisé plus foncé que les activités (ce ne sont pas des activités), plus foncé pour le
+        % parent 1 que pour le parent 2, pour qu'on voie de quel parent vient chaque pause de l'enfant.
+        pause1/.style={draw, fill=gray!60},
+        pause2/.style={draw, fill=gray!35},
+        repos/.style={postaction={pattern=north east lines, pattern color=black!60}},
+        fautif/.style={draw=red!70!black, line width=1.6pt},
+        brace/.style={decorate, decoration={brace, amplitude=6pt, raise=3pt}, thick},
+        pointer/.style={-{Stealth[length=2mm]}, thick},
+        note/.style={font=\small, align=center},
+        rangee/.style={font=\small, anchor=east, align=right},
+    ]
+        % Un bloc d'activité : rangée (ordonnée), première et dernière périodes (incluses), activité, style.
+        \newcommand{\blocCT}[5]{\draw[#5] (#2-1, #1) rectangle node[font=\small] {#4} (#3, #1+0.7);}
+        % Une pause ou le dîner : rangée, première et dernière périodes, style (hachuré par-dessus la couleur).
+        \newcommand{\reposCT}[4]{\draw[#4, repos] (#2-1, #1) rectangle (#3, #1+0.7);}
+
+        % La coupe : avant la période 16, le parent 1 ; à partir de 16, le parent 2. Tracée d'abord, elle passe
+        % sous les quarts et reste visible entre les rangées.
+        \draw[dashed, thick] (15, -0.25) -- (15, 5.85);
+        \node[note, inner sep=1pt, anchor=south] at (15, 5.85) {coupe $t = 16$};
+
+        % Axe des périodes, au-dessus des parents.
+        \foreach \p in {1, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40} {
+            \node[font=\scriptsize, gray!70!black] at (\p-0.5, 6.65) {\p};
+        }
+        \node[font=\scriptsize, gray!70!black, anchor=east] at (-0.6, 6.65) {Période};
+
+        % Parent 1 (jalons 4, 13, 21, 31, 38).
+        \node[rangee] at (-0.6, 5.0) {Parent 1};
+        \blocCT{4.65}{4}{12}{C}{parent1}
+        \reposCT{4.65}{13}{13}{pause1}
+        \blocCT{4.65}{14}{20}{A}{parent1}
+        \reposCT{4.65}{21}{24}{pause1}
+        \blocCT{4.65}{25}{30}{B}{parent1}
+        \reposCT{4.65}{31}{31}{pause1}
+        \blocCT{4.65}{32}{38}{D}{parent1}
+
+        % Parent 2 (jalons 7, 12, 17, 27, 35).
+        \node[rangee] at (-0.6, 4.0) {Parent 2};
+        \blocCT{3.65}{7}{11}{B}{parent2}
+        \reposCT{3.65}{12}{12}{pause2}
+        \blocCT{3.65}{13}{16}{C}{parent2}
+        \reposCT{3.65}{17}{20}{pause2}
+        \blocCT{3.65}{21}{26}{A}{parent2}
+        \reposCT{3.65}{27}{27}{pause2}
+        \blocCT{3.65}{28}{35}{D}{parent2}
+
+        % Enfant, raccord libre : début et pause 1 du parent 1 (avant la coupe), le reste du parent 2.
+        \node[rangee] at (-0.6, 2.35) {Enfant,\\raccord libre};
+        \blocCT{2.0}{4}{12}{C}{parent1}
+        \reposCT{2.0}{13}{13}{pause1}
+        \blocCT{2.0}{14}{16}{A}{parent1}
+        \reposCT{2.0}{17}{20}{pause2}
+        \blocCT{2.0}{21}{26}{A}{parent2}
+        \reposCT{2.0}{27}{27}{pause2}
+        \blocCT{2.0}{28}{35}{D}{parent2}
+        \draw[fautif] (13, 2.0) rectangle (16, 2.7);
+
+        % Enfant, raccord propre : la pause 1 vient du parent 2, le bloc 2 retrouve ses 4 périodes.
+        \node[rangee] at (-0.6, 0.35) {Enfant,\\raccord propre};
+        \blocCT{0.0}{4}{11}{C}{parent1}
+        \reposCT{0.0}{12}{12}{pause2}
+        \blocCT{0.0}{13}{16}{C}{parent2}
+        \reposCT{0.0}{17}{20}{pause2}
+        \blocCT{0.0}{21}{26}{A}{parent2}
+        \reposCT{0.0}{27}{27}{pause2}
+        \blocCT{0.0}{28}{35}{D}{parent2}
+
+        % Notes sous les enfants.
+        \draw[pointer] (14.5, 1.35) -- (14.5, 1.95);
+        \node[note, anchor=north west, align=left] at (17, 1.75)
+            {Bloc 2 de 3 périodes (minimum 4) : quart infaisable};
+        \draw[pointer] (11.5, -0.6) -- (11.5, -0.05);
+        \node[note, anchor=north west, align=left] at (13.5, -0.25)
+            {Pause 1 prise au parent 2 : quart faisable};
+    \end{tikzpicture}
+    \caption{Croisement temporel sur le quart d'un employé, coupe à la période $t = 16$. Chaque jalon du quart (début,
+        pause 1, dîner, pause 2, fin) vient du parent 1 s'il tombe avant la coupe, du parent 2 sinon ; chaque bloc
+        prend l'activité (A à D) du parent qui fournit le jalon où il commence. Les pauses et le dîner, qui ne sont pas des
+        activités, sont en gris foncé hachuré (plus foncé pour le parent 1) ; chaque case garde la teinte du parent qui
+        l'a fournie. Le raccord libre peut donner un quart infaisable,
+        ici un bloc trop court. Le raccord propre le remplace par le découpage faisable qui change le moins de jalons
+        de parent : ici, la pause 1 seule.}
+    \label{fig:croisement_temporel}
+\end{figure}
+
+
+\subsection{Recherche locale}
+
+La recherche locale est l'étape où le solveur choisi, dans notre cas CP-SAT, entre en jeu.  Le rôle du solveur est double: si l'individu présenté au solveur n'est pas structurellement faisable, le solveur doit le réparer.  Par-contre, si l'individu présenté est structurellement faisable, le solveur doit chercher à améliorer son coût total.
+
+Afin de faciliter le travail du solveur, le modèle est modifié: la contrainte de couverture $\chi_7$ est convertie en coût très élevé, et ce afin d'éviter que la recherche locale retourne simplement un échec avec la mention \textit{infeasible}.  Un coût arbitrairement élevé de $10^6$ est donc attribué  à tout défaut de couverture, et additionné au coût $Z$ du modèle original.  On parle donc d'un \textit{modèle assoupli}, dont on note $Z_W$ le coût pénalisé.
+
+Lorsqu'un individu doit être présenté au solveur, un voisinage de recherche doit être fixé par une fonction de choix du voisinage.  Lorsque celui-ci est choisi, les variables n'appartenant pas au voisinage sont figées, en donnant au solveur des contraintes supplémentaires, et on donne au solveur un budget fixe d'unités déterministes pour tenter d'améliorer l'individu.  Si l'individu respecte déjà les contraintes structurelles $\{\chi_1, \dots, \chi_6\}$, la contrainte supplémentaire $Z_W \le Z_W(x)$ est ajoutée, où $Z_W(x)$ est le coût pénalisé de l'individu $x$ présenté : la solution rendue ne peut pas être pire que $x$, et le solveur, qui minimise, cherche à faire mieux.
+
+\subsection{Choix du voisinage pour la recherche locale}
+
+Le voisinage est l'ensemble des variables de décision libérées pour le solveur ; toutes les autres sont figées. Sa taille se compte en variables (jalons et activités des blocs), et non en périodes. Le choix diffère selon que l'individu doit être réparé ou simplement amélioré.
+
+Dans le cas d'une réparation, trois stratégies coexistent :
+\begin{itemize}
+    \item une fenêtre ciblée qui libère au plus 8 variables, centrée sur une cellule demandée et non couverte, tirée au hasard ;
+    \item la même fenêtre ciblée, avec au plus 16 variables ;
+    \item un employé entier : toutes les variables des employés dont le quart viole une contrainte structurelle, plus celles d'un employé tiré au hasard.
+\end{itemize}
+Un individu structurellement infaisable est toujours réparé par employés entiers.
+
+Dans le cas d'une amélioration, deux stratégies sont utilisées : une fenêtre qui libère au plus 16 variables, ou au plus 24, centrée sur une période tirée au hasard.
+
+Une fenêtre est la plus grande plage de périodes, autour de son centre, qui libère au plus le nombre de variables permis : les jalons qui y tombent et les activités des blocs qui la chevauchent, chez tous les employés (algorithme~\ref{alg:voisinages}, annexe~\ref{annexe:strategies}). C'est un voisinage « vertical », adapté à la couverture. Le voisinage par employés est « horizontal » : il libère des quarts entiers. C'est lui qui répare les quarts structurellement infaisables, en particulier ceux que le croisement casse près de la coupe.
+
+Pour chaque individu, le portefeuille approprié est choisi selon qu'il doit être réparé ou amélioré. Comme dans la recherche à grand voisinage adaptative (ALNS)~\cite{ropke2006alns}, une stratégie y est tirée avec une probabilité ajustée à chaque génération : pour chaque stratégie, le gain de coût par unité d'effort du solveur favorise les stratégies les plus payantes (algorithme~\ref{alg:alns}, annexe~\ref{annexe:strategies}). Les poids ne changent qu'entre deux générations, et une probabilité plancher garde chaque stratégie en jeu durant tout l'algorithme.
+
+\section{Protocole d'expérimentations}
+
+Les différentes expériences réalisées visent à mesurer l'apport de l'algorithme génétique à la résolution du problème de génération d'horaires, autant sur le plan de la qualité des solutions que sur l'effort fourni par le solveur.
+
+\subsection{Instances du banc d'essai}
+
+Cinq instances de complexité croissante sont utilisées. Chacune représente une journée de 24 heures, divisée en 96 périodes de 15 minutes. Le tableau suivant présente leurs caractéristiques.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lrrr}
+        \hline
+        Instance & Employés & Activités & Optimum \\
+        \hline
+        bench\_1 & 3 & 1 & 94 \\
+        bench\_2 & 4 & 2 & 38 \\
+        bench\_3 & 6 & 3 & 16 \\
+        bench\_4 & 8 & 4 & 10 \\
+        bench\_5 & 8 & 5 & 267 \\
+        \hline
+    \end{tabular}
+    \caption{Caractéristiques des instances étudiées.}
+    \label{tab:instances}
+\end{table}
+
+La première instance sert principalement à valider le fonctionnement de l'algorithme, tandis que les autres permettent d'évaluer ses performances. Les principales configurations sont évaluées sur 21 germes distinctes, certaines expériences exploratoires étant plutôt limitées à 7 germes. Les comparaisons entre les configurations utilisent, lorsque possible, les mêmes germes.
+
+ \subsection{Configurations expérimentales}
+ \label{sec:configurations}
+
+ Les expériences sont regroupées selon cinq axes. La \textbf{calibration des paramètres} fait varier la taille de la population, le nombre de générations, le ratio entre croisements et mutations, le seuil de stagnation et le budget de recherche locale. L'\textbf{apport de l'algorithme génétique} est évalué par l'algorithme génétique seul, puis en comparant le mémétique à une exploration aléatoire et à une recherche locale itérée de type $(1+1)$, à nombre comparable d'appels au solveur. Pour la \textbf{recherche locale}, on compare les voisinages par employés entiers, les fenêtres temporelles et la sélection adaptative des voisinages (ALNS). Les \textbf{croisements} sont comparés entre eux et à une configuration sans croisement. Enfin, la \textbf{comparaison avec CP-SAT} porte sur la résolution directe du problème, sans portefeuille et avec un portefeuille monothread.
+
+ La stratégie finale, décrite à la section 3, utilise une population de 18 individus, 3 croisements et 12 mutations par génération, un seuil de stagnation de 10 générations et une limite de 5 unités de temps déterministe par appel au solveur local.
+
+ Cette stratégie combine le croisement temporel à raccord libre et la sélection adaptative des voisinages. Elle est évaluée sur les cinq instances, avec un budget de 400 unités de temps déterministe pour les 4 premières et de 1000 unités pour bench\_5.
+
+\subsection{Mesures de performance}
+
+Les configurations sont comparées sur le coût minimal et le coût médian des solutions obtenues, la proportion de solutions faisables, la fréquence d'atteinte de l'optimum, le nombre d'appels au solveur et de générations, et l'effort de résolution, mesuré par les propagations et le temps déterministe cumulé des appels au solveur.
+
+Les premières expériences utilisent un nombre fixé de générations, tandis que les expériences suivantes comparent les configurations à effort égal. Le temps déterministe cumulé inclut les appels au solveur effectués lors de l'initialisation de la population.
+
+Dans plusieurs comparaisons, le test de Wilcoxon apparié est utilisé pour évaluer la significativité statistique des différences observées entre les configurations sur les mêmes germes.
+
+
+\section{Résultats}
+
+
+
+\subsection{Calibration des paramètres}
+
+Les paramètres retenus (section~\ref{sec:configurations}) viennent des expériences sur bench\_2 et bench\_3 ; la taille du voisinage, le budget de recherche locale et la recherche locale à l'initialisation ont des effets qui varient selon l'instance.
+
+Une expérience complémentaire réalisée avec le croisement temporel confirme la pertinence du ratio favorisant les mutations, initialement retenu avec le croisement uniforme.
+
+Sur bench\_4, une recherche locale plus poussée (voisinage et budget plus grands) donne de meilleurs coûts à nombre de générations fixé, mais pas à effort égal (annexe~\ref{annexe:calibration}).
+
+\subsection{Algorithme génétique seul}
+
+Les résultats obtenus pour la résolution des $5$ bancs d'essai avec la meilleure configuration de l'algorithme génétique employé seul, sans apport du solveur, sont présentés sur la figure \ref{fig:ga_seul}.
+
+\definecolor{courbemin}{HTML}{257DE0}
+\definecolor{courbepropre}{HTML}{E0782A}
+\definecolor{optimum}{HTML}{191919}
+\colorlet{infaisable}{gray!12}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={group size=3 by 2, horizontal sep=1.2cm, vertical sep=1.5cm},
+            width=5.4cm, height=3.9cm,
+            xmin=0, xmax=3000,
+            xtick={0, 1000, 2000, 3000},
+            xticklabel style={/pgf/number format/1000 sep={\,}},
+            scaled x ticks=false,
+            tick label style={font=\scriptsize},
+            label style={font=\scriptsize},
+            title style={font=\small, yshift=-1ex},
+            xlabel={Génération},
+            grid=major,
+            grid style={draw=gray!20},
+            axis line style={draw=gray!60},
+            axis on top,
+            every axis plot/.append style={line width=1pt},
+            legend style={font=\scriptsize, draw=none, fill=none},
+            legend cell align=left,
+            % Échelle linéaire : les points des horaires infaisables (coût ≥ 10⁶) sont retirés, et la courbe est
+            % interrompue à leur place (ils dépasseraient de toute façon les limites de TeX).
+            plafond/.style={restrict y to domain=0:1000, unbounded coords=jump},
+        ]
+            \nextgroupplot[title={bench\_1 (optimum 94)}, ymin=90, ymax=140, ytick={94, 100, 120, 140}, ylabel={Coût}, plafond]
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench1.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {94};
+            \nextgroupplot[title={bench\_2 (optimum 38)}, ymin=30, ymax=80, ytick={38, 50, 60, 70, 80}, plafond]
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench2.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {38};
+            \nextgroupplot[hide axis, ymin=0, ymax=1, legend to name=legendegaseul, legend columns=1]
+            \addlegendimage{courbemin}
+            \addlegendentry{Raccord libre (référence)}
+            \addlegendimage{courbepropre}
+            \addlegendentry{Raccord propre (bench\_3 à 5)}
+            \addlegendimage{optimum, dashed, line width=0.7pt}
+            \addlegendentry{Optimum prouvé}
+            \addlegendimage{area legend, fill=infaisable, draw=gray!50}
+            \addlegendentry{Horaires infaisables (coût $\geq 10^6$)}
+            \nextgroupplot[title={bench\_3 (optimum 16)}, ymode=log, ymin=5, ymax=1e8,
+                           ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false, ylabel={Coût (échelle log.)}]
+            \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench3.csv};
+            \addplot[courbepropre] table[x=generation, y=min_raccord_propre, col sep=comma] {data/ga_seul_convergence_bench3.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {16};
+            \nextgroupplot[title={bench\_4 (optimum 10)}, ymode=log, ymin=5, ymax=1e8,
+                           ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false]
+            \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench4.csv};
+            \addplot[courbepropre] table[x=generation, y=min_raccord_propre, col sep=comma] {data/ga_seul_convergence_bench4.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {10};
+            \nextgroupplot[title={bench\_5 (optimum 267)}, ymode=log, ymin=5, ymax=1e8,
+                           ytick={10, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7}, yminorticks=false]
+            \fill[infaisable] (axis cs:0,1e6) rectangle (axis cs:3000,1e8);
+            \addplot[courbemin] table[x=generation, y=min_temporel, col sep=comma] {data/ga_seul_convergence_bench5.csv};
+            \addplot[courbepropre] table[x=generation, y=min_raccord_propre, col sep=comma] {data/ga_seul_convergence_bench5.csv};
+            \addplot[optimum, dashed, line width=0.7pt, domain=0:3000, samples=2] {267};
+        \end{groupplot}
+        % La légende occupe la troisième case de la première rangée.
+        \node at (group c3r1.center) {\pgfplotslegendfromname{legendegaseul}};
+    \end{tikzpicture}
+    \caption{Convergence de l'algorithme génétique seul, sans aucun appel au solveur (croisement temporel, mutation
+        \texttt{shift\_start}, population de 100, redémarrage après 100 générations sans amélioration) : coût du
+        meilleur individu de la population, médiane sur 7 germes. En haut, bench\_1 et bench\_2, en échelle linéaire
+        restreinte aux horaires faisables : le coût descend jusqu'à l'optimum ou tout près. En bas, bench\_3 à
+        bench\_5, en échelle logarithmique : le coût compte $10^6$ par violation, et le meilleur horaire reste dans la
+        zone infaisable (grisée) après 3\,000 générations avec le raccord libre ; avec le raccord propre (orange), il
+        en sort sur bench\_3 et bench\_4.}
+    \label{fig:ga_seul}
+\end{figure}
+
+
+\subsection{Apport de l'algorithme génétique}
+
+Sur bench\_2, à nombre comparable d'appels au solveur, le mémétique fait nettement mieux que l'exploration aléatoire et que la recherche locale itérée de type $(1+1)$ (table~\ref{tab:apport_genetique}). Après la recherche locale, 51\,\% des enfants issus des croisements et 72\,\% des individus mutés sont faisables, contre 0,9\,\% pour le témoin aléatoire. Les appels au solveur de la recherche locale itérée sont toutefois moins coûteux que ceux du mémétique.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+         Méthode & Coût médian & Optimum atteint  \\
+         \midrule
+         Mémétique & 38 & 21/21 \\
+         Exploration aléatoire & 42 & 1/21 \\
+         Recherche locale $(1+1)$ & 40 & 5/21 \\
+         \bottomrule
+    \end{tabular}
+    \caption{Comparaison du mémétique avec les témoins sur bench\_2.}
+    \label{tab:apport_genetique}
+\end{table}
+
+\subsection{Recherche locale}
+
+Sur bench\_4 (7 germes, 1\,000 unités de temps déterministe), les fenêtres temporelles donnent un coût médian de 11, contre 36 avec le voisinage par employés entiers, et atteignent l'optimum dans 2 exécutions sur 7. Sur bench\_3 (21 germes, 330 unités), la sélection adaptative des voisinages (ALNS) est comparée à un voisinage fixe (table~\ref{tab:alns}).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+         Indicateur & Fixe & ALNS \\
+         \midrule
+         Coût médian à 50 unités & 22 & 17 \\
+         Coût médian final & 17 & 17 \\
+         Optimum atteint & 4/21 & 4/21 \\
+         \bottomrule
+    \end{tabular}
+    \caption{Comparaison des stratégies de sélection des voisinages sur bench\_3.}
+    \label{tab:alns}
+\end{table}
+
+Enfin, deux variantes de l'ALNS sont comparées afin d'évaluer l'effet de la conservation des performances passées des voisinages dans le calcul de leur probabilité de sélection. Sur bench\_4 et bench\_5 l'ajout de cette mémoire permet d'effectuer entre 6 et 30\,\% de générations supplémentaires pour un même budget de résolution. Les fenêtres ciblent la couverture, une période à la fois ; l'ALNS accélère la convergence sans améliorer le coût final.
+
+\subsection{Croisements}
+
+Une première série d'expériences vise à mesurer l'apport du croisement en comparant le croisement uniforme à une configuration utilisant uniquement la mutation. Sur bench\_4, après 600 unités de temps déterministe, la configuration sans croisement obtient un coût médian de 11, contre 13 pour le croisement uniforme.
+
+L'analyse de la distance entre les enfants et leurs parents révèle que 49\,\% des enfants issus du croisement uniforme se trouvent à une distance normalisée d'au moins 0,10 de leur parent le plus proche. Parmi ces enfants, seulement 2,5\,\% sont faisables après la recherche locale.
+
+Parmi les variantes étudiées, le croisement temporel est comparé avec ses deux raccords (figure~\ref{fig:croisement_temporel}) et à la configuration sans croisement (table~\ref{tab:croisements}).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+         Configuration & bench\_4 & bench\_5 \\
+         \midrule
+         Sans croisements & 12 & 274 \\
+         Croisement temporel à raccord propre & 12 & 272 \\
+         Croisement temporel à raccord libre & 10 & 270 \\
+         \bottomrule
+    \end{tabular}
+    \caption{Coûts médians après 400 unités de temps déterministe sur bench\_4 (21 germes) et 1000 unités sur bench\_5 (7 germes).}
+    \label{tab:croisements}
+\end{table}
+
+Sur bench\_4, la différence entre les deux types de raccords est statistiquement significative ($p = 0,005$). Sur bench\_5, le raccord libre obtient également un coût médian inférieur, mais la différence entre les deux raccords n'est pas significative ($p = 0,25$).
+
+\subsection{Comparaison avec CP-SAT}
+
+Afin d'évaluer l'intérêt de combiner un algorithme génétique avec un solveur de contraintes, la configuration finale du mémétique est comparée à CP-SAT utilisé seul. Le témoin utilise un portefeuille de stratégies de recherche sur un seul thread, afin de permettre une comparaison sans avantage lié au parralélisme.
+
+Le tableau \ref{tab:resultats_principaux} présente le meilleur coût obtenu par le mémétique ainsi que l'effort nécessaire aux deux méthodes pour atteindre ce même coût.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrrr}
+        \toprule
+         & & & & \multicolumn{2}{c}{Effort médian} \\
+         \cmidrule(lr){5-6}
+         Instance & Opt. & Coût & Fréq. &
+         Mémétique & CP-SAT \\
+         \midrule
+         bench\_1 & 94 & 94 & 21/21 & 0,39 & $\leq 0,05$ \\
+         bench\_2 & 38 & 38 & 21/21 & 1,9 & $\leq 0,5$ \\
+         bench\_3 & 16 & 16 & 13/21 & 194 & $\leq 400$ \\
+         bench\_4 & 10 & 10 & 16/21 & 156 & $\leq 10$ \\
+         bench\_5 & 267 & 268 & 1/7 & 910 & -- \\
+         \bottomrule
+    \end{tabular}
+    \caption{Meilleurs coûts obtenus par le mémétique et effort nécessaire pour atteindre ces coûts, en unités de temps déterministe.}
+    \label{tab:resultats_principaux}
+\end{table}
+
+La fréquence correspond au nombre d'exécutions du mémétique ayant atteint le meilleur coût rapporté. L'effort médian du mémétique est calculé uniquement sur ces exécutions. Pour CP-SAT, évalué sur trois germes, l'effort est estimé à partir de budgets croissants de temps déterministe.
+
+CP-SAT monothread atteint aussi 268 sur bench\_5, mais dans une seule exécution sur trois.
+
+
+\section{Discussion}
+
+Les comparaisons avec les témoins sur bench\_2 montrent que l'algorithme génétique permet de mieux orienter la recherche qu'une simple exploration aléatoire. Les taux de faisabilité obtenus après la recherche locale suggèrent que les opérateurs génétiques préservent certaines caractéristiques intéressantes des horaires, ce qui facilite leur réparation par le solveur. 
+
+La comparaison avec la recherche locale itérée de type $(1+1)$ suggère également un intérêt à maintenir une population de solutions plutôt qu'une seule solution courante. Toutefois, la supériorité du mémétique à nombre d'appels comparable ne signifie pas nécessairement qu'il utilise moins de ressources, puisque le coût des appels au solveur varie selon la méthode.
+
+Les résultats obtenus avec l'algorithme génétique seul montrent qu'il possède une capacité de résolution indépendante du solveur, notamment sur les plus simples instances. Son association avec un solveur reste donc une approche pertinente à explorer, particulièrement lorsque les opérateurs génétiques ne suffisent plus à produire des solutions faisables.
+
+Les expériences de calibration mettent en évidence un compromis entre la qualité de la recherche locale et le nombre de générations : à budget égal, des appels au solveur plus courts et plus nombreux font mieux, sinon autant en fin de budget.
+
+
+Les croisements montrent que la faisabilité des enfants ne fait pas la qualité d'un opérateur : le raccord libre gagne malgré ses enfants infaisables, parce que les quarts cassés près de la coupe donnent au solveur un plus grand sous-problème à explorer.
+
+Le choix d'un ratio favorisant les mutations s'explique toutefois différemment selon le croisement utilisé. Avec le croisement uniforme, ce ratio limite les effets négatifs de l'opérateur. Avec le croisement temporel, il permet plutôt de limiter l'effort consacré à la réparation des enfants, dont le coût réduit les bénéfices du croisement.
+
+
+Il convient toutefois de nuancer ces résultats. Le nombre limité d'instances et de germes pour certaines expériences ne permet pas de généraliser les conclusions à des problèmes de plus grande taille. De plus, les différences entre les modèles utilisés et les méthodes de mesure de l'effort constituent des limites à la comparaison.
+
+\section{Conclusion}
+
+Ce travail visait à déterminer si un algorithme génétique peut appuyer utilement un solveur conventionnel pour la confection d'horaires. Sur nos instances, la réponse est partagée. Les opérateurs génétiques orientent la recherche mieux qu'une exploration aléatoire, et le mémétique, avec un croisement temporel et un choix adaptatif des voisinages, atteint l'optimum prouvé sur quatre des cinq instances. Il ne réduit toutefois pas l'effort de résolution par rapport à CP-SAT utilisé seul : les gains ne justifient pas la complexité supplémentaire de l'approche. Son intérêt reste à vérifier sur des instances plus grandes, où le solveur seul peine davantage.
+
+% Si vous n'avez pas encore de citation dans le texte, la bibliographie sera vide.
+% Option A (recommandée): citez au moins une référence, par ex. \cite{goldberg1989genetic}
+% Option B: afficher toutes les entrées du .bib même si elles ne sont pas citées:
+%\nocite{*}
+
+\printbibliography
+
+\section*{Code source, données et utilisation d'un modèle de langage}
+
+L'intégralité du code source (modèles MiniZinc, algorithme mémétique, scripts d'expérience et d'analyse), les configurations de toutes les expériences, leurs résultats et le journal des expériences sont accessibles publiquement à l'adresse \url{https://github.com/pascalcharp/memetic_pipeline}. Seuls les résultats bruts du témoin « algorithme génétique seul », trop volumineux, ne sont pas versionnés ; la synthèse dont est tirée la figure~\ref{fig:ga_seul} l'est (\texttt{rapport/data}).
+
+Les programmes et le présent rapport ont été rédigés avec le soutien d'un grand modèle de langage, Claude (Anthropic), utilisé par l'intermédiaire de l'outil Claude Code. Les directives données au modèle (\texttt{CLAUDE.md}), le plan de conception et les décisions d'architecture (\texttt{docs/archive/TODO.md}, \texttt{TASKS.md}), ainsi que le journal de bord de chaque étape de conception (\texttt{DEVLOG.md}), sont conservés dans le même dépôt.
+
+
+\appendix
+
+\section{Pseudocode des stratégies}
+\label{annexe:strategies}
+
+\input{strategies}
+
+\section{Exemples de calibration}
+\label{annexe:calibration}
+
+Sur bench\_4, à nombre de générations fixé, l'augmentation de la taille du voisinage et du budget de recherche locale entraîne une diminution des coûts obtenus, mais également une augmentation importante de l'effort de résolution.
+
+À effort équivalent, la configuration économique obtient des coûts significativement inférieurs à ceux de la configuration candidate aux budgets étudiés de 250 à 2000 unités de temps déterministe. Au-delà, aux seuils de 2500 et 2800 unités, aucune différence significative n'est observée (table~\ref{tab:calibration}).
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrr}
+        \toprule
+        Indicateur & Économique & Candidate  \\
+        \midrule
+        Coût minimal & 14 & 22 \\
+        Coût médian & 30 & 28 \\
+        Effort déterministe moyen & 3006 & 3158 \\
+        Générations moyennes & 377,4 & 26 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Comparaison des configurations sur bench\_4, à la fin des exécutions (environ 3\,000 unités de temps déterministe), où l'écart n'est plus significatif.}
+    \label{tab:calibration}
+\end{table}
+
+\end{document}
