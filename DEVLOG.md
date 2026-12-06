@@ -2238,3 +2238,13 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Figure** : `rapport/figure_ga_seul.tex` trace le coût minimum du raccord propre en orange sur la rangée du bas ; légende et légende de figure mises à jour. On y voit la courbe passer sous la zone infaisable sur bench_3 (vers la génération 2 200) et bench_4 (vers 1 400), et rester au-dessus sur bench_5.
 
 **Tests** (écrits par Claude) : un test de plus dans `tests/test_export_ga_seul_convergence.py` (le raccord propre n'est exporté que sur bench_3 à bench_5).
+
+## 2026-12-06 — Étape 10i : origine du premier horaire faisable du GA seul ; ratio croisements/mutations avec temporal_cut (Pascal et Claude)
+
+**Question de Pascal** : les chutes brusques des courbes du raccord propre (bench_3 vers la génération 2 200, bench_4 vers 1 400) viennent-elles d'un croisement, d'une mutation ou d'un restart chanceux ?
+
+**Rejeu** (script hors du dépôt) : chaque graine faisable est rejouée jusqu'à son premier horaire faisable, avec un collecteur qui note l'opérateur et l'origine des parents ; la trajectoire reproduit les résultats enregistrés. Les chutes des courbes sont celles de la 4ᵉ graine sur 7 qui devient faisable (médiane) : bench_3 graine 4, bench_4 graine 6. Le premier horaire faisable vient d'un croisement 8 fois sur 9 (une mutation, bench_3 graine 6). Les six franchissements tardifs arrivent 7 à 11 générations après un restart, les trois autres dans les 40 premières générations. Les parents sont des infaisables aux violations complémentaires (jusqu'à 15 violations) ; deux fois, l'élite conservée au restart est l'un d'eux. Lecture : le restart apporte la matière neuve, le croisement la combine.
+
+**Constat** : le ratio NR/NM = 3/12 des séries `temporal_cut` vient des essais de Mély (bench_2 à bench_4), faits avec `uniform_gene`, croisement que la série sans croisement bat. Il n'a jamais été validé pour le croisement temporel.
+
+**Séries** (décision de Pascal) : `bench4_ratio_temporel_{6_6,8_2}` et `bench5_ratio_temporel_{6_6,8_2}_1000`, 7 graines, mêmes réglages et budgets que les références 3/12. Les références atteignent leur budget bien avant le plafond de générations (bench_4 : 36 à 66 générations sur 600 ; bench_5 : 64 à 71 sur 800). Configurations seulement, sans code.
