@@ -9,7 +9,9 @@ import unittest
 from pathlib import Path
 
 from experiments.analysis.export_ga_seul_convergence import (
+    ConvergenceConstants,
     ConvergenceError,
+    crossovers_for,
     instance_table,
     load_runs,
     median_curve,
@@ -52,6 +54,17 @@ class TestSampling(unittest.TestCase):
         rows = instance_table({"min_temporel": [10.0, 9.0, 8.0], "mean_temporel": [20.04, 19.0, 18.0]})
         self.assertEqual(rows[0], {"generation": 0, "min_temporel": 10.0, "mean_temporel": 20.0})
         self.assertEqual([row["generation"] for row in rows], [0, 2])
+
+
+class TestCrossovers(unittest.TestCase):
+
+    def test_clean_junction_only_where_its_series_exists(self) -> None:
+        clean = ConvergenceConstants.CLEAN_JUNCTION
+        self.assertNotIn(clean, crossovers_for(1))
+        self.assertNotIn(clean, crossovers_for(2))
+        for instance in (3, 4, 5):
+            with self.subTest(instance=instance):
+                self.assertEqual(crossovers_for(instance), ConvergenceConstants.CROSSOVERS + (clean,))
 
 
 class TestLoadRuns(unittest.TestCase):
