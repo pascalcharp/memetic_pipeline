@@ -2328,3 +2328,9 @@ Risque connu : quand un parent domine sur toute la journée, la coupe va vers un
 **Contenu** : `rapport/ift4001_projet/` (rapport, annexe des stratégies, bibliographie, données des figures), téléchargé d'Overleaf puis révisé avec Pascal : huit inexactitudes corrigées (appariement des employés, taille des voisinages en variables, tournoi avec remise, légende de la calibration, référence ALNS, bibliographie vérifiée, borne de coût ≤, figure du croisement à jour) ; résumé réécrit, auteurs en liste ; pseudocodes et calibration en annexes ; redondances entre résultats, discussion et conclusion élaguées ; section hors pagination sur le code source et l'usage d'un modèle de langage. Corps du texte ramené de 13 à 10 pages (compilation dans l'image `texlive-pgfplots:local`).
 
 **Versionnement** : sources seulement ; les fichiers produits par la compilation (dont le PDF) sont exclus par `.gitignore`.
+
+## 2026-12-06 — Rapport : publication du PDF sur GitHub Pages (Pascal et Claude)
+
+**Demande de Pascal** : rendre le PDF visible sur github.io, puis automatiser la publication.
+
+**Mise en place** : branche `gh-pages` (le PDF, une page d'accueil qui y redirige, `.nojekyll`), servie à https://pascalcharp.github.io/memetic_pipeline/rapport.pdf ; seul le rapport est mis en ligne, pas `docs/`. Workflow `.github/workflows/rapport.yml` : compilation avec `xu-cheng/latex-action` (TeX Live complet, latexmk et biber) à chaque pull request qui touche le rapport ; compilation et publication (`peaceiris/actions-gh-pages`, branche orpheline) à chaque push sur `main` qui le touche, ou à la main. La page d'accueil est versionnée dans `rapport/pages/index.html`. Mode d'emploi : section 12 de `docs/HOWTO.md`.

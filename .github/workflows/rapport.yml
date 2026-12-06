@@ -1,0 +1,67 @@
+# Compile le rapport LaTeX (rapport/ift4001_projet/rapport.tex) et publie le PDF sur GitHub Pages.
+#   - pull request vers main qui touche le rapport : compilation seulement (attrape les erreurs avant la fusion) ;
+#   - push sur main qui touche le rapport, ou lancement manuel : compilation, puis publication sur la branche
+#     gh-pages, servie à https://pascalcharp.github.io/memetic_pipeline/rapport.pdf.
+# La branche gh-pages ne contient que le PDF, la page d'accueil (rapport/pages/index.html) et .nojekyll.
+
+name: Rapport
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rapport/ift4001_projet/**"
+      - "rapport/pages/**"
+      - ".github/workflows/rapport.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "rapport/ift4001_projet/**"
+      - "rapport/pages/**"
+      - ".github/workflows/rapport.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rapport-pages
+  cancel-in-progress: true
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Compiler le rapport (latexmk, biber)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: rapport.tex
+          working_directory: rapport/ift4001_projet
+
+      - name: Préparer le site
+        run: |
+          mkdir -p site
+          cp rapport/ift4001_projet/rapport.pdf site/rapport.pdf
+          cp rapport/pages/index.html site/index.html
+          touch site/.nojekyll
+
+      - name: Garder le PDF comme artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport
+          path: site/rapport.pdf
+
+      - name: Publier sur la branche gh-pages
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: site
+          force_orphan: true
+          commit_message: "Rapport IFT-4001 en PDF (compilé depuis ${{ github.sha }})"

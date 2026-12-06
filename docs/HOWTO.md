@@ -718,3 +718,16 @@ Un opérateur de `BlockEncoding` branché sur `DirectEncoding` est refusé par `
 ---
 
 *Une question manque ? Ajoutez une section en suivant le même plan : fichiers, interface, exemple exécuté, points de vigilance. Et mettez à jour la liste au début de ce document et la section « Comment faire ? » du [`README.md`](../README.md).*
+
+## 12. Je veux compiler ou publier le rapport
+
+Le rapport est dans `rapport/ift4001_projet/` (`rapport.tex`, annexe `strategies.tex`, `references.bib`, données des figures dans `data/`). Les fichiers produits par la compilation, PDF compris, ne sont pas versionnés.
+
+**Compiler en local** (TeX n'est pas installé sur le Mac ; l'image Docker `texlive-pgfplots:local` contient pgfplots, biber et les paquets du rapport) :
+
+```bash
+cd rapport/ift4001_projet
+docker run --rm -v "$PWD":/w -w /w texlive-pgfplots:local latexmk -pdf -interaction=nonstopmode rapport.tex
+```
+
+**Publier** : rien à faire. Le workflow `.github/workflows/rapport.yml` compile le rapport à chaque pull request qui le touche (sans publier), et le publie à chaque push sur `main` qui le touche : le PDF est servi à <https://pascalcharp.github.io/memetic_pipeline/rapport.pdf>, depuis la branche `gh-pages` (le PDF, `rapport/pages/index.html` et `.nojekyll`). Le workflow se lance aussi à la main (onglet *Actions*, « Rapport », *Run workflow*). Chaque exécution garde aussi le PDF comme artefact.
